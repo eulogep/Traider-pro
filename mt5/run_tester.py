@@ -41,7 +41,8 @@ def wine(*args: str, timeout: int) -> int:
 
 def terminal_running() -> bool:
     out = subprocess.run(["ps", "ax", "-o", "command"], capture_output=True, text=True, check=True).stdout
-    return "terminal64.exe" in out or "metatester64.exe" in out
+    # the process itself only: a shell command that merely mentions the name must not count
+    return any(ln.startswith("C:\\") and ("\\terminal64.exe" in ln or "\\metatester64.exe" in ln) for ln in out.splitlines())
 
 
 def compile_experts() -> None:
