@@ -151,12 +151,12 @@ def security_status() -> dict:
 
 
 def human_points(sec: dict) -> list[str]:
-    out = ["Changer le mot de passe principal et le mot de passe investisseur du compte démo, dans MT5 : à confirmer par vous."]
+    out = ["Créer le NOUVEAU compte MetaQuotes-Demo et supprimer l'ancien, compromis, du terminal (DEMO_ACCOUNT_SETUP.md, sections B à D) : à confirmer par vous."]
     if sec["lignes_sensibles_dans_env"]:
-        out.append(f".env contient encore : {', '.join(sec['lignes_sensibles_dans_env'])}. Le code n'en a pas besoin : à retirer après le changement.")
+        out.append(f".env contient encore : {', '.join(sec['lignes_sensibles_dans_env'])}. Le code n'en a pas besoin : à retirer, sans y écrire le nouveau compte.")
     if sec["refs_distantes_exposees"]:
         out.append(f"Références publiques à purger : {', '.join(sec['refs_distantes_exposees'])} (docs/project/ASSAINISSEMENT_DEPOT.md).")
-    out += ["Vérifier à l'écran, dans MT5 : compte de type démo, serveur MetaQuotes-Demo, devise USD, mode hedging, solde.",
+    out += ["Vérifier à l'écran, dans MT5 : contrôles C1 à C9 de DEMO_ACCOUNT_SETUP.md (démo, MetaQuotes-Demo, USD, hedging, 10 000, 1:100, XAUUSD, aucun robot, Algo Trading coupé).",
             "Donner l'autorisation écrite, limitée au robot, au compte et à la période (DEMO_PREFLIGHT.md, section 7). Sans elle, aucun ordre."]
     return out
 

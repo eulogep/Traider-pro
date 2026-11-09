@@ -54,11 +54,11 @@
 | Devise | USD, sinon démarrage refusé | le robot ; vous, à l'écran |
 | Mode | hedging, sinon démarrage refusé | le robot ; vous, à l'écran |
 | Solde | à relever : il fixe les plafonds en dollars de la section 3 | vous |
-| Numéro de compte | celui que vous nommez dans l'autorisation | **vous seul** |
+| Compte | le **nouveau** compte MetaQuotes-Demo, créé selon `DEMO_ACCOUNT_SETUP.md` ; l'ancien est compromis et supprimé du terminal | **vous seul** |
 
 **Limite à connaître :** le robot refuse tout compte réel et tout autre serveur, mais il ne distingue pas deux comptes démo de `MetaQuotes-Demo`. Je n'ai pas ajouté la lecture du numéro de compte, parce que la règle du projet l'interdit et qu'un test le vérifie. La limitation au compte repose donc sur votre contrôle à l'écran, sauf décision contraire de votre part.
 
-**Avant le lancement :** mots de passe changés (`docs/project/ASSAINISSEMENT_DEPOT.md`). Le robot ne lit, ne reçoit et ne stocke aucun identifiant.
+**Avant le lancement :** nouveau compte créé et vérifié (`DEMO_ACCOUNT_SETUP.md`, sections B à E), ancien compte supprimé du terminal. Le robot ne lit, ne reçoit et ne stocke aucun identifiant.
 
 ## 3. Plafonds
 | Plafond | Valeur | Effet |
@@ -134,11 +134,11 @@ L'heure serveur diffère de l'heure de Paris : comparez avec l'heure du *Market 
 ## 7. Autorisation, à donner par écrit
 Rien de ce qui précède ne la remplace. Modèle :
 
-> J'autorise ATO Gold Pilot 0.3.1, commit 4dfba2b, correctif démo d'empreinte c0425dbdb3000f4d, sur le compte démo MetaQuotes-Demo que j'ai vérifié à l'écran, du `<date>` au `<date>`, plafond de 0,10 lot. Mots de passe changés le `<date>`.
+> J'autorise ATO Gold Pilot 0.3.1, commit 4dfba2b, correctif démo d'empreinte c0425dbdb3000f4d, sur le **nouveau** compte MetaQuotes-Demo que j'ai créé et vérifié à l'écran le `<date>`, du lundi `<date>` au vendredi `<date>`, cinq jours ouvrés au plus, plafond de 0,10 lot. L'ancien compte est supprimé du terminal.
 
 Ensuite seulement : j'applique le correctif, j'enregistre l'autorisation datée dans `AGENTS.md` et les tests, je compile, je rejoue dans le testeur et je vous donne l'empreinte du binaire. **C'est vous qui attachez le robot** et qui saisissez la validation du jour.
 
-**Durée recommandée : 5 jours ouvrés, pas un.** Mesuré dans les répétitions 2025-2026 : une journée n'a connu aucune entrée dans 40 à 56 % des cas, et 90 à 100 % des attentes se terminent en 5 jours ouvrés. La détention médiane est d'environ 8 heures, avec un maximum de 72 à 81 heures. Ce sont des simulations du passé, non une prévision ; en 2026, l'attente a atteint 16 jours ouvrés. **Aucun ordre de test n'existe, et je n'en ajoute pas :** le robot n'agit que sur son signal.
+**Durée : 5 jours ouvrés au plus (décision du propriétaire), du lundi au vendredi** : la clôture automatique du vendredi 22:00 laisse le compte à plat en fin de session (`DEMO_ACCOUNT_SETUP.md`, section H). **Pourquoi pas un seul jour :** Mesuré dans les répétitions 2025-2026 : une journée n'a connu aucune entrée dans 40 à 56 % des cas, et 90 à 100 % des attentes se terminent en 5 jours ouvrés. La détention médiane est d'environ 8 heures, avec un maximum de 72 à 81 heures. Ce sont des simulations du passé, non une prévision ; en 2026, l'attente a atteint 16 jours ouvrés. **Aucun ordre de test n'existe, et je n'en ajoute pas :** le robot n'agit que sur son signal.
 
 ## 8. Déroulement et observation dans MT5
 **Avant :** `python3 mt5/preflight_demo.py` sans échec ; Mac branché et éveillé ; aucun testeur ouvert ; empreinte du binaire vérifiée.

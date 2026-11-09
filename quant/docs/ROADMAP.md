@@ -33,7 +33,7 @@ hypothèses qualifiées, pont MT5 local en lecture seule, page « Bot Analysis �
 
 ## v0.5.x — suite du laboratoire
 0. **Fait** : Strategy Tester piloté en ligne de commande et contrôle croisé avec le moteur (`MT5_TEST_BASELINE_2026.md`).
-0. **ATO Gold Pilot 0.3.1** préparé pour une première session démo, en attente du changement de mot de passe et d'une autorisation écrite (`../../mt5/DEMO_PREFLIGHT.md`, `../../mt5/PILOT_PROCEDURE.md`). **Recherche v0.3** : H1 et H3 closes, résultat négatif ; H5 non lancée ; 2017-2019 et 2015-2016 disponibles pour une nouvelle stratégie justifiée (`../../mt5/V03_CLOSURE.md`).
+0. **ATO Gold Pilot 0.3.1** préparé pour une première session démo, en attente du nouveau compte démo (`../../mt5/DEMO_ACCOUNT_SETUP.md`) et d'une autorisation écrite (`../../mt5/DEMO_PREFLIGHT.md`, `../../mt5/PILOT_PROCEDURE.md`). **Recherche v0.3** : H1 et H3 closes, résultat négatif ; H5 non lancée ; 2017-2019 et 2015-2016 disponibles pour une nouvelle stratégie justifiée (`../../mt5/V03_CLOSURE.md`).
 0. **Trois premières hypothèses de stratégie rejetées** sur 2023-2024 (`../../mt5/RESEARCH_V02.md`) ; toute nouvelle idée exige un nouveau protocole.
 0. **Priorité actuelle** : ATO Gold EA, un robot MT5 à nous, compilé et exécuté dans le testeur avec un historique
    vérifiable (`../../mt5/ATO_GOLD_EA.md`, état dans `../../mt5/ITERATIONS.md`). Le compte démo reste soumis à une

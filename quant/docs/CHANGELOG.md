@@ -7,6 +7,7 @@ Stratégie inchangée, aucun ordre sur un compte. 0.3.0 est figée (`ato-gold-pi
 - **Liaison :** `ALERT DISCONNECTED` et `RECONNECTED`, panneau et fichier d'état mis à jour sans cotation, heure réelle `detected=`. La pause quotidienne des cotations ne déclenche pas d'alerte. Aucune décision sur la bougie du démarrage. Clôture refusée faute de connexion : un essai par minute. `CLOSED` porte `deal` et `position`.
 - **Correctif démo, toujours non appliqué :** stratégie, limites et fichiers imposés ; une validation expirée n'abandonne plus une position ouverte.
 - **`mt5/preflight_demo.py`, `mt5/DEMO_PREFLIGHT.md` :** contrôle préalable et déroulement de la session dans MT5. L'outil ne peut pas autoriser une session.
+- **`mt5/DEMO_ACCOUNT_SETUP.md` :** décisions du propriétaire du 2026-11-09 : 0.3.1 référence technique, nouveau compte démo, ancien compte compromis, session de 5 jours ouvrés au plus, aucune optimisation. Procédure pas à pas sur macOS ; aucun ordre autorisé.
 - **`mt5/secret_scan.py`, `docs/project/ASSAINISSEMENT_DEPOT.md` :** recherche des identifiants sans jamais les afficher, et procédure d'assainissement, non exécutée. `run_pilot.py demo-replay` codifie le rejeu de la variante démo.
 
 ## Non publié — Clôture de H1 et H3 (2026-11-09)

@@ -161,6 +161,8 @@ une variante sur les mêmes années. *Écarté aussi :* consulter 2025 pour S1 �
 
 **D-pilot-3 · Le robot ne lit pas le numéro de compte.** Le propriétaire veut une autorisation limitée au compte concerné ; le robot refuse tout compte réel et tout autre serveur, mais ne distingue pas deux comptes démo du même serveur. Lire `ACCOUNT_LOGIN` lèverait ce doute, mais irait contre la règle interdisant de lire un identifiant et contre un test : à décider par le propriétaire, pas par l'agent. En attendant, il vérifie à l'écran.
 
+**D-pilot-4 · Nouveau compte démo plutôt que réécriture d'historique (propriétaire, 2026-11-09).** L'ancien compte et ses mots de passe sont compromis ; le numéro publié devient celui d'un compte abandonné, et aucune empreinte de référence n'est touchée. Session de 5 jours ouvrés au plus, du lundi au vendredi, robot identique à `ato-gold-pilot-0.3.1` plus le correctif d'empreinte `c0425dbdb3000f4d`. 0.3.0 n'est jamais utilisée sur un compte. Aucune optimisation lancée.
+
 **D-v03-4 · H1 et H3 closes, H5 non lancée (propriétaire, 2026-11-09).** Résultats négatifs sur la seule répétition 2020-2024. Critères, chiffres et code inchangés ; périodes réservées non consommées. Toute nouvelle stratégie sera justifiée avant tout essai : `../../mt5/V03_CLOSURE.md`.
 
 **D-v03-3 · 2017-2019 non ouverte.** H1 n'atteint pas le seuil d'information écrit à l'avance (46 changements sur 5 ans, soit environ 28 sur 3 ans) ; H3 ne montre pas d'effet sur la répétition. *Écarté :* baisser le seuil de 30 après lecture ; consommer une période réservée sans perspective de conclusion.

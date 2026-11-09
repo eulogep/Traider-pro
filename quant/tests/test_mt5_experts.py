@@ -667,7 +667,7 @@ def test_preflight_reads_the_real_limits_and_can_never_authorise():
     assert not re.search(r"\b(launch|run_test|wine|compile_experts)\(", tool) and "patch" in tool  # it starts nothing; the patch only touches a temporary copy
     assert "config" not in tool and ".dat" not in tool
     humans = f.human_points({"lignes_sensibles_dans_env": [], "refs_distantes_exposees": []})
-    assert any("mot de passe" in h for h in humans) and any("autorisation écrite" in h for h in humans)  # still open when every machine check is green
+    assert any("NOUVEAU compte" in h for h in humans) and any("autorisation écrite" in h for h in humans)  # still open when every machine check is green
 
 
 def test_pilot_runner_compares_trades_and_checks_a_restart():
