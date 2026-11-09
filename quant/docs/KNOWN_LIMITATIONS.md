@@ -14,7 +14,8 @@
   que les cotations continuent. Le testeur refuse donc les ordres pendant cette heure ; on ignore si un compte réel se comporte pareil.
 - **Rapprochement avec MT5** : `23/23` n'est pas atteint sur tous les essais (`18/23` à `22/23` selon l'essai). Causes identifiées : MT5 compte un
   trade à 0,00 $ comme gagnant, et la définition du montant des pertes consécutives diffère. Aucun des 5 critères du plan n'est touché.
-- **ATO Gold Pilot** : panneau jamais capturé en image, redémarrage avec position ouverte, coupure réseau et clôture partielle non observés hors testeur. Test visuel sans fermeture automatique du terminal. Voir `../../mt5/PILOT_PROCEDURE.md`.
+- **ATO Gold Pilot** : panneau jamais capturé en image, redémarrage avec position ouverte, vraie coupure réseau et clôture partielle non observés hors testeur. Test visuel sans fermeture automatique du terminal. Les gardes du compte démo (refus sans validation, gestion seule) ne s'exercent pas dans le testeur : compilées et relues, à observer à l'étape 1 de `../../mt5/DEMO_PREFLIGHT.md`. Le robot ne distingue pas deux comptes démo du même serveur. Le binaire n'est pas reproductible : deux compilations de la même source diffèrent. Voir aussi `../../mt5/PILOT_PROCEDURE.md`.
+- **Numéro du compte de démo dans l'historique public** : `docs/project/ASSAINISSEMENT_DEPOT.md`. Le rapport Excel de référence qui le contient n'est pas modifié (règle d'intégrité).
 - **Comparaison aux robots commerciaux** : Gold EA n'est testé que sur 2024, en OHLC M1, contre chaque tick pour les autres.
 - **Robots commerciaux** : seul leur comportement observable est étudié. Leur algorithme reste inconnu.
 

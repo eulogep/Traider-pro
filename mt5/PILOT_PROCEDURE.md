@@ -48,7 +48,7 @@ Rattacher le robot au graphique. Il relit l'état et écrit `RESUME` : pic d'éq
 ## Limites connues
 - **Non observés hors testeur :** coupure réseau réelle, redémarrage avec position ouverte, clôture partielle par le courtier, glissement réel. La première session démo sert aussi à cela.
 - **Panneau non capturé en image :** son contenu passe par le même code que le fichier d'état, qui est vérifié. Son rendu reste à voir sur le graphique.
-- **L'alerte `NO_TICKS` se déclenche sur un historique incomplet** : 343 alertes sur 2026, utilisables comme signal de qualité des données, pas comme incident.
+- **L'alerte `NO_TICKS` se déclenche sur un historique incomplet** : 343 alertes sur 2026 en 0.3.0, utilisables comme signal de qualité des données, pas comme incident.
 - **Terminal fermé ou Mac en veille :** seuls le stop et l'objectif agissent chez le courtier. Sortie à 72 h, clôture du vendredi et limites de perte attendent le retour du robot.
 - **Le robot ne distingue pas deux comptes démo de `MetaQuotes-Demo`** : il ne lit pas le numéro de compte. Vous le vérifiez à l'écran.
 - **Serveur de démo :** coûts, glissement et horaires ne sont pas ceux d'un compte réel.

@@ -8,23 +8,41 @@
 | Élément | Valeur |
 |---|---|
 | Version testée | `ATO_Gold_Pilot` 0.3.1, étiquette git `ato-gold-pilot-0.3.1` |
-| Commit | `ed9cd21`, branche `pilot/ato-gold-0.3` |
-| Empreinte des sources testées | voir le résultat du contrôle, champ `empreinte_sources_testeur` |
-| Correctif démo | `mt5/demo/ATO_Gold_Pilot_demo.patch`, **non appliqué** ; empreinte `sha256_correctif_demo` |
-| Binaire démo | **n'existe pas.** Il sera compilé après votre autorisation, et je vous donnerai alors son empreinte. |
+| Commit | `4dfba2b`, branche `pilot/ato-gold-0.3` |
+| Empreinte des sources testées | `e2fcb1cf3884824f` |
+| Binaire testeur | `ab0e241ba729ceef`, valable pour ce fichier seulement |
+| Correctif démo | `mt5/demo/ATO_Gold_Pilot_demo.patch`, **non appliqué** ; empreinte `c0425dbdb3000f4d` ; sources obtenues une fois appliqué : `9b3def4d4e32eebd` |
+| Binaire démo | **n'existe pas.** Il sera compilé après votre autorisation, et je vous donnerai alors son empreinte. **Mesuré : deux compilations de la même source donnent deux binaires différents.** La source se reproduit, pas le binaire : l'empreinte vaut pour ce fichier, et toute recompilation oblige à la relever de nouveau. |
 | Dans MT5 | commentaire `ATO-GOLD 0.3.1`, identifiant magique `20261110` |
 
 **Version de test et version de démo.** Le correctif n'ajoute que des verrous et un libellé de panneau. Un test refuse qu'il retire une ligne de décision (signal, tendance, lots, stops). Sa copie temporaire est rejouée dans le testeur et doit prendre les mêmes trades : `run_pilot.py demo-replay`.
 
-**Pourquoi 0.3.1 et non 0.3.0.** 0.3.0 reste figée à `8cc7991`, étiquette `ato-gold-pilot-0.3.0`. La relecture pour un compte a montré des défauts que le testeur ne peut pas faire apparaître :
+**Vérification de ce commit, dans le testeur** (`mt5/results/gold/`, relevé `preflight_0.3.1.json`) :
+
+| Contrôle | Résultat |
+|---|---|
+| Compilation | 0 erreur ; un avertissement sur le format de version, propre à la place de marché MQL5 |
+| Tests unitaires | 36/36 (règles de risque) et 36/36 (règles du Pilot) |
+| Mêmes trades que v0.1.1 et 0.3.0 | 2023 : 100, 2024 : 187, 0 écart |
+| Protections vues en action | 14/14 |
+| Redémarrage | 14/14, dont les deux contrôles neufs sur l'état sauvé |
+| Variante démo sur copie temporaire, en 2024 | 187 trades, 0 écart, copie supprimée |
+| Résultat simulé, à titre de contrôle | 2023 : −805,16 $, 2024 : −379,82 $. **Techniquement fonctionnel, non rentable sur ces périodes.** |
+| Suite Python | 380 tests réussis, ruff sans remarque |
+
+**Les gardes propres au compte démo ne peuvent pas s'exercer dans le testeur.** Elles y laissent tout passer : le rejeu prouve que le correctif ne change aucune décision, pas qu'elles fonctionnent. Elles sont compilées et relues, et l'étape 1 de la section 8 les met à l'épreuve sur le compte.
+
+**Pourquoi 0.3.1 et non 0.3.0.** 0.3.0 reste figée à `8cc7991`, étiquette `ato-gold-pilot-0.3.0`, **à ne pas utiliser sur un compte**. La relecture pour un compte a montré des défauts que les essais n'avaient pas fait apparaître :
 
 | Défaut de 0.3.0 | Correction de 0.3.1 |
 |---|---|
+| **Après un démarrage refusé, le fichier d'état était remplacé par un état vierge : le lancement suivant oubliait un arrêt.** Mesuré dans le testeur | un démarrage refusé n'écrit plus rien ; deux contrôles de redémarrage neufs |
 | Sans cotation, le panneau et le fichier d'état se figeaient, et l'alerte n'était pas affichée | alerte au journal, au panneau et au fichier d'état, en 5 secondes au plus |
 | Aucune détection de la perte de connexion | `ALERT DISCONNECTED` et `RECONNECTED` |
 | Un démarrage pouvait ouvrir aussitôt sur une bougie déjà commencée | aucune décision avant la bougie H1 suivante |
 | Clôture refusée faute de connexion ou d'*Algo Trading* : un essai par seconde | un essai par minute |
 | Clôtures du journal sans ticket | `deal` et `position` notés, pour comparer à l'historique |
+| Sans cotation, `HALT` et les alertes portaient l'heure du dernier tick | `detected=` donne leur heure réelle |
 
 **Le correctif démo change aussi :** une validation expirée n'abandonne plus une position ouverte (le robot la gère, sans nouvelle entrée), et stratégie, limites et fichiers doivent rester ceux qui ont été testés.
 
@@ -55,13 +73,13 @@
 | Durée d'une position | 72 heures | clôture |
 | Vendredi | plus d'entrée dès 20:00, clôture dès 22:00, heure serveur | aucune position gardée le week-end |
 
-**En dollars, selon le solde.** Stops mesurés dans la répétition de 2026 : 37,3 $/oz en médiane et 50,5 $/oz au plus. Le calcul vient de `preflight_demo.py`.
+**En dollars, selon le solde.** Stops mesurés dans la répétition de 2026 : 37,34 $/oz en médiane et 50,52 $/oz au plus. Le calcul vient de `preflight_demo.py`.
 
 | Solde | Risque maximal par trade | Stop médian : lots, perte au stop | Stop maximal : lots, perte au stop | Limite du jour | Arrêt de drawdown |
 |---|---|---|---|---|---|
-| 10 000 $ | 50 $ | 0,01, 37,30 $ | **trade refusé**, taille sous 0,01 | 100 $ | 1 000 $ |
-| 50 000 $ | 250 $ | 0,06, 223,80 $ | 0,04, 202,00 $ | 500 $ | 5 000 $ |
-| 100 000 $ | 500 $ | 0,10, 373,00 $ | 0,09, 454,50 $ | 1 000 $ | 10 000 $ |
+| 10 000 $ | 50 $ | 0,01, 37,34 $ | **trade refusé**, taille sous 0,01 | 100 $ | 1 000 $ |
+| 50 000 $ | 250 $ | 0,06, 224,04 $ | 0,04, 202,08 $ | 500 $ | 5 000 $ |
+| 100 000 $ | 500 $ | 0,10, 373,40 $ | 0,09, 454,68 $ | 1 000 $ | 10 000 $ |
 
 **Ce ne sont pas des garanties.** Un gap ou un glissement peut dépasser un stop, et ces limites n'agissent que si le robot tourne : terminal fermé ou Mac en veille, seuls le stop et l'objectif restent actifs, chez le courtier.
 
@@ -86,7 +104,7 @@ touch "$HOME/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c
 | MT5, *Boîte à outils* : *Trade* | position, stop, objectif, commentaire |
 | MT5 : *Historique* | ordres et transactions exécutés |
 | MT5 : *Journal* et *Experts* | activité du terminal, messages du robot, refus au démarrage |
-| `ATO/gold_pilot_journal.csv` | chaque décision, intention, résultat, code retour, ticket, erreur |
+| `ATO/gold_pilot_journal.csv` | chaque décision, intention, résultat, code retour, ticket, erreur. Sa première colonne est l'heure du dernier tick : pendant une coupure, lisez `detected=` |
 | `ATO/gold_pilot_status.json`, `gold_pilot_equity.csv` | état toutes les 60 secondes, capital toutes les heures |
 | Tableau de suivi | après copie des fichiers : `cd quant && .venv/bin/python -W ignore ../mt5/session_report.py gold_pilot` |
 
@@ -99,13 +117,14 @@ touch "$HOME/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c
 | **Retour du réseau** | `RECONNECTED`, `TICKS_BACK`, puis sortie sur durée ou du vendredi appliquée au premier tick. Une cotation trop vieille ou une bougie trop ancienne bloque l'entrée | refus : testeur ; vrai retour : code |
 | **Coupure et arrêt d'urgence** | `HALT` écrit, clôture refusée puis reprise au retour. **Pour clôturer pendant une coupure :** l'application MT5 sur téléphone, sans passer par le robot | code |
 | **Mac en veille** | équivaut à une coupure et à un arrêt du robot. Gardez-le éveillé : `caffeinate -dims` dans un terminal, secteur branché | à observer |
-| **Redémarrage, position ouverte** | `RESUME`, pic, journée, entrées, pause et arrêt conservés ; position reprise par son identifiant magique ; aucune décision avant la bougie H1 suivante | état : testeur, 12+ contrôles ; position ouverte : code |
+| **Redémarrage, position ouverte** | `RESUME`, pic, journée, entrées, pause et arrêt conservés ; position reprise par son identifiant magique ; aucune décision avant la bougie H1 suivante | état : testeur ; position ouverte : code |
 | **Terminal resté fermé** | seuls stop et objectif agissent. Ni sortie à 72 h, ni clôture du vendredi, ni limites de perte, jusqu'au redémarrage | par construction |
 | **Redémarrage le lendemain** | validation expirée : démarrage refusé sans position ; avec position, gestion seule (`ALERT MANAGE_ONLY`), sans nouvelle entrée | code |
-| **État illisible** | démarrage refusé, à relire | testeur |
-| **Arrêt déjà déclenché** | le robot reste à l'arrêt après redémarrage | testeur |
+| **État illisible** | démarrage refusé, fichier conservé tel quel pour relecture | testeur |
+| **Arrêt déjà déclenché** | le robot reste à l'arrêt après redémarrage, y compris après un démarrage refusé entre-temps | testeur |
 | **Marché fermé, week-end** | aucune entrée dès vendredi 20:00, clôture dès 22:00, aucune alerte hors séance | testeur |
 | **Heure 23:00-23:59 serveur** | aucune entrée ; une clôture refusée est retentée chaque minute | testeur |
+| **Pause des cotations, 23:59 à 01:00 serveur** | sur tout 2024, elles reprennent à 01:00. Aucune alerte : ce n'est pas un incident | testeur, à confirmer en direct |
 | **Jour férié** | peut produire `ALERT NO_TICKS` sans incident | observé sur historique, à confirmer |
 | **Validation qui expire à minuit serveur** | plus d'entrée ; position gérée. Saisir la nouvelle validation relance le robot, sans perte d'état | code |
 | **Position fermée ou modifiée à la main** | `CLOSED` journalisé ; stop retiré : clôture immédiate (`SL_MISSING`) | stop retiré : testeur |
@@ -115,7 +134,7 @@ L'heure serveur diffère de l'heure de Paris : comparez avec l'heure du *Market 
 ## 7. Autorisation, à donner par écrit
 Rien de ce qui précède ne la remplace. Modèle :
 
-> J'autorise ATO Gold Pilot 0.3.1, commit ed9cd21, correctif démo d'empreinte `<sha256_correctif_demo>`, sur le compte démo MetaQuotes-Demo que j'ai vérifié à l'écran, du `<date>` au `<date>`, plafond de 0,10 lot. Mots de passe changés le `<date>`.
+> J'autorise ATO Gold Pilot 0.3.1, commit 4dfba2b, correctif démo d'empreinte c0425dbdb3000f4d, sur le compte démo MetaQuotes-Demo que j'ai vérifié à l'écran, du `<date>` au `<date>`, plafond de 0,10 lot. Mots de passe changés le `<date>`.
 
 Ensuite seulement : j'applique le correctif, j'enregistre l'autorisation datée dans `AGENTS.md` et les tests, je compile, je rejoue dans le testeur et je vous donne l'empreinte du binaire. **C'est vous qui attachez le robot** et qui saisissez la validation du jour.
 

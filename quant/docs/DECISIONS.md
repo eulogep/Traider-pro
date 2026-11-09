@@ -157,4 +157,10 @@ une variante sur les mêmes années. *Écarté aussi :* consulter 2025 pour S1 �
 
 **D-pilot-1 · Un produit distinct, `ATO_Gold_Pilot`, plutôt qu'une modification de `ATO_Gold_EA`.** Les expériences terminées restent intactes, et l'identité des trades avec v0.1.1 sert de preuve de non-régression. Stratégie volontairement inchangée et perdante en simulation : on teste l'exécution, pas un avantage. La démo reste un correctif non appliqué.
 
+**D-pilot-2 · 0.3.1 plutôt qu'une correction silencieuse de 0.3.0.** 0.3.0 a été figée comme demandé, puis la relecture pour un compte a montré des défauts, dont un de sécurité. L'empreinte de 0.3.0 reste la preuve de ce qui a été testé ; 0.3.1 refait toute la vérification et prouve les mêmes trades sur 2023 et 2024. Ses répétitions en ticks réels ne sont pas refaites : elles sont uniques, et les décisions n'ont pas changé.
+
+**D-pilot-3 · Le robot ne lit pas le numéro de compte.** Le propriétaire veut une autorisation limitée au compte concerné ; le robot refuse tout compte réel et tout autre serveur, mais ne distingue pas deux comptes démo du même serveur. Lire `ACCOUNT_LOGIN` lèverait ce doute, mais irait contre la règle interdisant de lire un identifiant et contre un test : à décider par le propriétaire, pas par l'agent. En attendant, il vérifie à l'écran.
+
+**D-v03-4 · H1 et H3 closes, H5 non lancée (propriétaire, 2026-11-09).** Résultats négatifs sur la seule répétition 2020-2024. Critères, chiffres et code inchangés ; périodes réservées non consommées. Toute nouvelle stratégie sera justifiée avant tout essai : `../../mt5/V03_CLOSURE.md`.
+
 **D-v03-3 · 2017-2019 non ouverte.** H1 n'atteint pas le seuil d'information écrit à l'avance (46 changements sur 5 ans, soit environ 28 sur 3 ans) ; H3 ne montre pas d'effet sur la répétition. *Écarté :* baisser le seuil de 30 après lecture ; consommer une période réservée sans perspective de conclusion.

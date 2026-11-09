@@ -1,5 +1,17 @@
 # Changelog
 
+## Non publié — ATO Gold Pilot 0.3.1, préparation de la première session démo (2026-11-09)
+
+Stratégie inchangée, aucun ordre sur un compte. 0.3.0 est figée (`ato-gold-pilot-0.3.0`, `8cc7991`) et **ne doit pas servir sur un compte**.
+- **Défaut de sécurité corrigé, présent dans 0.3.0 :** après un démarrage refusé, `OnDeinit` remplaçait le fichier d'état par un état vierge et valide, et le lancement suivant oubliait un arrêt. Vu en relisant le code, puis mesuré dans le testeur. Le contrôle « état illisible » existant supprimait le fichier sans le relire, d'où deux contrôles neufs.
+- **Liaison :** `ALERT DISCONNECTED` et `RECONNECTED`, panneau et fichier d'état mis à jour sans cotation, heure réelle `detected=`. La pause quotidienne des cotations ne déclenche pas d'alerte. Aucune décision sur la bougie du démarrage. Clôture refusée faute de connexion : un essai par minute. `CLOSED` porte `deal` et `position`.
+- **Correctif démo, toujours non appliqué :** stratégie, limites et fichiers imposés ; une validation expirée n'abandonne plus une position ouverte.
+- **`mt5/preflight_demo.py`, `mt5/DEMO_PREFLIGHT.md` :** contrôle préalable et déroulement de la session dans MT5. L'outil ne peut pas autoriser une session.
+- **`mt5/secret_scan.py`, `docs/project/ASSAINISSEMENT_DEPOT.md` :** recherche des identifiants sans jamais les afficher, et procédure d'assainissement, non exécutée. `run_pilot.py demo-replay` codifie le rejeu de la variante démo.
+
+## Non publié — Clôture de H1 et H3 (2026-11-09)
+Décision du propriétaire : H1 et H3 closes, résultat négatif, sans essai ni critère modifié ; H5 non lancée ; 2017-2019 et 2015-2016 non consommées (`../../mt5/V03_CLOSURE.md`).
+
 ## Non publié — ATO Gold Pilot 0.3.0, prêt pour une démo non lancée (2026-11-09)
 
 Moteur inchangé. Stratégie inchangée : mêmes trades que v0.1.1 sur 2023 et 2024, à plafond de lots près. Aucun ordre sur un compte.

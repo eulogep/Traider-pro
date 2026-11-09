@@ -15,10 +15,13 @@ l'historique du serveur, et les comparer au moteur Python. Simulation uniquement
 | `run_external_ea.py`, `run_grid.py`, `OPTIMIZATION_PLAN.md` | robots du trader pilote dans le testeur, grille de sélection et son plan fixé d'avance |
 | `grid_pause.py` | pause et reprise de la grille entre deux essais, avec point de reprise contrôlé |
 | `select_grid.py` | applique les critères du plan aux essais enregistrés, en lecture seule |
-| `EXPLORATORY_DDVALUE.md` | test exploratoire de `InpDDValue`, séparé de la campagne, pas encore lancé |
+| `EXPLORATORY_DDVALUE.md` | test exploratoire de `InpDDValue`, séparé de la campagne ; résultats inclus |
 | `summarize_external.py`, `summarize_gold.py`, `behaviour.py` | résumé d'un rapport MT5 ; comportement observé d'un robot |
 | `compare_engines.py` | compare MT5 et le moteur Python : signaux, trades, résultat |
 | `DEMO_PROCEDURE.md`, `demo/` | lancement sur compte démo : préparé, **non autorisé**, correctif non appliqué |
+| `DEMO_PREFLIGHT.md`, `preflight_demo.py` | contrôle préalable de la session et déroulement dans MT5 ; l'outil lit des fichiers et ne peut rien autoriser |
+| `secret_scan.py` | recherche des identifiants dans le dépôt, l'historique et les résultats, sans jamais les afficher |
+| `V03_CLOSURE.md` | clôture de H1 et H3, périodes encore disponibles |
 | `results/` | sorties brutes, régénérables, hors Git |
 
 ```bash
