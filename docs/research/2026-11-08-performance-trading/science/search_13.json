@@ -1,0 +1,31 @@
+{
+  "query": "\"Meta-Labeling: Theory and Framework\" pdf author",
+  "results": {
+    "success": true,
+    "data": {
+      "web": [
+        {
+          "url": "https://openurl.ebsco.com/fulltext/gcd:169649297?crl=f&id=ebsco:gcd:169649297&jrnl=26403943&sid=ebsco:plink:crawler-gcd",
+          "title": "Meta-Labeling: Theory and Framework.",
+          "description": "- **Authors** ## [Joubert, Jacques Francois](/results?sid=ebsco:ocu:record&bquery=AU+Joubert, Jacques Francois&link_origin=&searchDescription=Joubert, Jacques Francois)\n- **Abstract** ## Meta-labeling is a machine learning (ML) layer that sits on top of a base primary strategy to help size positions, filter out false-positive signals, and improve metrics such as the Sharpe ratio and maximum drawdown. This article consolidates the knowledge of several publications into a single work, providing practitioners with a clear framework to support the application of meta-labeling to investment strategies. The relationships between binary classification metrics and strategy performance are explained, alongside answers to many frequently asked questions regarding the technique. The author also deconstructs metalabeling into three components, using a controlled experiment to show how each component helps to improve strategy metrics and what types of features should be considered in the model specification phase.",
+          "position": 1
+        },
+        {
+          "url": "https://doi.org/10.3905/jfds.2022.1.098",
+          "title": "Meta-Labeling: Theory and Framework",
+          "description": "Meta-labeling is a machine learning (ML) layer that sits on top of a base primary strategy to help size positions, filter out false-positive signals, and improve metrics such as the Sharpe ratio and maximum drawdown. This article consolidates the knowledge of several publications into a single work, providing practitioners with a clear framework to support the application of meta-labeling to investment strategies. The relationships between binary classification metrics and strategy performance are explained, alongside answers to many frequently asked questions regarding the technique. The author also deconstructs metalabeling into three components, using a controlled experiment to show how each component helps to improve strategy metrics and what types of features should be considered in the model specification phase.\n\nThis process is known as meta-labeling and was first introduced by Marcos López de Prado in the textbook Advances in Financial Machine Learning (2018). It is a concept that has garnered the attention of practitioners; however, due to the paucity of peer-reviewed publications, there remain questions regarding how it can be implemented. This article aims to consolidate the concepts into a single work and provide new insights as well as a clear framework for the application of meta-labeling.\nThe article is structured as follows. The following section provides an overview of the theoretical framework of meta-labeling, including its architecture and applications. Next, the methodology of three controlled experiments is described, which are designed to break meta-labeling down into three components: information advantage, modeling for false positives, and position sizing. The subsequent section provides and\ndiscusses the results, highlighting new insights. Finally, the conclusion summarizes the findings and provides ideas for future research.\n\nMeta-labeling is the process of fitting a secondary model to determine whether a primary exogenous model is correct and to size positions accordingly. The target variables in this model are meta-labels, which are defined as a binary label \\(\\{0,1\\}\\) that indicates whether the primary model's forecast was profitable or not. Thus, it makes a meta prediction. The output of this model is the probability of a positive outcome and is used to size positions in which the greater the probability, the larger the position size. It represents a trade-off, in which recall is traded for precision, leading to a better model efficiency, represented by a higher F1-score (the harmonic mean between precision and recall).\n\nExhibit 2 presents the architecture for meta-labeling. It is a binary classification that aims to filter out false positives. The target variable are the meta-labels, and its input features can be broken down into three main categories, which are discussed in more detail in the \"Methods and Results\" section of this article.",
+          "position": 2
+        },
+        {
+          "url": "https://papers.ssrn.com/sol3/Delivery.cfm/7623819.pdf?abstractid=7623819&mirid=1",
+          "title": "Untitled",
+          "description": "Meta-labeling: Theory and framework. Journal of Financial Data Science, 4(3). Ke, Z. T., Kelly, B., and Xiu, D. (2019). Predicting returns ...",
+          "position": 3
+        }
+      ],
+      "served_by": "keenable",
+      "rescued_from": "exa",
+      "backend_error": "Configured backend 'exa' failed this call (Exa SDK not installed: venv: not installed and lazy installs are disabled: ['exa'] — enable security.allow_lazy_installs or run `hermes pm install`); result served by the keyless free tier. The next call will use 'exa' again."
+    }
+  }
+}

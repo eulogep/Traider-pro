@@ -1,0 +1,52 @@
+* Print
+* [Email](mailto:?subject=The%20Chicago%20Fed%20has%20posted%20something%20interesting!&body=Hi,%0A%0ACheck%20out%20this%20link%20from%20the%20Federal%20Reserve%20Bank%20of%20Chicago%E2%80%99s%20public%20website:%0A%0Ahttps://www.chicagofed.org//publications/chicago-fed-letter/2021/464)
+Chicago Fed Letter , No. 464, November 2021 [Crossref](https://doi.org/10.21033/cfl-2021-464)
+What Drives Gold Prices?
+
+...
+
+[Macroeconomics and Monetary Economics](https://www.chicagofed.org/research/content-areas/jel-topics/macroeconomics-and-monetary-economics) [Financial Economics](https://www.chicagofed.org/research/content-areas/jel-topics/financial-economics) [Economic History](https://www.chicagofed.org/research/content-areas/jel-topics/economic-history)
+
+...
+
+Our empirical results in this _Chicago Fed Letter_ are organized around
+three claims—namely, that gold is a hedge against inflation, gold is sensitive
+to expected long-term real interest rates, and gold is regarded as protective
+against “bad economic times.”
+_Gold is a hedge against inflation_ . A rise in inflation or
+inflationary expectations increases investors’ interest in purchasing gold
+and, therefore, drives up its price; in contrast, disinflation or a drop in
+inflationary expectations does the opposite. We will measure the “inflation
+hedge” motive for holding gold with PTR—which is the mnemonic for the
+survey-based ten-year inflation expectation that is provided by the Board of
+
+...
+
+accorded gold may be a relic of the gold standard era, or it may even reflect
+a belief on the part of a subset of investors that there is a positive
+probability that the world will at some point return to a gold standard.
+Figure 1 shows how the real price of gold and the long-term inflation
+expectation have evolved over time. The measure of the real gold price is the
+London PM fixing price for gold (from the London Bullion Market Association)
+in U.S. dollars per ounce deflated by the U.S.
+
+...
+
+# Conclusion
+## Notes
+¹ The Bretton Woods system—which pegged the U.S. dollar price of
+gold and, for the most part, fixed ratios between gold and the other main
+currencies—collapsed in stages because of inherent contradictions in the
+design of the system. In 1971, the U.S. Gold Window was closed and the fixed
+price of gold vis-à-vis the dollar ended. We thus begin our sample in 1971.
+For a full explanation, see Michael Bordo, 2017, “The operation and demise of
+
+...
+
+⁶ The full Michigan survey questionnaire is [available online](https://data.sca.isr.umich.edu/fetchdoc.php?docid=24776) .
+
+...
+
+## Opinions expressed in this article are those of the author(s) and do not
+### Related Topics
+[Having trouble accessing something on this page? Please send us an email and we will get back to you as quickly as we can.](mailto:accessibility@chi.frb.org "Having trouble accessing something on this page? Please send us an email and we will get back to you as quickly as we can.")

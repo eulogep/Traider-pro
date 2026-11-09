@@ -1,0 +1,46 @@
+# Help | ALFRED | St. Louis Fed
+URL: https://alfred.stlouisfed.org/help
+
+Help | ALFRED | St. Louis Fed 
+
+# Help
+
+What is ALFRED®?
+
+ ALFRED, ArchivaL Federal Reserve Economic Data, is a collection of vintage versions of U.S. economic data. In general, economic data for past observation periods are revised as more accurate estimates become available. As a result, previous vintages of data can be superseded and may no longer be available from various data sources. ALFRED makes it possible to gather data as reported by a source on past dates in history. The Research Division hopes that ALFRED will provide users with the tools they need to reproduce past research, build more accurate forecasting models, and analyze economic policy decisions of the past with data that were available at the time. 
+
+Whom do I contact if I have a question about ALFRED®?
+
+ Please contact FRED Support with questions and comments about ALFRED and vintage data. 
+
+How do I download data?
+
+ Read Download Data Help for an explanation of the options on the download data form. 
+
+How does the Research Division determine when to add new observations and revisions to past observations to ALFRED®?
+
+ Research Division analysts monitor sources of economic data for scheduled and unscheduled releases of data. New and revised observations are added to ALFRED as soon as possible following their release- typically within one business day. 
+
+What is a Release and what are Release Dates?
+
+ A release is any mechanism that makes data available. The sources of most series in ALFRED issue scheduled press releases that coincide with the release of new data. However, some sources make data available without a press release. Release dates are the dates when new data first become available from a source. 
+
+How are Release Dates determined?
+
+ Release dates are determined by the following process: 
+
+- When available, the actual release date as provided by the source is entered into the ALFRED database.
+- If a release date is not available from the source, the release date given by our data providers is used.
+- If a release date cannot be determined either from the source or from our data providers, the date that the series was first available in the St. Louis Fed's FRED database is used.
+
+How does the Research Division verify the accuracy of vintage data?
+
+ When possible, vintage data in ALFRED are verified with the original source of the data. Please note that many sources do not maintain previously published estimates. In this case, data are verified using information from third-party data services. 
+
+Could you recommend further reading?
+
+ For an introduction to ALFRED, view the presentation ALFRED: Capturing data as it happens. 
+
+ For more about real-time data and ALFRED, read Replicability, Real-Time Data, and the Science of Economic Research: FRED, ALFRED, and VDC by Richard G. Anderson in the 2006 JANUARY/FEBRUARY issue of the Federal Reserve Bank of St. Louis Review. 
+
+ For more about the database concepts used to store real-time revisions, read chapters 1-7 in Develo

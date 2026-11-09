@@ -1,0 +1,112 @@
+[
+  {
+    "source_id": 3,
+    "file": "page-11.md",
+    "quote": "Fixed! The algo had a weird calculation method that made it bug out and place trades in all the wrong places. Now we just need to address slippage."
+  },
+  {
+    "source_id": 3,
+    "file": "page-11.md",
+    "quote": "power loss, internet connection loss for brief few seconds, software related issues, strategy enters or exit position but your live position remains unchanged, aka position mismatch, needing your manual input to resync."
+  },
+  {
+    "source_id": 4,
+    "file": "mql5-full.txt",
+    "quote": "Could be because of the difference in spread between those tests . Real ticks mode might have larger spread ."
+  },
+  {
+    "source_id": 4,
+    "file": "page-2.md",
+    "quote": "\"Every Tick\" modelling was in profit and \"Every Tick Based on Real Ticks\" was in loss !"
+  },
+  {
+    "source_id": 7,
+    "file": "page-3.md",
+    "quote": "LEAN will include past-delisted securities in universe selection, while removing the securities and liquidating your positions of them when they got delisted, so there is no survivorship bias, nor bug in this issue."
+  },
+  {
+    "source_id": 7,
+    "file": "page-3.md",
+    "quote": "We were able to get it to trade delisted securities by exluding “has fundamental data” from our course screener."
+  },
+  {
+    "source_id": 7,
+    "file": "page-3.md",
+    "quote": "Thank you for reporting this issue, we are able to reproduce this issue."
+  },
+  {
+    "source_id": 10,
+    "file": "page-4.md",
+    "quote": "You keep take profit of the trades that go in your direction and keep the loossing positions open so when the market pull back and you get positive in your equity, you close all and start the cycle again."
+  },
+  {
+    "source_id": 10,
+    "file": "page-4.md",
+    "quote": "Let me just update this idea with telling you I have got one of my high risk account margincalled last week. And now at this moment two of my medium risk accounts is in 88% drawdown."
+  },
+  {
+    "source_id": 10,
+    "file": "page-4.md",
+    "quote": "10 years backtests show yearly 30-60% profits. this year was 35%."
+  },
+  {
+    "source_id": 13,
+    "file": "page-5.md",
+    "quote": "Historical data does not include records of intra-bar movements of price; only open, high, low and close (OHLC)."
+  },
+  {
+    "source_id": 13,
+    "file": "page-5.md",
+    "quote": "Other types of behavior, correctly or incorrectly referred to as repainting, include plotting with a negative offset on past bars and using otherwise unavailable future information received through misunderstood calls to the request.security function."
+  },
+  {
+    "source_id": 16,
+    "file": "page-6.md",
+    "quote": "When testing on real ticks, a spread may change within a minute bar, whereas when generating ticks within a minute, a spread fixed in the appropriate bar is used."
+  },
+  {
+    "source_id": 16,
+    "file": "page-6.md",
+    "quote": "If a symbol history has a minute bar with no tick data for it, the tester generates ticks in the \"Every tick\" mode."
+  },
+  {
+    "source_id": 17,
+    "file": "page-7.md",
+    "quote": "We don't currently model market impact."
+  },
+  {
+    "source_id": 17,
+    "file": "page-7.md",
+    "quote": "Custom data is often timestamped to midnight, but the data point may not be available in reality until several days after that point."
+  },
+  {
+    "source_id": 17,
+    "file": "page-7.md",
+    "quote": "In live trading, your brokerage may fill the same limit order at a different price or fail to fill the order, depending on the position of your order in their order book."
+  },
+  {
+    "source_id": 17,
+    "file": "page-7.md",
+    "quote": "If you stop and redeploy your live trading algorithm, it needs to restart in a stateful way or else deviations can occur between backtesting and live trading."
+  },
+  {
+    "source_id": 19,
+    "file": "page-9.md",
+    "quote": "Rate volatility and changes in global market liquidity can result in large spread increases in the market following news announcements, around market openings and closings, and during times of uncertainty."
+  },
+  {
+    "source_id": 19,
+    "file": "page-9.md",
+    "quote": "Since take profit and stop loss orders are triggered on the bid and ask prices, a higher spread that pushes the bid and ask prices further apart from each other, could trigger and execute your take profit and stop loss orders."
+  },
+  {
+    "source_id": 21,
+    "file": "page-12.md",
+    "quote": "Overfitting can occur in your trading algorithms if you have many parameters or select parameters values that worked very well in the past but are sensitive to small changes in their values."
+  },
+  {
+    "source_id": 21,
+    "file": "page-12.md",
+    "quote": "To avoid issues with look-ahead bias, optimize on older historical data and test the optimal parameter values on recent historical data. Alternatively, apply walk forward optimization to optimize the parameters on smaller batches of history."
+  }
+]

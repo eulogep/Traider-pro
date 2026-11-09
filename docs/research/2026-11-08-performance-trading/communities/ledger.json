@@ -1,0 +1,243 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://reddit.com/r/algotrading/comments/1tty2qg/how_do_you_model_slippage_realistically_in_a",
+      "title": "",
+      "accessed": "2026-11-08"
+    },
+    {
+      "id": 2,
+      "url": "https://reddit.com/r/algotrading/comments/1mzsdcq/how_do_you_optimize_scalping_strategies_for",
+      "title": "",
+      "accessed": "2026-11-08"
+    },
+    {
+      "id": 3,
+      "url": "https://reddit.com/r/algotrading/comments/1h9xiyy/live_vs_demo",
+      "title": "Live vs demo",
+      "accessed": "2026-11-08",
+      "quotes": [
+        {
+          "text": "Fixed! The algo had a weird calculation method that made it bug out and place trades in all the wrong places. Now we just need to address slippage.",
+          "added": "2026-11-08"
+        },
+        {
+          "text": "power loss, internet connection loss for brief few seconds, software related issues, strategy enters or exit position but your live position remains unchanged, aka position mismatch, needing your manual input to resync.",
+          "added": "2026-11-08"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "url": "https://www.mql5.com/en/forum/462504",
+      "title": "Different Results between \"Every Tick\" and \"Every Tick Based on Real Ticks\"",
+      "accessed": "2026-11-08",
+      "quotes": [
+        {
+          "text": "Could be because of the difference in spread between those tests . Real ticks mode might have larger spread .",
+          "added": "2026-11-08"
+        },
+        {
+          "text": "\"Every Tick\" modelling was in profit and \"Every Tick Based on Real Ticks\" was in loss !",
+          "added": "2026-11-08"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "url": "https://www.mql5.com/en/forum/427613/page3",
+      "title": "",
+      "accessed": "2026-11-08"
+    },
+    {
+      "id": 6,
+      "url": "https://www.mql5.com/en/forum/448587",
+      "title": "",
+      "accessed": "2026-11-08"
+    },
+    {
+      "id": 7,
+      "url": "https://www.quantconnect.com/forum/discussion/14753/backtests-don-039-t-include-delisted-stocks",
+      "title": "Backtests don\\'t include delisted stocks",
+      "accessed": "2026-11-08",
+      "quotes": [
+        {
+          "text": "LEAN will include past-delisted securities in universe selection, while removing the securities and liquidating your positions of them when they got delisted, so there is no survivorship bias, nor bug in this issue.",
+          "added": "2026-11-08"
+        },
+        {
+          "text": "We were able to get it to trade delisted securities by exluding “has fundamental data” from our course screener.",
+          "added": "2026-11-08"
+        },
+        {
+          "text": "Thank you for reporting this issue, we are able to reproduce this issue.",
+          "added": "2026-11-08"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "url": "https://www.quantconnect.com/forum/discussion/17834/survivor-bias-in-stock-filter-backtesting",
+      "title": "",
+      "accessed": "2026-11-08"
+    },
+    {
+      "id": 9,
+      "url": "https://www.quantconnect.com/forum/discussion/9785/research-enviroment-with-indicators-how-to-avoid-look-ahead-bias",
+      "title": "",
+      "accessed": "2026-11-08"
+    },
+    {
+      "id": 10,
+      "url": "https://forexfactory.com/thread/1128459-follow-a-real-trading-strategy-or-is-it",
+      "title": "Follow a real trading strategy or is it just time wasting?",
+      "accessed": "2026-11-08",
+      "quotes": [
+        {
+          "text": "You keep take profit of the trades that go in your direction and keep the loossing positions open so when the market pull back and you get positive in your equity, you close all and start the cycle again.",
+          "added": "2026-11-08"
+        },
+        {
+          "text": "Let me just update this idea with telling you I have got one of my high risk account margincalled last week. And now at this moment two of my medium risk accounts is in 88% drawdown.",
+          "added": "2026-11-08"
+        },
+        {
+          "text": "10 years backtests show yearly 30-60% profits. this year was 35%.",
+          "added": "2026-11-08"
+        }
+      ]
+    },
+    {
+      "id": 11,
+      "url": "https://forexfactory.com/thread/558160-high-profit-experts-setting-files-sharing",
+      "title": "",
+      "accessed": "2026-11-08"
+    },
+    {
+      "id": 12,
+      "url": "https://forexfactory.com/thread/post/11824115",
+      "title": "",
+      "accessed": "2026-11-08"
+    },
+    {
+      "id": 13,
+      "url": "https://tradingview.com/support/solutions/43000478429-script-or-strategy-gives-different-results-after-refreshing-the-page-repainting",
+      "title": "Script or strategy gives different results after refreshing the page (repainting)",
+      "accessed": "2026-11-08",
+      "quotes": [
+        {
+          "text": "Historical data does not include records of intra-bar movements of price; only open, high, low and close (OHLC).",
+          "added": "2026-11-08"
+        },
+        {
+          "text": "Other types of behavior, correctly or incorrectly referred to as repainting, include plotting with a negative offset on past bars and using otherwise unavailable future information received through misunderstood calls to the request.security function.",
+          "added": "2026-11-08"
+        }
+      ]
+    },
+    {
+      "id": 14,
+      "url": "https://tradingview.com/support/solutions/43000591555-leveraging-multi-timeframe-analysis",
+      "title": "",
+      "accessed": "2026-11-08"
+    },
+    {
+      "id": 15,
+      "url": "https://tradingview.com/support/solutions/43000478415-issue-with-alert-on-a-custom-script",
+      "title": "",
+      "accessed": "2026-11-08"
+    },
+    {
+      "id": 16,
+      "url": "https://www.metatrader5.com/en/terminal/help/algotrading/tick_generation",
+      "title": "Real and Generated Ticks - Algorithmic Trading, Trading Robots - MetaTrader 5 Help",
+      "accessed": "2026-11-08",
+      "quotes": [
+        {
+          "text": "When testing on real ticks, a spread may change within a minute bar, whereas when generating ticks within a minute, a spread fixed in the appropriate bar is used.",
+          "added": "2026-11-08"
+        },
+        {
+          "text": "If a symbol history has a minute bar with no tick data for it, the tester generates ticks in the \"Every tick\" mode.",
+          "added": "2026-11-08"
+        }
+      ]
+    },
+    {
+      "id": 17,
+      "url": "https://quantconnect.com/docs/v2/writing-algorithms/live-trading/reconciliation",
+      "title": "Reconciliation - Documentation QuantConnect.com",
+      "accessed": "2026-11-08",
+      "quotes": [
+        {
+          "text": "We don't currently model market impact.",
+          "added": "2026-11-08"
+        },
+        {
+          "text": "Custom data is often timestamped to midnight, but the data point may not be available in reality until several days after that point.",
+          "added": "2026-11-08"
+        },
+        {
+          "text": "In live trading, your brokerage may fill the same limit order at a different price or fail to fill the order, depending on the position of your order in their order book.",
+          "added": "2026-11-08"
+        },
+        {
+          "text": "If you stop and redeploy your live trading algorithm, it needs to restart in a stateful way or else deviations can occur between backtesting and live trading.",
+          "added": "2026-11-08"
+        }
+      ]
+    },
+    {
+      "id": 18,
+      "url": "https://quantconnect.com/docs/v2/writing-algorithms/optimization/parameters",
+      "title": "",
+      "accessed": "2026-11-08"
+    },
+    {
+      "id": 19,
+      "url": "https://help.oanda.com/us/en/faqs/market-conditions-spreads-impact.htm",
+      "title": "Impact of market conditions on spreads ",
+      "accessed": "2026-11-08",
+      "quotes": [
+        {
+          "text": "Rate volatility and changes in global market liquidity can result in large spread increases in the market following news announcements, around market openings and closings, and during times of uncertainty.",
+          "added": "2026-11-08"
+        },
+        {
+          "text": "Since take profit and stop loss orders are triggered on the bid and ask prices, a higher spread that pushes the bid and ask prices further apart from each other, could trigger and execute your take profit and stop loss orders.",
+          "added": "2026-11-08"
+        }
+      ]
+    },
+    {
+      "id": 20,
+      "url": "https://github.com/QuantConnect/Lean/issues/6966",
+      "title": "",
+      "accessed": "2026-11-08"
+    },
+    {
+      "id": 21,
+      "url": "https://www.quantconnect.com/docs/v2/writing-algorithms/optimization/parameters",
+      "title": "Parameters - Documentation QuantConnect.com",
+      "accessed": "2026-11-08",
+      "quotes": [
+        {
+          "text": "Overfitting can occur in your trading algorithms if you have many parameters or select parameters values that worked very well in the past but are sensitive to small changes in their values.",
+          "added": "2026-11-08"
+        },
+        {
+          "text": "To avoid issues with look-ahead bias, optimize on older historical data and test the optimal parameter values on recent historical data. Alternatively, apply walk forward optimization to optimize the parameters on smaller batches of history.",
+          "added": "2026-11-08"
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "url": "https://ftmo.oanda.com/blog/slippage-and-order-execution",
+      "title": "",
+      "accessed": "2026-11-08"
+    }
+  ]
+}

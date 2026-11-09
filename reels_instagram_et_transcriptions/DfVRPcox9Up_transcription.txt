@@ -1,0 +1,10 @@
+[00:01.0 - 00:07.5] This Crox trading bot went from one thousand five hundred dollars to almost eight thousand dollars overnight, and it's called Night Shift.
+[00:07.5 - 00:13.4] So instead of watching charts all day, the idea is to scan new pump coin points while you are asleep.
+[00:13.4 - 00:16.4] So before bed, you give it three simple rules.
+[00:16.4 - 00:18.8] First, a fixed budget of eight SOL.
+[00:18.8 - 00:23.4] Second, stop the whole session if the accounts drop twenty percent.
+[00:23.4 - 00:28.0] And third, skip suspicious tokens and developers linked to previous rug pulls.
+[00:28.0 - 00:37.9] So the results for the whole night was forty-seven trades, forty-one winners, six losses, and nine skipped trades, all displayed on his phone.
+[00:37.9 - 00:47.7] So it's actually a whole workflow: finding opportunities, taking risks, simulating entries and exits, and sending the activity straight to your logs.
+[00:47.7 - 00:55.0] And the idea is to keep it scanning day and night and everything on your phone, so it's actually crazy.
+[00:55.0 - 00:58.3] So comment night, and I'll send you the entire workflow and a setup guide.

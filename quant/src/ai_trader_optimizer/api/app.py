@@ -36,6 +36,7 @@ from ..ea_audit import ReportFormatError, analyse, mt5_local, parse_report
 from ..external_lab import catalog as external_catalog
 from ..external_lab import whatif as external_whatif
 from ..external_lab.catalog import ExternalSimConflictError, ExternalSimIntegrityError
+from ..qualification import QualificationError, build_program, load_review, publish_review
 from ..research import (
     RegistryIntegrityError,
     StudyIntegrityError,
@@ -69,6 +70,7 @@ from .schemas import (
     DemoDatasetRequest,
     EdgeStudyRequest,
     Health,
+    QualificationRequest,
     ReproduceResult,
     frame_records,
     to_jsonable,
@@ -153,6 +155,24 @@ def create_app(catalog: LabCatalog | None = None) -> FastAPI:
     # ---------------------------------------------------------------- errors
     def err(status: int, message: str, detail=None) -> JSONResponse:
         return JSONResponse(status_code=status, content={"error": message, "detail": to_jsonable(detail)})
+
+    @app.exception_handler(QualificationError)
+    async def _qualification_error(_r: Request, exc: QualificationError):
+        return err(409, str(exc))
+
+    @app.get("/api/v1/research/program")
+    def research_program():
+        return build_program()
+
+    @app.post("/api/v1/research/reviews", status_code=201)
+    def create_review(body: QualificationRequest):
+        with heavy_job():
+            return to_jsonable(publish_review(cat(), body.candidate_id, body.run_id))
+
+    @app.get("/api/v1/research/reviews/{review_id}")
+    def get_review(review_id: Annotated[str, Path(pattern=r"^[0-9a-f]{64}$")]):
+        with heavy_job():
+            return to_jsonable(load_review(cat(), review_id))
 
     @app.exception_handler(StrategyNotRunnableError)
     async def _not_runnable(_r: Request, exc: StrategyNotRunnableError):

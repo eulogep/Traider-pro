@@ -1,0 +1,770 @@
+… and the Cross-Section of Expected Returns
+Campbell R. Harvey
+Duke University, National Bureau of Economic Research
+Yan Liu
+Texas A&M University
+Heqing Zhu
+The University of Oklahoma
+Hundreds of papers and factors attempt to explain the cross-section of expected returns.
+Given this extensive data mining, it does not make sense to use the usual criteria for
+establishing signiﬁcance. Which hurdle should be used for current research? Our paper
+introduces a new multiple testing framework and provides historical cutoffs from the ﬁrst
+empirical tests in 1967 to today. A new factor needs to clear a much higher hurdle, with
+a t-statistic greater than 3.0. We argue that most claimed research ﬁndings in ﬁnancial
+economics are likely false. (JEL C12, C52, G12)
+Received October 22, 2014; accepted June 15, 2015 by Editor Andrew Karolyi.
+Over forty years ago, one of the ﬁrst tests of the capital asset pricing model
+(CAPM) found that the market beta was a signiﬁcant explanator of the cross-
+section of expected returns. The reported t-statistic of 2.57 in Fama and
+MacBeth (1973, Table III) comfortably exceeded the usual cutoff of 2.0.
+However, since that time, hundreds of papers have tried to explain the cross-
+section of expected returns. Given the known number of factors that have been
+tried and the reasonable assumption that many more factors have been tried but
+did not make it to publication, the usual cutoff levels for statistical signiﬁcance
+WewouldliketothanktheEditor(AndrewKarolyi)andthreeanonymousrefereesfortheirdetailedandthoughtful
+comments. We would also like to thank ViralAcharya, JawadAddoum, TobiasAdrian,AndrewAng, Ravi Bansal,
+Mehmet Beceren, Itzhak Ben-David, Bernard Black, Jules van Binsbergen, Oliver Boguth, Tim Bollerslev, Alon
+Brav, Ian Dew-Becker, Robert Dittmar, Jennifer Conrad, Michael Cooper, Andres Donangelo, Gene Fama,
+Wayne Ferson, Ken French, Simon Gervais, Bing Han, John Hand, Abby Yeon Kyeong Kim, Lars-Alexander
+Kuehn, Sophia Li, Harry Markowitz, Kyle Matoba, David McLean, Marcelo Ochoa, Peter Park, Lubos Pastor,
+Andrew Patton, Lasse Pedersen, Tapio Pekkala, Jeff Pontiff, Ryan Pratt, Tarun Ramadorai, Alexandru Rosoiu,
+Tim Simin, Avanidhar Subrahmanyam, Ivo Welch, Basil Williams, Yuhang Xing, Josef Zechner, and Xiaofei
+Zhao, as well as seminar participants at the 2014 New Frontiers in Finance Conference at Vanderbilt University,
+the 2014 Inquire Europe-UK meeting in Vienna, the 2014 WFA meetings, and seminars at Duke University,
+Texas A&M University, Baylor University, University of Utah, and Penn State University. Our data are available
+for download and resorting. The main table includes full citations and Web addresses to each of the cited articles.
+See http://faculty.fuqua.duke.edu/∼charvey/Factor-List.xlsx. Supplementary data can be found on The Review
+of Financial Studies web site. Send correspondence to Campbell R. Harvey, Fuqua School of Business, Duke
+University, Durham, NC 27708; telephone: 919-660-7768. E-mail: cam.harvey@duke.edu.
+© The Author 2015. Published by Oxford University Press on behalf of The Society for Financial Studies.
+All rights reserved. For Permissions, please e-mail: journals.permissions@oup.com.
+doi:10.1093/rfs/hhv059 Advance Access publication October 9, 2015
+The Review of Financial Studies / v 29 n 1 2016
+may not be appropriate. We present a new framework that allows for multiple
+tests and derive recommended statistical signiﬁcance levels for current research
+in asset pricing.
+We begin with 313 papers published in a selection of journals that study
+cross-sectional return patterns. We provide recommended test thresholds from
+the ﬁrst empirical tests in 1967 to present day. We also project minimum t-
+statistics through 2032, assuming the rate of “factor production” remains the
+same as the last ten years. We present a taxonomy of historical factors, as well
+as deﬁnitions.1
+Our research is related to a recent paper by McLean and Pontiff (2015),
+who argue that certain stock market anomalies are less anomalous after being
+published.2 Their paper tests the statistical biases emphasized in Leamer
+(1978), Ross (1989), Lo and Mackinlay (1990), Fama (1991), and Schwert
+(2003).
+Our paper also adds to the recent literature on biases and inefﬁciencies
+in cross-sectional regression studies. Lewellen, Nagel, and Shanken (2010)
+critique the usual practice of using cross-sectional R2
+s and pricing errors
+to judge success and show that the explanatory power of many previously
+documented factors are spurious. Our work focuses on evaluating the statistical
+signiﬁcance of a factor given the previous tests on other factors. Our goal is
+to use a multiple testing framework to both re-evaluate past research and to
+provide a new benchmark for current and future research.
+We tackle multiple hypothesis testing from the frequentist perspective.
+Bayesian approaches to multiple testing and variable selection also exist.3
+However, the high dimensionality of the problem combined with the fact
+that we do not observe all the factors that have been tried poses a big
+challenge for Bayesian methods. While we propose a frequentist approach to
+overcome this missing data issue, it is unclear how to do this in the Bayesian
+framework. Nonetheless, we provide a detailed discussion of Bayesian methods
+in paper.
+Multiple testing has only recently gained traction in the ﬁnance literature.
+For the literature on multiple testing corrections for data snooping biases,
+see Sullivan, Timmermann, and White (1999, 2001) and White (2000). For
+research on data snooping and variable selection in predictive regressions,
+see Foster, Smith, and Whaley (1997), Cooper and Gulen (2006), and Lynch
+and Vital-Ahuja (2012). For applications of multiple testing approach in the
+ﬁnance literature, see, for example, Shanken (1990), Ferson and Harvey (1999),
+1 We also provide a link to a ﬁle with full references and Web addresses to the original articles: http://faculty.fuqua.
+duke.edu/∼charvey/Factor-List.xlsx.
+2 Other recent papers that systematically study the cross-sectional return patterns include those by Subrahmanyam
+(2010) and Green, Hand, and Zhang (2013a, 2013b). Other papers that study anomaly discoveries and investor
+actions include those by Edelen, Ince, and Kadlec (2014) and Liu et al. (2014).
+3 See Jefferys and Berger (1992), Scott and Berger (2006), and Scott (2009).
+6
+… and the Cross-Section of Expected Returns
+Boudoukh et al. (2007), and Patton and Timmermann (2010). More recently, a
+multiple testing connection has been used to study technical trading and mutual
+fund performance, see, for example, Barras, Scaillet, and Wermers (2010),
+Bajgrowicz and Scaillet (2012), and Kosowski et al. (2006). Conrad, Cooper,
+and Kaul (2003) point out that data snooping accounts for a large proportion
+of the return differential between equity portfolios that are sorted by ﬁrm
+characteristics. Bajgrowicz, Scaillet, and Treccani (2013) show that multiple
+testing methods help eliminate a large proportion of spurious jumps detected
+using conventional test statistics for high-frequency data. Holland, Basu,
+and Sun (2010) emphasize the importance of multiple testing in accounting
+research. Our paper is consistent with the theme of this literature.
+There are limitations to our framework. First, should all factor discoveries be
+treated equally?We think no.Afactor derived from a theory should have a lower
+hurdle than a factor discovered from a purely empirical exercise. Economic
+theories are based on a few economic principles and, as a result, there is less
+room for data mining. Nevertheless, whether suggested by theory or empirical
+work, a t-statistic of 2.0 is too low. Second, our tests focus on unconditional
+tests. While the unconditional test might consider the factor marginal, it is
+possible that this factor is very important in certain economic environments
+and not important in other environments. These two caveats need to be taken
+into account when using our recommended signiﬁcance levels for current asset
+pricing research.
+While our focus is on the cross-section of equity returns, our message applies
+to many different areas of ﬁnance. For instance, Frank and Goyal (2009)
+investigate around thirty variables that have been documented to explain the
+capital structure decisions of public ﬁrms. Welch and Goyal (2008) examine
+the performance of a dozen variables that have been shown to predict market
+excessreturns.Novy-Marx(2014)proposesunconventionalvariablestopredict
+anomaly returns. These three applications are ideal settings to employ multiple
+testing methods.
+1. The Search Process
+Our goal is not to catalog every asset pricing paper ever published. We narrow
+the focus to papers that propose and test new factors. For example, Sharpe
+(1964),Lintner(1965),andMossin(1966)alltheoreticallyproposed(atroughly
+the same time), a single-factor model—the capital asset pricing model (CAPM).
+Following Fama and MacBeth (1973), there are hundreds of papers that test the
+CAPM. We include the theoretical papers, as well as the ﬁrst paper to provide
+test statistics. We do not include the hundreds of papers that test the CAPM
+in different contexts, for example, various international markets and different
+time periods. We do, however, include papers, such as Kraus and Litzenberger
+(1976), who test the market factor, as well as one additional risk factor linked
+to the market factor.
+7
+The Review of Financial Studies / v 29 n 1 2016
+Sometimes different papers propose different empirical proxies for the same
+type of economic risk. Although they may look similar from a theoretical
+standpoint, we still include them. An example is the empirical proxies for
+idiosyncratic ﬁnancial constraints risk. While Lamont, Polk, and Saa-Requejo
+(2001) use the Kaplan and Zingales (1997) index to proxy for ﬁrm-level
+ﬁnancial constraints,Whited andWu (2006) estimate their own constraint index
+based on the ﬁrst-order conditions of ﬁrms’ optimization problem. We include
+both even though they are likely highly correlated.
+Since our focus is on factors that can broadly explain return patterns, we
+omit papers that focus on a small group of stocks or a short period of time. This
+will, for example, exclude a substantial amount of empirical corporate ﬁnance
+research that studies event-driven return movements.4
+Certain theoretical models lack immediate empirical content. Although they
+could be empirically relevant once suitable proxies are constructed, we choose
+to exclude them.
+With these rules in mind, we narrow our search to generally the top journals
+in ﬁnance, economics, and accounting. To include the most recent research, we
+search for working papers on the Social Science Research Network (SSRN).
+Working papers pose a challenge because there are thousands of them, and they
+have not been subjected to peer review. We choose a subset of papers that we
+suspect are in review at top journals, have been presented at top conferences,
+or are due to be presented at top conferences. We end with 63 working papers.
+In total, we focus on 313 articles, among which are 250 published articles. We
+catalogue 316 different factors.5
+Our collection of 316 factors likely underrepresents the factor population.
+First, we generally only consider top journals. Second, we are selective in
+choosing only a handful of working papers. Third, sometimes there are many
+variants of the same characteristic, and we usually only include the most
+representative ones. Fourth, and perhaps most importantly, we should be
+measuring the number of factors tested (which is unobservable)—that is, we
+do not observe the factors that were tested but that failed to pass the usual
+signiﬁcance levels and were never published (see Fama 1991). Our multiple
+testing framework tries to account for this possibility.
+4 See Kothari and Warner (2007) for a survey on event studies. More speciﬁcally, three criteria help differentiate
+our risk factors from event signals in corporate ﬁnance. First, while we are generally considering returns realized
+at the monthly or lower frequency intervals for risk factors, it is routine for event studies to consider daily or even
+higher frequency returns. Second, portfolio sorts based on risk factors typically cover the entire cross-section of
+stocks, whereas event studies usually focus on a much smaller group of securities that are affected by the event
+signal. Finally, portfolio sorts based on risk factors are usually repeated at a ﬁxed time interval, whereas events
+may happen sporadically.
+5 As already mentioned, some of these factors are highly correlated. For example, we include four versions of
+idiosyncratic volatility, that is, Fama and MacBeth (1973), Ali, Hwang, and Trombley (2003), Ang et al. (2006),
+and Fu (2009).
+8
+… and the Cross-Section of Expected Returns
+2. Factor Taxonomy
+To facilitate our analysis, we group the factors into different categories. We start
+with two broad categories: “common” and individual ﬁrm “characteristics.”
+“Common” means the factor can be viewed as a proxy for a common source of
+risk. Risk exposure to this factor or its innovations is supposed to help explain
+cross-sectional return patterns. “Characteristics” means the factor is speciﬁc
+to the security or portfolio. A good example is Fama and MacBeth (1973).
+While the beta against the market return is systematic (exposure to a common
+risk factor), the standard deviation of the market model residual is not based
+on a common factor—it is a property of the individual ﬁrm, that is, it is an
+idiosyncratic characteristic.
+Strictly speaking, a risk factor should be a variable that has unpredictable
+variation through time. Moreover, assets’ risk exposures to this factor need
+to be able to explain the cross-sectional return patterns. Based on these
+criteria, individual ﬁrm characteristics should not qualify as risk factors
+because characteristics are preknown and have limited time-series variation.
+However, we interpret ﬁrm characteristics in a broader sense. If a certain ﬁrm
+characteristic is found to be correlated with the cross-section of expected
+returns, a long-short portfolio can usually be constructed to proxy for the
+underlying unknown risk factor. It is this unknown risk factor that we have
+in mind when we classify particular ﬁrm characteristics as risk factors.
+Based on the unique properties of the proposed factors, we further divide the
+“common” and “characteristics” groups into ﬁner categories. In particular, we
+divide “common” into “ﬁnancial,” “macro,” “microstructure,” “behavioral,”
+“accounting,” and “other.”We divide “characteristics” into the same categories,
+except we omit the “macro” classiﬁcation, which is common, by deﬁnition. The
+following table provides further details on the deﬁnitions of these subcategories
+and gives examples for each.
+3. Adjusted t-statistics in Multiple Testing
+3.1 Why multiple testing?
+Given that so many papers have attempted to explain the same cross-section
+of expected returns, statistical inference should not be based on a “single” test
+perspective. Our goal is to provide guidance as to the appropriate signiﬁcance
+level using a multiple testing framework. When just one hypothesis is tested,
+we use the term “individual test,” “single test,” and “independent test”
+interchangeably.6
+Strictly speaking, different papers study different sample periods and hence
+focus on different cross-sections of expected returns. However, the bulk of the
+papers we consider have substantial overlapping sample periods. Also, if one
+6 The last term should not be confused with any sort of stochastic independence.
+9
+The Review of Financial Studies / v 29 n 1 2016
+Table 1
+Factor classiﬁcation
+Risk type Description Examples
+Common
+(113)
+Financial
+(46)
+Proxy for aggregate ﬁnancial market movement, including market
+portfolio returns, volatility, squared market returns, among others
+Sharpe (1964): market returns; Kraus and Litzenberger (1976): squared
+market returns
+Macro
+(40)
+Proxy for movement in macroeconomic fundamentals, including
+consumption, investment, inﬂation, among others
+Breeden (1979): consumption growth; Cochrane (1991): investment
+returns
+Microstructure
+(11)
+Proxy for aggregate movements in market microstructure or ﬁnancial
+market frictions, including liquidity, transaction costs, among others
+Pastor and Stambaugh (2003): market liquidity; Lo and Wang (2006):
+market trading volume
+Behavioral
+(3)
+Proxy for aggregate movements in investor behavior, sentiment or
+behavior-driven systematic mispricing
+Baker and Wurgler (2006): investor sentiment; Hirshleifer and Jiang
+(2010): market mispricing
+Accounting
+(8)
+Proxy for aggregate movement in ﬁrm-level accounting variables,
+including payout yield, cash ﬂow, among others
+Fama and French (1992): size and book-to-market; Da and Warachka
+(2009): cash ﬂow
+Other
+(5)
+Proxy for aggregate movements that do not fall into the above
+categories, including momentum, investors’ beliefs, among others
+Carhart (1997): return momentum; Ozoguz (2009): investors’ beliefs
+Characteristics
+(202)
+Financial
+(61)
+Proxy for ﬁrm-level idiosyncratic ﬁnancial risks, including volatility,
+extreme returns, among others
+Ang et al. (2006): idiosyncratic volatility; Bali, Cakici, and Whitelaw
+(2011): extreme stock returns
+Microstructure
+(28)
+Proxy for ﬁrm-level ﬁnancial market frictions, including short sale
+restrictions, transaction costs, among others
+Jarrow (1980): short sale restrictions; Mayshar (1981): transaction costs
+Behavioral
+(3)
+Proxy for ﬁrm-level behavioral biases, including analyst dispersion,
+media coverage, among others
+Diether, Malloy, and Scherbina (2002): analyst dispersion; Fang and
+Peress (2009): media coverage
+Accounting
+(87)
+Proxy for ﬁrm-level accounting variables, including PE ratio,
+debt-to-equity ratio, among others
+Basu (1977): PE ratio; Bhandari (1988): debt-to-equity ratio
+Other
+(24)
+Proxy for ﬁrm-level variables that do not fall into the above categories,
+including political campaign contributions, ranking-related ﬁrm
+intangibles, among others
+Cooper, Gulen, and Ovtchinnikov (2010): political campaign
+contributions; Edmans (2011): intangibles
+The numbers in parentheses represent the number of factors identiﬁed. See Table 6 and http://faculty.fuqua.duke.edu/∼charvey/Factor-List.xlsx.
+10
+… and the Cross-Section of Expected Returns
+believes that cross-sectional return patterns are stationary, then these papers are
+studying roughly the same cross-section of expected returns.
+We want to emphasize that there are many forces that make our guidance
+lenient; that is, a credible case can be made for an even higher threshold for
+discovery. We have already mentioned that we only sample a subset of research
+papers and the “publication bias/hidden tests” issue (i.e., it is difﬁcult to publish
+a nonresult).7 However, there is another publication bias that is more subtle.
+In many scientiﬁc ﬁelds, replication studies routinely appear in top journals.
+That is, a factor is discovered, and others try to replicate it. In ﬁnance and
+economics, it is very difﬁcult to publish replication studies. Hence, there is
+a bias towards publishing “new” factors rather than rigorously verifying the
+existence of discovered factors.
+There are two ways to deal with the bias introduced by multiple
+testing: out-of-sample validation and using a statistical framework that
+allows for multiple testing.8 When feasible, out-of-sample testing is the
+cleanest way to rule out spurious factors. In their study of anomalies,
+McLean and Pontiff (2015) take the out-of-sample approach.Their results show
+a degradation of performance of identiﬁed anomalies after publication, which
+is consistent with the statistical bias. It is possible that this degradation is larger
+than they document. In particular, they drop 12 of their 97 anomalies because
+they could not replicate the in-sample performance of published studies. Given
+that these nonreplicable anomalies were not even able to survive routine data
+revisions, they are likely to be insigniﬁcant strategies, either in-sample or out-
+of-sample. The degradation from the original published “alpha” is 100% for
+these strategies, which would lead to a higher average rate of degradation for
+their strategies.
+While the out-of-sample approach has many strengths, it has one important
+drawback: it cannot be used in real time. To make real time assessments in the
+out-of-sample approach, it is common to hold out some data. However, this is
+not genuine out-of-sample testing as all the data are observable to researchers.A
+real out-of-sample test requires data in the future. In contrast to many tests in the
+physical sciences (where new data can be created for an experiment), we often
+need years of data to do an out-of-sample test. We pursue the multiple testing
+frameworkbecauseityieldsimmediateguidanceonwhetheradiscoveredfactor
+is real.
+3.2 A multiple testing framework
+In statistics, multiple testing refers to simultaneous testing of more than one
+hypothesis. The statistics literature was aware of this multiplicity problem at
+7 See Rosenthal (1979) for one of the earliest and most inﬂuential works on publication bias.
+8 Another approach to test factor robustness is to look across multiple asset classes. This approach has been
+followed in several recent papers, for example, Asness et al. (2013) and Koijen et al. (2012).
+11
+The Review of Financial Studies / v 29 n 1 2016
+Table 2
+Contingency table in testing M hypotheses
+Panel A: An example
+Unpublished Published Total
+Truly insigniﬁcant 500 50 550
+Truly signiﬁcant 100 50 150
+Total 600 100(R) 700(M)
+Panel B: The testing framework
+H0 not rejected H0 rejected Total
+H0 true N0|a N0|r M0
+H0 false N1|a N1|r M1
+Total M −R R M
+PanelAshows a hypothetical example for factor testing. Panel B presents the corresponding notation in a standard
+multiple testing framework.
+least 60 years ago.9 Early generations of multiple testing procedures focus on
+the control of the family-wise error rate (see Section 4.3.1). More recently,
+increasing interest in multiple testing from the medical literature has spurred
+the development of methods that control the false discovery rate (see Section
+4.3.2). Multiple testing is an active research area in both the statistics and the
+medical literature.10
+Despite the rapid development of multiple testing methods, they have not
+attracted much attention in the ﬁnance literature. Moreover, most of the research
+that does involve multiple testing focuses on the Bonferroni adjustment,11
+which is known to be too stringent. Our paper aims to ﬁll this gap.
+First, we introduce a hypothetical example to motivate a more general
+framework. In Table 2, we categorize the possible outcomes of a multiple
+testing exercise. Panel A displays an example of what the literature could have
+discovered, and panel B notationalizes panelAto ease our subsequent deﬁnition
+ofthegeneraltypeIerrorrate—thechanceofmakingatleastonefalsediscovery
+or the expected fraction of false discoveries.
+Our example in panel A assumes 100 published factors (denoted as R).
+Among these factors, suppose 50 are false discoveries and the rest are real
+ones. In addition, researchers have tried 600 other factors, but none were found
+to be signiﬁcant. Among them, 500 are truly insigniﬁcant, but the other 100 are
+true factors. The total number of tests (M) is 700. Two types of mistakes are
+made in this process: 50 factors are falsely discovered to be true (type I error or
+false positive), while 100 true factors are buried in unpublished work (type II
+error or false negative). The usual statistical control in a multiple testing context
+aims at reducing “50” or “50/100,” the absolute or proportionate occurrence of
+9 For early research on multiple testing, see Tukey (1951, 1953) for Tukey’s range test and Scheffé (1959) for
+Scheffé’s method on adjusting signiﬁcance levels in a multiple regression context.
+10 See Shaffer (1995) for a review of multiple testing procedures that control for the family-wise error rate. See
+Farcomeni (2007) for a review that focuses on procedures that control the false-discovery rate.
+11 See Shanken (1990), Ferson and Harvey (1999), and Boudoukh et al. (2007).
+12
+… and the Cross-Section of Expected Returns
+false discoveries, respectively. Of course, we only observe published factors
+because factors that are tried and found to be insigniﬁcant rarely make it to
+publication.12 This poses a challenge since the usual statistical techniques only
+handle the case in which all test results are observable.
+Panel B deﬁnes the corresponding terms in a formal statistical testing
+framework. In a factor testing exercise, the typical null hypothesis is that a
+factor is not signiﬁcant. Therefore, a factor being insigniﬁcant means the null
+hypothesis is “true.” Using “0” (“1”) to indicate the null is true (false) and
+“a” (“r”) to indicate “not reject” (“reject”), we can easily summarize panel
+A. For instance, N0|r measures the number of rejections when the null is true
+(i.e., the number of false discoveries) and N1|a measures the number of failed
+rejections when the null is false (i.e. the number of missed discoveries). To
+avoid confusion, we try not to use standard statistical language in describing
+our notation but rather use words unique to our factor testing context. The
+generic notation in panel B is convenient in formally deﬁning different types
+of errors and describing adjustment procedures in subsequent sections.
+3.3 Type I and type II errors
+For a single hypothesis test, a value α is used to control type I error rate:
+the probability of ﬁnding a factor to be signiﬁcant when it is not. The α is
+sometimes called the “level of signiﬁcance.” In a multiple testing framework,
+restricting each individual test’s type I error rate at α is not enough to control
+the overall probability of false discoveries. The intuition is that, under the null
+that all factors are insigniﬁcant, it is very likely for an event with α probability
+to occur when many factors are tested. In multiple hypothesis testing, we need
+measures of the type I error that help us simultaneously evaluate the outcomes
+of many individual tests.
+To gain some intuition about plausible measures of type I error, we return to
+panel B of Table 2. N0|r and N1|a count the total number of the two types of
+errors: N0|r counts false discoveries, while N1|a counts missed discoveries.
+As generalized from single hypothesis testing, the type I error in multiple
+hypothesis testing is also related to false discoveries, by which we conclude
+a factor is “signiﬁcant” when it is not. But, by deﬁnition, we must draw
+several conclusions in multiple hypothesis testing, and there is a possible false
+discovery for each. Therefore, plausible deﬁnitions of the type I error should
+take into account the joint occurrence of false discoveries.
+The literature has adopted at least two ways of summarizing the “joint
+occurrence.” One approach is to count the total number of false discoveries
+12 Examples of the publication of unsuccessful factors include Fama and MacBeth (1973) and Ferson and Harvey
+(1993). Fama and MacBeth (1973) show that squared beta and standard deviation of the market model residual
+have an insigniﬁcant role in explaining the cross-section of expected returns. However, the inclusion of these
+two variables was a result of a falsiﬁcation experiment rather than a search for new factors. Overall, it is rare
+to publish “nonresults” and all instances of published nonresults are coupled with signiﬁcant results for other
+factors.
+13
+The Review of Financial Studies / v 29 n 1 2016
+N0|r . N0|r greater than zero suggests incorrect statistical inference for the
+overall multiple testing problem—the occurrence of which we should limit.
+Therefore, the probability of event N0|r >0 should be a meaningful quantity
+for us to control. Indeed, this is the intuition behind the family-wise error rate
+introduced later. On the other hand, when the total number of discoveries R is
+large, one or even a few false discoveries may be tolerable. In this case, N0|r
+is no longer a suitable measure; a certain false discovery proportion may be
+more desirable. Unsurprisingly, the expected value of N0|r /R is the focus of
+false discovery rate, the second type of control.
+3.3.1 Family-wise error rate. The two aforementioned measures are the
+most widely used in the statistics literature. Moreover, many other techniques
+can be viewed as extensions of these measures. Holm (1979) is the ﬁrst to
+formally deﬁne the family-wise error rate. Benjamini and Hochberg (1995)
+deﬁne and study the false discovery rate. Alternative deﬁnitions of error rate
+include per comparison error rate (Saville 1990), positive false discovery rate
+(Storey 2003), and generalized false discovery rate (Sarkar and Guo 2009). We
+now describe the two leading approaches in detail.
+The family-wise error rate (FWER) is the probability of at least one type I
+error:
+FWER=P r(N0|r ≥1).
+FWER measures the probability of even a single false discovery, regardless
+of the total number of tests. For instance, researchers might test 100 factors;
+FWER measures the probability of incorrectly identifying one or more factors
+to be signiﬁcant. Given signiﬁcance or threshold level α, we explore two
+existing methods (Bonferroni and Holm’s adjustment) to ensure FWER does
+not exceed α. Even as the number of trials increases, FWER still measures the
+probability of at least one false discovery. This absolute control is in contrast
+to the proportionate control afforded by the false discovery rate (FDR), deﬁned
+below.
+3.3.2 False discovery rate. The false discovery proportion (FDP) is the
+proportion of type I errors:
+FDP=
+⎧
+⎪
+⎨
+⎪
+⎩
+N0|r
+R
+if R >0,
+0 if R =0.
+The false discovery rate (FDR) is deﬁned as
+FDR=E[FDP].
+FDR measures the expected proportion of false discoveries among all
+discoveries. It is less stringent (i.e., leads to more discoveries) than FWER
+14
+… and the Cross-Section of Expected Returns
+and usually much less so when many tests are performed.13 Intuitively, this is
+because FDR allows N0|r to grow in proportion to R, whereas FWER measures
+the probability of making even a single type I error.
+Returning to example A, panel A shows that a false discovery event has
+occurred under FWER since N0|r =50≥1 and the realized FDP is high,
+50/100=50%. This suggests that the probability of false discoveries (FWER)
+and the expected proportion of false discoveries (FDR) may both be high.14
+The remedy, as suggested by many FWER and FDR adjustment procedures,
+is to lower p-value thresholds for these hypotheses (p-value, as deﬁned in our
+context, is the single test probability of having a t-statistic that is at least as
+large as the observed one under the null hypothesis). In terms of panel A, this
+would turn some of the ﬁfty false discoveries insigniﬁcant and push them into
+the “Unpublished” category. Hopefully, the ﬁfty true discoveries would survive
+this change in p-value threshold and remain signiﬁcant, which is only possible
+if their p-values are relatively small.
+On the other hand, type II errors—the mistake of missing true factors—are
+also important in multiple hypothesis testing. Similar to type I errors, both the
+total number of missed discoveries N1|a and the fraction of missed discoveries
+among all abandoned tests N1|a/(M −R) are frequently used to measure the
+severity of type II errors.15 Ideally, one would like to simultaneously minimize
+the chance of committing a type I error and that of committing a type II error.
+In our context, we would like to include as few insigniﬁcant factors (i.e., as
+low a type I error rate) as possible and simultaneously as many signiﬁcant
+ones (i.e., as low a type II error rate) as possible. Unfortunately, this is not
+13 There is a natural ordering between FDR and FWER. Theoretically, FDR is always bounded above by FWER,
+that is, FDR ≤FWER. To see this, by deﬁnition,
+FDR=E[
+N0|r
+R
+|R >0]P r(R >0)
+≤E[I(N0|r ≥1)|R >0]P r(R >0)
+=P r((N0|r ≥1)∩(R >0))
+≤P r(N0|r ≥1)=FWER,
+where I(N0|r ≥1) is an indicator function of event N0|r ≥1. This implies that procedures that control FWER under
+a certain signiﬁcance level automatically control FDR under the same signiﬁcance level. In our context, a factor
+discovery criterion that controls FWER at α also controls FDR at α.
+14 Panel A only shows one realization of the testing outcome for a certain testing procedure (e.g., single tests). To
+evaluate FWER and FDR, both of which are expectations and hence depend on the underlying joint distribution
+of the testing statistics, we need to know the population of the testing outcomes. To give an example that is
+compatible with panel A, we assume that the t-statistics for the 700 hypotheses are independent. Moreover, we
+assume the t-statistic for a false factor follows a normal distribution with mean of zero and variance of 1.0, that
+is, N (0,1); for a true factor, we assume its t-statistic follows a normal distribution with mean of 2.0 and variance
+of 1.0, that is, N (2,1). Under these assumptions about the joint distribution of the test statistics, we ﬁnd via
+simulations that FWER is 100% and FDR is 26%, both exceeding 5%.
+15 See Simes (1986) for one example of type II error in simulation studies and Farcomeni (2007) for another example
+in medical experiments.
+15
+The Review of Financial Studies / v 29 n 1 2016
+feasible: as in single hypothesis testing, a decrease in the type I error rate often
+leads to an increase in the type II error rate and vice versa. We therefore seek
+a balance between the two types of errors. A standard approach is to specify a
+signiﬁcance level α for the type I error rate and derive testing procedures that
+
+[... middle omitted — see footer ...]
+
+results, we set both αw and αd at 5%. Table 4, panel A, lists the t-statistics and
+the corresponding p-values for ten hypothetical tests. The numbers in the table
+are broadly consistent with the magnitude of t-statistics that researchers report
+for factor signiﬁcance. Note that all ten factors will be “discovered” if we test
+one hypothesis at a time. Multiple testing adjustments will usually generate
+different results.20
+3.4.1 Bonferroni’s adjustment. Bonferroni’s adjustment is as follows:
+• Reject any hypothesis with p-value ≤ αw
+M
+:
+p
+Bonferroni
+i =min[M ×pi,1].
+18 For instance, tens of thousands of tests are performed in the analysis of DNA microarrays. See Farcomeni (2007)
+for more applications of multiple testing in medical research.
+19 Methods that control FWER include Holm (1979), Hochberg (1988), and Hommel (1988). Methods that control
+FDR include those of Benjamini and Hochberg (1995), Benjamini and Liu (1999), and Benjamini and Yekutieli
+(2001).
+20 Readers who are already familiar with the three multiple testing adjustment procedures can skip to Section 4.5
+for our main results.
+17
+The Review of Financial Studies / v 29 n 1 2016
+Table 4
+An example of multiple testing
+Panel A: Single tests and “signiﬁcant” factors
+Test → 1 2 3 4 5 6 7 8 9 10 # of
+discoveries
+t-statistic 1.99 2.63 2.21 3.43 2.17 2.64 4.56 5.34 2.75 2.49 10
+p-value (%) 4.66 0.85 2.71 0.05 3.00 0.84 0.00 0.00 0.60 1.28
+Panel B: Bonferroni “signiﬁcant” factors
+Test → 1 2 3 4 5 6 7 8 9 10
+t-statistic 1.99 2.63 2.21 3.43 2.17 2.64 4.56 5.34 2.75 2.49 3
+p-value (%) 4.66 0.85 2.71 0.05 3.00 0.84 0.00 0.00 0.60 1.28
+Panel C: Holm adjusted p-values and “signiﬁcant” factors
+Reordered tests b (1) (2) (3) (4) (5) (6) (7) (8) (9) (10)
+Old order 8 7 4 9 6 2 10 3 5 1 4
+p-value (%) 0.00 0.00 0.05 0.60 0.84 0.85 1.28 2.71 3.00 4.66
+αw/(M +1−b)
+0.50 0.56 0.63 0.71 0.83 1.00 1.25 1.67 2.50 5.00
+αw =5%
+Panel D: BHY adjusted p-values and “signiﬁcant” factors
+Reordered tests b (1) (2) (3) (4) (5) (6) (7) (8) (9) (10)
+Old order 8 7 4 9 6 2 10 3 5 1 6
+p-value (%) 0.00 0.00 0.05 0.60 0.84 0.85 1.28 2.71 3.00 4.66
+(b·αd )/(M ×c(M))
+0.17 0.34 0.51 0.68 0.85 1.02 1.19 1.37 1.54 1.71
+αd =5%
+The table displays ten t-statistics and their associated p-values for a hypothetical example. Panels A and B
+highlight the signiﬁcant factors under single tests and Bonferroni’s procedure, respectively. Panels C and D
+explain Holm’s and BHY’s adjustment procedure, respectively. The bold numbers in each panel are associated
+with signiﬁcant factors under the speciﬁc adjustment procedure of that panel. M represents the total number of
+tests (M = 10) and c(M)=
+∑M
+j=11/j. b is the order of p-values from lowest to highest. αw is the signiﬁcance level
+for Bonferroni’s and Holm’s procedure, and αd is the signiﬁcance level for BHY’s procedure. Both numbers are
+set at 5%. The cutoff p-value for Bonferroni is 0.5%, for Holm is 0.60%, and for BHY is 0.85%.
+Bonferroni applies the same adjustment to each test. It inﬂates the original
+p-value by the number of tests M; the adjusted p-value is compared with the
+threshold value αw.
+Example 4.4.1 To apply Bonferroni’s adjustment to the example in Table 4,
+we simply multiply all the p-values by ten and compare the new p-values
+with αw =5%. Equivalently, we can look at the original p-values and consider
+the cutoff of 0.5%(=αw/10). This leaves the t-statistic of tests 4, 7, and 8 as
+signiﬁcant, which are highlighted in panel B.
+Using the notation in panel B of Table 2 and assuming M0 of the M null
+hypotheses are true, Bonferroni operates as a single-step procedure that can be
+shown to restrict FWER at levels less than or equal to (M0 ×αw)/M, without
+any assumption on the dependence structure of the p-values. Since M0 ≤M,
+Bonferroni also controls FWER at level αw.21
+21 The number of true nulls M0 is unknown, so we usually cannot make Bonferroni more powerful by increasing
+αw to ˆα =Mαw/M0 (note that M0 ˆα/M =αw). However some papers, including those by Schweder and Spjotvoll
+18
+… and the Cross-Section of Expected Returns
+3.4.2 Holm’s adjustment. Sequential methods have been proposed to adjust
+p-values in multiple hypothesis testing.22 They are motivated by a seminal
+paper by Schweder and Spjotvoll (1982), who suggest a graphical presentation
+of the multiple testing p-values. In particular, using Np to denote the number of
+tests that have a p-value exceeding p, Schweder and Spjotvoll (1982) suggest
+plotting Np against (1−p). When p is not very small (e.g., p>0.2), it is very
+likely that the associated test is from the null hypothesis. In this case, the p-
+value for a null test can be shown to be uniformly distributed between 0 and
+1. It then follows that for a large p and under independence among tests, the
+expected number of tests with a p-value exceeding p equals T0(1−p), where
+T0 is the number of null hypotheses, i.e., E(Np)=T0(1−p). By plotting Np
+against (1−p), the graph should be approximately linear with slope T0 for large
+p-values. Points on the graph that substantially deviate from this linear pattern
+should correspond to non-null hypotheses, i.e., discoveries. The gist of this
+argument—large and small p-values should be treated differently—has been
+distilled into many variations of sequential adjustment methods, among which
+we will introduce Holm’s method that controls FWER and BHY’s method that
+controls FDR.
+Holm’s adjustment is as follows:
+• Order the original p-values such that p(1) ≤p(2) ≤···p(b) ≤···≤p(M), and
+let the associated null hypotheses be H(1),H(2),···H(b) ···,H(M).
+• Let k be the minimum index such that p(b) > αw
+M+1−b
+.
+• Reject the null hypotheses H(1) ···H(k−1) (i.e., declare these factors
+signiﬁcant), but not H(k) ···H(M).
+The equivalent adjusted p-value is therefore
+pHolm
+(i) =min[max
+j≤i
+{(M −j +1)p(j)},1].
+Holm’s adjustment is a step-down procedure: for the ordered p-values, we start
+from the smallest p-value and go down to the largest one.23 If k is the smallest
+index that satisﬁes p(b) > αw
+M+1−b
+, we will reject all tests whose ordered index is
+below k.
+To explore how Holm’s adjustment procedure works, suppose k is the
+smallest index such that p(b) > αw
+M+1−b
+. This means that for b<k, p(b) ≤ αw
+M+1−b
+.
+In particular, for b=1, Bonferroni equals Holm, that is, αw
+M
+= αw
+M+1−(b=1)
+; for b=2,
+(1982) and Hochberg and Benjamini (1990), try to improve the power of Bonferroni by estimating M0. We try to
+achieve the same goal by using either Holm’s procedure, which also controls FWER, or procedures that control
+FDR, an alternative deﬁnition of type I error rate.
+22 Here, “sequential” refers to the fact that we adjust the ordered p-values sequentially. It does not mean that the
+individual tests arrive sequentially.
+23 Viewing small p-values as “up” and large p-values as “down,” Holm’s procedure is a “step-down” procedure
+in that it goes from small p-values to large ones. This terminology is consistent with the statistics literature. Of
+course, small p-values are associated with “large” values of the test statistics.
+19
+The Review of Financial Studies / v 29 n 1 2016
+αw
+M
+< αw
+M+1−(b=2)
+, so Holm is less stringent than Bonferroni. Since less stringent
+hurdles are applied to the second to the (k−1)th p-values, more discoveries are
+generated under Holm’s than Bonferroni’s adjustment.
+Example 4.4.2 To apply Holm’s adjustment to the example in Table 4, we
+ﬁrst order the p-values in ascending order and try to locate the smallest index
+k that makes p(b) > αw
+M+1−b
+. Table 4, panel C, shows the ordered p-values and
+the associated αw
+M+1−b
+’s. Starting from the smallest p-value and going up, we
+see that p(b) is below αw
+M+1−b
+until b=5, at which point p(5) is above αw
+10+1−5
+.
+Therefore, the smallest b that satisﬁes p(b) > αw
+M+1−b
+is 5 and we reject the null
+hypothesis for the ﬁrst four ordered tests (we discover four factors) and fail to
+reject the null for the remaining six tests. The original labels for the rejected
+tests are in the second row in panel C. Compared to Bonferroni, one more factor
+(test 9) is discovered; that is, four factors rather than three are signiﬁcant. In
+general, Holm’s approach leads to more discoveries and all discoveries under
+Bonferroni are also discoveries under Holm’s criteria.
+Like Bonferroni, Holm also restricts FWER at αw without any requirement
+on the dependence structure of p-values. It can also be shown that Holm
+is uniformly more powerful than Bonferroni in that tests rejected (factors
+discovered) under Bonferroni are always rejected under Holm, but not vice
+versa. In other words, Holm leads to at least as many discoveries as Bonferroni.
+Given the dominance of Holm over Bonferroni, one might opt to only use
+Holm. We include Bonferroni because it is the most widely used adjustment
+and a simple single-step procedure.
+3.4.3 Benjamini, Hochberg, and Yekutieli’s adjustment. Benjamini,
+Hochberg, and Yekutieli’s (BHY) adjustment is as follows:
+• As with Holm’s procedure, we order the original p-values such that
+p(1) ≤p(2) ≤···p(b) ≤···≤p(M) and let associated null hypotheses be
+H(1),H(2),···H(b) ···,H(M).
+• Let k be the maximum index such that p(b) ≤ b
+M×c(M)
+αd.
+• Reject null hypotheses H(1) ···H(k), but not H(k+1) ···H(M).
+The equivalent adjusted p-value is deﬁned sequentially as
+pBHY
+(i) =
+⎧
+⎨
+⎩
+p(M) if i =M,
+min[pBHY
+(i+1) , M×c(M)
+i
+p(i)] if i ≤M −1,
+where, c(M) is a function of the total number of tests M and controls for the
+generality of the test. The larger c(M) is the more stringent test and hence
+is more general in guarding against dependency among the test statistics. In
+particular, Benjamini and Yekutieli (2001) show that setting c(M) at
+c(M)=
+M
+∑
+j=1
+1
+j
+(1)
+20
+… and the Cross-Section of Expected Returns
+allows the procedure to work under arbitrary dependency among the test
+statistics. We focus on this speciﬁcation due to its generality but will discuss
+what happens under alternative speciﬁcations of c(M).
+In contrast to Holm’s, BHY’s method starts with the largest p-value and goes
+to the smallest one. If k is the largest index that satisﬁes p(b) ≤ b
+M×c(M)
+αd, we
+will reject tests (discover factors) whose ordered index is below or equal to
+k. Also, note that αd (signiﬁcance level for FDR) is chosen to be the same
+as αw (signiﬁcance level for FWER). The signiﬁcance level is subjective in
+nature. Here, we choose the same signiﬁcance level to make an apples-to-apples
+comparison between FDR and FWER adjustment procedures. We discuss this
+choice in more detail in Section 4.6.
+To explore how BHY works, let k be the largest index, such that p(b) ≤
+b
+M×c(M)
+αd. This means that for b>k, p(b) > b
+M×c(M)
+αd. In particular, we have
+p(k+1) > (k+1)
+M×c(M)
+αd, p(k+2) > (k+2)
+M×c(M)
+αd, …, p(M) > M
+M×c(M)
+αd. We see that the
+(k+1)th to the last null hypotheses, not rejected, are compared to numbers
+smaller than αd, the usual signiﬁcance level in single hypothesis testing.
+By being stricter than single hypothesis tests, BHY guarantees that the false
+discovery rate, which depends on the joint distribution of all the test statistics, is
+below the prespeciﬁed signiﬁcance level. See Benjamini and Yekutieli (2001)
+fo
+
+..._This content has been truncated to stay below 50000 characters_...
+
+──────── [TRUNCATED] ────────
+Showing 33,676 chars (head) + 11,202 chars (tail) of 50,072 total clean characters.
+Full text saved to: /Users/eulogemabiala/.hermes/cache/web/people.duke.edu-aa6aa72a98.md
+To read the omitted middle: read_file path="/Users/eulogemabiala/.hermes/cache/web/people.duke.edu-aa6aa72a98.md" offset=527 limit=200  (the file is the complete page; raise/lower offset to page through it).
+─────────────────────────────

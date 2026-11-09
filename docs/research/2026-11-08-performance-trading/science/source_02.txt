@@ -1,0 +1,142 @@
+# THE PROBABILITY OF BACKTEST OVERFITTING
+David H. Bailey _∗_ Jonathan M. Borwein _†_
+Marcos L´opez de Prado _‡_ Qiji Jim Zhu _§_
+February 27, 2015
+Revised version: February 2015
+
+...
+
+1
+THE PROBABILITY OF BACKTEST OVERFITTING
+**Abstract**
+Many investment firms and portfolio managers rely on backtests (i.e., simulations of performance based on historical market data) to select investment strategies and allocate capital. Standard statistical techniques designed to prevent regression overfitting, such as hold- out, tend to be unreliable and inaccurate in the context of investment backtests. We propose a general framework to assess the probabil- ity of backtest overfitting (PBO).
+We illustrate this framework with specific generic, model-free and nonparametric implementations in the context of investment simulations, which implementations we call com- binatorially symmetric cross-validation (CSCV). We show that CSCV produces reasonable estimates of PBO for several useful examples.
+
+...
+
+## **1** Introduction
+One advan- tage of this systematization of investment strategies is that those algorithms are amenable to “backtesting.” A backtest is a historical simulation of how an algorithmic strategy would have performed in the past. Backtests are valuable tools because they allow researchers to evaluate the risk/reward profile of an investment strategy before committing funds.
+
+...
+
+Typically the principal reason for this underperfor- mance is that the IS “optimal” strategy is so closely tied to the noise con- tained in the training set that further optimization of the strategy becomes pointless or even detrimental for the purpose of extracting the signal. Second, we establish a general framework for assessing the probability of the event of backtest overfitting.
+We model this phenomenon of backtest overfitting using an abstract probability space in which the sample space consist of pairs of IS and OOS test results. Third, we set as null hypothesis that backtest overfitting has indeed taken place, and develop an algorithm that tests for this hypothesis.
+
+...
+
+test overfitting. Backtest overfitting is a deterministic fact (either the model is overfit or it is not), hence it may seem unnatural to associate a probability to a non-random event. Given some empirical evidence and priors, we can infer the posterior probability that overfitting has taken place. Examples of this line of reasoning abound in information theory and machine learning treatises, e.g. [23]. It is in this Bayesian sense that we define and estimate PBO.
+
+...
+
+One advantage of our solution is that it only requires time series of backtested performance. We avoid the credibility issue of pre- serving a truly out-of-sample test-set by not requiring a fixed “hold-out,” and swapping all in-sample (IS) and out-of-sample (OOS) datasets. Our approach is generic in the sense of not requiring knowledge of either the trading rule or forecasting equation. The output is a bootstrapped distribu- tion of OOS performance measure.
+
+...
+
+If the OOS is taken from the beginning of the time series, the testing has been done on arguably the least representative portion of the data. Fifth, as long as the researcher tries more than one strategy configura- tion, overfitting is always present (see Bailey et al. [1] for a proof).
+
+...
+
+The answer to the question “is this backtest overfit?” is not a true-or-false, but a non-null probability that depends on the number of trials involved (input ignored by hold-out). In this paper we will present a way to compute this probability.
+
+...
+
+We have carried out several test cases to illustrate how the PBO compares to differ- ent scenarios, and to assess the accuracy of our method using two alterna- tive approaches (Monte Carlo Methods and Extreme Value Theory). The interested reader can find the details of those studies following this link: http://ssrn.com/abstract=2568435
+
+...
+
+## **2** The framework
+**Definition 2.1.** (Backtest Overfitting) _We say that the backtest strategy selection process overfits if a strategy with optimal performance IS has an expected ranking below the median OOS. By the Bayesian formula and using the notation above that is_
+_N_ ∑
+
+...
+
+**Definition 2.2.** (Probability of Backtest Overfitting) _A strategy with op- timal performance IS is not necessarily optimal OOS. Moreover, there is a non-null probability that this strategy with optimal performance IS ranks be- low the median OOS. This is what we define as the_ probability of backtest overfit (PBO) _. More precisely,_
+
+...
+
+This section is devoted to establishing such a procedure, which we name _combinatorially symmetric cross-validation_ , abbreviated as (CSCV) for convenience of reference. Suppose that a researcher is developing an investment strategy. She con- siders a family of system specifications and parametric values to be back- tested, in an attempt to uncover the most profitable incarnation of that idea.
+
+...
+
+## **3** Overfit statistics
+1. _Probability of Backtest Overfitting_ (PBO): The probability that the model configuration selected as optimal IS will underperform the me- dian of the _N_ model configurations OOS.
+2. _Performance degradation_ : This determines to what extent greater per- formance IS leads to lower performance OOS, an occurrence associated with the memory effects discussed in Bailey et al. [1].
+
+...
+
+medical research is the placebo given to a portion of patients in the test set. If the backtest is truly helpful, the optimal strategy selected IS should out- perform most of the _N_ trials OOS. That is the case when _λ_ _c_ _>_ 0. For _φ_ _≈_ 0, a low proportion of the optimal IS strategy outperformed the median of trials in most of the testing sets indicating no significant overfitting. On the flip side, _φ_ _≈_ 1 indicates high likelihood of overfitting.
+
+...
+
+An intuitive explanation for this negative slope is that overfit backtests minimize future performance: The model is so fit to past noise, that it is often rendered unfit for future signal. And the more overfit a backtest is, the more memory is accumulated against its future performance.
+
+...
+
+bility of Overfitting (PBO). The upper plot of Figure 2 shows that pairs of (SR IS, SR OOS) for the optimal model configurations selected for each subset _c_ _∈_ _C_ _S_ , which corre- sponds to the performance degradation associated with the backtest of an investment strategy. We can once again appreciate the negative relationship between greater SR IS and SR OOS, indicating that at some point seeking the optimal performance becomes detrimental.
+
+...
+
+The lower plot of Figure 2 shows the distribution of logits for the same strategy, with a PBO of 74%. It displays the distribution of logits, which allows us to compute the probability of backtest overfitting (PBO). This represents the rate at which optimal IS strategies underperform the median of the OOS trials. Figure 3 plots the performance degradation and distribution of logits of a real investment strategy.
+
+...
+
+The regression line that goes through the pairs of (SR IS, SR OOS) is much less steep, and only 3% of the SR OOS are negative. The lower plot of Figure 3 shows the distribution of logits, with a PBO of 0 _._ 04%. According to this analysis, it is unlikely that this backtest is significantly overfit. The chances that this strategy performs well OOS are much greater than in the previous example.
+
+...
+
+OOS performance of the optimal strategy selection procedure, a clear sign of overfitting. Figure 5 provides a counter-example, based on the same real investment strategy used in Figure 3. It indicates that the strategy selection proce- dure used in this backtest actually added value, since the distribution of OOS performance for the selected strategies clearly dominates the overall distribution of OOS performance.
+
+...
+
+## **4** Features of the CSCV sampling method
+Fifth, the dispersion of the distribution of logits conveys relevant information regarding the robustness of the strategy selection procedure. A robust strategy selection leads to a consistent OOS performance rankings, which translate into similar logits. Sixth, our procedure to estimate PBO is model-free, in the sense that it does not require the researcher to specify a forecasting model or the defini- tions of forecasting errors.
+
+...
+
+## **5** Limitations and misuse
+First, a key feature of the CSCV implementation is symmetry. In dividing the total sample of the testing results into IS and OOS both the size and method of division in CSCV are symmetric. The advantage of such an symmetric division has been elaborated above. However, the complexity of investment strategies and performance measures makes it unlikely that any particular method will be a one size fits all solution.
+
+...
+
+First, the researcher must provide full information regarding the actual trials conducted, to avoid the file drawer problem (the test is only as good as the completeness of the underlying information), and should test as many strategy configurations as is reasonable and feasible. Hiding trials will lead to an underestimation of the overfit, because each logit will be evaluated under a biased relative rank _ω_ _c_ .
+
+...
+
+Third, this procedure only takes into account structural breaks as long as they are present in the dataset of length _T_ . If a structural break occurs outside the boundaries of the available dataset, the strategy may be over- fit to a particular data regime, which our PBO has failed to account for because the entire set belongs to the same regime.
+This invites the more general warning that the dataset used for any backtest is _expected_ to be representative of future states of the modeled financial variable. Fourth, although a high PBO indicates overfitting in the group of _N_ tested strategies, skillful strategies can still exists in these _N_ strategies. For example, it is entirely possible that all the _N_ strategies have high but similar Sharpe ratios.
+Since none of the strategies is clearly better than the rest, PBO will be high. Here overfitting is among many ‘skillful’ strategies. Fifth, we must warn the reader against applying CSCV to guide the
+
+...
+
+search for an optimal strategy. That would constitute a gross misuse of our method. As Strathern [31] eloquently put it, “when a measure becomes a target, it ceases to be a good measure.” Any counter-overfitting technique used to select an optimal strategy will result in overfitting. For example, CSCV can be employed to evaluate the quality of a strategy selection pro- cess, but PBO should not be the objective function on which such selection relies.
+
+...
+
+## **6** A practical application
+Pa- rameters were optimized (Entry day = 11, Holding period = 4, Stop loss = -1 and Side = 1), resulting in an annualized Sharpe ratio of 1 _._ 27. Given the elevated Sharpe ratio, we may conclude that this strategy’s performance is significantly greater than zero for any confidence level. Indeed, the PSR- Stat is 2 _._ 83, which implies a less than 1% probability that the true Sharpe ratio is below 0 (see Bailey and L´opez de Prado [2] for details).
+Figure 6 gives a graphical illustration of this example. We have estimated the PBO using our CSCV procedure, and obtained the results illustrated below. Figure 7 shows that approx. 53% of the SR OOS are negative, despite all SR IS being positive and ranging between 1 and 2.2. Figure 8 plots the distribution of logits, which implies that, despite the elevated SR IS, the PBO is as high as 55%. Consequently,
+
+...
+
+Figure 9 shows that the distribution of optimized OOS SR does not dominate the overall distribution of OOS SR. This is consistent with the fact that the underlying series follows a random walk, thus the serial independence among observations makes any seasonal patterns coincidental. The CSCV framework has succeeded in diagnosing that the backtest was overfit.
+
+...
+
+Figure 10 plots the random series, as well as the performance associated with the optimal parameter combination: Entry day = 1, Holding period = 4, Stop loss = -10 and Side = 1. The annualized Sharpe ratio at 1 _._ 54 is similar to the previous (overfit) case (1 _._ 54 vs. 1 _._ 3). The next three graphs report the results of the CSCV analysis, which confirm the validity of this backtest in the sense that performance inflation from overfitting is minimal.
+
+...
+
+this second case should be substantially lower than the PBO of the first case. Figure 12 shows a distribution of logits with a PBO of only 13%. Figure 13 evidences that the distribution of OOS SR from IS optimal combinations clearly dominates the overall distribution of OOS SR. The CSCV analysis has this time correctly recognized the validity of this backtest, in the sense that performance inflation from overfitting is small.
+
+...
+
+Similar experiments can be designed to demonstrate overfitting in the context of other effects, such as trend-following, momentum, mean-reversion, event-driven effects, and the like. Given the facility with which elevated Sharpe ratios can be manufactured IS, the reader would be well advised to remain critical of backtests and researchers that fail to report the PBO results.
+
+...
+
+## **7** Conclusions
+This paper has extended this approach to present formulas and approximation techniques for finding the probability of backtest overfitting. To that end, we have proposed a general framework for modeling the IS and OOS performance using probability. We define the probability of backtested overfitting (PBO) as the probability that an optimal strategy IS underperforms the mean OOS.
+
+...
+
+constitutes a nice illustration of our general framework for quantitatively studying issues related to backtest overfitting. We certainly hope that this study will raise greater awareness concerning the futility of computing and reporting backtest results, without first controlling for PBO and MinBTL.

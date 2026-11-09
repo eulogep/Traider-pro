@@ -1,0 +1,72 @@
+[
+  {
+    "id": 1,
+    "name": "amf",
+    "url": "https://www.amf-france.org/fr/actualites-publications/communiques/communiques-de-lamf/lamf-met-en-garde-le-public-sur-des-offres-frauduleuses-dinvestissement-par-le-biais-de-robots-de",
+    "title": "L'AMF met en garde le public sur des offres frauduleuses d’investissement par le biais de robots de trading | AMF",
+    "evidence_file": "/Users/eulogemabiala/Desktop/Developer/traider pro/docs/research/2026-11-08-performance-trading/regulatory_execution/extractions/amf.md"
+  },
+  {
+    "id": 2,
+    "name": "esma_complete",
+    "url": "https://www.esma.europa.eu/press-news/esma-news/esma-adopts-final-product-intervention-measures-cfds-and-binary-options",
+    "title": "ESMA adopts final product intervention measures on CFDs and binary options",
+    "evidence_file": "/Users/eulogemabiala/Desktop/Developer/traider pro/docs/research/2026-11-08-performance-trading/regulatory_execution/extractions/esma_complete.md"
+  },
+  {
+    "id": 3,
+    "name": "fca_recovered",
+    "url": "https://fca.org.uk/publications/multi-firm-reviews/contracts-difference-providers-provision-price-and-value",
+    "title": "Multi-firm review of contracts for difference providers’ provision of price and value",
+    "evidence_file": "/Users/eulogemabiala/Desktop/Developer/traider pro/docs/research/2026-11-08-performance-trading/regulatory_execution/extractions/fca_recovered.md"
+  },
+  {
+    "id": 4,
+    "name": "cftc",
+    "url": "https://cftc.gov/PressRoom/PressReleases/8854-24",
+    "title": "CFTC Customer Advisory Cautions the Public to Beware of Artificial Intelligence Scams | CFTC",
+    "evidence_file": "/Users/eulogemabiala/Desktop/Developer/traider pro/docs/research/2026-11-08-performance-trading/regulatory_execution/extractions/cftc.md"
+  },
+  {
+    "id": 5,
+    "name": "mt5_testing",
+    "url": "https://www.mql5.com/en/docs/runtime/testing",
+    "title": "Testing Trading Strategies - MQL5 programs - MQL5 Reference",
+    "evidence_file": "/Users/eulogemabiala/Desktop/Developer/traider pro/docs/research/2026-11-08-performance-trading/regulatory_execution/extractions/mt5_testing_direct.txt"
+  },
+  {
+    "id": 6,
+    "name": "mt5_symbols",
+    "url": "https://www.mql5.com/en/docs/constants/environment_state/marketinfoconstants",
+    "title": "Documentation on MQL5: Symbol Properties / Constants, Enumerations and Structures",
+    "evidence_file": "/Users/eulogemabiala/Desktop/Developer/traider pro/docs/research/2026-11-08-performance-trading/regulatory_execution/extractions/mt5_symbols.md"
+  },
+  {
+    "id": 7,
+    "name": "mt5_ordersend",
+    "url": "https://www.mql5.com/en/docs/trading/ordersend",
+    "title": "Documentation on MQL5: OrderSend / Trade Functions",
+    "evidence_file": "/Users/eulogemabiala/Desktop/Developer/traider pro/docs/research/2026-11-08-performance-trading/regulatory_execution/extractions/mt5_ordersend.md"
+  },
+  {
+    "id": 8,
+    "name": "mt5_calendar",
+    "url": "https://www.mql5.com/en/docs/calendar",
+    "title": "Economic Calendar - MQL5 Reference",
+    "evidence_file": "/Users/eulogemabiala/Desktop/Developer/traider pro/docs/research/2026-11-08-performance-trading/regulatory_execution/extractions/mt5_calendar.md"
+  },
+  {
+    "id": 9,
+    "name": "cme_recovered",
+    "url": "https://www.cmegroup.com/content/dam/cmegroup/rulebook/COMEX/1a/113.pdf",
+    "title": "Chapter 113 Gold Futures",
+    "evidence_file": "/Users/eulogemabiala/Desktop/Developer/traider pro/docs/research/2026-11-08-performance-trading/regulatory_execution/extractions/cme_recovered.md"
+  },
+  {
+    "id": 10,
+    "name": "lbma_recovered",
+    "url": "https://lbma.org.uk/articles/lbma-benchmark-prices-data-tables-are-moving",
+    "title": "LBMA Benchmark Prices Data Tables Are Moving | LBMA",
+    "evidence_file": "/Users/eulogemabiala/Desktop/Developer/traider pro/docs/research/2026-11-08-performance-trading/regulatory_execution/extractions/lbma_recovered.md"
+  }
+]

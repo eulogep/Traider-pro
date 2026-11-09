@@ -1,0 +1,107 @@
+[
+  {
+    "id": 1,
+    "file": "source_01.txt",
+    "quote": "The Deflated Sharpe Ratio (DSR) corrects for two leading sources of performance inflation: Selection bias under multiple testing and non-Normally distributed returns. In doing so, DSR helps separate legitimate empirical findings from statistical flukes.",
+    "exit_code": 0,
+    "result": "[1] evidence attached (1 quote(s))\n"
+  },
+  {
+    "id": 1,
+    "file": "fulltext_01.txt",
+    "quote": "Essentially, DSR is a PSR where the rejection threshold is adjusted to reflect the multiplicity of trials.",
+    "exit_code": 0,
+    "result": "[1] evidence attached (2 quote(s))\n"
+  },
+  {
+    "id": 2,
+    "file": "fulltext_02.txt",
+    "quote": "For a given strategy, the probability of backtest overﬁtting (PBO) is then eval- uated as the conditional probability that this strategy underperforms the median OOS while remaining optimal IS.",
+    "exit_code": 0,
+    "result": "[2] evidence attached (1 quote(s))\n"
+  },
+  {
+    "id": 3,
+    "file": "source_03.txt",
+    "quote": "A new factor needs to clear a much higher hurdle, with a t-statistic greater than 3.0.",
+    "exit_code": 0,
+    "result": "[3] evidence attached (1 quote(s))\n"
+  },
+  {
+    "id": 4,
+    "file": "fulltext_04.txt",
+    "quote": "We construct portfolios that scale monthly returns by the inverse of their previous month’s realized variance, decreasing risk exposure when variance was recently high, and vice versa.",
+    "exit_code": 0,
+    "result": "[4] evidence attached (1 quote(s))\n"
+  },
+  {
+    "id": 5,
+    "file": "fulltext_05.txt",
+    "quote": "Using a comprehensive set of 103 equity strategies, we analyze the value of volatility- managed portfolios for real-time investors.",
+    "exit_code": 0,
+    "result": "[5] evidence attached (1 quote(s))\n"
+  },
+  {
+    "id": 5,
+    "file": "fulltext_05.txt",
+    "quote": "However, the trading strategies implied by these regressions are not implementable in real time, and reasonable out-of-sample ver- sions generally earn lower certainty equivalent returns and Sharpe ratios than do simple investments in the original, unmanaged portfolios. This poor out-of-sample performance for volatility-managed portfolios stems primarily from structural instability in the under- lying spanning regressions.",
+    "exit_code": 0,
+    "result": "[5] evidence attached (2 quote(s))\n"
+  },
+  {
+    "id": 6,
+    "file": "source_06.txt",
+    "quote": "We document signiﬁcant ‘‘time series momentum’’ in equity index, currency, commod- ity, and bond futures for each of the 58 liquid instruments we consider. We ﬁnd persistence in returns for one to 12 months that partially reverses over longer horizons,",
+    "exit_code": 0,
+    "result": "[6] evidence attached (1 quote(s))\n"
+  },
+  {
+    "id": 7,
+    "file": "fulltext_07.txt",
+    "quote": "The predicted negative co-movement of the real interest rate and the real gold price does not show up in these data before 2001.",
+    "exit_code": 0,
+    "result": "[7] evidence attached (1 quote(s))\n"
+  },
+  {
+    "id": 7,
+    "file": "fulltext_07.txt",
+    "quote": "We have investigated several hypotheses about the determinants of gold prices—in annual levels data, quarterly data in innovations form, and daily data in differences.",
+    "exit_code": 0,
+    "result": "[7] evidence attached (2 quote(s))\n"
+  },
+  {
+    "id": 8,
+    "file": "fulltext_08.txt",
+    "quote": "In particular, we find that announcement surprises (that is, divergences between expectations and realizations, or “news”) produce conditional mean jumps; hence high-frequency exchange rate dynamics are linked to fundamentals.",
+    "exit_code": 0,
+    "result": "[8] evidence attached (1 quote(s))\n"
+  },
+  {
+    "id": 9,
+    "file": "fulltext_09.txt",
+    "quote": "We conduct a large scale empirical analysis, investigating nearly 30,000 individual stocks over 60 years from 1957 to 2016.",
+    "exit_code": 0,
+    "result": "[9] evidence attached (1 quote(s))\n"
+  },
+  {
+    "id": 9,
+    "file": "fulltext_09.txt",
+    "quote": "We identify the best performing methods (trees and neural networks) and trace their predictive gains to allowance of nonlinear predictor interactions that are missed by other methods.",
+    "exit_code": 0,
+    "result": "[9] evidence attached (2 quote(s))\n"
+  },
+  {
+    "id": 10,
+    "file": "source_10.txt",
+    "quote": "Meta-labeling is a machine learning (ML) layer that sits on top of a base primary strategy to help size positions, filter out false-positive signals, and improve metrics such as the Sharpe ratio and maximum drawdown.",
+    "exit_code": 0,
+    "result": "[10] evidence attached (1 quote(s))\n"
+  },
+  {
+    "id": 10,
+    "file": "source_10.txt",
+    "quote": "The author also deconstructs meta-labeling into three components, using a controlled experiment to show how each component helps to improve strategy metrics and what types of features should be considered in the model specification phase.",
+    "exit_code": 0,
+    "result": "[10] evidence attached (2 quote(s))\n"
+  }
+]

@@ -1,0 +1,4 @@
+{
+  "url": "https://api.github.com/repos/QuantConnect/Lean/issues/6966",
+  "error": "HTTP Error 301: The HTTP server returned a redirect error that would lead to an infinite loop.\nThe last 30x error message was:\nMoved Permanently"
+}

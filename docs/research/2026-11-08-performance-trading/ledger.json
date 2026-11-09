@@ -1,0 +1,65 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://www.federalreserve.gov/monetarypolicy/fomccalendars.htm",
+      "title": "The Fed - Meeting calendars and information",
+      "accessed": "2026-11-08",
+      "quotes": [
+        {
+          "text": "The minutes of regularly scheduled meetings are released three weeks after the date of the policy decision.",
+          "added": "2026-11-08"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "url": "https://www.bls.gov/schedule/news_release/cpi.htm",
+      "title": "Schedule of Releases for the Consumer Price Index",
+      "accessed": "2026-11-08",
+      "quotes": [
+        {
+          "text": "The BLS calendar contains publication dates for most news releases scheduled to be issued by the BLS national office in upcoming months.",
+          "added": "2026-11-08"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "url": "https://fred.stlouisfed.org/docs/api/fred/realtime_period.html",
+      "title": "St. Louis Fed Web Services: FRED® API Real-Time Periods",
+      "accessed": "2026-11-08",
+      "quotes": [
+        {
+          "text": "ALFRED® users can change the real-time period to retrieve information that was known as of a past period of history.",
+          "added": "2026-11-08"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "url": "https://fred.stlouisfed.org/docs/api/fred/release_dates.html",
+      "title": "St. Louis Fed Web Services: fred/release/dates",
+      "accessed": "2026-11-08",
+      "quotes": [
+        {
+          "text": "Note that release dates are published by data sources and do not necessarily represent when data will be available on the FRED or ALFRED websites.",
+          "added": "2026-11-08"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "url": "https://cftc.gov/MarketReports/CommitmentsofTraders/AbouttheCOTReports/cot_about.html",
+      "title": "About the COT Reports | CFTC",
+      "accessed": "2026-11-08",
+      "quotes": [
+        {
+          "text": "The weekly reports for Futures-Only Commitments of Traders and for Futures-and-Options-Combined Commitments of Traders are released every Friday at 3:30 p.m. Eastern time.",
+          "added": "2026-11-08"
+        }
+      ]
+    }
+  ]
+}

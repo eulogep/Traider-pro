@@ -1,0 +1,3 @@
+info: stats: 148 prose sentence(s), 20 with declared provenance (14%) — 16 cited, 4 marked [unverified] (a sentence may be both); 10 distinct source(s) cited, 10 in ledger (10 with evidence quotes)
+citations OK
+exit_code=0

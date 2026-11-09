@@ -1,0 +1,205 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://www.amf-france.org/fr/actualites-publications/communiques/communiques-de-lamf/lamf-met-en-garde-le-public-sur-des-offres-frauduleuses-dinvestissement-par-le-biais-de-robots-de",
+      "title": "L'AMF met en garde le public sur des offres frauduleuses d’investissement par le biais de robots de trading | AMF",
+      "accessed": "2026-11-08",
+      "quotes": [
+        {
+          "text": "Plusieurs offres à l’argumentaire très semblable font miroiter des taux de rendement irréalistes (« 5 % à 15 % par mois », « jusqu’à 400 % par an ») obtenus grâce à un « robot de trading automatique » qui nécessite la souscription d’une licence, mensuelle ou annuelle, pouvant atteindre plusieurs centaines ou milliers d’euros.",
+          "added": "2026-11-08"
+        },
+        {
+          "text": "L’AMF rappelle que seules les sociétés agréées comme prestataires de services d’investissement en Europe sont autorisées à proposer des services de courtage tels que le trading, automatisé ou non, sur le Forex.",
+          "added": "2026-11-08"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "url": "https://www.esma.europa.eu/press-news/esma-news/esma-adopts-final-product-intervention-measures-cfds-and-binary-options",
+      "title": "ESMA adopts final product intervention measures on CFDs and binary options",
+      "accessed": "2026-11-08",
+      "quotes": [
+        {
+          "text": "·         20:1 for non-major currency pairs, gold and major indices;",
+          "added": "2026-11-08"
+        },
+        {
+          "text": "2.    A margin close out rule on a per account basis. This will standardise the percentage of margin (at 50% of minimum required margin) at which providers are required to close out one or more retail client’s open CFDs;",
+          "added": "2026-11-08"
+        },
+        {
+          "text": "3.    Negative balance protection on a per account basis. This will provide an overall guaranteed limit on retail client losses;",
+          "added": "2026-11-08"
+        },
+        {
+          "text": "ESMA has adopted these measures in the official languages of the EU and they will remain in force for a period of three months from the date of application.",
+          "added": "2026-11-08"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "url": "https://fca.org.uk/publications/multi-firm-reviews/contracts-difference-providers-provision-price-and-value",
+      "title": "Multi-firm review of contracts for difference providers’ provision of price and value",
+      "accessed": "2026-11-08",
+      "quotes": [
+        {
+          "text": "We saw wide variations in the effective interest rates paid by retail clients on overnight funding charges by different firms. Firms did not provide adequate justification for these variations. We also saw firms not fully disclosing these charges and the impact they could have on a CFD’s overall performance, [PRIN 2A.5.3R, PRIN 2A.5.7G](https://handbook.fca.org.uk/handbook/prin2a/prin2as5?timeline=true).",
+          "added": "2026-11-08"
+        },
+        {
+          "text": "Firms were applying overnight funding charges separately on each client position, with no offset allowed where retail clients hold long (buy) and short (sell) positions in the same CFD. This can result in clients’ matched positions potentially incurring significant ongoing charges, [PRIN 2A.9](https://handbook.fca.org.uk/handbook/prin2a/prin2as9?timeline=true).",
+          "added": "2026-11-08"
+        },
+        {
+          "text": "- Consumers already active in, or considering trading, CFDs. These complex derivatives are considered high-risk investments due to the potential for the leverage they provide, magnifying both trading losses and other costs.",
+          "added": "2026-11-08"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "url": "https://cftc.gov/PressRoom/PressReleases/8854-24",
+      "title": "CFTC Customer Advisory Cautions the Public to Beware of Artificial Intelligence Scams | CFTC",
+      "accessed": "2026-11-08",
+      "quotes": [
+        {
+          "text": "With the growth of the use of AI in everyday life, scammers are making claims that it can generate huge returns using bots, trade signal algorithms, crypto-asset arbitrage algorithms, and other AI-assisted technology. The prevalence of social media platforms and “influencers” makes it even easier for fraudsters to spread false information. The advisory warns investors that claims of high or guaranteed returns are red flags of fraud and that strangers promoting these claims online should be ignored.",
+          "added": "2026-11-08"
+        },
+        {
+          "text": "The advisory helps investors identify and avoid potential scams, including a reminder that AI technology cannot predict the future. It also lists four important items investors may consider, including researching the background of a company or trader, before trusting their money to trading bots or trade-signal providers.",
+          "added": "2026-11-08"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "url": "https://www.mql5.com/en/docs/runtime/testing",
+      "title": "Testing Trading Strategies - MQL5 programs - MQL5 Reference",
+      "accessed": "2026-11-08",
+      "quotes": [
+        {
+          "text": "The price difference between the Bid and the Ask prices is called the spread. During testing, the spread is not modeled but is taken from historical data. If the spread is less than or equal to zero in the historical data, then the last known (at the moment of generation) spread is used by testing agent.",
+          "added": "2026-11-08"
+        },
+        {
+          "text": "The tester compares the tick data to the minute bar parameters: a tick should not exceed the bar's High/Low levels, also initial and final ticks should coincide with the bar's Open/Close prices. The volume is compared as well. If a mismatch is detected, all ticks corresponding to this minute bar are discarded. Generated ticks are used instead (like in the \"Every tick\" mode).",
+          "added": "2026-11-08"
+        },
+        {
+          "text": "If a symbol history has a minute bar with no tick data for it, the tester generates ticks in the \"Every tick\" mode. This allows plotting a correct chart in the tester in case a broker's tick data is insufficient.",
+          "added": "2026-11-08"
+        },
+        {
+          "text": "Testing and optimization on real ticks are as close to real conditions as possible. Instead of generated ticks based on minute data, it is possible to use real ticks accumulated by a broker. These are ticks from exchanges and liquidity providers.",
+          "added": "2026-11-08"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "url": "https://www.mql5.com/en/docs/constants/environment_state/marketinfoconstants",
+      "title": "Documentation on MQL5: Symbol Properties / Constants, Enumerations and Structures",
+      "accessed": "2026-11-08",
+      "quotes": [
+        {
+          "text": "| SYMBOL_TRADE_STOPS_LEVEL | Minimal indention in points from the current close price to place Stop orders | int |",
+          "added": "2026-11-08"
+        },
+        {
+          "text": "| SYMBOL_TRADE_FREEZE_LEVEL | Distance to freeze trade operations in points | int |",
+          "added": "2026-11-08"
+        },
+        {
+          "text": "| SYMBOL_TRADE_CONTRACT_SIZE | Trade contract size | double |",
+          "added": "2026-11-08"
+        },
+        {
+          "text": "| SYMBOL_SWAP_ROLLOVER3DAYS | The day of week to charge 3-day swap rollover | [ENUM_DAY_OF_WEEK](/en/docs/constants/environment_state/marketinfoconstants#enum_day_of_week) |",
+          "added": "2026-11-08"
+        },
+        {
+          "text": "Methods of swap calculation at position transfer are specified in enumeration ENUM_SYMBOL_SWAP_MODE. The method of swap calculation determines the units of measure of the [SYMBOL_SWAP_LONG](/en/docs/constants/environment_state/marketinfoconstants#enum_symbol_info_double) and [SYMBOL_SWAP_SHORT](/en/docs/constants/environment_state/marketinfoconstants#enum_symbol_info_double) parameters. For example, if swaps are charged in the client deposit currency, then the values of those parameters are specified as an amount of money in the client deposit currency.",
+          "added": "2026-11-08"
+        },
+        {
+          "text": "While sending a trade request for execution at the current time (time in force), we should keep in mind that financial markets provide no guarantee that the entire requested volume is available for a certain financial instrument at the desired price. Therefore, trading operations in real time are regulated using the price and volume execution modes. The modes, or execution policies, define the rules for cases when the price has changed or the requested volume cannot be completely fulfilled at the moment.",
+          "added": "2026-11-08"
+        },
+        {
+          "text": "| Return | No identifier | | In case of partial filling, a market or limit order with remaining volume is not canceled but processed further. When sending an order, the [ORDER_FILLING_RETURN](/en/docs/constants/tradingconstants/orderproperties#enum_order_type_filling) filling type should be specified for this policy. Return orders are not allowed in the Market Execution mode (market execution — SYMBOL_TRADE_EXECUTION_MARKET). |",
+          "added": "2026-11-08"
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "url": "https://www.mql5.com/en/docs/trading/ordersend",
+      "title": "Documentation on MQL5: OrderSend / Trade Functions",
+      "accessed": "2026-11-08",
+      "quotes": [
+        {
+          "text": "In case of a successful basic check of structures (index checking) returns true. However, this is not a sign of successful execution of a trade operation. For a more detailed description of the function execution result, analyze the fields of result structure.",
+          "added": "2026-11-08"
+        },
+        {
+          "text": "It is recommended to check the request before sending it to a trade server. To check requests, use the [OrderCheck()](/en/docs/trading/ordercheck) function. It checks if there are enough funds to execute the trade operation, and returns many useful parameters in the [results of trade request checking](/en/docs/constants/structures/mqltradecheckresult):",
+          "added": "2026-11-08"
+        },
+        {
+          "text": "When sending a market order (MqlTradeRequest.action=[TRADE_ACTION_DEAL](/en/docs/constants/tradingconstants/enum_trade_request_actions)), the successful result of the OrderSend() function does not mean that the order has been executed (appropriate trades have been performed). In this case, 'true' means only that the order has been successfully placed in the trading system for further execution. The trade server can fill in the deal or order field values in the returned [result structure](/en/docs/constants/structures/mqltraderesult), if it is aware of these data when forming a response to an OrderSend() call. Generally, event(s) of executing trades corresponding to an order may happen after sending a response to the OrderSend() call. Therefore, for any type of a trade request, when receiving the OrderSend() execution result, we should first check the retcode trade server response code and the retcode_external external system response code (if necessary) available in the obtained [result structure](/en/docs/constants/structures/mqltraderesult).",
+          "added": "2026-11-08"
+        },
+        {
+          "text": "The result of executing the trade request on a server sent by OrderSend() function can be tracked by [OnTradeTransaction](/en/docs/event_handlers/ontradetransaction) handler. It should be noted that OnTradeTransaction handler will be called several times when executing one trade request.",
+          "added": "2026-11-08"
+        }
+      ]
+    },
+    {
+      "id": 8,
+      "url": "https://www.mql5.com/en/docs/calendar",
+      "title": "Economic Calendar - MQL5 Reference",
+      "accessed": "2026-11-08",
+      "quotes": [
+        {
+          "text": "All functions for working with the economic calendar use the trade server time (TimeTradeServer). This means that the time in the MqlCalendarValue structure and the time inputs in the CalendarValueHistoryByEvent/ CalendarValueHistory functions are set in a trade server timezone, rather than a user's local time.",
+          "added": "2026-11-08"
+        }
+      ]
+    },
+    {
+      "id": 9,
+      "url": "https://www.cmegroup.com/content/dam/cmegroup/rulebook/COMEX/1a/113.pdf",
+      "title": "Chapter 113 Gold Futures",
+      "accessed": "2026-11-08",
+      "quotes": [
+        {
+          "text": "113101. CONTRACT SPECIFICATIONS The contract for delivery on futures contracts shall be one hundred (100) troy ounces of gold with a weight tolerance of 5% either higher or lower. Gold delivered under this contract shall assay to a minimum of 995 fineness and must be a brand approved by the Exchange.",
+          "added": "2026-11-08"
+        }
+      ]
+    },
+    {
+      "id": 10,
+      "url": "https://lbma.org.uk/articles/lbma-benchmark-prices-data-tables-are-moving",
+      "title": "LBMA Benchmark Prices Data Tables Are Moving | LBMA",
+      "accessed": "2026-11-08",
+      "quotes": [
+        {
+          "text": "The LBMA Gold and Silver Price benchmarks are the global benchmark prices for unallocated gold and silver delivered in London, and are administered by [ICE Benchmark Administration Limited (IBA)](https://www.ice.com/IBA \"https://www.ice.com/iba\") .",
+          "added": "2026-11-08"
+        },
+        {
+          "text": "The LBMA Gold and Silver Prices are intellectual property and are protected by applicable laws. Any use of the benchmark for commercial purposes including pricing, valuation, settlement, references in contracts or financial instruments requires a valid licence from IBA. For more information, please contact IBA's licensing team at [iba-licensing@ice.com](mailto:iba-licensing@ice.com) .",
+          "added": "2026-11-08"
+        }
+      ]
+    }
+  ]
+}

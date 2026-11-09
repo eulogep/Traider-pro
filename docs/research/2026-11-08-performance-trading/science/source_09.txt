@@ -1,0 +1,745 @@
+NBER WORKING PAPER SERIES
+EMPIRICAL ASSET PRICING VIA MACHINE LEARNING
+Shihao Gu
+Bryan Kelly
+Dacheng Xiu
+Working Paper 25398
+http://www.nber.org/papers/w25398
+NATIONAL BUREAU OF ECONOMIC RESEARCH
+1050 Massachusetts Avenue
+Cambridge, MA 02134
+December 2018, Revised September 2019
+We benefitted from discussions with Joseph Babcock, Si Chen (Discussant), Rob Engle, Andrea
+Frazzini, Amit Goyal (Discussant), Lasse Pedersen, Lin Peng (Discussant), Alberto Rossi
+(Discussant), Guofu Zhou (Discussant), and seminar and conference participants at Erasmus
+School of Economics, NYU, Northwestern, Imperial College, National University of Singapore,
+UIBE, Nanjing University, Tsinghua PBC School of Finance, Fannie Mae, U.S. Securities and
+Exchange Commission, City University of Hong Kong, Shenzhen Finance Institute at CUHK,
+NBER Summer Institute, New Methods for the Cross Section of Returns Conference, Chicago
+Quantitative Alliance Conference, Norwegian Financial Research Conference, EFA, China
+International Conference in Finance, 10th World Congress of the Bachelier Finance Society,
+Financial Engineering and Risk Management International Symposium, Toulouse Financial
+Econometrics Conference, Chicago Conference on New Aspects of Statistics, Financial
+Econometrics, and Data Science, Tsinghua Workshop on Big Data and Internet Economics, Q
+group, IQ-KAP Research Prize Symposium, Wolfe Re- search, INQUIRE UK, Australasian
+Finance and Banking Conference, Goldman Sachs Global Alternative Risk Premia Conference,
+AFA, and Swiss Finance Institute. We gratefully acknowledge the computing support from the
+Research Computing Center at the University of Chicago. The views expressed herein are those
+of the authors and do not necessarily reflect the views of the National Bureau of Economic
+Research.
+At least one co-author has disclosed a financial relationship of potential relevance for this
+research. Further information is available online at http://www.nber.org/papers/w25398.ack
+NBER working papers are circulated for discussion and comment purposes. They have not been
+peer-reviewed or been subject to the review by the NBER Board of Directors that accompanies
+official NBER publications.
+© 2018 by Shihao Gu, Bryan Kelly, and Dacheng Xiu. All rights reserved. Short sections of text,
+not to exceed two paragraphs, may be quoted without explicit permission provided that full
+credit, including © notice, is given to the source.
+Empirical Asset Pricing via Machine Learning
+Shihao Gu, Bryan Kelly, and Dacheng Xiu
+NBER Working Paper No. 25398
+December 2018, Revised September 2019
+JEL No. C45,C55,C58,G11,G12
+ABSTRACT
+We perform a comparative analysis of machine learning methods for the canonical problem of
+empirical asset pricing: measuring asset risk premia. We demonstrate large economic gains to
+investors using machine learning forecasts, in some cases doubling the performance of leading
+regression-based strategies from the literature. We identify the best performing methods (trees
+and neural networks) and trace their predictive gains to allowance of nonlinear predictor
+interactions that are missed by other methods. All methods agree on the same set of dominant
+predictive signals which includes variations on momentum, liquidity, and volatility. Improved
+risk premium measurement through machine learning simplifies the investigation into economic
+mechanisms of asset pricing and highlights the value of machine learning in financial innovation.
+Shihao Gu
+University of Chicago Booth School of Business
+5807 S. Woodlawn
+Chicago, IL 60637
+shihaogu@chicagobooth.edu
+Bryan Kelly
+Yale School of Management
+165 Whitney Ave.
+New Haven, CT 06511
+and NBER
+bryan.kelly@yale.edu
+Dacheng Xiu
+Booth School of Business
+University of Chicago
+5807 South Woodlaswn Avenue
+Chicago, IL 60637
+dachxiu@chicagobooth.edu
+1 Introduction
+In this article, we conduct a comparative analysis of machine learning methods for ﬁnance. We do
+so in the context of perhaps the most widely studied problem in ﬁnance, that of measuring equity
+risk premia.
+1.1 Primary Contributions
+Our primary contributions are two-fold. First, we provide a new set of benchmarks for the predictive
+accuracy of machine learning methods in measuring risk premia of the aggregate market and indi-
+vidual stocks. This accuracy is summarized two ways. The ﬁrst is a high out-of-sample predictive
+R2 relative to preceding literature that is robust across a variety of machine learning speciﬁcations.
+Second, and more importantly, we demonstrate the large economic gains to investors using machine
+learning forecasts. A portfolio strategy that times the S&P 500 with neural network forecasts enjoys
+an annualized out-of-sample Sharpe ratio of 0.77, versus the 0.51 Sharpe ratio of a buy-and-hold
+investor. And a value-weighted long-short decile spread strategy that takes positions based on stock-
+level neural network forecasts earns an annualized out-of-sample Sharpe ratio of 1.35, more than
+doubling the performance of a leading regression-based strategy from the literature.
+Return prediction is economically meaningful. The fundamental goal of asset pricing is to un-
+derstand the behavior of risk premia.1 If expected returns were perfectly observed, we would still
+need theories to explain their behavior and empirical analysis to test those theories. But risk premia
+are notoriously diﬃcult to measure—market eﬃciency forces return variation to be dominated by
+unforecastable news that obscures risk premia. Our research highlights gains that can be achieved
+in prediction and identiﬁes the most informative predictor variables. This helps resolve the prob-
+lem of risk premium measurement, which then facilitates more reliable investigation into economic
+mechanisms of asset pricing.
+Second, we synthesize the empirical asset pricing literature with the ﬁeld of machine learning.
+Relative to traditional empirical methods in asset pricing, machine learning accommodates a far
+more expansive list of potential predictor variables and richer speciﬁcations of functional form. It is
+this ﬂexibility that allows us to push the frontier of risk premium measurement. Interest in machine
+learning methods for ﬁnance has grown tremendously in both academia and industry. This article
+provides a comparative overview of machine learning methods applied to the two canonical problems
+of empirical asset pricing: predicting returns in the cross section and time series. Our view is that the
+best way for researchers to understand the usefulness of machine learning in the ﬁeld of asset pricing
+is to apply and compare the performance of each of its methods in familiar empirical problems.
+1
+Our focus is on measuring conditional expected stock returns in excess of the risk-free rate. Academic ﬁnance
+traditionally refers to this quantity as the “risk premium” due to its close connection with equilibrium compensation for
+bearing equity investment risk. We use the terms “expected return” and “risk premium” interchangeably. One may be
+interested in potentially distinguishing among diﬀerent components of expected returns such as those due to systematic
+risk compensation, idiosyncratic risk compensation, or even due to mispricing. For machine learning approaches to this
+problem, see Gu et al. (2019) and Kelly et al. (2019).
+2
+1.2 What is Machine Learning?
+The deﬁnition of “machine learning” is inchoate and is often context speciﬁc. We use the term to
+describe (i) a diverse collection of high-dimensional models for statistical prediction, combined with
+(ii) so-called “regularization” methods for model selection and mitigation of overﬁt, and (iii) eﬃcient
+algorithms for searching among a vast number of potential model speciﬁcations.
+The high-dimensional nature of machine learning methods (element (i) of this deﬁnition) enhances
+their ﬂexibility relative to more traditional econometric prediction techniques. This ﬂexibility brings
+hope of better approximating the unknown and likely complex data generating process underlying
+equity risk premia. With enhanced ﬂexibility, however, comes a higher propensity of overﬁtting
+the data. Element (ii) of our machine learning deﬁnition describes reﬁnements in implementation
+that emphasize stable out-of-sample performance to explicitly guard against overﬁt. Finally, with
+many predictors it becomes infeasible to exhaustively traverse and compare all model permutations.
+Element (iii) describes clever machine learning tools designed to approximate an optimal speciﬁcation
+with manageable computational cost.
+1.3 Why Apply Machine Learning to Asset Pricing?
+A number of aspects of empirical asset pricing make it a particularly attractive ﬁeld for analysis with
+machine learning methods.
+1) Two main research agendas have monopolized modern empirical asset pricing research. The
+ﬁrst seeks to describe and understand diﬀerences in expected returns across assets. The second
+focuses on dynamics of the aggregate market equity risk premium. Measurement of an asset’s risk
+premium is fundamentally a problem of prediction—the risk premium is the conditional expectation
+of a future realized excess return. Machine learning, whose methods are largely specialized for
+prediction tasks, is thus ideally suited to the problem of risk premium measurement.
+2) The collection of candidate conditioning variables for the risk premium is large. The profession
+has accumulated a staggering list of predictors that various researchers have argued possess forecast-
+ing power for returns. The number of stock-level predictive characteristics reported in the literature
+numbers in the hundreds and macroeconomic predictors of the aggregate market number in the
+dozens.2 Additionally, predictors are often close cousins and highly correlated. Traditional predic-
+tion methods break down when the predictor count approaches the observation count or predictors
+are highly correlated. With an emphasis on variable selection and dimension reduction techniques,
+machine learning is well suited for such challenging prediction problems by reducing degrees of free-
+dom and condensing redundant variation among predictors.
+3) Further complicating the problem is ambiguity regarding functional forms through which the
+high-dimensional predictor set enter into risk premia. Should they enter linearly? If nonlinearities
+2
+Green et al. (2013) count 330 stock-level predictive signals in published or circulated drafts. Harvey et al. (2016)
+study 316 “factors,” which include ﬁrm characteristics and common factors, for describing stock return behavior. They
+note that this is only a subset of those studied in the literature. Welch and Goyal (2008) analyze nearly 20 predictors
+for the aggregate market return. In both stock and aggregate return predictions, there presumably exists a much larger
+set of predictors that were tested but failed to predict returns and were thus never reported.
+3
+are needed, which form should they take? Must we consider interactions among predictors? Such
+questions rapidly proliferate the set of potential model speciﬁcations. The theoretical literature oﬀers
+little guidance for winnowing the list of conditioning variables and functional forms. Three aspects
+of machine learning make it well suited for problems of ambiguous functional form. The ﬁrst is its
+diversity. As a suite of dissimilar methods it casts a wide net in its speciﬁcation search. Second, with
+methods ranging from generalized linear models to regression trees and neural networks, machine
+learning is explicitly designed to approximate complex nonlinear associations. Third, parameter
+penalization and conservative model selection criteria complement the breadth of functional forms
+spanned by these methods in order to avoid overﬁt biases and false discovery.
+1.4 What Speciﬁc Machine Learning Methods Do We Study?
+We select a set of candidate models that are potentially well suited to address the three empirical
+challenges outlined above. They constitute the canon of methods one would encounter in a graduate
+level machine learning textbook.3 This includes linear regression, generalized linear models with pe-
+nalization, dimension reduction via principal components regression (PCR) and partial least squares
+(PLS), regression trees (including boosted trees and random forests), and neural networks. This is
+not an exhaustive analysis of all methods. For example, we exclude support vector machines as these
+share an equivalence with other methods that we study4 and are primarily used for classiﬁcation
+problems. Nonetheless, our list is designed to be representative of predictive analytics tools from
+various branches of the machine learning toolkit.
+1.5 Main Empirical Findings
+We conduct a large scale empirical analysis, investigating nearly 30,000 individual stocks over 60
+years from 1957 to 2016. Our predictor set includes 94 characteristics for each stock, interactions
+of each characteristic with eight aggregate time series variables, and 74 industry sector dummy
+variables, totaling more than 900 baseline signals. Some of our methods expand this predictor set
+much further by including nonlinear transformations and interactions of the baseline signals. We
+establish the following empirical facts about machine learning for return prediction.
+Machine learning shows great promise for empirical asset pricing. At the broadest level, our
+main empirical ﬁnding is that machine learning as a whole has the potential to improve our empirical
+understanding of expected asset returns. It digests our predictor data set, which is massive from
+the perspective of the existing literature, into a return forecasting model that dominates traditional
+approaches. The immediate implication is that machine learning aids in solving practical investments
+problems such as market timing, portfolio choice, and risk management, justifying its role in the
+business architecture of the ﬁntech industry.
+Consider as a benchmark a panel regression of individual stock returns onto three lagged stock-
+level characteristics: size, book-to-market, and momentum. This benchmark has a number of attrac-
+3
+See, for example, Hastie et al. (2009).
+4
+See, for example, Jaggi (2013) and Hastie et al. (2009), who discuss the equivalence of support vector machines
+with the lasso. For an application of the kernel trick to the cross section of returns, see Kozak (2019).
+4
+tive features. It is parsimonious and simple, and comparing against this benchmark is conservative
+because it is highly selected (the characteristics it includes are routinely demonstrated to be among
+the most robust return predictors). Lewellen (2015) demonstrates that this model performs about
+as well as larger and more complex stock prediction models studied in the literature.
+In our sample, which is longer and wider (more observations in terms of both dates and stocks)
+than that studied in Lewellen (2015), the out-of-sample R2 from the benchmark model is 0.16% per
+month for the panel of individual stock returns. When we expand the OLS panel model to include
+our set of 900+ predictors, predictability vanishes immediately—the R2 drops deeply into negative
+territory. This is not surprising. With so many parameters to estimate, eﬃciency of OLS regression
+deteriorates precipitously and therefore produces forecasts that are highly unstable out-of-sample.
+This failure of OLS leads us to our next empirical fact.
+Vast predictor sets are viable for linear prediction when either penalization or dimension reduction
+is used. Our ﬁrst evidence that the machine learning toolkit aids in return prediction emerges
+from the fact that the “elastic net,” which uses parameter shrinkage and variable selection to limit
+the regression’s degrees of freedom, solves the OLS ineﬃciency problem. In the 900+ predictor
+regression, elastic net pulls the out-of-sample R2 into positive territory at 0.11% per month. Principal
+components regression (PCR) and partial least squares (PLS), which reduce the dimension of the
+predictor set to a few linear combinations of predictors, further raise the out-of-sample R2 to 0.26%
+and 0.27%, respectively. This is in spite of the presence of many likely “ﬂuke” predictors that
+contribute pure noise to the large model. In other words, the high-dimensional predictor set in a
+simple linear speciﬁcation is at least competitive with the status quo low-dimensional model, as long
+as over-parameterization can be controlled.
+Allowing for nonlinearities substantially improves predictions. Next, we expand the model to
+accommodate nonlinear predictive relationships via generalized linear models, regression trees, and
+neural networks. We ﬁnd that trees and neural networks unambiguously improve return prediction
+with monthly stock-level R2’s between 0.33% and 0.40%. But the generalized linear model, which
+introduces nonlinearity via spline functions of each individual baseline predictor (but with no predic-
+tor interactions), fails to robustly outperform the linear speciﬁcation. This suggests that allowing for
+(potentially complex) interactions among the baseline predictors is a crucial aspect of nonlinearities
+in the expected return function. As part of our analysis, we discuss why generalized linear models
+are comparatively poorly suited for capturing predictor interactions.
+Shallow learning outperforms deeper learning. When we consider a range of neural networks
+from very shallow (a single hidden layer) to deeper networks (up to ﬁve hidden layers), we ﬁnd that
+neural network performance peaks at three hidden layers then declines as more layers are added.
+Likewise, the boosted tree and random forest algorithms tend to select trees with few “leaves” (on
+average less than six leaves) in our analysis. This is likely an artifact of the relatively small amount
+of data and tiny signal-to-noise ratio for our return prediction problem, in comparison to the kinds
+of non-ﬁnancial settings in which deep learning thrives thanks to astronomical datasets and strong
+signals (such as computer vision).
+The distance between nonlinear methods and the benchmark widens when predicting portfolio
+5
+returns. We build bottom-up portfolio-level return forecasts from the stock-level forecasts produced
+by our models. Consider, for example, bottom-up forecasts of the S&P 500 portfolio return. By
+aggregating stock-level forecasts from the benchmark three-characteristic OLS model, we ﬁnd a
+monthly S&P 500 predictive R2 of −0.22%. The bottom-up S&P 500 forecast from the generalized
+linear model, in contrast, delivers an R2 of 0.71%. Trees and neural networks improve upon this
+further, generating monthly out-of-sample R2’s between 1.08% to 1.80% per month. The same
+pattern emerges for forecasting a variety of characteristic factor portfolios, such as those formed on
+the basis of size, value, investment, proﬁtability, and momentum. In particular, a neural network with
+three layers produces a positive out-of-sample predictive R2 for every factor portfolio we consider.
+More pronounced predictive power at the portfolio level versus the stock level is driven by the
+fact that individual stock returns behave erratically for some of the smallest and least liquid stocks
+in our sample. Aggregating into portfolios averages out much of the unpredictable stock-level noise
+and boosts the signal strength, which helps in detecting the predictive gains from machine learning.
+The economic gains from machine learning forecasts are large. Our tests show clear statistical
+rejections of the OLS benchmark and other linear models in favor of nonlinear machine learning
+tools. The evidence for economic gains from machine learning forecasts—in the form of portfolio
+Sharpe ratios—are likewise impressive. For example, an investor who times the S&P 500 based on
+bottom-up neural network forecasts enjoys a 26 percentage point increase in annualized out-of-sample
+Sharpe ratio, to 0.77, relative to the 0.51 Sharpe ratio of a buy-and-hold investor. And when we
+form a long-short decile spread directly sorted on stock return predictions from a neural network, the
+strategy earns an annualized out-of-sample Sharpe ratio of 1.35 (value-weighted) and 2.45 (equal-
+weighted). In contrast, an analogous long-short strategy using forecasts from the benchmark OLS
+model delivers Sharpe ratios of 0.61 and 0.83, respectively.
+The most successful predictors are price trends, liquidity, and volatility. All of the methods we
+study produce a very similar ranking of the most informative stock-level predictors, which fall into
+three main categories. First, and most informative of all, are price trend variables including stock
+momentum, industry momentum, and short-term reversal. Next are liquidity variables including
+market value, dollar volume, and bid-ask spread. Finally, return volatility, idiosyncratic volatility,
+market beta, and beta squared are also among the leading predictors in all models we consider.
+Better understanding our machine learning ﬁndings through simulation. In Appendix A we per-
+form Monte Carlo simulations that support the above interpretations of our analysis. We apply
+machine learning to simulated data from two diﬀerent data generating processes. Both produce data
+from a high dimensional predictor set. But in one, individual predictors enter only linearly and ad-
+ditively, while in the other predictors can enter through nonlinear transformations and via pairwise
+interactions. When we apply our machine learning repertoire to the simulated datasets, we ﬁnd that
+linear and generalized linear methods dominate in the linear and uninteracted setting, yet tree-based
+methods and neural networks signiﬁcantly outperform in the nonlinear and interactive setting.
+6
+1.6 What Machine Learning Cannot Do
+Machine learning has great potential for improving risk premium measurement, which is funda-
+mentally a problem of prediction. It amounts to best approximating the conditional expectation
+E(ri,t+1|Ft), where ri,t+1 is an asset’s return in excess of the risk-free rate, and Ft is the true and
+unobservable information set of market participants. This is a domain in which machine learning
+algorithms excel.
+But these improved predictions are only measurements. The measurements do not tell us about
+economic mechanisms or equilibria. Machine learning methods on their own do not identify deep
+fundamental associations among asset prices and conditioning variables. When the objective is to
+understand economic mechanisms, machine learning may still be useful. It requires the economist to
+add structure—to build a hypothesized mechanism into the estimation problem—and decide how to
+introduce a machine learning algorithm subject to this structure. A nascent literature has begun to
+make progress marrying machine learning with equilibrium asset pricing (for example, Kelly et al.,
+2019; Feng et al., 2019), and this remains an exciting direction for future research.
+1.7 Literature
+Our work extends the empirical literature on stock return prediction, which comes in two basic
+strands. The ﬁrst strand models diﬀerences in expected returns across stocks as a function of stock-
+level characteristics, and is exempliﬁed by Fama and French (2008) and Lewellen (2015). The typical
+approach in this literature runs cross-sectional regressions5 of future stock returns on a few lagged
+stock characteristics. The second strand forecasts the time series of returns and is surveyed by
+Koijen and Nieuwerburgh (2011) and Rapach and Zhou (2013). This literature typically conducts
+time series regressions of broad aggregate portfolio returns on a small number of macroeconomic
+predictor variables.
+These traditional methods have potentially severe limitations that more advanced statistical tools
+in machine learning can help overcome. Most important is that regressions and portfolio sorts are
+ill-suited to handle the large numbers of predictor variables that the literature has accumulated over
+ﬁve decades. The challenge is how to assess the incremental predictive content of a newly proposed
+predictor while jointly controlling for the gamut of extant signals (or, relatedly, handling the multiple
+comparisons and false discovery problem). Our primary contribution is to demonstrate potent return
+predictability that is harnessable from the large collection of existing variables when machine learning
+methods are used.
+Machine learning methods have appeared sporadically in the asset pricing literature. Rapach
+et al. (2013) apply lasso to predict global equity market returns using lagged returns of all countries.
+Several papers apply neural-networks to forecast derivatives prices (Hutchinson et al., 1994; Yao
+et al., 2000, among others). Khandani et al. (2010) and Butaru et al. (2016) use regression trees
+to predict consumer credit card delinquencies and defaults. Sirignano et al. (2016) estimate a deep
+5
+In addition to least squares regression, the literature often sorts assets into portfolios on the basis of characteristics
+and studies portfolio averages—a form of nonparametric regression.
+7
+neural network for mortgage prepayment, delinquency, and foreclosure. Heaton et al. (2016) develop
+a neural network for portfolio selection.
+Recently, variations of machine learning methods have been used to study the cross section of
+stock returns. Harvey and Liu (2016) study the multiple comparisons problem using a bootstrap
+procedure. Giglio and Xiu (2016) and Kelly et al. (2019) use dimension reduction methods to estimate
+and test factor pricing models. Moritz and Zimmermann (2016) apply tree-based models to portfolio
+sorting. Kozak et al. (2019) and Freyberger et al. (2019) use shrinkage and selection methods to,
+respectively, approximate a stochastic discount factor and a nonlinear function for expected returns.
+The focus of our paper is to simultaneously explore a wide range of machine learning methods to
+study the behavior of expected stock returns, with a particular emphasis on comparative analysis
+among methods.
+2 Methodology
+This section describes the collection of machine learning methods that we use in our analysis. In
+each subsection we introduce a new method and describe it in terms of its three fundamental ele-
+ments. First is the statistical model describing a method’s general functional form for risk premium
+predictions. The second is an objective function for estimating model parameters. All of our esti-
+mates share the basic objective of minimizing mean squared predictions error (MSE). Regularization
+is introduced through variations on the MSE objective, such as adding parameterization penalties
+and robustiﬁcation against outliers. These modiﬁcations are designed to avoid problems with overﬁt
+and improve models’ out-of-sample predictive performance. Finally, even with a small number of
+predictors, the set of model permutations expands rapidly when one considers nonlinear predictor
+transformations. This proliferation is compounded in our already high dimension predictor set. The
+third element in each subsection describes computational algorithms for eﬃciently identifying the
+optimal speciﬁcation among the permutations encompassed by a given method.
+As we present each method, we aim to provide a suﬃciently in-depth description of the statistical
+model so that a reader having no machine learning background can understand the basic model
+structure without needing to consult outside sources. At the same time, when discussing the com-
+putational methods for estimating each model, we are deliberately terse. There are many variants of
+each algorithm, and each has its own subtle technical nuances. To avoid bogging down the reader
+with programming details, we describe our speciﬁc implementation choices in Appendix B and refer
+readers to original sources for further background. We also summarize the literature on statistical
+properties of each estimator in Appendix C.
+In its most general form, we describe an asset’s excess return as an additive prediction error
+model:
+ri,t+1 = Et(ri,t+1) + εi,t+1, (1)
+where
+Et(ri,t+1) = g
+(zi,t). (2)
+8
+Stocks are indexed as i = 1, ..., Nt and months by t = 1, ..., T. For ease of presentation, we assume
+a balanced panel of stocks, and defer the discussion on missing data to Section 3.1. Our objective is
+to isolate a representation of Et(ri,t+1) as a function of predictor variables that maximizes the out-
+of-sample explanatory power for realized ri,t+1. We denote those predictors as the P-dimensional
+vector zi,t, and assume the conditional expected return g(·) is a ﬂexible function of these predictors.
+Despite its ﬂexibility, this framework imposes some important restrictions. The g(·) function
+depends neither on i nor t. By maintaining the same form over time and across diﬀerent stocks, the
+model leverages information from the entire panel which lends stability to estimates of risk premia
+for any individual asset. This is in contrast to standard asset pricing approaches that re-estimate a
+cross-sectional model each time period, or that independently estimate time series models for each
+stock. Also, g(·) depends on z only through zi,t. This means our prediction does not use information
+from the history prior to t, or from individual stocks other than the ith.
+2.1 Sample Splitting and Tuning via Validation
+Important preliminary steps (prior to discussing speciﬁc models and regularization approaches) are
+to understand how we design disjoint sub-samples for estimation and testing and to introduce the
+notion of “hyperparameter tuning.”
+The regularization procedures discussed below, which are machine learning’s primary defense
+against overﬁtting, rely on a choice of hyperparameters (or, synonymously, “tuning parameters”).
+These are critical to the performance of machine learning methods as they control model complexity.
+Hyperparameters include, for example, the penalization parameters in lasso and elastic net, the
+number of iterated trees in boosting, the number of random trees in a forest, and the depth of
+the trees. In most cases, there is little theoretical guidance for how to “tune” hyperparameters for
+optimized out-of-sample performance.6
+We follow the most common approach in the literature and select tuning parameters adaptively
+from the data in a validation sample. In particular, we divide our sample into three disjoint time
+periods that maintain the temporal ordering of the data. The ﬁrst, or “training,” subsample is used
+to estimate the model subject to a speciﬁc set of tuning parameter values.
+The second, or “validation,” sample is used for tuning the hyperparameters. We construct fore-
+casts for data points in the validation sample based on the estimated model from the training sample.
+Next, we calculate the objective function based on forecast errors from the validation sample, and iter-
+atively search for hyperparameters that optimize the validation objective (at each step re-estimating
+the model from the training data subject to the prevailing hyperparameter values).
+Tuning parameters are chosen from the validation sample taking into account estimated param-
+eters, but the parameters are estimated from the training data alone. The idea of validation is to
+simulate an out-of-sample test of the model. Hyperparameter tuning amounts to searching for a
+degree of model complexity that tends to produce reliable out-of-sample performance. The valida-
+tion sample ﬁts are of course not truly out-of-sample because they are used for tuning, which is in
+6
+In machine learning, a “hyperparameter” governs the extent of estimator regularization. This usage is related to,
+but diﬀerent from, its meaning in Bayesian statistics as a parameter of a prior distribution.
+9
+turn an input to the estimation. Thus the third, or “testing,” subsample, which is used for neither
+estimation nor tuning, is truly out-of-sample and thus is used to evaluate a method’s predictive
+performance. Further details of our sample splitting scheme are provided in Appendix D, and a
+summary of hyperparameter tuning schemes for each model is provided in Appendix E.
+2.2 Simple Linear
+We begin our model description with the least complex method in our analysis, the simple linear
+predictive regression model estimated via ordinary least squares (OLS). While we expect this to
+perform poorly in our high dimension problem, we use it as a reference point for emphasizing the
+distinctive features of more sophisticated methods.
+Model. The simple linear model imposes that conditional expectations g(·) can be approxi-
+mated by a linear function of the raw predictor variables and the parameter vector, θ,
+g(zi,t; θ) = z′
+i,tθ. (3)
+This model imposes a simple regression speciﬁcation and does not allow for nonlinear eﬀects or
+interactions between predictors.
+Objective Function and Computational Algorithm. Our baseline estimation of the simple
+linear model uses a standard least squares, or “l2”, objective function:
+L(θ) =
+1
+NT
+N
+∑
+i=1
+T
+∑
+t=1
+(ri,t+1 − g(zi,t; θ))2
+. (4)
+Minimizing L(θ) yields the pooled OLS estimator. The convenience of the baseline l2 objective func-
+tion is that it oﬀers analytical estimates and thus avoids sophisticated optimization and computation.
+2.2.1 Extension: Robust Objective Functions
+In some cases it is possible to improve predictive performance by replacing equation (4) with a
+weighted least squares objective such as
+LW (θ) =
+1
+NT
+N
+∑
+i=1
+T
+∑
+t=1
+wi,t (ri,t+1 − g(zi,t; θ))2
+. (5)
+This allows the econometrician to tilt estimates towards observations that are more statistically or
+economically informative. For example, one variation that we consider sets wi,t inversely proportional
+to the number of stocks at time t. This imposes that every month has the same contribution to
+the model regardless of how many stocks are available that month. This also amounts to equally
+weighting the squared loss of all stocks available at time t. Another variation that we consider sets
+wi,t proportional to the equity market value of stock i at time t. This value weighted loss function
+underweights small stocks in favor of large stocks, and is motivated by the economic rational that
+10
+small stocks represent a large fraction of the traded universe by count while constituting a tiny
+fraction of aggregate market capitalization.7
+Heavy tails are a well known attribute of ﬁnancial returns and stock-level predictor variables.
+Convexity of the least squares objective (4) places extreme emphasis on large errors, thus outliers
+can undermine the stability of OLS-based predictions. The statistics literature, long aware of this
+problem, has developed modiﬁed least squares objective functions that tend to produce more stable
+forecasts than OLS in the presence of extreme observations.8 In the machine learning literature,
+a common choice for counteracting the deleterious eﬀect of heavy-tailed observations is the Huber
+robust objective function, deﬁned as
+LH(θ) =
+1
+NT
+N
+∑
+i=1
+T
+∑
+t=1
+H (ri,t+1 − g(zi,t; θ), ξ) , (6)
+where
+H(x; ξ) =
+{
+x2, if |x| ≤ ξ;
+2ξ|x| − ξ2
+, if |x| > ξ.
+.
+The Huber loss, H(·), is a hybrid of squared loss for relatively small errors and absolute loss for
+relatively large errors, where the combination is controlled by a tuning parameter, ξ, that can be
+optimized adaptively from the data.9
+While this detour introduces robust objective functions in the context of the simple linear model,
+they are easily applicable in almost all of the methods that we study. In our empirical analysis we
+study the predictive beneﬁts of robust loss functions in multiple machine learning methods.
+2.3 Penalized Linear
+The simple linear model is bound to fail in the presence of many predictors. When the number
+of predictors P approaches the number of observations T, the linear model becomes ineﬃcient or
+even inconsistent.10 It begins to overﬁt noise rather than extracting signal. This is particularly
+troublesome for the problem of return prediction where the signal-to-noise ratio is notoriously low.
+Crucial for avoiding overﬁt is reducing the number of estimated parameters. The most common
+machine learning device for imposing parameter parsimony is to append a penalty to the objective
+function in order to favor more parsimonious speciﬁcations. This “regularization” of the estimation
+problem mechanically deteriorates a model’s in-sample performance in hopes that it improves its
+stability out-of-sample. This will be the case when penalization manages to reduce the model’s ﬁt
+7
+As of Fama and French (2008), the smallest 20% of stocks comprise only 3% of aggregate market capitalization.
+An example of a statistically motivated weighting scheme uses wi,t inversely proportional to an observation’s estimated
+error variance, a choice that potentially improves prediction eﬃciency in the spirit of generalized least squares.
+8
+Classical analyses include Box (1953), Tukey (1960), and Huber (1964).
+9
+OLS is a special case of the (6) with ξ = ∞. While most theoretical analysis in high-dimensional statistics assume
+that data have sub-Gaussian or sub-exponential tails, Fan et al. (2017) provide a theoretical justiﬁcation of using this
+loss function in the high-dimensional setting as well as a procedure to determine the hyperparameter.
+10
+We deliberately compare P with T, instead of with NT, because stock returns share strong cross-sectional depen-
+dence, limiting the incremental information contained in new cross-section observations.
+11
+of noise while preserving its ﬁt of the signal.
+Objective Function and Computational Algorithm. The statistical model for our penalized
+
+[... middle omitted — see footer ...]
+
+only the baseline, untransformed predictors. Penalized methods diﬀer by appending a penalty to the
+original loss function:
+L(θ; ·) =L(θ) + φ(θ; ·). (7)
+There are several choices for the penalty function φ(θ; ·). We focus on the popular “elastic net”
+penalty, which takes the form
+φ(θ; λ, ρ) = λ(1 − ρ)
+P
+∑
+j=1
+|θj| +
+1
+2
+λρ
+P
+∑
+j=1
+θ2
+j . (8)
+The elastic net involves two non-negative hyperparameters, λ and ρ, and includes two well known
+regularizers as special cases. The ρ = 0 case corresponds to the lasso and uses an absolute value,
+or “l1”, parameter penalization. The fortunate geometry of the lasso sets coeﬃcients on a subset
+of covariates to exactly zero. In this sense, the lasso imposes sparsity on the speciﬁcation and can
+thus be thought of as a variable selection method. The ρ = 1 case corresponds to ridge regression,
+which uses an l2 parameter penalization, that draws all coeﬃcient estimates closer to zero but does
+not impose exact zeros anywhere. In this sense, ridge is a shrinkage method that helps prevent
+coeﬃcients from becoming unduly large in magnitude. For intermediate values of ρ, the elastic net
+encourages simple models through both shrinkage and selection.
+We adaptively optimize the tuning parameters, λ and ρ, using the validation sample. Our imple-
+mentation of penalized regression uses the accelerated proximal gradient algorithm and accommo-
+dates both least squares and Huber objective functions (see Appendix B.1 for more detail).
+2.4 Dimension Reduction: PCR and PLS
+Penalized linear models use shrinkage and variable selection to manage high dimensionality by forcing
+the coeﬃcients on most regressors near or exactly to zero. This can produce suboptimal forecasts
+when predictors are highly correlated. A simple example of this problem is a case in which all of the
+predictors are equal to the forecast target plus an iid noise term. In this situation, choosing a subset
+of predictors via lasso penalty is inferior to taking a simple average of the predictors and using this
+as the sole predictor in a univariate regression.
+The idea of predictor averaging, as opposed to predictor selection, is the essence of dimension
+reduction. Forming linear combinations of predictors helps reduce noise to better isolate the signal in
+predictors, and also helps de-correlate otherwise highly dependent predictors. Two classic dimension
+reduction techniques are principal components regression (PCR) and partial least squares (PLS).
+PCR consists of a two-step procedure. In the ﬁrst step, principal components analysis (PCA)
+combines regressors into a small set of linear combinations that best preserve the covariance structure
+12
+among the predictors. In the second step, a few leading components are used in standard predictive
+regression. That is, PCR regularizes the prediction problem by zeroing out coeﬃcients on low
+variance components.
+A drawback of PCR is that it fails to incorporate the ultimate statistical objective—forecasting
+returns—in the dimension reduction step. PCA condenses data into components based on the covari-
+ation among the predictors. This happens prior to the forecasting step and without consideration of
+how predictors associate with future returns.
+In contrast, partial least squares performs dimension reduction by directly exploiting covariation
+of predictors with the forecast target.11 PLS regression proceeds as follows. For each predictor j,
+estimate its univariate return prediction coeﬃcient via OLS. This coeﬃcient, denoted ϕj, reﬂects the
+“partial” sensitivity of returns to each predictor j. Next, average all predictors into a single aggregate
+component with weights proportional to ϕj, placing the highest weight on the strongest univariate
+predictors, and the least weight on the weakest. In this way, PLS performs its dimension reduction
+with the ultimate forecasting objective in mind. To form more than one predictive component, the
+target and all predictors are orthogonalized with respect to previously constructed components, and
+the above procedure is repeated on the orthogonalized dataset. This is iterated until the desired
+number of PLS components is reached.
+Model. Our implementation of PCR and PLS begins from the vectorized version of the linear
+model in equations (1)–(3). In particular, we reorganize the linear regression ri,t+1 = z′
+i,tθ + εi,t+1 as
+R = Zθ + E, (9)
+where R is the NT × 1 vector of ri,t+1, Z is the NT × P matrix of stacked predictors zi,t, and E is
+a NT × 1 vector of residuals εi,t+1.
+PCR and PLS take the same general approach to reducing the dimensionality. They both con-
+dense the set of predictors from dimension P to a much smaller number of K linear combinations of
+predictors. Thus, the forecasting model for both methods is written as
+R = (ZΩK)θK + ˜
+E. (10)
+ΩK is P × K matrix with columns w1, w2, . . . , wK. Each wj is the set of linear combination weights
+used to create the jth predictive components, thus ZΩK is the dimension-reduced version of the
+original predictor set. Likewise, the predictive coeﬃcient θK is now a K ×1 vector rather than P ×1.
+Objective Function and Computational Algorithm. PCR chooses the combination weights
+ΩK recursively. The jth linear combination solves12
+wj = arg max
+w
+Var(Zw), s.t. w′
+w = 1, Cov(Zw, Zwl) = 0, l = 1, 2, . . . , j − 1. (11)
+11
+See Kelly and Pruitt (2013, 2015) for asymptotic theory of PLS regression and its application to forecasting risk
+premia in ﬁnancial markets.
+12
+For two vectors a and b, we denote Cov(a, b) := (a−¯
+a)ᵀ
+(b−¯b), where ¯
+a is the average of all entries of a. Naturally,
+we deﬁne Var(a) := Cov(a, a).
+13
+Intuitively, PCR seeks the K linear combinations of Z that most faithfully mimic the full predictor
+set. The objective illustrates that the choice of components is not based on the forecasting objective
+at all. Instead, the emphasis of PCR is on ﬁnding components that retain the most possible common
+variation within the predictor set. The well known solution for (11) computes ΩK via singular value
+decomposition of Z, and therefore the PCR algorithm is extremely eﬃcient from a computational
+standpoint.
+In contrast to PCR, the PLS objective seeks K linear combinations of Z that have maximal
+predictive association with the forecast target. The weights used to construct jth PLS component
+solve
+wj = arg max
+w
+Cov2
+(R, Zw), s.t. w′
+w = 1, Cov(Zw, Zwl) = 0, l = 1, 2, . . . , j − 1. (12)
+This objective highlights the main distinction between PCR and PLS. PLS is willing to sacriﬁce how
+accurately ZΩK approximates Z in order to ﬁnd components with more potent return predictability.
+The problem in (12) can be eﬃciently solved using a number of similar routines, the most prominent
+being the SIMPLS algorithm of de Jong (1993).
+Finally, given a solution for ΩK, θK is estimated in both PCR and PLS via OLS regression of
+R on ZΩK. For both models, K is a hyperparameter that can be determined adaptively from the
+validation sample.
+2.5 Generalized Linear
+Linear models are popular in practice, in part because they can be thought of as a ﬁrst-order approxi-
+mation to the data generating process.13 When the “true” model is complex and nonlinear, restricting
+the functional form to be linear introduces approximation error due to model misspeciﬁcation. Let
+g(zi,t) denote the true model and g(zi,t; θ) the functional form speciﬁed by the econometrician. And
+let g(zi,t;̂
+θ) and ̂
+ri,t+1 denote the ﬁtted model and its ensuing return forecast. We can decompose a
+model’s forecast error as:
+ri,t+1 − ̂
+ri,t+1 = g
+(zi,t) − g(zi,t; θ)
+︸ ︷︷ ︸
+approximation error
++ g(zi,t; θ) − g(zi,t;̂
+θ)
+︸ ︷︷ ︸
+estimation error
++ εi,t+1
+︸ ︷︷ ︸
+intrinsic error
+.
+Intrinsic error is irreducible; it is the genuinely unpredictable component of returns associated with
+news arrival and other sources of randomness in ﬁnancial markets. Estimation error, which arises
+due to sampling variation, is determined by the data. It is potentially reducible by adding new
+observations, though this may not be under the econometrician’s control. Approximation error
+is directly controlled by the econometrician, and is potentially reducible by incorporating more
+ﬂexible speciﬁcations that improve the model’s ability to approximate the true model. But additional
+ﬂexibility raises the risk of overﬁtting and destabilizing the model out-of-sample. In this and the
+following subsections, we introduce nonparametric models of g(·) with increasing degrees of ﬂexibility,
+13
+See White (1980) for a discussion of limitations of linear models as ﬁrst-order approximations.
+14
+each complemented by regularization methods to mitigate overﬁt.
+Model. The ﬁrst and most straightforward nonparametric approach that we consider is the
+generalized linear model. It introduces nonlinear transformations of the original predictors as new
+additive terms in an otherwise linear model. Generalized linear models are thus the closest nonlinear
+counterparts to the linear approaches in Sections 2.2 and 2.3.
+The model we study adapts the simple linear form by adding a K-term spline series expansion
+of the predictors
+g(z; θ, p(·)) =
+P
+∑
+j=1
+p(zj)′
+θj, (13)
+where p(·) = (p1(·), p2(·), . . . , pK(·))′
+is a vector of basis functions, and the parameters are now a
+K × N matrix θ = (θ1, θ2, . . . , θN ). There are many potential choices for spline functions. We adopt
+a spline series of order two:
+(
+1, z, (z − c1)2, (z − c2)2, . . . , (z − cK−2)2
+)
+, where c1, c2, . . . cK−2 are
+knots.
+Objective Function and Computational Algorithm. Because higher order terms enter
+additively, forecasting with the generalized linear model can be approached with the same estimation
+tools as in Section 2.2. In particular, our analysis uses a least squares objective function, both with
+and without the Huber robustness modiﬁcation. Because series expansion quickly multiplies the
+number of model parameters, we use penalization to control degrees of freedom. Our choice of
+penalization function is specialized for the spline expansion setting and is known as the group lasso.
+It takes the form
+φ(θ; λ, K) = λ
+P
+∑
+j=1
+( K
+∑
+k=1
+θ2
+j,k
+)1/2
+. (14)
+As its name suggests, the group lasso selects either all K spline terms associated with a given
+characteristic or none of them. We embed this penalty in the general objective of equation (7).
+Group lasso accommodates either least squares or robust Huber objective, and it uses the same
+accelerated proximal gradient descent as the elastic net. It has two tuning parameters, λ and K.14
+2.6 Boosted Regression Trees and Random Forests
+The model in (13) captures individual predictors’ nonlinear impact on expected returns, but does not
+account for interactions among predictors. One way to add interactions is to expand the generalized
+model to include multivariate functions of predictors. While expanding univariate predictors with
+K basis functions multiplies the number of parameters by a factor of K, multi-way interactions
+increase the parameterization combinatorially. Without a priori assumptions for which interactions
+to include, the generalized linear model becomes computationally infeasible.15
+14
+For additional details, see Appendix B.1. A similar model in the return prediction context is Freyberger et al.
+(2019).
+15
+Parameter penalization does not solve the diﬃculty of estimating linear models when the number of predictors is
+exponentially larger than the number of observations. Instead, one must turn to heuristic optimization algorithms such
+as stepwise regression (sequentially adding/dropping variables until some stopping rule is satisﬁed), variable screening
+(retaining predictors whose univariate correlations with the prediction target exceed a certain value), or others.
+15
+Figure 1: Regression Tree Example
+Size
+True False
+Value>0.4
+Category
+True False
+1
+Category
+2
+Category
+3
+<0.5
+Value
+<0.3
+0
+0.5
+1
+0.3 1
+Value
+Size
+Category 3
+Category 2
+Category 1
+Note: This ﬁgure presents the diagrams of a regression tree (left) and its equivalent representation (right) in
+the space of two characteristics (size and value). The terminal nodes of the tree are colored in blue, yellow,
+and red, respectively. Based on their values of these two characteristics, the sample of individual stocks is
+divided into three categories.
+As an alternative, regression trees have become a popular machine learning approach for incor-
+porating multi-way predictor interactions. Unlike linear models, trees are fully
+
+..._This content has been truncated to stay below 50000 characters_...
+
+──────── [TRUNCATED] ────────
+Showing 37,485 chars (head) + 12,483 chars (tail) of 50,072 total clean characters.
+Full text saved to: /Users/eulogemabiala/.hermes/cache/web/www.nber.org-a9c1c9c987.md
+To read the omitted middle: read_file path="/Users/eulogemabiala/.hermes/cache/web/www.nber.org-a9c1c9c987.md" offset=501 limit=200  (the file is the complete page; raise/lower offset to page through it).
+─────────────────────────────

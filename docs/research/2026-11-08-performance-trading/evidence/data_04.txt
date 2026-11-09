@@ -1,0 +1,112 @@
+# St. Louis Fed Web Services: fred/release/dates
+URL: https://fred.stlouisfed.org/docs/api/fred/release_dates.html
+
+St. Louis Fed Web Services: fred/release/dates
+
+# fred/release/dates
+
+- Description
+- Examples
+
+- XML
+- JSON
+- Parameters
+
+- api_key
+- file_type
+- release_id
+- realtime_start
+- realtime_end
+- limit
+- offset
+- sort_order
+- include_release_dates_with_no_data
+
+## Description
+
+ Get release dates for a release of economic data. 
+
+ Note that release dates are published by data sources and do not necessarily represent when data will be available on the FRED or ALFRED websites. 
+
+## Examples
+
+ This request can return either XML or JSON by setting the file_type parameter to xml or json. Note that the default value of file_type is xml. The API key 'abcdefghijklmnopqrstuvwxyz123456' is for demonstration purposes only. Use a registered API key instead. 
+
+### XML
+
+#### Request (HTTPS GET)
+
+```
+https://api.stlouisfed.org/fred/release/dates?release_id=82&api_key=abcdefghijklmnopqrstuvwxyz123456
+```
+
+#### Response
+
+```xml
+
+<release_dates realtime_start="1776-07-04" realtime_end="9999-12-31" order_by="release_date" sort_order="asc" count="17" offset="0" limit="10000">
+    <release_date release_id="82">1997-02-10</release_date>
+    <release_date release_id="82">1998-02-10</release_date>
+    <release_date release_id="82">1999-02-04</release_date>
+    <release_date release_id="82">2000-02-10</release_date>
+    <release_date release_id="82">2001-01-16</release_date>
+    <release_date release_id="82">2002-02-06</release_date>
+    <release_date release_id="82">2003-02-07</release_date>
+    <release_date release_id="82">2004-02-09</release_date>
+    <release_date release_id="82">2005-02-17</release_date>
+    <release_date release_id="82">2006-02-13</release_date>
+    <release_date release_id="82">2007-02-16</release_date>
+    <release_date release_id="82">2008-02-11</release_date>
+    <release_date release_id="82">2009-03-03</release_date>
+    <release_date release_id="82">2010-02-11</release_date>
+    <release_date release_id="82">2011-02-23</release_date>
+    <release_date release_id="82">2012-10-24</release_date>
+    <release_date release_id="82">2013-04-10</release_date>
+</release_dates>
+
+```
+
+### JSON
+
+#### Request (HTTPS GET)
+
+```
+https://api.stlouisfed.org/fred/release/dates?release_id=82&api_key=abcdefghijklmnopqrstuvwxyz123456&file_type=json
+```
+
+```json
+
+{
+    "realtime_start": "1776-07-04",
+    "realtime_end": "9999-12-31",
+    "order_by": "release_date",
+    "sort_order": "asc",
+    "count": 17,
+    "offset": 0,
+    "limit": 10000,
+    "release_dates": [
+        {
+            "release_id": 82,
+            "date": "1997-02-10"
+        },
+        {
+            "release_id": 82,
+            "date": "1998-02-10"
+        },
+        {
+            "release_id": 82,
+            "date": "1999-02-04"
+        },
+        {
+            "release_id": 82,
+            "date": "2000-02-10"
+        },
+        {
+            "release_id": 82,
+            "date": "2001-01-16"
+        },
+        {
+            "release_id": 82,
+            "date": "2002-02-06"
+        },
+        {

@@ -1,0 +1,44 @@
+# Schedule of Releases for the Consumer Price Index
+URL: https://www.bls.gov/schedule/news_release/cpi.htm
+
+Schedule of Releases for the Consumer Price Index
+
+## Schedule of Releases for the Consumer Price Index
+
+| Reference Month | Release Date | Release Time |
+| --- | --- | --- |
+| October 2026 | Nov. 10, 2026 | 08:30 AM |
+| November 2026 | Dec. 10, 2026 | 08:30 AM |
+| December 2026 | Jan. 13, 2027 | 08:30 AM |
+| January 2027 | Feb. 11, 2027 | 08:30 AM |
+| February 2027 | Mar. 10, 2027 | 08:30 AM |
+| March 2027 | Apr. 13, 2027 | 08:30 AM |
+| April 2027 | May 12, 2027 | 08:30 AM |
+| May 2027 | Jun. 10, 2027 | 08:30 AM |
+| June 2027 | Jul. 14, 2027 | 08:30 AM |
+| July 2027 | Aug. 11, 2027 | 08:30 AM |
+| August 2027 | Sep. 14, 2027 | 08:30 AM |
+| September 2027 | Oct. 14, 2027 | 08:30 AM |
+| October 2027 | Nov. 10, 2027 | 08:30 AM |
+| November 2027 | Dec. 10, 2027 | 08:30 AM |
+
+Online calendar subscription — automatically updated:
+
+If you use a recent version of an electronic calendar, you may be able to subscribe to the BLS Online Calendar. See details below for users of different types of calendars.
+
+- Instructions for Outlook and Apple iCal Users:
+
+- Simply click on the link (Note: Link may seem to be broken if you do not have Outlook or Apple iCal installed.)
+- If the link doesn't work for you, try downloading the file at www.bls.gov and then open it as a new calendar or import its items into your calendar.
+
+- Instructions for Google Calendar, Mozilla, and Evolution Users:
+
+- Copy and paste the URL address https://www.bls.gov/schedule/news_release/bls.ics into your calendar. 
+
+NOTE: We do not recommend using this online calendar with Outlook 2003 or older versions. The calendar will not update automatically in those applications. 
+
+The BLS calendar contains publication dates for most news releases scheduled to be issued by the BLS national office in upcoming months. It is updated as needed with additional news releases, usually at least a week before their scheduled publication date. 
+
+ U.S. Bureau of Labor Statistics Office of Publications and Special Studies Suitland Federal Center Floor 7 4600 Silver Hill Road Washington, DC 20212-0002 
+
+ Telephone: 202-691-5200 (12026915200) Telecommunications Relay Service: 7-1-1 (711) www.bls.gov Contact Us

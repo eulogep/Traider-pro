@@ -1,0 +1,23 @@
+[
+  {
+    "id": 3,
+    "file": "fulltext_03.txt",
+    "quote": "Bonferroni is a single-step procedure, whereas Holm and BHY are sequential procedures.",
+    "exit_code": 0,
+    "result": "[3] evidence attached (2 quote(s))\n"
+  },
+  {
+    "id": 7,
+    "file": "fulltext_07.txt",
+    "quote": "Two of the three specifications (the quarterly innovations specification being the exception) support the notion that gold is an inflation hedge and that this effect is quantitatively larger than the real interest rate effect.",
+    "exit_code": 0,
+    "result": "[7] evidence attached (3 quote(s))\n"
+  },
+  {
+    "id": 8,
+    "file": "fulltext_08.txt",
+    "quote": "The full sample consists of continuously-recorded 5-minute returns from January 3, 1992 through December 30, 1998, or 2,189 days, for a total of 2,189·288 = 630,432 high-frequency foreign exchange (FX) return observations.",
+    "exit_code": 0,
+    "result": "[8] evidence attached (2 quote(s))\n"
+  }
+]

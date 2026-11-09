@@ -1,0 +1,10 @@
+{
+  "results": [
+    {
+      "url": "https://www.cmegroup.com/education/courses/introduction-to-precious-metals/what-is-gold-futures.html",
+      "title": "",
+      "content": "",
+      "error": "Exa SDK not installed: venv: not installed and lazy installs are disabled: ['exa'] — enable security.allow_lazy_installs or run `hermes pm install`"
+    }
+  ]
+}

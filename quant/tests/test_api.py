@@ -14,6 +14,8 @@ from conftest import LocalClient, flat_bar, make_bars
 
 BASELINE = "baseline.ema_trend_3bars@1.0.0"
 ALLOWED_ROUTES = {
+    ("GET", "/api/v1/research/program"), ("POST", "/api/v1/research/reviews"),
+    ("GET", "/api/v1/research/reviews/{review_id}"),
     ("GET", "/api/v1/health"), ("GET", "/api/v1/datasets"), ("GET", "/api/v1/datasets/{dataset_id}"),
     ("POST", "/api/v1/datasets/demo"), ("POST", "/api/v1/datasets/import"), ("GET", "/api/v1/strategies"),
     ("GET", "/api/v1/settings/defaults"), ("GET", "/api/v1/settings/risk-policy"),

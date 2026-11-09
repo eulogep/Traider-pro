@@ -21,6 +21,12 @@ ID_PATTERN = r"^[0-9a-f]{16}$"  # dataset_id and run_id are 16-hex fingerprints
 STRATEGY_KEY_PATTERN = r"^[a-z0-9_.\-]{1,80}@\d+\.\d+\.\d+$"
 
 
+class QualificationRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    candidate_id: str = Field(pattern=r"^[a-z0-9][a-z0-9._-]{1,79}$")
+    run_id: str = Field(pattern=ID_PATTERN)
+
+
 class ApiError(BaseModel):
     error: str
     detail: Any = None

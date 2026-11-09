@@ -1,0 +1,163 @@
+ {
+  "format": "ato-program/1",
+  "as_of": "2026-11-11",
+  "target_date": "2026-11-25",
+  "candidates": [
+    {
+      "id": "baseline.ema3",
+      "name": "EMA et trois bougies — référence illustrative",
+      "symbol": "XAUUSD",
+      "asset_class": "metal",
+      "declaration": "illustrative",
+      "strategy_key": "baseline.ema_trend_3bars@1.0.0",
+      "conclusion": "Référence technique du moteur ; aucune rentabilité validée.",
+      "next_action": "Revoir un run existant pour vérifier la chaîne données → calcul → preuves.",
+      "open_questions": [],
+      "sources": [
+        {
+          "path": "quant/strategies/baseline/ema_trend_3bars.v1.0.0.yaml",
+          "sha256": "d8ab624378f7b2f2c1a37f9434ce5158766b1f0dd07899c2a4c4933544367a09",
+          "role": "protocol"
+        },
+        {
+          "path": "mt5/experts/ATO_Baseline.mq5",
+          "sha256": "f935c4b1e8f0e6bb09dd1192b606343d81d13fbbcfa78885ea7449d1d1e0f7d7",
+          "role": "implementation"
+        }
+      ]
+    },
+    {
+      "id": "pilot.0.3.1",
+      "name": "ATO Gold Pilot 0.3.1 — validation opérationnelle",
+      "symbol": "XAUUSD",
+      "asset_class": "metal",
+      "declaration": "operational_only",
+      "strategy_key": null,
+      "conclusion": "Objectif opérationnel ; rentabilité non démontrée. Autorisation propriétaire limitée du 16 au 20 novembre, attachement par le propriétaire.",
+      "next_action": "Collecter les preuves opérationnelles selon DEMO_PREFLIGHT ; aucune activation par la plateforme.",
+      "open_questions": [],
+      "sources": [
+        {
+          "path": "mt5/DEMO_PREFLIGHT.md",
+          "sha256": "fd93d63d4940c2be562c4bf9716e8875b290e0ddd4d62ab46e2a3a93040ed8cb",
+          "role": "operational"
+        },
+        {
+          "path": "mt5/experts/ATO_Gold_Pilot.mq5",
+          "sha256": "2a51823c674f465908304213d5b5a2d0694165994620a14fd65da9a5c04de0aa",
+          "role": "implementation"
+        },
+        {
+          "path": "mt5/experts/AtoPilotCore.mqh",
+          "sha256": "9274b1bd21c487565b99ada911ba3d61867c68dc30ae0d557eb181c35364b16c",
+          "role": "implementation"
+        }
+      ]
+    },
+    {
+      "id": "v03.h1",
+      "name": "H1 — momentum lent",
+      "symbol": "XAUUSD",
+      "asset_class": "metal",
+      "declaration": "rejected",
+      "strategy_key": null,
+      "conclusion": "Clôturée avec résultat négatif par le propriétaire le 9 novembre ; aucune sélection.",
+      "next_action": "Conserver l’échec ; ne pas relancer sous un autre réglage.",
+      "open_questions": [],
+      "sources": [
+        {
+          "path": "mt5/V03_CLOSURE.md",
+          "sha256": "4b5c9eedcc73e892fd12856f110218b1d5917f70b91a3f73d379b8b4873ec530",
+          "role": "closure"
+        },
+        {
+          "path": "mt5/V03_PROTOCOL.md",
+          "sha256": "37237424c9de2b90b121e5e8efaf3dade1a517932e60938d152f68a867b04549",
+          "role": "protocol"
+        }
+      ]
+    },
+    {
+      "id": "v03.h3",
+      "name": "H3 — exposition par la volatilité",
+      "symbol": "XAUUSD",
+      "asset_class": "metal",
+      "declaration": "rejected",
+      "strategy_key": null,
+      "conclusion": "Clôturée avec résultat négatif ; critère de réduction du drawdown non atteint.",
+      "next_action": "Conserver l’échec et les mesures de coûts utiles aux prochaines hypothèses.",
+      "open_questions": [],
+      "sources": [
+        {
+          "path": "mt5/V03_CLOSURE.md",
+          "sha256": "4b5c9eedcc73e892fd12856f110218b1d5917f70b91a3f73d379b8b4873ec530",
+          "role": "closure"
+        },
+        {
+          "path": "mt5/V03_PROTOCOL.md",
+          "sha256": "37237424c9de2b90b121e5e8efaf3dade1a517932e60938d152f68a867b04549",
+          "role": "protocol"
+        }
+      ]
+    },
+    {
+      "id": "exp.0008",
+      "name": "EXP-0008 — balayage asiatique proposé",
+      "symbol": "XAUUSD",
+      "asset_class": "metal",
+      "declaration": "proposed",
+      "strategy_key": null,
+      "conclusion": "Protocole proposé, non figé ; aucun signal calculé ni période réservée ouverte par cet incrément.",
+      "next_action": "Trancher B1–B4 avant gel ; ensuite seulement autoriser la répétition.",
+      "open_questions": [
+        "B1 : spread minimum stressé ou plancher par heure fixé avant résultats ?",
+        "B2 : fenêtres en heure New York ou exclusion des semaines de décalage ?",
+        "B3 : nombre de barres requis, jours fériés et traitement des lundis ?",
+        "B4 : protections de v0.1.1 ou de v0.3 ?"
+      ],
+      "sources": [
+        {
+          "path": "docs/knowledge/sources/2026-11-11_EXP-0008_proposition.md",
+          "sha256": "bb8a3da6aec7427ee35cf99eaf8136970209921d2f08b337a352da9c99c23958",
+          "role": "protocol"
+        }
+      ]
+    },
+    {
+      "id": "fx.eurusd",
+      "name": "EURUSD — qualification à construire",
+      "symbol": "EURUSD",
+      "asset_class": "forex",
+      "declaration": "unresearched",
+      "strategy_key": null,
+      "conclusion": "Aucune stratégie ni spécification courtier validée pour cet actif dans ce registre.",
+      "next_action": "Vérifier droits, historique, contrat, coûts et protocole séparé. Ne pas transposer un avantage XAUUSD.",
+      "open_questions": [],
+      "sources": []
+    },
+    {
+      "id": "fx.usdjpy",
+      "name": "USDJPY — qualification à construire",
+      "symbol": "USDJPY",
+      "asset_class": "forex",
+      "declaration": "unresearched",
+      "strategy_key": null,
+      "conclusion": "Un compte USD exige une conversion JPY/USD actuellement absente.",
+      "next_action": "Compte de recherche JPY cohérent ou conversion validée avant toute prétention de prise en charge USD.",
+      "open_questions": [],
+      "sources": []
+    },
+    {
+      "id": "crypto.btcusd",
+      "name": "BTCUSD — qualification à construire",
+      "symbol": "BTCUSD",
+      "asset_class": "crypto",
+      "declaration": "unresearched",
+      "strategy_key": null,
+      "conclusion": "Marché, horaires et produit (spot, CFD ou dérivé) non définis ; aucun support validé.",
+      "next_action": "Définir le produit et les règles de financement, taille, précision, données et risque avant simulation.",
+      "open_questions": [],
+      "sources": []
+    }
+  ]
+}

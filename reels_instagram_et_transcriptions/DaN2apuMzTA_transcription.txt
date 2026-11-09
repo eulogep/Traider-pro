@@ -1,0 +1,24 @@
+[00:00.0 - 00:04.0] This is probably the easiest gold entry that I've been using every day, and it happens every single Asia session.
+[00:04.0 - 00:08.8] I think I have like a ninety percent win rate with this entry, and it's so simple, and I want you to try it tonight.
+[00:08.8 - 00:10.0] Let me show it to you real quick.
+[00:10.0 - 00:12.7] Every Asia session, gold does one thing and one thing only.
+[00:12.7 - 00:16.1] It hunts for either the high or the low that New York made during its final hours.
+[00:16.1 - 00:20.3] And as soon as it grabs that high or low, it reverses every single time.
+[00:20.3 - 00:24.3] So here we see the different sessions, and right here we see a New York high being made.
+[00:24.3 - 00:29.3] And then as soon as Asia opens, all they did was take out that high and then reverse.
+[00:29.3 - 00:33.8] So all you have to do is just enter a sell position as soon as it grabs that high, which would look like this.
+[00:33.8 - 00:37.2] And then the day before, you have another example which happens the same way.
+[00:37.2 - 00:41.7] New York has a low, Asia takes out that low, and then reverses.
+[00:41.7 - 00:45.2] So you just enter on that low being taken out, and voila, bro, easy money made.
+[00:45.2 - 00:47.2] It looks like a very interesting strategy to me.
+[00:47.2 - 00:51.2] Let's try to automate this into a Forex trading bot, and let's see what kind of results we get.
+[00:51.2 - 01:01.3] I used the code sent by AI to compile this into a Forex trading bot, and I launched a backtest on the last six months, so since the beginning of two thousand and twenty-six, and I'm quite speechless
+[01:01.3 - 01:02.4] regarding the results.
+[01:02.4 - 01:09.0] As you can see here, it was profitable on all these pairs right here, and we achieved major profits.
+[01:09.0 - 01:19.1] We made over eighty thousand dollars in the last, um, six months if we would have ran on all these pairs, which is around eighty percent, give or take,
+[01:19.1 - 01:21.2] which is absolutely insane.
+[01:21.2 - 01:29.1] It took around a hundred trades, um, per pair on these last six months, and it has a quite an okay profit factor.
+[01:29.1 - 01:33.7] It could be a little bit better on some pairs obviously, but overall, it's still very acceptable.
+[01:33.7 - 01:36.6] And as you can see here, the drawdown is also very low.
+[01:36.6 - 01:38.4] This bot really deserves some attention.
+[01:38.4 - 01:44.0] Uh, I'm gonna be launching some other backtests on a bigger timeframe with a better modeling quality

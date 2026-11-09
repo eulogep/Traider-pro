@@ -1,0 +1,134 @@
+Different Results between "Every Tick" and "Every Tick Based on Real Ticks" - MT5 - Expert Advisors and Automated Trading - MQL5 programming forum
+Forum
+Market
+Signals
+Freelance
+VPS
+Quotes
+MetaTrader
+Articles
+CodeBase
+Algo Forge
+Documentation
+AlgoBook
+NeuroBook
+Calendar
+WebTerminal
+Tools
+About
+Download MetaTrader 5
+ForumSections
+Type / to search:  @user, $symbol, ...
+Log in
+Create an account
+English
+Русский
+中文
+Español
+Português
+日本語
+Deutsch
+한국어
+Français
+Italiano
+Türkçe
+Different Results between "Every Tick" and "Every Tick Based on Real Ticks"
+New comment
+46
+Murtada Al Mohsin
+2024.02.15 23:29
+Greetings,
+I run Backtest and Forward Test for an EA using two different modellings ("Every Tick" and "Every Tick Based on Real Ticks") in MT5 and I got totally different results
+"Every Tick" modelling was in profit and   "Every Tick Based on Real Ticks" was in loss !
+Which one is more valid and why ?!!
+Different Results between "Every Tick" and "Every Tick Based on Real Ticks"
+Questions from Beginners MQL5 MT5 MetaTrader 5
+MT5 Every tick based on real ticks vs Every tick
+57840
+Catalin Zachiu
+2024.02.16 01:13
+#1
+Could be because of the difference in spread between those tests . Real ticks mode might have larger spread . On a real account , in live trading , the results will be closer to the real ticks mode if you use the same broker .
+Use mql5 free demo
+"Every tick" VS "Every
+wrong data in strategy
+993
+Luandre Ezra
+2024.02.17 09:21
+#2
+There's an article about this: https://www.mql5.com/en/articles/2612
+The article provides the results of testing a simple trading strategy in three modes: "1 minute OHLC" using only Open, High, Low and Close prices of minute bars; detailed modeling in "Every tick" mode, as well as the most accurate "Every tick based on real ticks" mode applying actual historical data.
+If you need the most accurate representation of history data in the strategy tester, use "Every tick based on real ticks" mode. In this mode, the tester downloads real ticks from a broker's trade server and uses them to display the price development.
+Testing trading strategies on real ticks
+www.mql5.com
+The article provides the results of testing a simple trading strategy in three modes: "1 minute OHLC", "Every tick" and "Every tick based on real ticks" using actual historical data.
+New comment
+You are missing trading opportunities:
+Free trading apps
+Over 8,000 signals for copying
+Economic news for exploring financial markets
+Registration
+Log in
+latin characters without spaces
+a password will be sent to this email
+An error occurred
+Log in With Google
+You agree to website policy and terms of use
+If you do not have an account, please register
+Allow the use of cookies to log in to the MQL5.com website.
+Please enable the necessary setting in your browser, otherwise you will not be able to log in.
+Forgot your login/password?
+Log in With Google
+Online trading / WebTerminal
+Free technical indicators and robots
+Articles about programming and trading
+Order trading robots on the Freelance
+Market of Expert Advisors and applications
+Follow forex signals
+Low latency forex VPS
+Traders forum
+Trading blogs
+Charts
+Free widgets
+MetaTrader 5 Trading Platform
+MetaTrader 5 latest updates
+News, implementations and technology
+MetaTrader 5 User Manual
+MQL5 language of trading strategies
+MQL5 Cloud Network
+MQL5 Algo Forge
+Download MetaTrader 5
+Install Platform
+Uninstall Platform
+About
+Timeline
+Terms and Conditions
+Recurring Payment Agreement
+Agency Agreement – Offer
+Privacy and Data Protection Policy
+Data Sources
+Cookies Policy
+Contacts and requests
+MetaTrader 5
+Download MetaTrader 5 for Windows
+Download MetaTrader 5 for MacOS
+Download MetaTrader 5 for Linux
+Open MetaTrader 5 WebTerminal
+Scan to install from App Store
+Scan to install from Google Play
+Scan to install from Huawei AppGallery
+Scan to get Android APK file
+MQL5 Channels
+Scan to install from App Store
+Scan to install from Google Play
+Scan to install from Huawei AppGallery
+Scan to get Android APK file
+Economic Calendar
+Scan to install from App Store
+Scan to install from Google Play
+Scan to install from Huawei AppGallery
+Scan to get Android APK file
+Subscribe to algotrading news
+Not a broker, no real trading accounts
+35 Dodekanisou str, Germasogeia, 4043, Limassol, Cyprus
+Copyright 2000-2026, MetaQuotes Ltd

@@ -1,0 +1,15 @@
+# A Taxonomy of Anomalies and their Trading Costs
+
+Working Paper 20721
+
+DOI 10.3386/w20721
+
+Issue Date December 2014
+
+ This paper studies the performance of a large number of anomalies after accounting for transaction costs, and the effectiveness of several transaction cost mitigation strategies. It finds that introducing a buy/hold spread, which allows investors to continue to hold stocks that they would not actively trade into, is the single most effective simple cost mitigation strategy. Most of the anomalies that we consider with one-sided monthly turnover lower than 50% continue to generate statistically significant net spreads, at least when designed to mitigate transaction costs. Few of the strategies with higher turnover do. In all cases transaction costs reduce the strategies’ profitability and its associated statistical significance, increasing concerns related to data snooping.
+
+- Copy Citation
+
+ Robert Novy-Marx and Mihail Velikov, "A Taxonomy of Anomalies and their Trading Costs," NBER Working Paper 20721 (2014), https://doi.org/10.3386/w20721.
+
+Download Citation

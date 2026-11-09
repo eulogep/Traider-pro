@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": 1,
+      "url": "https://www.amf-france.org/fr/actualites-publications/communiques/communiques-de-lamf/options-binaires-et-cfd-lamf-adopte-des-mesures-dintervention-lechelle-nationale",
+      "title": "L’AMF CFD 2019",
+      "accessed": "2026-11-08",
+      "quotes": [
+        {
+          "text": "Le périmètre de cette mesure, durable, reste en tous points équivalent à celui de la mesure de l'ESMA",
+          "added": "2026-11-08"
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "url": "https://www.nber.org/papers/w20721",
+      "title": "Trading costs NBER",
+      "accessed": "2026-11-08",
+      "quotes": [
+        {
+          "text": "In all cases transaction costs reduce the strategies’ profitability and its associated statistical significance, increasing concerns related to data snooping.",
+          "added": "2026-11-08"
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "url": "https://www.metatrader5.com/en/terminal/help/algotrading/testing",
+      "title": "MT5 Strategy Testing",
+      "accessed": "2026-11-08",
+      "quotes": [
+        {
+          "text": "In this mode, all orders are executed at requested prices without requotes. The mode is used to check how an EA would perform in \"ideal\" conditions.",
+          "added": "2026-11-08"
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "url": "https://github.com/QuantConnect/Lean/pull/9763",
+      "title": "LEAN pull request 9763",
+      "accessed": "2026-11-08",
+      "quotes": [
+        {
+          "text": "For a daily `TradeBar`, that value is the same-day `Close`, introducing look-ahead bias into the MOO fill price.",
+          "added": "2026-11-08"
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "url": "https://github.com/QuantConnect/Lean/issues/9909",
+      "title": "LEAN issue 9909",
+      "accessed": "2026-11-08",
+      "quotes": [
+        {
+          "text": "the bar ended 2 minutes before the order was placed, so `pricesEndTimeUtc + StalePriceTimeSpan < order.Time` is false even though at the moment of the fill the bar is 10 h 40 m old",
+          "added": "2026-11-08"
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "url": "https://alfred.stlouisfed.org/help",
+      "title": "ALFRED Help",
+      "accessed": "2026-11-08",
+      "quotes": [
+        {
+          "text": "New and revised observations are added to ALFRED as soon as possible following their release- typically within one business day.",
+          "added": "2026-11-08"
+        }
+      ]
+    }
+  ]
+}

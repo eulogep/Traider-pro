@@ -1,0 +1,1138 @@
+Time series momentum$
+Tobias J. Moskowitz a,n
+, Yao Hua Ooi b
+, Lasse Heje Pedersen b,c
+a
+University of Chicago Booth School of Business and NBER, United States
+b
+AQR Capital Management, United States
+c
+New York University, Copenhagen Business School, NBER, CEPR, United States
+a r t i c l e i n f o
+Article history:
+Received 16 August 2010
+Received in revised form
+11 July 2011
+Accepted 12 August 2011
+Available online 11 December 2011
+JEL classiﬁcation:
+G12
+G13
+G15
+F37
+Keywords:
+Asset pricing
+Trading volume
+Futures pricing
+International ﬁnancial markets
+Market efﬁciency
+a b s t r a c t
+We document signiﬁcant ‘‘time series momentum’’ in equity index, currency, commod-
+ity, and bond futures for each of the 58 liquid instruments we consider. We ﬁnd
+persistence in returns for one to 12 months that partially reverses over longer horizons,
+consistent with sentiment theories of initial under-reaction and delayed over-reaction.
+A diversiﬁed portfolio of time series momentum strategies across all asset classes
+delivers substantial abnormal returns with little exposure to standard asset pricing
+factors and performs best during extreme markets. Examining the trading activities of
+speculators and hedgers, we ﬁnd that speculators proﬁt from time series momentum at
+the expense of hedgers.
+& 2011 Elsevier B.V. All rights reserved.
+1. Introduction: a trending walk down Wall Street
+We document an asset pricing anomaly we term ‘‘time
+series momentum,’’ which is remarkably consistent across
+very different asset classes and markets. Speciﬁcally, we
+ﬁnd strong positive predictability from a security’s own
+past returns for almost ﬁve dozen diverse futures and
+forward contracts that include country equity indexes,
+currencies, commodities, and sovereign bonds over more
+than 25 years of data. We ﬁnd that the past 12-month
+excess return of each instrument is a positive predictor of
+its future return. This time series momentum or ‘‘trend’’
+effect persists for about a year and then partially reverses
+over longer horizons. These ﬁndings are robust across a
+number of subsamples, look-back periods, and holding
+periods. We ﬁnd that 12-month time series momentum
+proﬁts are positive, not just on average across these assets,
+but for every asset contract we examine (58 in total).
+Time series momentum is related to, but different
+from, the phenomenon known as ‘‘momentum’’ in the
+ﬁnance literature, which is primarily cross-sectional in
+nature. The momentum literature focuses on the relative
+performance of securities in the cross-section, ﬁnding that
+securities that recently outperformed their peers over the
+past three to 12 months continue to outperform their
+Contents lists available at SciVerse ScienceDirect
+journal homepage: www.elsevier.com/locate/jfec
+Journal of Financial Economics
+0304-405X/$ - see front matter & 2011 Elsevier B.V. All rights reserved.
+doi:10.1016/j.jﬁneco.2011.11.003
+$
+We thank Cliff Asness, Nick Barberis, Gene Fama, John Heaton,
+Ludger Hentschel, Brian Hurst, Andrew Karolyi, John Liew, Matt Richard-
+son, Richard Thaler, Adrien Verdelhan, Robert Vishny, Robert Whitelaw,
+Jeff Wurgler, and seminar participants at NYU and the 2011 AFA
+meetings in Denver, CO for useful suggestions and discussions, and Ari
+Levine and Haibo Lu for excellent research assistance. Moskowitz thanks
+the Initiative on Global Markets at the University of Chicago Booth
+School of Business and CRSP for ﬁnancial support.
+n
+Corresponding author.
+E-mail address:
+tobias.moskowitz@chicagobooth.edu (T.J. Moskowitz).
+Journal of Financial Economics 104 (2012) 228–250
+peers on average over the next month.1
+Rather than focus
+on the relative returns of securities in the cross-section,
+time series momentum focuses purely on a security’s own
+past return.
+We argue that time series momentum directly
+matches the predictions of many prominent behavioral
+and rational asset pricing theories. Barberis, Shleifer, and
+Vishny (1998), Daniel, Hirshleifer, and Subrahmanyam
+(1998), and Hong and Stein (1999) all focus on a single
+risky asset, therefore having direct implications for time
+series, rather than cross-sectional, predictability. Like-
+wise, rational theories of momentum (Berk, Green, and
+Naik, 1999; Johnson, 2002; Ahn, Conrad, and Dittmar,
+2003; Liu and Zhang, 2008; Sagi and Seasholes, 2007) also
+pertain to a single risky asset.
+Our ﬁnding of positive time series momentum that
+partially reverse over the long-term may be consistent
+with initial under-reaction and delayed over-reaction,
+which theories of sentiment suggest can produce these
+return patterns.2
+However, our results also pose several
+challenges to these theories. First, we ﬁnd that the
+correlations of time series momentum strategies across
+asset classes are larger than the correlations of the asset
+classes themselves. This suggests a stronger common
+component to time series momentum across different
+assets than is present among the assets themselves. Such
+a correlation structure is not addressed by existing beha-
+vioral models. Second, very different types of investors in
+different asset markets are producing the same patterns
+at the same time. Third, we fail to ﬁnd a link between
+time series momentum and measures of investor senti-
+ment used in the literature (Baker and Wurgler, 2006; Qiu
+and Welch, 2006).
+To understand the relationship between time series
+and cross-sectional momentum, their underlying drivers,
+and relation to theory, we decompose the returns to a
+time series and cross-sectional momentum strategy fol-
+lowing the framework of Lo and Mackinlay (1990) and
+Lewellen (2002). This decomposition allows us to identify
+the properties of returns that contribute to these patterns,
+and what features are common and unique to the two
+strategies. We ﬁnd that positive auto-covariance in
+futures contracts’ returns drives most of the time series
+and cross-sectional momentum effects we ﬁnd in the
+data. The contribution of the other two return
+components—serial cross-correlations and variation in
+mean returns—is small. In fact, negative serial cross-
+correlations (i.e., lead-lag effects across securities), which
+affect cross-sectional momentum, are negligible and of
+the ‘‘wrong’’ sign among our instruments to explain time
+series momentum. Our ﬁnding that time series and cross-
+sectional momentum proﬁts arise due to auto-covar-
+iances is consistent with the theories mentioned above.3
+In addition, we ﬁnd that time series momentum captures
+the returns associated with individual stock (cross-sec-
+tional) momentum, most notably Fama and French’s UMD
+factor, despite time series momentum being constructed
+from a completely different set of securities. This ﬁnding
+indicates strong correlation structure between time series
+momentum and cross-sectional momentum even when
+applied to different assets and suggests that our time
+series momentum portfolio captures individual stock
+momentum.
+To better understand what might be driving time
+series momentum, we examine the trading activity of
+speculators and hedgers around these return patterns
+using weekly position data from the Commodity Futures
+Trading Commission (CFTC). We ﬁnd that speculators
+trade with time series momentum, being positioned, on
+average, to take advantage of the positive trend in returns
+for the ﬁrst 12 months and reducing their positions when
+the trend begins to reverse. Consequently, speculators
+appear to be proﬁting from time series momentum at the
+expense of hedgers. Using a vector auto-regression (VAR),
+we conﬁrm that speculators trade in the same direction as
+a return shock and reduce their positions as the shock
+dissipates, whereas hedgers take the opposite side of
+these trades.
+Finally, we decompose time series momentum into the
+component coming from spot price predictability versus
+the ‘‘roll yield’’ stemming from the shape of the futures
+curve. While spot price changes are mostly driven by
+information shocks, the roll yield can be driven by
+liquidity and price pressure effects in futures markets
+that affect the return to holding futures without necessa-
+rily changing the spot price. Hence, this decomposition
+may be a way to distinguish the effects of information
+dissemination from hedging pressure. We ﬁnd that both
+of these effects contribute to time series momentum, but
+1
+Cross-sectional momentum has been documented in US equities
+(Jegadeesh and Titman, 1993; Asness, 1994), other equity markets
+(Rouwenhorst, 1998), industries (Moskowitz and Grinblatt, 1999),
+equity indexes (Asness, Liew, and Stevens, 1997; Bhojraj and
+Swaminathan, 2006), currencies (Shleifer and Summers, 1990), com-
+modities (Erb and Harvey, 2006; Gorton, Hayashi, and Rouwenhorst,
+2008), and global bond futures (Asness, Moskowitz, and Pedersen, 2010).
+Garleanu and Pedersen (2009) show how to trade optimally on momen-
+tum and reversal in light of transaction costs, and DeMiguel, Nogales,
+and Uppal (2010) show how to construct an optimal portfolio based on
+stocks’ serial dependence and ﬁnd outperformance out-of-sample. Our
+study is related to but different from Asness, Moskowitz, and Pedersen
+(2010) who study cross-sectional momentum and value strategies
+across several asset classes including individual stocks. We complement
+their study by examining time series momentum and its relation to
+cross-sectional momentum and hedging pressure in some of the same
+asset classes.
+2
+Under-reaction can result from the slow diffusion of news (Hong
+and Stein, 1999), conservativeness and anchoring biases (Barberis,
+Shleifer, and Vishny, 1998; Edwards, 1968), or the disposition effect to
+sell winners too early and hold on to losers too long (Shefrin and
+Statman, 1985; Frazzini, 2006). Over-reaction can be caused by positive
+feedback trading (De Long, Shleifer, Summers, and Waldmann, 1990;
+Hong and Stein, 1999), over-conﬁdence and self-attribution conﬁrma-
+tion biases (Daniel, Hirshleifer, and Subrahmanyam, 1998), the repre-
+sentativeness heuristic (Barberis, Shleifer, and Vishny, 1998; Tversky
+and Kahneman, 1974), herding (Bikhchandani, Hirshleifer, and Welch,
+1992), or general sentiment (Baker and Wurgler, 2006, 2007).
+3
+However, this result differs from Lewellen’s (2002) ﬁnding for
+equity portfolio returns that temporal lead-lag effects, rather than
+auto-covariances, appear to be the most signiﬁcant contributor to
+cross-sectional momentum. Chen and Hong (2002) provide a different
+interpretation and decomposition of the Lewellen (2002) portfolios that
+is consistent with auto-covariance being the primary driver of stock
+momentum.
+T.J. Moskowitz et al. / Journal of Financial Economics 104 (2012) 228–250 229
+only spot price changes are associated with long-term
+reversals, consistent with the idea that investors may be
+over-reacting to information in the spot market but that
+hedging pressure is more long-lived and not affected by
+over-reaction.
+Our ﬁnding of time series momentum in virtually
+every instrument we examine seems to challenge the
+‘‘random walk’’ hypothesis, which in its most basic form
+implies that knowing whether a price went up or down in
+the past should not be informative about whether it will
+go up or down in the future. While rejection of the
+random walk hypothesis does not necessarily imply a
+rejection of a more sophisticated notion of market efﬁ-
+ciency with time-varying risk premiums, we further show
+that a diversiﬁed portfolio of time series momentum
+across all assets is remarkably stable and robust, yielding
+a Sharpe ratio greater than one on an annual basis, or
+roughly 2.5 times the Sharpe ratio for the equity market
+portfolio, with little correlation to passive benchmarks in
+each asset class or a host of standard asset pricing factors.
+The abnormal returns to time series momentum also do
+not appear to be compensation for crash risk or tail
+events. Rather, the return to time series momentum tends
+to be largest when the stock market’s returns are most
+extreme—performing best when the market experiences
+large up and down moves. Hence, time series momentum
+may be a hedge for extreme events, making its large
+return premium even more puzzling from a risk-based
+perspective. The robustness of time series momentum for
+very different asset classes and markets suggest that our
+results are not likely spurious, and the relatively short
+duration of the predictability (less than a year) and the
+magnitude of the return premium associated with time
+series momentum present signiﬁcant challenges to the
+random walk hypothesis and perhaps also to the efﬁcient
+market hypothesis, though we cannot rule out the exis-
+tence of a rational theory that can explain these ﬁndings.
+Our study relates to the literature on return autocorrela-
+tion and variance ratios that also ﬁnds deviations from the
+random walk hypothesis (Fama and French, 1988; Lo and
+Mackinlay, 1988; Poterba and Summers, 1988). While this
+literature is largely focused on US and global equities,
+Cutler, Poterba, and Summers (1991) study a variety of
+assets including housing and collectibles. The literature
+ﬁnds positive return autocorrelations at daily, weekly, and
+monthly horizons and negative autocorrelations at annual
+and multi-year frequencies. We complement this literature
+in several ways. The studies of autocorrelation examine, by
+deﬁnition, return predictability where the length of the
+‘‘look-back period’’ is the same as the ‘‘holding period’’ over
+which returns are predicted. This restriction masks signiﬁ-
+cant predictability that is uncovered once look-back periods
+are allowed to differ from predicted or holding periods. In
+particular, our result that the past 12 months of returns
+strongly predicts returns over the next one month is missed
+by looking at one-year autocorrelations. While return con-
+tinuation can also be detected implicitly from variance
+ratios, we complement the literature by explicitly docu-
+menting the extent of return continuation and by construct-
+ing a time series momentum factor that can help explain
+existing asset pricing phenomena, such as cross-sectional
+momentum premiums and hedge fund macro and managed
+futures returns. Also, a signiﬁcant component of the higher
+frequency ﬁndings in equities is contaminated by market
+microstructure effects such as stale prices (Richardson,
+1993; Ahn, Boudoukh, Richardson, and Whitelaw, 2002).
+Focusing on liquid futures instead of individual stocks and
+looking at lower frequency data mitigates many of these
+issues. Finally, unique to this literature, we link time series
+predictability to the dynamics of hedger and speculator
+positions and decompose returns into price changes and roll
+yields.
+Our paper is also related to the literature on hedging
+pressure in commodity futures (Keynes, 1923; Fama and
+French, 1987; Bessembinder, 1992; de Roon, Nijman, and
+Veld, 2000). We complement this literature by showing
+how hedger and speculator positions relate to past futures
+returns (and not just in commodities), ﬁnding that
+speculators’ positions load positively on time series
+momentum, while hedger positions load negatively on
+it. Also, we consider the relative return predictability of
+positions, past price changes, and past roll yields. Gorton,
+Hayashi, and Rouwenhorst (2008) also link commodity
+momentum and speculator positions to the commodities’
+inventories.
+The rest of the paper is organized as follows. Section 2
+describes our data on futures returns and the positioning
+of hedgers and speculators. Section 3 documents time
+series momentum at horizons less than a year and
+reversals beyond that. Section 4 deﬁnes a time series
+momentum factor, studying its relation to other known
+return factors, its performance during extreme markets,
+and correlations within and across asset classes. Section 5
+examines the relation between time series and cross-
+sectional momentum, showing how time series momen-
+tum is a central driver of cross-sectional momentum as
+well as macro and managed futures hedge fund returns.
+Section 6 studies the evolution of time series momentum
+and its relation to investor speculative and hedging
+positions. Section 7 concludes.
+2. Data and preliminaries
+We describe brieﬂy the various data sources we use in
+our analysis.
+2.1. Futures returns
+Our data consist of futures prices for 24 commodities,
+12 cross-currency pairs (from nine underlying currencies),
+nine developed equity indexes, and 13 developed govern-
+ment bond futures, from January 1965 through December
+2009. These instruments are among the most liquid
+futures contracts in the world.4
+We focus on the most
+liquid instruments to avoid returns being contaminated
+by illiquidity or stale price issues and to match more
+4
+We also conﬁrm the time series momentum returns are robust
+among more illiquid instruments such as illiquid commodities (feeder
+cattle, Kansas wheat, lumber, orange juice, rubber, tin), emerging market
+currencies and equities, and more illiquid ﬁxed income futures (not
+reported).
+T.J. Moskowitz et al. / Journal of Financial Economics 104 (2012) 228–250
+230
+closely an implementable strategy at a signiﬁcant trade
+size. Appendix A provides details on each instrument and
+their data sources, which are mainly Datastream, Bloom-
+berg, and various exchanges.
+We construct a return series for each instrument as
+follows. Each day, we compute the daily excess return of
+the most liquid futures contract (typically the nearest or
+next nearest-to-delivery contract), and then compound
+the daily returns to a cumulative return index from which
+we can compute returns at any horizon. For the equity
+indexes, our return series are almost perfectly correlated
+with the corresponding returns of the underlying cash
+indexes in excess of the Treasury bill rate.5
+As a robustness test, we also use the ‘‘far’’ futures
+contract (the next maturity after the most liquid one). For
+the commodity futures, time series momentum proﬁts are
+in fact slightly stronger for the far contract, and, for the
+ﬁnancial futures, time series momentum returns hardly
+change if we use far futures.
+Table 1 presents summary statistics of the excess
+returns on our futures contracts. The ﬁrst column reports
+when the time series of returns for each asset starts, and
+the next two columns report the time series mean
+(arithmetic) and standard deviation (annualized) of
+each contract by asset class: commodities, equity indexes,
+bonds, and currencies. As Table 1 highlights, there is
+signiﬁcant variation in sample mean returns across
+the different contracts. Equity index, bonds, and curren-
+cies yield predominantly positive excess returns, while
+various commodity contracts yield positive, zero, and
+even negative excess average returns over the sample
+period. Only the equity and bond futures exhibit statisti-
+cally signiﬁcant and consistent positive excess average
+returns.
+More striking are the differences in volatilities across
+the contracts. Not surprisingly, commodities and equities
+have much larger volatilities than bond futures or cur-
+rency forward contracts. But, even among commodities,
+there is substantial cross-sectional variation in volatilities.
+Making comparisons across instruments with vastly dif-
+ferent volatilities or combining various instruments into a
+diversiﬁed portfolio when they have wide-ranging vola-
+tilities is challenging. For example, the volatility of natural
+gas futures is about 50 times larger than that of 2-year US
+bond futures. We discuss below how we deal with this
+issue in our analysis.
+2.2. Positions of traders
+We also use data on the positions of speculators and
+hedgers from the Commodity Futures Trading Commission
+(CFTC) as detailed in Appendix A. The CFTC requires all large
+traders to identify themselves as commercial or non-com-
+mercial which we, and the previous literature (e.g.,
+Bessembinder, 1992; de Roon, Nijman, and Veld, 2000), refer
+to as hedgers and speculators, respectively. For each futures
+contract, the long and short open interest held by these
+traders on Tuesday are reported on a weekly basis.6
+Using the positions of speculators and hedgers as
+deﬁned by the CFTC, we deﬁne the Net speculator position
+for each asset as follows:
+Net speculator position
+¼
+Speculator long positionsSpeculator short positions
+Open interest
+:
+This signed measure shows whether speculators are
+net long or short in aggregate, and scales their net
+position by the open interest or total number of contracts
+outstanding in that futures market. Since speculators and
+hedgers approximately add up to zero (except for a small
+difference denoted ‘‘non-reported’’ due to measurement
+issues of very small traders), we focus our attention on
+speculators. Of course, this means that net hedger posi-
+tions constitute the opposite side (i.e., the negative of Net
+speculator position).
+The CFTC positions data do not cover all of the futures
+contracts we have returns for and consider in our analysis.
+Most commodity and foreign exchange contracts are
+covered, but only the US instruments among the stock
+and bond futures contracts are covered. The third and
+fourth columns of Table 1 report summary statistics on
+the sample of futures contracts with Net speculator
+positions in each contract over time. Speculators are net
+long, on average, and hence hedgers are net short, for
+most of the contracts, a result consistent with
+Bessembinder (1992) and de Roon, Nijman, and Veld
+(2000) for a smaller set of contracts over a shorter time
+period. All but two of the commodities (natural gas and
+cotton) have net long speculator positions over the
+sample period, with silver exhibiting the largest average
+net long speculator position. This is consistent with
+Keynes’ (1923) conjecture that producers of commodities
+are the primary hedgers in markets and are on the short
+side of these contracts as a result. For the other asset
+classes, other than the S&P 500, the 30-year US Treasury
+bond, and the $US/Japanese and $US/Swiss exchange
+rates, speculators exhibit net long positions, on average.
+Table 1 also highlights that there is substantial variation
+over time in Net speculator positions per contract and
+across contracts. Not surprisingly, the standard deviation
+of Net speculator positions is positively related to the
+volatility of the futures contract itself.
+2.3. Asset pricing benchmarks
+We evaluate the returns of our strategies relative to
+standard asset pricing benchmarks, namely the MSCI
+World equity index, Barclay’s Aggregate Bond Index, S&P
+GSCI Index, all of which we obtain from Datastream, the
+long-short factors SMB, HML, and UMD from Ken French’s
+Web site, and the long-short value and cross-sectional
+5
+Bessembinder (1992) and de Roon, Nijman, and Veld (2000) compute
+returns on futures contracts similarly and also ﬁnd that futures returns are
+highly correlated with spot returns on the same underlying asset.
+6
+While commercial traders likely predominantly include hedgers,
+some may also be speculating, which introduces some noise into the
+analysis in terms of our classiﬁcation of speculative and hedging trades.
+However, the potential attenuation bias associated with such misclassi-
+ﬁcation may only weaken our results.
+T.J. Moskowitz et al. / Journal of Financial Economics 104 (2012) 228–250 231
+Table 1
+Summary statistics on futures contracts.Reported are the annualized mean return and volatility (standard deviation) of the futures contracts in our
+sample from January 1965 to December 2009 as well as the mean and standard deviation of the Net speculator long positions in each contract as a
+percentage of open interest, covered and deﬁned by the CFTC data, which are available over the period January 1986 to December 2009. For a detailed
+description of our sample of futures contracts, see Appendix A.
+Data start date Annualized mean Annualized volatility Average net speculator
+long positions
+Std. dev. net speculator
+long positions
+Commodity futures
+ALUMINUM Jan-79 0.97% 23.50%
+BRENTOIL Apr-89 13.87% 32.51%
+CATTLE Jan-65 4.52% 17.14% 8.1% 9.6%
+COCOA Jan-65 5.61% 32.38% 4.9% 14.0%
+COFFEE Mar-74 5.72% 38.62% 7.5% 13.6%
+COPPER Jan-77 8.90% 27.39%
+CORN Jan-653.19% 24.37% 7.1% 11.0%
+COTTON Aug-67 1.41% 24.35%0.1% 19.4%
+CRUDE Mar-83 11.61% 34.72% 1.0% 5.9%
+GASOIL Oct-84 11.95% 33.18%
+GOLD Dec-69 5.36% 21.37% 6.7% 23.0%
+HEATOIL Dec-78 9.79% 33.78% 2.4% 6.4%
+HOGS Feb-66 3.39% 26.01% 5.1% 14.5%
+NATGAS Apr-909.74% 53.30%1.6% 8.9%
+NICKEL Jan-93 12.69% 35.76%
+PLATINUM Jan-92 13.15% 20.95%
+SILVER Jan-65 3.17% 31.11% 20.6% 14.3%
+SOYBEANS Jan-65 5.57% 27.26% 8.2% 12.8%
+SOYMEAL Sep-83 6.14% 24.59% 6.7% 11.2%
+SOYOIL Oct-90 1.07% 25.39% 5.7% 12.8%
+SUGAR Jan-65 4.44% 42.87% 10.0% 14.2%
+UNLEADED Dec-84 15.92% 37.36% 7.8% 9.6%
+WHEAT Jan-651.84% 25.11% 4.3% 12.1%
+ZINC Jan-91 1.98% 24.76%
+Equity index futures
+ASX SPI 200 (AUS) Jan-77 7.25% 18.33%
+DAX (GER) Jan-75 6.33% 20.41%
+IBEX 35 (ESP) Jan-80 9.37% 21.84%
+CAC 40 10 (FR) Jan-75 6.73% 20.87%
+FTSE/MIB (IT) Jun-78 6.13% 24.59%
+TOPIX (JP) Jul-76 2.29% 18.66%
+AEX (NL) Jan-75 7.72% 19.18%
+FTSE 100 (UK) Jan-75 6.97% 17.77%
+S&P 500 (US) Jan-65 3.47% 15.45%4.6% 5.4%
+Bond futures
+3-year AUS Jan-92 1.34% 2.57%
+10-year AUS Dec-85 3.83% 8.53%
+2-year EURO Mar-97 1.02% 1.53%
+5-year EURO Jan-93 2.56% 3.22%
+10-year EURO Dec-79 2.40% 5.74%
+30-year EURO Dec-98 4.71% 11.70%
+10-year CAN Dec-84 4.04% 7.36%
+10-year JP Dec-81 3.66% 5.40%
+10-year UK Dec-79 3.00% 9.12%
+2-year US Apr-96 1.65% 1.86% 1.9% 11.3%
+5-year US Jan-90 3.17% 4.25% 3.0% 9.2%
+10-year US Dec-79 3.80% 9.30% 0.4% 8.0%
+30-year US Jan-90 9.50% 18.56%1.4% 6.2%
+Currency forwards
+AUD/USD Mar-72 1.85% 10.86% 12.4% 28.8%
+EUR/USD Sep-71 1.57% 11.21% 12.1% 18.7%
+CAD/USD Mar-72 0.60% 6.29% 4.7% 24.1%
+JPY/USD Sep-71 1.35% 11.66%6.0% 23.8%
+NOK/USD Feb-78 1.37% 10.56%
+NZD/USD Feb-78 2.31% 12.01% 38.8% 33.8%
+SEK/USD Feb-780.05% 11.06%
+CHF/USD Sep-71 1.34% 12.33%5.2% 26.8%
+GBP/USD Sep-71 1.39% 10.32% 2.7% 25.4%
+T.J. Moskowitz et al. / Journal of Financial Economics 104 (2012) 228–250
+232
+momentum factors across asset classes from Asness,
+Moskowitz, and Pedersen (2010).
+2.4. Ex ante volatility estimate
+Since volatility varies dramatically across our assets
+(illustrated in Table 1), we scale the returns by their
+volatilities in order to make meaningful comparisons
+across assets. We estimate each instrument’s ex ante
+volatility st at each point in time using an extremely
+simple model: the exponentially weighted lagged squared
+daily returns (i.e., similar to a simple univariate GARCH
+model). Speciﬁcally, the ex ante annualized variance st
+2
+for each instrument is calculated as follows:
+s2
+t ¼ 261
+X
+1
+i ¼ 0
+ð1dÞdi
+ðrt1irtÞ2
+, ð1Þ
+where the scalar 261 scales the variance to be annual, the
+weights ð1dÞdi
+add up to one, and rt is the exponentially
+weighted average return computed similarly. The para-
+meter d is chosen so that the center of mass of the
+weights is
+P1
+i ¼ 0ð1dÞdi
+i ¼ d=ð1dÞ ¼ 60 days. The volati-
+lity model is the same for all assets at all times. While all
+of the results in the paper are robust to more sophisti-
+cated volatility models, we chose this model due to its
+simplicity and lack of look-ahead bias in the volatility
+estimate. To ensure no look-ahead bias contaminates our
+results, we use the volatility estimates at time t1
+applied to time-t returns throughout the analysis.
+3. Time series momentum: Regression analysis and
+trading strategies
+We start by examining the time series predictability of
+futures returns across different time horizons.
+3.1. Regression analysis: Predicting price continuation and
+reversal
+We regress the excess return rs
+t for instrument s in
+month t on its return lagged h months, where both
+returns are scaled by their ex ante volatilities ss
+t1
+(deﬁned above in Section 2.4):
+rs
+t =ss
+t1 ¼ aþbhrs
+th=ss
+th1 þes
+t: ð2Þ
+Given the vast differences in volatilities (as shown in
+Table 1), we divide all returns by their volatility to put
+them on the same scale. This is similar to using General-
+ized Least Squares instead of Ordinary Least Squares
+(OLS).7
+Stacking all futures contracts and dates, we run a
+pooled panel regression and compute t-statistics that
+account for group-wise clustering by time (at the monthly
+level). The regressions are run using lags of h¼1, 2, y, 60
+months.
+Panel A of Fig. 1 plots the t-statistics from the pooled
+regressions by month lag h. The positive t-statistics for the
+ﬁrst 12 months indicate signiﬁcant return continuation or
+trends. The negative signs for the longer horizons indicate
+reversals, the most signiﬁcant of which occur in the year
+immediately following the positive trend.
+Another way to look at time series predictability is to
+simply focus only on the sign of the past excess return.
+This even simpler way of looking at time series momen-
+tum underlies the trading strategies we consider in the
+next section. In a regression setting, this strategy can be
+captured using the following speciﬁcation:
+rs
+t =ss
+t1 ¼ aþbhsignðrs
+thÞþes
+t: ð3Þ
+We again make the left-hand side of the regression
+independent of volatility (the right-hand side is too since
+sign is either þ1 or1), so that the parameter estimates
+are comparable across instruments. We report the t-
+statistics from a pooled regression with standard errors
+clustered by time (i.e., month) in Panel B of Fig. 1.
+The results are similar across the two regression speciﬁ-
+cations: strong return continuation for the ﬁrst year and
+weaker reversals for the next 4 years. In both cases, the data
+exhibit a clear pattern, with all of the most recent 12-month
+lag returns positive (and nine statistically signiﬁcant) and the
+majority of the remaining lags negative. Repeating the panel
+regressions for each asset class separately, we obtain the
+same patterns: one to 12-month positive time series momen-
+tum followed by smaller reversals over the next 4 years as
+seen in Panel C of Fig. 1.
+3.2. Time series momentum trading strategies
+We next investigate the proﬁtability of a number of
+trading strategies based on time series momentum. We
+vary both the number of months we lag returns to deﬁne
+the signal used to form the portfolio (the ‘‘look-back
+period’’) and the number of months we hold each portfo-
+lio after it has been formed (the ‘‘holding period’’).
+For each instrument s and month t, we consider
+whether the excess return over the past k months is
+positive or negative and go long the contract if positive
+and short if negative, holding the position for h months.
+We set the position size to be inversely proportional to
+the instrument’s ex ante volatility, 1=ss
+t1, each month.
+Sizing each position in each strategy to have constant
+ex ante volatility is helpful for two reasons. First, it makes
+it easier to aggregate strategies across instruments with
+very different volatility levels. Second, it is helpful econ-
+ometrically to have a time series with relatively stable
+volatility so that the strategy is not dominated by a few
+volatile periods.
+For each trading strategy (k,h), we derive a single time
+series of monthly returns even if the holding period h is
+more than one month. Hence, we do not have overlapping
+observations. We derive this single time series of returns
+following the methodology used by Jegadeesh and Titman
+(1993): The return at time t represents the average return
+across all portfolios at that time, namely the return on the
+portfolio that was constructed last month, the month
+before that (and still held if the holding period h is greater
+than two), and so on for all currently ‘‘active’’ portfolios.
+Speciﬁcally, for each instrument, we compute the
+time-t return based on the sign of the past return from
+7
+The regression results are qualitatively similar if we run OLS
+without adjusting for each security’s volatility.
+T.J. Moskowitz et al. / Journal of Financial Economics 104 (2012) 228–250 233
+time tk1 to t1. We then compute the time-t
+return based on the sign of the past return from tk2
+to t2, and so on until we compute the time-t return
+based on the ﬁnal past return that is still being used from
+tkh to th. For each (k,h), we get a single time series
+of monthly returns by computing the average return of all
+of these h currently ‘‘active’’ portfolios (i.e., the portfolio
+that was just bought and those that were bought in the
+past and are still held). We average the returns across all
+instruments (or all instruments within an asset class), to
+obtain our time series momentum strategy returns,
+rTSMOMðk,hÞ
+t .
+To evaluate the abnormal performance of these
+strategies, we compute their alphas from the following
+-5
+-4
+-3
+-2
+-1
+0
+1
+2
+3
+4
+5
+6
+Month lag
+t-statistic by month, all asset classes
+-3
+-2
+-1
+0
+1
+2
+3
+4
+5
+6
+7
+Month lag
+t-statistic by month, all asset classes
+-3
+-2
+-1
+0
+1
+2
+3
+4
+5
+t-Statistic t-Statistic
+t-Statistic
+t-Statistic
+t-Statistic
+t-Statistic
+Month lag
+Commodity futures
+-4
+-3
+-2
+-1
+0
+1
+2
+3
+Month lag
+Equity index futures
+-3
+-2
+-1
+0
+1
+2
+3
+4
+Month lag
+Government bond futures
+-4
+-3
+-2
+-1
+0
+1
+2
+3
+4
+5
+Month lag
+Currencies
+Fig. 1. Time series predictability across all asset classes. We regress the monthly excess return of each contract on its own lagged excess return over various
+horizons. Panel A uses the size of the lagged excess return as a predictor, where returns are scaled by their ex ante volatility to make them comparable across
+assets, Panel B uses the sign of the lagged excess return as a predictor, where the dependent variable is scaled by its ex ante volatility to make the regression
+coefﬁcients comparable across different assets, and Panel C reports the results of the sign regression by asset class. Reported are the pooled regression
+estimates across all instruments with t-statistics computed using standard errors that are clustered by time (month). Sample period is January 1985 to
+December 2009. (A) Panel A: rs
+t =ss
+t1 ¼ aþbhrs
+th=ss
+th1 þes
+t ; (B) Panel B: rs
+t =ss
+t1 ¼ aþbhsignðrs
+thÞþes
+t ; (C) Panel C: Results by asset class.
+T.J. Moskowitz et al. / Journal of Financial Economics 104 (2012) 228–250
+234
+regression:
+rTSMOMðk,hÞ
+t ¼ aþb1MKTt þb2BONDt þb3GSCIt þsSMBt
+þhHMLt þmUMDt þet, ð4Þ
+where we control for passive exposures to the three major
+asset classes—the stock market MKT, proxied by the excess
+return on the MSCI World Index, the bond market BOND,
+proxied by the Barclays Aggregate Bond Index, the
+Table 2
+t-statistics of the alphas of time series momentum strategies with different look-back and holding periods.
+Reported are the t-statistics of the alphas (intercepts) from time series regressions of the returns of time series momentum strategies over various
+look-back and holding periods on the following factor portfolios: MSCI World Index, Lehman Brothers/Barclays Bond Index, S&P GSCI Index, and HML,
+SMB, and UMD Fama and French factors from Ken French’s Web site. Panel A reports results for all asset classes, Panel B for commodity futures, Panel C
+for equity index futures, Panel D for bond futures, and Panel E for currency forwards.
+Holding period (months)
+1 3 6 9 12 24 36 48
+Panel A: All assets
+Lookback period (months) 1 4.34 4.68 3.83 4.29 5.12 3.02 2.74 1.90
+3 5.35 4.42 3.54 4.73 4.50 2.60 1.97 1.52
+6 5.03 4.54 4.93 5.32 4.43 2.79 1.89 1.42
+9 6.06 6.13 5.78 5.07 4.10 2.57 1.45 1.19
+12 6.61 5.60 4.44 3.69 2.85 1.68 0.66 0.46
+24 3.95 3.19 2.44 1.95 1.50 0.200.090.33
+36 2.70 2.20 1.44 0.96 0.62 0.28 0.07 0.20
+48 1.84 1.55 1.16 1.00 0.86 0.38 0.46 0.74
+Panel B: Commodity futures
+Lookback period (months) 1 2.44 2.89 2.81 2.16 3.26 1.81 1.56 1.94
+3 4.54 3.79 3.20 3.12 3.29 1.51 1.28 1.62
+6 3.86 3.53 3.34 3.43 2.74 1.59 1.25 1.48
+9 3.77 4.05 3.89 3.06 2.31 1.27 0.71 1.04
+12 4.66 4.08 2.64 1.85 1.46 0.58 0.14 0.57
+24 2.83 2.15 1.24 0.58 0.180.600.330.14
+36 1.28 0.74 0.070.250.340.03 0.34 0.65
+48 1.19 1.17 1.04 1.01 0.92 0.75 1.16 1.29
+Panel C: Equity index futures
+Lookback period (months) 1 1.05 2.36 2.89 3.08 3.24 2.28 1.93 1.28
+3 1.48 2.23 2.21 2.81 2.78 2.00 1.57 1.14
+6 3.50 3.18 3.49 3.52 3.03 2.08 1.36 0.88
+9 4.21 3.94 3.79 3.30 2.64 1.96 1.21 0.75
+12 3.77 3.55 3.03 2.58 2.02 1.57 0.78 0.33
+24 2.04 2.22 1.96 1.70 1.49 0.87 0.43 0.13
+36 1.86 1.66 1.26 0.90 0.66 0.34 0.02 0.08
+48 0.81 0.84 0.58 0.44 0.36 0.12 0.01 0.23
+Panel D: Bond futures
+Lookback period (months) 1 3.31 2.66 1.84 2.65 2.88 1.76 1.60 1.40
+3 2.45 1.52 1.10 1.99 1.80 1.27 1.05 1.00
+6 2.16 2.04 2.18 2.53 2.24 1.71 1.36 1.37
+9 2.93 2.61 2.68 2.55 2.43 1.83 1.17 1.40
+12 3.53 2.82 2.57 2.42 2.18 1.47 1.12 0.96
+24 1.87 1.55 1.62 1.66 1.58 1.01 0.90 0.64
+36 1.97 1.83 1.70 1.62 1.73 1.13 0.75 0.91
+48 2.21 1.80 1.53 1.43 1.26 0.72 0.73 1.22
+Panel E: Currency forwards
+Lookback period (months) 1 3.16 3.20 1.46 2.43 2.77 1.22 0.830.42
+3 3.90 2.75 1.54 3.05 2.55 1.02 0.100.84
+6 2.59 1.86 2.32 2.82 2.08 0.620.161.14
+9 3.40 3.16 2.65 2.35 1.72 0.200.381.17
+12 3.41 2.40 1.65 1.25 0.710.291.011.67
+24 1.78 0.99 0.53 0.270.051.151.882.27
+36 0.73 0.420.040.420.961.672.042.42
+480.551.051.411.621.792.022.342.32
+T.J. Moskowitz et al. / Journal of Financial Economics 104 (2012) 228–250 235
+commodity market GSCI, proxied by the S&P GSCI Index—as
+well as the standard Fama-French stock market factors SMB,
+HML, and UMD for the size, value, and (cross-sectional)
+momentum premiums. For the evaluation of time series
+momentum strategies, we rely on the sample starting in
+1985 to ensure that a comprehensive set of instruments have
+data (see Table 1) and that the markets had signiﬁcant
+liquidity. We obtain similar (and generally more signiﬁcant)
+results if older data are included going back to 1965, but
+given the more limited breadth and liquidity of the instru-
+ments during this time, we report results post-1985.
+
+[... middle omitted — see footer ...]
+
+and signiﬁcance of time series momentum is robust
+across horizons and asset classes, particularly when the
+look-back and holding periods are 12 months or less. In
+addition, we conﬁrm that the time series momentum
+results are almost identical if we use the cash indexes
+for the stock index futures. The other asset classes do not
+have cash indexes.
+4. Time series momentum factor
+For a more in-depth analysis of time series momen-
+tum, we focus our attention on a single time series
+momentum strategy. Following the convention used in
+the cross-sectional momentum literature (and based on
+the results from Fig. 1 and Table 2), we focus on the
+properties of the 12-month time series momentum strat-
+egy with a 1-month holding period (e.g., k¼12 and h¼1),
+which we refer to simply as TSMOM.
+4.1. TSMOM by security and the diversiﬁed TSMOM factor
+We start by looking at each instrument and asset
+separately and then pool all the assets together in a
+diversiﬁed TSMOM portfolio. We size each position (long
+or short) so that it has an ex ante annualized volatility of
+40%. That is, the position size is chosen to be 40%/st1,
+where st1 is the estimate of the ex ante volatility of the
+contract as described above. The choice of 40% is incon-
+sequential, but it makes it easier to intuitively compare
+our portfolios to others in the literature. The 40% annual
+volatility is chosen because it is similar to the risk of an
+average individual stock, and when we average the return
+across all securities (equal-weighted) to form the portfo-
+lio of securities which represent our TSMOM factor, it has
+an annualized volatility of 12% per year over the sample
+period 1985–2009, which is roughly the level of volatility
+exhibited by other factors such as those of Fama and
+French (1993) and Asness, Moskowitz, and Pedersen
+(2010).8
+The TSMOM return for any instrument s at time
+t is therefore:
+rTSMOM,s
+t,t þ 1 ¼ signðrs
+t12,tÞ
+40%
+ss
+t
+rs
+t,t þ 1: ð5Þ
+We compute this return for each instrument and each
+available month from January 1985 to December 2009.
+The top of Fig. 2 plots the annualized Sharpe ratios of
+these strategies for each futures contract. As the ﬁgure
+shows, every single futures contract exhibits positive
+predictability from past one-year returns. All 58 futures
+contracts exhibit positive time series momentum returns
+and 52 are statistically different from zero at the 5%
+signiﬁcance level.
+If we regress the TSMOM strategy for each security on the
+strategy of always being long (i.e., replacing ‘‘sign’’ with a 1 in
+Eq. (5)), then we get a positive alpha in 90% of the cases (of
+which 26% are statistically signiﬁcant; none of the few
+negative ones are signiﬁcant). Thus, a time series momentum
+strategy provides additional returns over and above a passive
+long position for most instruments.
+The overall return of the strategy that diversiﬁes across
+all the St securities that are available at time t is
+rTSMOM
+t,t þ 1 ¼
+1
+St
+X
+St
+s ¼ 1
+signðrs
+t12,tÞ
+40%
+ss
+t
+rs
+t,t þ1:
+We analyze the risk and return of this factor in detail
+next. We also consider TSMOM strategies by asset class
+constructed analogously.
+4.2. Alpha and loadings on risk factors
+Table 3 examines the risk-adjusted performance of a
+diversiﬁed TSMOM strategy and its factor exposures.
+Panel A of Table 3 regresses the excess return of the
+TSMOM strategy on the returns of the MSCI World stock
+market index and the standard Fama-French factors SMB,
+HML, and UMD, representing the size, value, and cross-
+sectional momentum premium among individual stocks.
+The ﬁrst row reports monthly time series regression
+results and the second row uses quarterly non-overlap-
+ping returns (to account for any non-synchronous trading
+effects across markets). In both cases, TSMOM delivers a
+large and signiﬁcant alpha or intercept with respect to
+these factors of about 1.58% per month or 4.75% per
+quarter. The TSMOM strategy does not exhibit signiﬁcant
+betas on the market, SMB, or HML but loads signiﬁcantly
+positively on UMD, the cross-sectional momentum factor.
+We explore the connection between cross-sectional and
+time series momentum more fully in the next section, but
+given the large and signiﬁcant alpha, it appears that time
+series momentum is not fully explained by cross-sectional
+momentum in individual stocks.
+Panel B of Table 3 repeats the regressions using the
+Asness, Moskowitz, and Pedersen (2010) value and
+momentum ‘‘everywhere’’ factors (i.e., factors diversiﬁed
+across asset classes) in place of the Fama and French
+factors. Asness, Moskowitz, and Pedersen (2010) form
+long-short portfolios of value and momentum across
+individual equities from four international markets, stock
+index futures, bond futures, currencies, and commodities.
+Similar to the Fama and French factors, these are cross-
+sectional factors. Once again, we ﬁnd no signiﬁcant
+loading on the market index or the value everywhere
+factor, but signiﬁcant loading on the cross-sectional
+8
+Also, this portfolio construction implies a use of margin capital of
+about 5–20%, which is well within what is feasible to implement in a
+real-world portfolio.
+T.J. Moskowitz et al. / Journal of Financial Economics 104 (2012) 228–250
+236
+momentum everywhere factor. However, the returns to
+TSMOM are not fully captured by the cross-sectional
+everywhere factor—the alpha is still an impressive
+1.09% per month with a t-stat of 5.40 or 2.93% per quarter
+with a t-stat of 4.12.
+4.3. Performance over time and in extreme markets
+Fig. 3 plots the cumulative excess return to the
+diversiﬁed time series momentum strategy over time
+(on a log scale). For comparison, we also plot the cumu-
+lative excess returns of a diversiﬁed passive long position
+in all instruments, with an equal amount of risk in each
+instrument. (Since each instrument is scaled by the same
+constant volatility, both portfolios have the same ex ante
+volatility except for differences in correlations among
+time series momentum strategies and passive long stra-
+tegies.) As Fig. 3 shows, the performance over time of the
+diversiﬁed time series momentum strategy provides a
+relatively steady stream of positive returns that outper-
+forms a diversiﬁed portfolio of passive long positions in
+all futures contracts (at the same ex ante volatility).
+We can also compute the return of the time series
+momentum factor from 1966 to 1985, despite the limited
+number of instruments with available data. Over this
+earlier sample, time series momentum has a statistically
+0.0
+0.2
+0.4
+0.6
+0.8
+1.0
+1.2
+Gross sharpe ratio
+Sharpe ratio of 12-month trend strategy
+Commodities Currencies Equities Fixed Income
+-2.0
+-1.5
+-1.0
+-0.5
+0.0
+0.5
+1.0
+1.5
+2.0
+Zinc
+AEX
+Illiquidity (Normalized rank based
+on daily trading volume)
+Commodities Currencies Equities Fixed Income
+Illiquidity of futures contracts
+Correlation (Sharperatio, Illiquidity) = -0.16
+Fig. 2. Sharpe ratio of 12-month time series momentum by instrument. Reported are the annualized gross Sharpe ratio of the 12-month time series
+momentum or trend strategy for each futures contract/instrument. For each instrument in every month, the trend strategy goes long (short) the contract
+if the excess return over the past 12 months of being long the instrument is positive (negative), and scales the size of the bet to be inversely proportional
+to the ex ante volatility of the instrument to maintain constant volatility over the entire sample period from January 1985 to December 2009. The second
+ﬁgure plots a normalized value of the illiquidity of each futures contract measured by ranking contracts within each asset class by their daily trading
+volume (from highest to lowest) and reporting the standard normalized rank for each contract within each asset class. Positive (negative) values imply
+the contract is more (less) illiquid than the median contract for that asset class.
+T.J. Moskowitz et al. / Journal of Financial Economics 104 (2012) 228–250 237
+signiﬁcant return and an annualized Sharpe ratio of 1.1,
+providing strong out-of-sample evidence of time series
+momentum.9
+Fig. 3 highlights that time series momentum proﬁts
+are large in October, November, and December of 2008,
+which was at the height of the Global Financial Crisis
+when commodity and equity prices dropped sharply,
+bond prices rose, and currency rates moved dramatically.
+Leading into this period, time series momentum suffers
+losses in the third quarter of 2008, where the associated
+price moves caused the TSMOM strategy to be short in
+many contracts, setting up large proﬁts that were earned
+in the fourth quarter of 2008 as markets in all these asset
+classes fell further. Fig. 3 also shows that TSMOM suffers
+sharp losses when the crisis ends in March, April, and May
+of 2009. The ending of a crisis constitutes a sharp trend
+reversal that generates losses on a trend following strat-
+egy such as TSMOM.
+More generally, Fig. 4 plots the TSMOM returns against
+the S&P 500 returns. The returns to TSMOM are largest
+during the biggest up and down market movements. To
+test the statistical signiﬁcance of this ﬁnding, the ﬁrst row
+of Panel C of Table 3 reports coefﬁcients from a regression
+of TSMOM returns on the market index return and
+squared market index return. While the beta on the
+market itself is insigniﬁcant, the coefﬁcient on the market
+return squared is signiﬁcantly positive, indicating that
+TSMOM delivers its highest proﬁts during the most
+extreme market episodes. TSMOM, therefore, has payoffs
+similar to an option straddle on the market. Fung and
+Hsieh (2001) discuss why trend following has straddle-
+like payoffs and apply this insight to describe the perfor-
+mance of hedge funds. Our TSMOM strategy generates
+this payoff structure because it tends to go long when the
+Table 3
+Performance of the diversiﬁed time series momentum strategy.
+Panel A reports results from time series regressions of monthly and non-overlapping quarterly returns on the diversiﬁed time series momentum
+strategy that takes an equal-weighted average of the time series momentum strategies across all futures contracts in all asset classes, on the returns of
+the MSCI World Index and the Fama and French factors SMB, HML, and UMD, representing the size, value, and cross-sectional momentum premiums in
+US stocks. Panel B reports results using the Asness, Moskowitz, and Pedersen (2010) value and momentum ‘‘everywhere‘‘ factors instead of the Fama and
+French factors, which capture the premiums to value and cross-sectional momentum globally across asset classes. Panel C reports results from
+regressions of the time series momentum returns on the market (MSCI World Index), volatility (VIX), funding liquidity (TED spread), and sentiment
+variables from Baker and Wurgler (2006, 2007), as well as their extremes.
+Panel A: Fama and French factors
+MSCI
+World
+SMB HML UMD Intercept R2
+Monthly
+Coefﬁcient 0.090.050.01 0.28 1.58% 14%
+(t-Stat) (1.89) (0.84) (0.21) (6.78) (7.99)
+Coefﬁcient 0.070.18 0.01 0.32 4.75% 23%
+Quarterly (t-Stat) (1.00) (1.44) (0.11) (4.44) (7.73)
+Panel B: Asness, Moskowitz, and Pedersen (2010) factors
+MSCI
+World
+VAL Everywhere MOM
+Everywhere
+Intercept R2
+Monthly
+Coefﬁcient 0.11 0.14 0.66 1.09% 30%
+(t-Stat) (2.67) (2.02) (9.74) (5.40)
+Coefﬁcient 0.12 0.26 0.71 2.93% 34%
+Quarterly (t-Stat) (1.81) (2.45) (6.47) (4.12)
+Panel C: Market, volatility, liquidity, and sentiment extremes
+MSCI
+World
+MSCI World
+squared
+TED spread TED spread top
+20%
+VIX VIX top 20%
+Quarterly
+Coefﬁcient0.01 1.99
+(t-Stat) (0.17) (3.88)
+Quarterly
+Coefﬁcient0.0010.008
+(t-Stat) (0.06) (0.29)
+Quarterly
+Coefﬁcient 0.0010.003
+(t-Stat) (0.92) (0.10)
+Sentiment
+Sentiment top
+20%
+Sentiment bottom
+20%
+Change in
+sentiment
+Change in sentiment top
+20%
+Change in sentiment
+bottom 20%
+Quarterly
+Coefﬁcient 0.030.010.01
+(t-Stat) (0.73) (0.27) (0.12)
+Quarterly
+Coefﬁcient0.01 0.02 0.01
+(t-Stat) (1.08) (1.25) (0.66)
+9
+We thank the referee for asking for this out-of-sample study of old
+data.
+T.J. Moskowitz et al. / Journal of Financial Economics 104 (2012) 228–250
+238
+market has a major upswing and short when the market
+crashes.
+These results suggest that the positive average TSMOM
+returns are not likely to be compensation for crash risk.
+Historically, TSMOM does well during ‘‘crashes’’ because
+crises often happen when the economy goes from normal
+to bad (making TSMOM go short risky assets), and then
+from bad to worse (leading to TSMOM proﬁts), with the
+recent ﬁnancial crisis of 2008 being a prime example.
+4.4. Liqui
+
+..._This content has been truncated to stay below 50000 characters_...
+
+──────── [TRUNCATED] ────────
+Showing 37,461 chars (head) + 12,497 chars (tail) of 50,072 total clean characters.
+Full text saved to: /Users/eulogemabiala/.hermes/cache/web/docs.lhpedersen.com-da6c114a9d.md
+To read the omitted middle: read_file path="/Users/eulogemabiala/.hermes/cache/web/docs.lhpedersen.com-da6c114a9d.md" offset=838 limit=200  (the file is the complete page; raise/lower offset to page through it).
+─────────────────────────────

@@ -1,0 +1,47 @@
+{
+  "notice": "ARITHMÉTIQUE FICTIVE. Aucun résultat du bot.",
+  "formula": "E_net = p*gain - (1-p)*loss - cost",
+  "examples": [
+    {
+      "example": "90 % gagnants, grosse perte occasionnelle",
+      "fictional": true,
+      "win_rate": "0.90",
+      "gross_average_win_R": "1",
+      "gross_average_loss_R": "12",
+      "cost_per_trade_R": "0.05",
+      "net_expectancy_R": "-0.35",
+      "breakeven_win_rate": "0.9269230769230769230769230769"
+    },
+    {
+      "example": "40 % gagnants, gains plus grands que pertes",
+      "fictional": true,
+      "win_rate": "0.40",
+      "gross_average_win_R": "2",
+      "gross_average_loss_R": "1",
+      "cost_per_trade_R": "0.05",
+      "net_expectancy_R": "0.15",
+      "breakeven_win_rate": "0.35"
+    },
+    {
+      "example": "SL 2 ATR et TP 3 ATR, approximation sans autre sortie",
+      "fictional": true,
+      "win_rate": "0.40",
+      "gross_average_win_R": "1.5",
+      "gross_average_loss_R": "1",
+      "cost_per_trade_R": "0",
+      "net_expectancy_R": "0.000",
+      "breakeven_win_rate": "0.4"
+    },
+    {
+      "example": "Même approximation avec coût fictif de 0.05 R",
+      "fictional": true,
+      "win_rate": "0.40",
+      "gross_average_win_R": "1.5",
+      "gross_average_loss_R": "1",
+      "cost_per_trade_R": "0.05",
+      "net_expectancy_R": "-0.050",
+      "breakeven_win_rate": "0.42"
+    }
+  ],
+  "assertions": "4 passed"
+}

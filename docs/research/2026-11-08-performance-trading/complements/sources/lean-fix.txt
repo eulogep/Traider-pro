@@ -1,0 +1,514 @@
+[Skip to content](https://github.com/QuantConnect/Lean/pull/9763#start-of-content)
+
+## Navigation Menu
+
+[](https://github.com/)
+
+[Sign in](https://github.com/login?return_to=https%3A%2F%2Fgithub.com%2FQuantConnect%2FLean%2Fpull%2F9763)
+
+*   
+Products
+
+    *   
+Platform
+        *   [![Image 3](https://github.githubassets.com/assets/platform-4ce65ae0bf273ce2.png)![Image 4](https://github.githubassets.com/assets/platform-dark-ac89fbf373737ed3.png)GitHub Repository hosting, code review, and collaboration](https://github.com/platform)
+        *   [![Image 5](https://github.githubassets.com/assets/copilot-e2b89335a66dba00.png)![Image 6](https://github.githubassets.com/assets/copilot-dark-2b28403b6080e898.png)Copilot AI coding agent for tasks, projects, and automated work](https://github.com/features/copilot)
+
+    *   
+Build & Ship
+        *   [Actions CI/CD and automation](https://github.com/features/actions)
+        *   [Code Quality Quality analysis, fixes, and enforcement](https://github.com/features/code-quality)
+        *   [Codespaces Cloud development environments](https://github.com/features/codespaces)
+
+    *   
+Secure
+        *   [Code Security Vulnerability detection and remediation](https://github.com/security/advanced-security/code-security)
+        *   [Secret Protection Secret scanning and leak prevention](https://github.com/security/advanced-security/secret-protection)
+
+[All Features](https://github.com/features)
+
+*   
+Developers
+
+    *   
+Learn
+        *   [Documentation](https://docs.github.com/en)
+        *   [Training](https://learn.github.com/skills)
+        *   [Certifications](https://learn.github.com/credentials)
+
+    *   
+Build
+        *   [Build with Copilot](https://github.com/features/ai)
+        *   [Customize Copilot](https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/customize-copilot-overview)
+        *   [Integrations](https://github.com/marketplace)
+
+    *   
+Explore
+        *   [Trending repos](https://github.com/trending)
+        *   [GitHub Sponsors](https://github.com/open-source/sponsors)
+        *   [Developer articles](https://github.com/resources/articles)
+
+    *   
+Changelog
+        *   [![Image 7](https://github.githubassets.com/assets/changelog-fd687bff072883b0.png)![Image 8](https://github.githubassets.com/assets/changelog-dark-b1c25ae971bd641b.png)Changelog Your source for the latest features, improvements, and fixes across GitHub products, all in one place.](https://github.blog/changelog/)
+
+*   
+Businesses
+
+    *   
+By Stage
+        *   [Enterprises](https://github.com/enterprise)
+        *   [Team](https://github.com/team)
+        *   [Startups](https://github.com/enterprise/startups)
+        *   [Nonprofits](https://github.com/solutions/industry/nonprofits)
+
+    *   
+By Industry
+        *   [Healthcare](https://github.com/solutions/industry/healthcare)
+        *   [Financial services](https://github.com/solutions/industry/financial-services)
+        *   [Manufacturing](https://github.com/solutions/industry/manufacturing)
+        *   [Government](https://github.com/solutions/industry/government)
+        *   [See all industries](https://github.com/solutions/industry)
+
+    *   
+Evaluate GitHub
+        *   [Why GitHub](https://github.com/why-github)
+        *   [Customer Stories](https://github.com/customer-stories)
+        *   [Business insights](https://github.com/solutions/executive-insights)
+        *   [Trust Center](https://github.com/trust-center)
+
+    *   
+Add-ons
+        *   [GitHub Advanced Security Enterprise-grade code security](https://github.com/security/advanced-security)
+        *   [Copilot for business Enterprise-grade AI features](https://github.com/features/copilot/copilot-business)
+        *   [Premium Support Enterprise-grade 24/7 support](https://github.com/enterprise/premium-support)
+
+*   
+Resources
+
+    *   
+Learn & Connect
+        *   [Documentation](https://docs.github.com/en)
+        *   [Resource center](https://github.com/resources)
+        *   [Blog](https://github.blog/)
+        *   [Events & webinars](https://github.com/resources/events)
+        *   [Community Forum](https://github.com/orgs/community/discussions)
+        *   [Customer Stories](https://github.com/customer-stories)
+        *   [Integrations](https://github.com/marketplace)
+
+    *   
+Support
+        *   [Customer support](https://help.github.com/)
+        *   [Training](https://learn.github.com/skills)
+        *   [GitHub Status](https://www.githubstatus.com/)
+
+    *   
+Company
+        *   [About](https://github.com/about)
+        *   [Partners](https://github.com/partners)
+        *   [Changelog](https://github.blog/changelog/)
+
+    *   
+GitHub Universe
+        *   [![Image 9](https://github.githubassets.com/assets/universe-a98cd54821b27569.png)![Image 10](https://github.githubassets.com/assets/universe-a98cd54821b27569.png)GitHub Universe The event for developers, by developers — talks, workshops, and what’s next for GitHub.](https://githubuniverse.com/)
+
+*   [Pricing](https://github.com/pricing)
+
+Search/
+
+[Sign in](https://github.com/login?return_to=https%3A%2F%2Fgithub.com%2FQuantConnect%2FLean%2Fpull%2F9763)
+
+[Sign up](https://github.com/signup?ref_cta=Sign+up&ref_loc=header+logged+out&ref_page=%2F%3Cuser-name%3E%2F%3Crepo-name%3E%2Fvoltron%2Fpull_requests_fragments%2Fpull_request_layout&source=header-repo&source_repo=QuantConnect%2FLean)
+
+Appearance settings
+
+You signed in with another tab or window. [Reload](https://github.com/QuantConnect/Lean/pull/9763) to refresh your session.You signed out in another tab or window. [Reload](https://github.com/QuantConnect/Lean/pull/9763) to refresh your session.You switched accounts on another tab or window. [Reload](https://github.com/QuantConnect/Lean/pull/9763) to refresh your session.Dismiss alert
+
+{{ message }}
+
+1.   [QuantConnect](https://github.com/QuantConnect)
+2.   [Lean](https://github.com/QuantConnect/Lean)
+
+## Repository navigation
+
+*   [Code](https://github.com/QuantConnect/Lean)
+*   [Issues 276(276)](https://github.com/QuantConnect/Lean/issues)
+*   [Pull requests 23(23)](https://github.com/QuantConnect/Lean/pulls)
+*   [Actions](https://github.com/QuantConnect/Lean/actions)
+*   [Projects](https://github.com/QuantConnect/Lean/projects)
+*   [Wiki](https://github.com/QuantConnect/Lean/wiki)
+*   [Security and quality](https://github.com/QuantConnect/Lean/security)
+*   [Insights](https://github.com/QuantConnect/Lean/pulse)
+
+More items
+
+[](https://github.com/QuantConnect/Lean)
+
+# Fix MOO slippage reference price - #9763
+
+#9763
+
+Merged
+
+[Martin-Molinero](https://github.com/Martin-Molinero)merged 4 commits into
+
+[QuantConnect:master](https://github.com/QuantConnect/Lean/tree/master)QuantConnect/Lean:master from 
+
+[matvt-cell:bug-9753-daily-moo-slippage](https://github.com/matvt-cell/Lean/tree/bug-9753-daily-moo-slippage)matvt-cell/Lean:bug-9753-daily-moo-slippage Copy head branch name to clipboard
+
+Sep 10, 2026
+
++382-22 Lines changed: 382 additions & 22 deletions
+
+[Conversation 2(2)](https://github.com/QuantConnect/Lean/pull/9763)[Commits 4(4)](https://github.com/QuantConnect/Lean/pull/9763/commits)[Checks 8(8)](https://github.com/QuantConnect/Lean/pull/9763/checks)[Files changed 10(10)](https://github.com/QuantConnect/Lean/pull/9763/files)
+
+Merged
+
+## [Fix MOO slippage reference price](https://github.com/QuantConnect/Lean/pull/9763#top)#9763
+
+[Martin-Molinero](https://github.com/Martin-Molinero)merged 4 commits into
+
+[QuantConnect:master](https://github.com/QuantConnect/Lean/tree/master)QuantConnect/Lean:master from 
+
+[matvt-cell:bug-9753-daily-moo-slippage](https://github.com/matvt-cell/Lean/tree/bug-9753-daily-moo-slippage)matvt-cell/Lean:bug-9753-daily-moo-slippage Copy head branch name to clipboard
+
+## Conversation
+
+[![Image 11: @matvt-cell](https://avatars.githubusercontent.com/u/282639098?s=80&v=4)](https://github.com/matvt-cell)
+
+### ![Image 12: @matvt-cell](https://avatars.githubusercontent.com/u/282639098?s=48&v=4)**[matvt-cell](https://github.com/matvt-cell)** commented [Aug 28, 2026](https://github.com/QuantConnect/Lean/pull/9763#issue-5281236176)
+
+ Copy link  Copy Markdown 
+
+Contributor
+
+## Description
+
+Fixes[#9753](https://github.com/QuantConnect/Lean/issues/9753).
+
+Daily `MarketOnOpen` fills use the bar's `Open` as the execution price, but `ConstantSlippageModel` previously calculated percentage slippage from the latest data value. For a daily `TradeBar`, that value is the same-day `Close`, introducing look-ahead bias into the MOO fill price.
+
+This change:
+
+*   adds a backwards-compatible `ISlippageModel` overload that accepts an explicit reference price
+*   updates `ConstantSlippageModel` to calculate percentage slippage from that reference price
+*   updates `EquityFillModel.MarketOnOpenFill` to pass the selected pre-slippage execution price
+*   preserves existing two-argument `ISlippageModel` implementations through the default interface implementation
+
+## Tests
+
+Added a regression test covering both buy and sell daily MOO orders and verifying that changing only the fill-day `Close` does not change the fill price.
+
+Verification:
+
+*   regression test fails on the previous implementation and passes with the fix
+*   `EquityFillModelTests`: 126 passed
+*   `SlippageModelsTests`: 7 passed
+*   backwards-compatibility test for legacy two-argument `ISlippageModel` implementations passes
+
+Sorry, something went wrong.
+
+### Uh oh!
+
+There was an error while loading. [Please reload this page](https://github.com/QuantConnect/Lean/pull/9763).
+
+All reactions
+
+[![Image 13: @matvt-cell](https://avatars.githubusercontent.com/u/282639098?s=40&u=68aff492e5e343ce907ac6dc587a81725f3b2bec&v=4)](https://github.com/matvt-cell)
+
+[matvt-cell](https://github.com/matvt-cell)[force-pushed](https://github.com/QuantConnect/Lean/compare/01919f804fdaa16a3562326006b9d741a280f1c9..6d25ce81015775c519747362eed7e7260b8f24f1) the bug-9753-daily-moo-slippage branch from [`01919f8`](https://github.com/QuantConnect/Lean/commit/01919f804fdaa16a3562326006b9d741a280f1c9) to [`6d25ce8`](https://github.com/QuantConnect/Lean/commit/6d25ce81015775c519747362eed7e7260b8f24f1)[Compare](https://github.com/QuantConnect/Lean/compare/01919f804fdaa16a3562326006b9d741a280f1c9..6d25ce81015775c519747362eed7e7260b8f24f1)[August 30, 2026 21:07](https://github.com/QuantConnect/Lean/pull/9763#event-30246746205)
+
+[![Image 14: @matvt-cell](https://avatars.githubusercontent.com/u/282639098?s=40&v=4)](https://github.com/matvt-cell)
+
+```
+Fix MOO slippage reference price
+```
+
+Verified
+
+# Verified
+
+ This commit was signed with the committer’s **verified signature**. 
+
+[![Image 15](https://avatars.githubusercontent.com/u/282639098?s=64&v=4)](https://github.com/matvt-cell)[matvt-cell](https://github.com/matvt-cell)
+
+SSH Key Fingerprint: +c/FGGjW4O/VuaRr0hImIeqnZYklstw9JOkR0Pk10B4
+
+Verified 
+
+[Learn about vigilant mode](https://docs.github.com/github/authenticating-to-github/displaying-verification-statuses-for-all-of-your-commits)
+
+Loading
+
+Loading status checks…
+
+### Uh oh!
+
+There was an error while loading. [Please reload this page](https://github.com/QuantConnect/Lean/pull/9763).
+
+```
+529f782
+```
+
+[![Image 16: @matvt-cell](https://avatars.githubusercontent.com/u/282639098?s=40&u=68aff492e5e343ce907ac6dc587a81725f3b2bec&v=4)](https://github.com/matvt-cell)
+
+[matvt-cell](https://github.com/matvt-cell)[force-pushed](https://github.com/QuantConnect/Lean/compare/6d25ce81015775c519747362eed7e7260b8f24f1..529f782c7d235de667f6bd857aa1b75a6ee0dc6b) the bug-9753-daily-moo-slippage branch from [`6d25ce8`](https://github.com/QuantConnect/Lean/commit/6d25ce81015775c519747362eed7e7260b8f24f1) to [`529f782`](https://github.com/QuantConnect/Lean/commit/529f782c7d235de667f6bd857aa1b75a6ee0dc6b)[Compare](https://github.com/QuantConnect/Lean/compare/6d25ce81015775c519747362eed7e7260b8f24f1..529f782c7d235de667f6bd857aa1b75a6ee0dc6b)[September 2, 2026 14:52](https://github.com/QuantConnect/Lean/pull/9763#event-30423833214)
+
+[![Image 17: @matvt-cell](https://avatars.githubusercontent.com/u/282639098?s=80&u=68aff492e5e343ce907ac6dc587a81725f3b2bec&v=4)](https://github.com/matvt-cell)
+
+### **[matvt-cell](https://github.com/matvt-cell)** commented [Sep 2, 2026](https://github.com/QuantConnect/Lean/pull/9763#issuecomment-5511594374)
+
+ Copy link  Copy Markdown 
+
+Contributor Author
+
+Hi, just following up in case this got buried. The regression and compatibility tests are passing, and the latest commit is now signed/verified. Happy to address any review feedback. Thanks.
+
+All reactions
+
+Sorry, something went wrong.
+
+### Uh oh!
+
+There was an error while loading. [Please reload this page](https://github.com/QuantConnect/Lean/pull/9763).
+
+[Martin-Molinero](https://github.com/Martin-Molinero)and others added 3 commits [September 10, 2026 12:47](https://github.com/QuantConnect/Lean/pull/9763#commits-pushed-66ed461)
+
+[![Image 18: @Martin-Molinero](https://avatars.githubusercontent.com/u/18473240?s=40&v=4)](https://github.com/Martin-Molinero)[![Image 19: @claude](https://avatars.githubusercontent.com/u/81847?s=40&v=4)](https://github.com/claude)
+
+```
+Reference the bar open for market on open slippage
+```
+ … 
+
+Loading
+
+Loading status checks…
+
+### Uh oh!
+
+There was an error while loading. [Please reload this page](https://github.com/QuantConnect/Lean/pull/9763).
+
+```
+66ed461
+```
+
+Market on open orders fill at the bar open, but the slippage models scaled
+the slippage by the last data value, which for a bar is its close. With daily
+data that leaks the fill-day close into the fill price.
+
+Fix it inside the slippage models instead of extending ISlippageModel: when
+the order is a MarketOnOpenOrder and the last data is a bar, the models use
+its open as the reference price. Ticks keep using the price. Applies to the
+constant, volume share (C# and Python), alpha streams and market impact
+models, and to every fill model path since they all call the same method.
+
+Drops the interface overload and fill model changes and extends the tests to
+cover all models, data types, resolutions and the Python port.
+
+Fixes [QuantConnect#9753](https://github.com/QuantConnect/Lean/issues/9753)
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: [https://claude.ai/code/session_01ELsDPabTSwU5kQF7f2ARTE](https://claude.ai/code/session_01ELsDPabTSwU5kQF7f2ARTE)
+
+[![Image 20: @Martin-Molinero](https://avatars.githubusercontent.com/u/18473240?s=40&v=4)](https://github.com/Martin-Molinero)[![Image 21: @claude](https://avatars.githubusercontent.com/u/81847?s=40&v=4)](https://github.com/claude)
+
+```
+Add market on open slippage regression algorithm
+```
+ … 
+
+Loading
+
+Loading status checks…
+
+### Uh oh!
+
+There was an error while loading. [Please reload this page](https://github.com/QuantConnect/Lean/pull/9763).
+
+```
+994ebbf
+```
+
+Daily SPY with a constant slippage model, alternating market on open buys and
+sells, asserting every fill is the bar open plus or minus slippage on that
+same open. Fails without the slippage model fix for GH 9753.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: [https://claude.ai/code/session_01ELsDPabTSwU5kQF7f2ARTE](https://claude.ai/code/session_01ELsDPabTSwU5kQF7f2ARTE)
+
+[![Image 22: @Martin-Molinero](https://avatars.githubusercontent.com/u/18473240?s=40&v=4)](https://github.com/Martin-Molinero)[![Image 23: @claude](https://avatars.githubusercontent.com/u/81847?s=40&v=4)](https://github.com/claude)
+
+```
+Update market impact slippage regression statistics
+```
+ … 
+
+Loading
+
+Loading status checks…
+
+### Uh oh!
+
+There was an error while loading. [Please reload this page](https://github.com/QuantConnect/Lean/pull/9763).
+
+```
+c8ff879
+```
+
+The algorithm submits market orders on daily data while the exchange is
+closed, so they become market on open orders and their slippage is now
+referenced to the bar open.
+
+Co-Authored-By: Claude Fable 5.1 <noreply@anthropic.com>
+Claude-Session: [https://claude.ai/code/session_01ELsDPabTSwU5kQF7f2ARTE](https://claude.ai/code/session_01ELsDPabTSwU5kQF7f2ARTE)
+
+[![Image 24: Martin-Molinero](https://avatars.githubusercontent.com/u/18473240?s=60&v=4)](https://github.com/Martin-Molinero)
+
+**[Martin-Molinero](https://github.com/Martin-Molinero)** approved these changes [Sep 10, 2026](https://github.com/QuantConnect/Lean/pull/9763#pullrequestreview-5170722046)
+
+[View reviewed changes](https://github.com/QuantConnect/Lean/pull/9763/files/c8ff879d7430c8f35b345a25b6d79d671f324721)
+
+### ![Image 25: @Martin-Molinero](https://avatars.githubusercontent.com/u/18473240?s=48&v=4)**[Martin-Molinero](https://github.com/Martin-Molinero)** left a comment
+
+ Copy link  Copy Markdown 
+
+Member
+
+[](https://github.com/QuantConnect/Lean/pull/9763#pullrequestreview-5170722046)
+
+There was a problem hiding this comment.
+
+### Choose a reason for hiding this comment
+
+The reason will be displayed to describe this comment to others. [Learn more](https://docs.github.com/articles/managing-disruptive-comments/#hiding-a-comment).
+
+Hide comment
+
+Thanks [@matvt-cell](https://github.com/matvt-cell)! Pushed a few tweaks avoiding interface changes and expanding it to other models
+
+Sorry, something went wrong.
+
+### Uh oh!
+
+There was an error while loading. [Please reload this page](https://github.com/QuantConnect/Lean/pull/9763).
+
+All reactions
+
+Hide details View details
+
+[![Image 26: @Martin-Molinero](https://avatars.githubusercontent.com/u/18473240?s=40&u=9fcd8f274da0f4532a2d14b73021e4eb814d8803&v=4)](https://github.com/Martin-Molinero)
+
+[Martin-Molinero](https://github.com/Martin-Molinero) merged commit [`9bf2836`](https://github.com/QuantConnect/Lean/commit/9bf2836857a0722cef89849861057f855398ebf1) into QuantConnect:master[Sep 10, 2026](https://github.com/QuantConnect/Lean/pull/9763#event-30922518111)
+
+ 8 checks passed 
+
+ 8 checks passed 
+
+[![Image 27: @github-actions[bot]](https://avatars.githubusercontent.com/in/15368?v=4)](https://github.com/apps/github-actions)
+
+**build**
+
+[Details](https://github.com/QuantConnect/Lean/actions/runs/34504927034/job/102964900043)
+
+[![Image 28: @github-actions[bot]](https://avatars.githubusercontent.com/in/15368?v=4)](https://github.com/apps/github-actions)
+
+**build**
+
+[Details](https://github.com/QuantConnect/Lean/actions/runs/34504927154/job/102965072862)
+
+[![Image 29: @github-actions[bot]](https://avatars.githubusercontent.com/in/15368?v=4)](https://github.com/apps/github-actions)
+
+**build**
+
+[Details](https://github.com/QuantConnect/Lean/actions/runs/34504927232/job/102964906462)
+
+[![Image 30: @github-actions[bot]](https://avatars.githubusercontent.com/in/15368?v=4)](https://github.com/apps/github-actions)
+
+**build**
+
+[Details](https://github.com/QuantConnect/Lean/actions/runs/34504927099/job/102964901923)
+
+[![Image 31: @github-actions[bot]](https://avatars.githubusercontent.com/in/15368?v=4)](https://github.com/apps/github-actions)
+
+**build**
+
+[Details](https://github.com/QuantConnect/Lean/actions/runs/34504927197/job/102964903978)
+
+[![Image 32: @github-actions[bot]](https://avatars.githubusercontent.com/in/15368?v=4)](https://github.com/apps/github-actions)
+
+**build**
+
+[Details](https://github.com/QuantConnect/Lean/actions/runs/34504927037/job/102964899732)
+
+[![Image 33: @github-actions[bot]](https://avatars.githubusercontent.com/in/15368?v=4)](https://github.com/apps/github-actions)
+
+**build**
+
+[Details](https://github.com/QuantConnect/Lean/actions/runs/34504927236/job/102964906058)
+
+[![Image 34: @github-actions[bot]](https://avatars.githubusercontent.com/in/15368?v=4)](https://github.com/apps/github-actions)
+
+**build**
+
+[Details](https://github.com/QuantConnect/Lean/actions/runs/34504927097/job/102964903192)
+
+ This file contains hidden or bidirectional Unicode text that may be interpreted or compiled differently than what appears below. To review, open the file in an editor that reveals hidden Unicode characters. [Learn more about bidirectional Unicode characters](https://github.co/hiddenchars)
+
+[Show hidden characters](https://github.com/QuantConnect/Lean/pull/%7B%7B%20revealButtonHref%20%7D%7D)
+
+[Sign up for free](https://github.com/join?source=comment-repo)**to join this conversation on GitHub**. Already have an account? [Sign in to comment](https://github.com/login?return_to=https%3A%2F%2Fgithub.com%2FQuantConnect%2FLean%2Fpull%2F9763)
+
+### Reviewers
+
+[![Image 35: @Martin-Molinero](https://avatars.githubusercontent.com/u/18473240?s=40&v=4)](https://github.com/Martin-Molinero)[Martin-Molinero](https://github.com/Martin-Molinero)[](https://github.com/QuantConnect/Lean/pull/9763/files/c8ff879d7430c8f35b345a25b6d79d671f324721)Martin-Molinero approved these changes
+
+### Uh oh!
+
+There was an error while loading. [Please reload this page](https://github.com/QuantConnect/Lean/pull/9763).
+
+### Assignees
+
+ No one assigned 
+
+### Labels
+
+ None yet 
+
+### Projects
+
+ None yet 
+
+### Milestone
+
+ No milestone 
+
+### Development
+
+Successfully merging this pull request may close these issues.
+
+[Daily MarketOnOpen fills with ConstantSlippageModel use same-day Close for slippage, causing look-ahead bias](https://github.com/QuantConnect/Lean/issues/9753)
+
+### 2 participants
+
+[![Image 36: @matvt-cell](https://avatars.githubusercontent.com/u/282639098?s=52&v=4)](https://github.com/matvt-cell)[![Image 37: @Martin-Molinero](https://avatars.githubusercontent.com/u/18473240?s=52&v=4)](https://github.com/Martin-Molinero)
+
+Add this suggestion to a batch that can be applied as a single commit.This suggestion is invalid because no changes were made to the code.Suggestions cannot be applied while the pull request is closed.Suggestions cannot be applied while viewing a subset of changes.Only one suggestion per line can be applied in a batch.Add this suggestion to a batch that can be applied as a single commit.Applying suggestions on deleted lines is not supported.You must change the existing code in this line in order to create a valid suggestion.Outdated suggestions cannot be applied.This suggestion has been applied or marked resolved.Suggestions cannot be applied from pending reviews.Suggestions cannot be applied on multi-line comments.Suggestions cannot be applied while the pull request is queued to merge.Suggestion cannot be applied right now. Please check back later.
+
+## Footer
+
+[](https://github.com/) © 2026 GitHub,Inc. 
+
+### Footer navigation
+
+*   [Terms](https://docs.github.com/site-policy/github-terms/github-terms-of-service)
+*   [Privacy](https://docs.github.com/site-policy/privacy-policies/github-privacy-statement)
+*   [Security](https://github.com/security)
+*   [Status](https://www.githubstatus.com/)
+*   [Community](https://github.community/)
+*   [Docs](https://docs.github.com/)
+*   [Contact](https://support.github.com/?tags=dotcom-footer)
+*    Manage cookies 
+*    Do not share my personal information 
+
+ You can’t perform that action at this time.

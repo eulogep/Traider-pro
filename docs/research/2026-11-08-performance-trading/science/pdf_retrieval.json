@@ -1,0 +1,56 @@
+[
+  {
+    "id": 1,
+    "url": "https://davidhbailey.com/dhbpapers/deflated-sharpe.pdf",
+    "pages": 22,
+    "characters": 48308,
+    "encrypted": false
+  },
+  {
+    "id": 2,
+    "url": "https://davidhbailey.com/dhbpapers/backtest-prob.pdf",
+    "pages": 34,
+    "characters": 64905,
+    "encrypted": false
+  },
+  {
+    "id": 3,
+    "url": "https://people.duke.edu/~charvey/Research/Published_Papers/P118_and_the_cross.pdf",
+    "pages": 64,
+    "characters": 200048,
+    "encrypted": false
+  },
+  {
+    "id": 4,
+    "url": "https://www.nber.org/system/files/working_papers/w22208/w22208.pdf",
+    "pages": 57,
+    "characters": 110761,
+    "encrypted": false
+  },
+  {
+    "id": 5,
+    "url": "https://www.lehigh.edu/~xuy219/research/COWY.pdf",
+    "pages": 23,
+    "characters": 138652,
+    "encrypted": false
+  },
+  {
+    "id": 6,
+    "url": "https://docs.lhpedersen.com/TimeSeriesMomentum.pdf",
+    "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate (_ssl.c:1016)>"
+  },
+  {
+    "id": 8,
+    "url": "https://nber.org/system/files/working_papers/w8959/w8959.pdf",
+    "pages": 38,
+    "characters": 91032,
+    "encrypted": false
+  },
+  {
+    "id": 9,
+    "url": "https://nber.org/system/files/working_papers/w25398/w25398.pdf",
+    "pages": 80,
+    "characters": 213172,
+    "encrypted": false
+  }
+]

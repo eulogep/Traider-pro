@@ -1,0 +1,41 @@
+# On the performance of volatility-managed portfolios
+URL: https://www.lehigh.edu/~xuy219/research/COWY.pdf
+Author: Scott Cederburg
+
+Journal of Financial Economics 138 (2020) 95–117
+
+Contents lists available at ScienceDirect
+
+Journal of Financial Economics journal homepage: www.elsevier.com/locate/jfec
+
+### On the performance of volatility-managed portfolios
+
+Scott Cederburg a, Michael S. O’Doherty b,∗, Feifei Wang c, Xuemin (Sterling) Yan d a Eller College of Management, University of Arizona, McClelland Hall, Room 315R, Tucson, AZ 85721, USA b University of Missouri, Trulaske College of Business, 401C Cornell Hall, Columbia, MO 65211, United States c Farmer School of Business, Miami University, 2064 FSB, Oxford, OH 45056, USA d College of Business, Lehigh University, 471 Rauch Business Center, Bethlehem, PA 18015, USA
+
+a r t i c l e i n f o
+
+Article history: 
+Received 19 November 2018 
+Revised 15 March 2019 
+Accepted 17 March 2019 
+Available online 1 May 2020 
+
+JEL classification: 
+G10 
+G11 
+G12 
+Keywords: 
+Volatility-managed portfolios 
+Portfolio choice 
+
+a b s t r a c t
+
+Using a comprehensive set of 103 equity strategies, we analyze the value of volatility managed portfolios for real-time investors. Volatility-managed portfolios do not system atically outperform their corresponding unmanaged portfolios in direct comparisons. Con sistent with Moreira and Muir (2017), volatility-managed portfolios tend to exhibit signif icantly positive alphas in spanning regressions. However, the trading strategies implied by these regressions are not implementable in real time, and reasonable out-of-sample ver sions generally earn lower certainty equivalent returns and Sharpe ratios than do simple investments in the original, unmanaged portfolios. This poor out-of-sample performance for volatility-managed portfolios stems primarily from structural instability in the under lying spanning regressions.
+
+© 2020 Elsevier B.V. All rights reserved.
+
+#### 1. Introduction
+
+Recent studies show strong empirical performance for volatility-managed versions of popular trading strategies, including the market (Ang, 2014; Moreira and Muir, 2019), momentum (Barroso and Santa-Clara, 2015; Daniel and Moskowitz, 2016), betting-against-beta (Barroso and Maio, 2018), and financial distress (Eisdorfer and Misirli, 2020) factors. 1 These portfolios are characterized by conservative
+
+We thank Jessica Wachter (the referee), Andrew Detzel, Chris Lam oureux, Jonathan Lewellen, Hai Lin, Rick Sias, Neal Stoughton, Mitch Towner, and seminar participants at the 2017 Wellington Finance Sum mit, the 2018 Northern Finance Association, Iowa State University, North Carolina State University, and the University of Arizona for helpful com ments and suggestions. ∗ Corresponding author. E-mail addresses: cederburg@email.arizona.edu (S. Cederburg), odohertym@missouri.edu (M.S. O’Doherty), wangf10@miamioh.edu (F. Wang), xuy219@lehigh.edu (X. Yan). 1 Also see related work on volatility-managed currency strategies by Daniel et al. (2017) and Maurer et al. (2018). Grobys et al. (2018) examine the properties of risk-managed industry mo
