@@ -69,7 +69,7 @@ AtoState  g_st;
 int       g_file = INVALID_HANDLE, g_ma = INVALID_HANDLE, g_atr = INVALID_HANDLE, g_equity = INVALID_HANDLE;
 datetime  g_lastBar = 0, g_lastMinute = 0, g_emergencyAt = 0, g_closeRetryAt = 0, g_lastTick = 0, g_lastStatus = 0, g_lastEquity = 0;
 string    g_lastError = "", g_lastBlock = "";
-bool      g_noTickAlerted = false, g_connected = true, g_statusDirty = false;
+bool      g_noTickAlerted = false, g_connected = true, g_statusDirty = false, g_ready = false;
 double    g_startEquity = 0.0;
 long      g_posIds[8];
 double    g_posNet[8];
@@ -178,6 +178,7 @@ int OnInit()
       LogEvent("RESUME", g_st.halted ? g_st.haltReason : "ETAT_REPRIS", StringFormat("peak=%.2f;day_start=%.2f;trades_today=%d;losses=%d;halted=%d;open_positions=%d",
                g_st.peakEquity, g_st.dayStartEquity, g_st.tradesToday, g_consecLosses, g_st.halted ? 1 : 0, CountPositions()));
    EventSetTimer(InpTimerSeconds);   // the emergency stop and the panel must not depend on the arrival of a tick
+   g_ready = true;
    return(INIT_SUCCEEDED);
   }
 
@@ -360,13 +361,19 @@ void CloseAll(const string why)
      }
   }
 
+//--- The journal's own time is the last tick's: without ticks it stands still, so what the timer detects carries its real time.
+string DetectedAt()
+  {
+   return(TimeToString(TimeTradeServer(), TIME_DATE | TIME_SECONDS));
+  }
+
 void Halt(const string why)
   {
    if(g_st.halted)
       return;
    g_st.halted = true;
    g_st.haltReason = why;
-   LogEvent("HALT", why);
+   LogEvent("HALT", why, "detected=" + DetectedAt());
    SaveState();
   }
 
@@ -552,13 +559,14 @@ void OnTimer()
      {
       g_connected = connected;
       g_statusDirty = true;
-      LogEvent("ALERT", linkEvent, StringFormat("last_tick=%s", TimeToString(g_lastTick, TIME_DATE | TIME_SECONDS)));
+      LogEvent("ALERT", linkEvent, StringFormat("detected=%s;last_tick=%s", DetectedAt(), TimeToString(g_lastTick, TIME_DATE | TIME_SECONDS)));
      }
-   if(g_lastTick > 0 && !g_noTickAlerted && InTradeSession(now) && now - g_lastTick > InpNoTickAlertSeconds)
+   // the market must have been open for the whole delay: a reopening, whose last tick is old by nature, is no incident
+   if(g_lastTick > 0 && !g_noTickAlerted && InTradeSession(now) && InTradeSession(now - InpNoTickAlertSeconds) && now - g_lastTick > InpNoTickAlertSeconds)
      {
       g_noTickAlerted = true;
       g_statusDirty = true;
-      LogEvent("ALERT", "NO_TICKS", StringFormat("last_tick=%s", TimeToString(g_lastTick, TIME_DATE | TIME_SECONDS)));
+      LogEvent("ALERT", "NO_TICKS", StringFormat("detected=%s;last_tick=%s", DetectedAt(), TimeToString(g_lastTick, TIME_DATE | TIME_SECONDS)));
      }
    PublishStatus(now, false);
   }
@@ -664,13 +672,17 @@ void OnTradeTransaction(const MqlTradeTransaction &trans, const MqlTradeRequest 
 void OnDeinit(const int reason)
   {
    EventKillTimer();
-   PublishStatus(TimeCurrent(), true);
-   SaveState();
-   if(MQLInfoInteger(MQL_VISUAL_MODE) && InpScreenshot != "")
-      ChartScreenShot(0, InpScreenshot, 1400, 800);
-   Comment("");
-   LogEvent("END", IntegerToString(reason), StringFormat("entered=%I64d;closed=%I64d;rejected=%I64d;errors=%I64d;halted=%s",
-            g_entered, g_closed, g_rejected, g_errors, g_st.halted ? g_st.haltReason : "no"));
+   // MT5 calls this after a refused start too: such a run knows nothing, and writing here would replace the saved state and forget a halt
+   if(g_ready)
+     {
+      PublishStatus(TimeCurrent(), true);
+      SaveState();
+      if(MQLInfoInteger(MQL_VISUAL_MODE) && InpScreenshot != "")
+         ChartScreenShot(0, InpScreenshot, 1400, 800);
+      Comment("");
+      LogEvent("END", IntegerToString(reason), StringFormat("entered=%I64d;closed=%I64d;rejected=%I64d;errors=%I64d;halted=%s",
+               g_entered, g_closed, g_rejected, g_errors, g_st.halted ? g_st.haltReason : "no"));
+     }
    if(g_file != INVALID_HANDLE)
       FileClose(g_file);
    if(g_equity != INVALID_HANDLE)

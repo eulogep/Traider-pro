@@ -615,6 +615,13 @@ def test_pilot_tells_a_lost_link_and_never_decides_on_the_bar_it_started_in():
     assert "bool firstBarSeen = g_lastBar == 0;" in src and "if(firstBarSeen)" in src
     assert "AtoCloseRetrySeconds(refused, InpCloseRetrySeconds)" in src
     assert "position=%I64d" in src  # the journal can be matched to the account history, ticket by ticket
+    assert "InTradeSession(now - InpNoTickAlertSeconds)" in src  # a reopening is no incident
+    assert src.count("detected=") == 3  # HALT, link and quote alerts: the journal's own time stands still without ticks
+    deinit = src[src.index("void OnDeinit"):]
+    assert deinit.index("if(g_ready)") < deinit.index("SaveState()") < deinit.index("LogEvent(")  # a refused start must not replace the saved state
+    assert src.index("g_ready = true;") > src.index('LogEvent("START"')
+    runner = (MT5 / "run_pilot.py").read_text(encoding="utf-8")
+    assert "un démarrage refusé ne touche pas à l'état sauvé" in runner and "jamais remplacé par un état vierge" in runner
 
 
 def test_secret_scan_finds_values_and_never_prints_them(tmp_path, capsys):
@@ -641,6 +648,26 @@ def test_secret_scan_finds_values_and_never_prints_them(tmp_path, capsys):
     printed = capsys.readouterr().out
     assert "Abc-Def!9" not in printed and "Xyz12345" not in printed
     assert "1234567" not in printed  # a file name holding the value is masked too
+
+
+def test_preflight_reads_the_real_limits_and_can_never_authorise():
+    sys.path.insert(0, str(MT5))
+    import preflight_demo as f
+    src = (MT5 / "experts" / "ATO_Gold_Pilot.mq5").read_text(encoding="utf-8")
+    inputs = f.defaults(src)
+    assert inputs["InpMaxTotalLots"] == "0.10" and inputs["InpMaxDrawdownPct"] == "10.0" and inputs["InpMagic"] == "20261110"
+    assert f.version_of(src) == "0.3.1"
+    rows = {r["solde"]: r for r in f.loss_table((10_000, 100_000), 37.3, 0.5, 0.10, 1.0, 10.0)}
+    assert rows[10_000]["lots"] == 0.01 and rows[10_000]["perte_au_stop"] == 37.3 and rows[10_000]["limite_jour"] == 100.0
+    assert rows[100_000]["lots"] == 0.10 and rows[100_000]["perte_au_stop"] == 373.0 and rows[100_000]["arret_drawdown"] == 10_000.0  # capped at the lot ceiling
+    refused = f.loss_table((10_000,), 50.5, 0.5, 0.10, 1.0, 10.0)[0]
+    assert refused["trade_refuse_taille"] and refused["perte_au_stop"] is None  # below the minimum lot the robot refuses, it never rounds up
+    tool = (MT5 / "preflight_demo.py").read_text(encoding="utf-8")
+    assert '"ordres_autorises": False' in tool and "AUTORISE" not in tool.replace("AUTORISATION", "")
+    assert not re.search(r"\b(launch|run_test|wine|compile_experts)\(", tool) and "patch" in tool  # it starts nothing; the patch only touches a temporary copy
+    assert "config" not in tool and ".dat" not in tool
+    humans = f.human_points({"lignes_sensibles_dans_env": [], "refs_distantes_exposees": []})
+    assert any("mot de passe" in h for h in humans) and any("autorisation écrite" in h for h in humans)  # still open when every machine check is green
 
 
 def test_pilot_runner_compares_trades_and_checks_a_restart():

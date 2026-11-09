@@ -98,7 +98,7 @@
     if(resumed)
        LogEvent("RESUME", g_st.halted ? g_st.haltReason : "ETAT_REPRIS", StringFormat("peak=%.2f;day_start=%.2f;trades_today=%d;losses=%d;halted=%d;open_positions=%d",
                 g_st.peakEquity, g_st.dayStartEquity, g_st.tradesToday, g_consecLosses, g_st.halted ? 1 : 0, CountPositions()));
-@@ -284,7 +335,7 @@
+@@ -285,7 +336,7 @@
     if(!publish && now - g_lastStatus < InpStatusSeconds)
        return;
     g_lastStatus = now;
@@ -107,7 +107,7 @@
     Comment(StringFormat("ATO Gold Pilot %s  |  %s\nSTATUT : %s\nEtat : %s%s\nLiaison : %s\nSolde %.2f  |  Equite %.2f  |  P&L depuis le lancement %.2f  |  P&L jour %.2f\nDrawdown %.2f %% (limite %.2f %%)  |  Marge %.2f  |  Lots %.2f / %.2f\nOrdres : %I64d entrees, %I64d clotures, %I64d refus, %I64d erreurs\nDernier refus : %s\nDerniere erreur : %s\nPositions (%d) :\n%s",
                          ATO_VERSION, mode, ATO_STATUS, state, g_st.halted ? " (" + g_st.haltReason + ")" : "", link, balance, equity, equity - g_startEquity, dayPnl, dd, InpMaxDrawdownPct, margin, lots, InpMaxTotalLots,
                          g_entered, g_closed, g_rejected, g_errors, g_lastBlock == "" ? "aucun" : g_lastBlock, g_lastError == "" ? "aucune" : g_lastError, open, rows == "" ? "  aucune\n" : rows));
-@@ -327,7 +378,7 @@
+@@ -328,7 +379,7 @@
  
  bool ClosePosition(const ulong ticket, const string why)
    {
@@ -116,7 +116,7 @@
        return(false);
     if(TimeCurrent() < g_closeRetryAt)
        return(false);   // a refused close waits: one request per tick would flood the server, and the position keeps its stop meanwhile
-@@ -401,7 +452,7 @@
+@@ -408,7 +459,7 @@
  //--- The only place that opens a position. Second lock, then bounded retries on price-related refusals only.
  bool OpenPosition(const int dir, const double lots, const double slDist, const double tpDist, const double risk, const double atr, const int trend)
    {
@@ -125,7 +125,7 @@
        return(false);
     for(int attempt = 1; attempt <= 3; attempt++)
       {
-@@ -509,6 +560,9 @@
+@@ -516,6 +567,9 @@
     if(lots > 0.0 && (!OrderCalcMargin(type, _Symbol, lots, entry, margin) || AccountInfoDouble(ACCOUNT_MARGIN_FREE) < margin * 1.5))
        blocks += "MARGIN_INSUFFICIENT;";
  

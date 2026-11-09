@@ -1,5 +1,7 @@
 # Feuille de route technique v0.3
 
+**H1 et H3 sont closes avec un résultat négatif et H5 n'est pas lancée, par décision du propriétaire du 2026-11-09 : `V03_CLOSURE.md`. Les sections suivantes restent comme trace ; aucune n'autorise un nouvel essai sans stratégie justifiée d'abord.**
+
 But : trouver et tester des stratégies disposant d'un avantage mesurable pour notre propre Expert Advisor, sans obtenir de validation artificielle. Décisions du propriétaire du 2026-11-08 : H3 et H1 en priorité, H5 à part, H2, H4 et H6 reportées. Protocole et résultats : `V03_PROTOCOL.md`. Produit : `PILOT_PROCEDURE.md`. Sources : `docs/knowledge/KB-002_*`.
 
 ## 1. Ce que les robots commerciaux enseignent

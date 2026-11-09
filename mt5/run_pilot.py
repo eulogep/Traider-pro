@@ -247,6 +247,10 @@ def run_restart(a: argparse.Namespace) -> bool:
     halted = any(r["event"] == "HALT" for r in first)
     state = (OUT / f"{name}_state.txt").read_text(encoding="latin-1")
     results.append(("arrêt : déclenché avant le redémarrage et sauvé", halted and "halted=1" in state, state[-60:]))
+    # a refused start must leave the saved halt untouched: MT5 runs OnDeinit after it, and a blank state would forget the halt
+    launch(EXPERT, {**file_sets(name, resume=True), "InpRiskPct": 5.0}, f"{name}_refused", args(a, "2024.04.01", "2024.04.10"))
+    after_refusal = (COMMON / f"{name}_state.txt").read_text(encoding="latin-1")
+    results.append(("arrêt : un démarrage refusé ne touche pas à l'état sauvé", after_refusal == state, after_refusal[-60:]))
     launch(EXPERT, file_sets(name, resume=True), f"{name}_b", args(a, "2024.04.01", "2024.06.30"))
     collect(name, f"{name}_b")
     second = journal(name)
@@ -260,7 +264,10 @@ def run_restart(a: argparse.Namespace) -> bool:
     (COMMON / f"{name}_state.txt").write_text("illisible\n", encoding="ascii")
     launch(EXPERT, file_sets(name, resume=True), name, args(a, "2024.01.01", "2024.01.31"))
     results.append(("état illisible : démarrage refusé, aucun journal", not (COMMON / f"{name}_journal.csv").exists(), ""))
+    kept = (COMMON / f"{name}_state.txt").read_text(encoding="latin-1")
+    results.append(("état illisible : fichier conservé pour relecture, jamais remplacé par un état vierge", kept == "illisible\n", kept[:60]))
     (COMMON / f"{name}_state.txt").unlink(missing_ok=True)
+    (COMMON / f"{name}_status.json").unlink(missing_ok=True)
 
     for n, ok, i in results:
         print(f"  {'PASS' if ok else 'FAIL'}  {n}" + (f" — {i}" if i else ""))
