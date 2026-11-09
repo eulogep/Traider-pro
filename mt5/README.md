@@ -18,7 +18,8 @@ l'historique du serveur, et les comparer au moteur Python. Simulation uniquement
 | `EXPLORATORY_DDVALUE.md` | test exploratoire de `InpDDValue`, séparé de la campagne ; résultats inclus |
 | `summarize_external.py`, `summarize_gold.py`, `behaviour.py` | résumé d'un rapport MT5 ; comportement observé d'un robot |
 | `compare_engines.py` | compare MT5 et le moteur Python : signaux, trades, résultat |
-| `DEMO_PROCEDURE.md`, `demo/` | lancement sur compte démo : préparé, **non autorisé**, correctif non appliqué |
+| `experts/ATO_Gold_Pilot_Demo.mq5`, `demo/AUTHORISED_BINARY.json` | **seul robot autorisé sur un compte** : Pilot 0.3.1 plus le correctif, nouveau compte MetaQuotes-Demo, 2026-11-16 → 2026-11-20 ; `run_pilot.py demo-check` le rejoue dans le testeur |
+| `DEMO_PROCEDURE.md`, `demo/` | préparation du lancement sur compte démo |
 | `DEMO_ACCOUNT_SETUP.md` | création et vérification du nouveau compte démo sur macOS, calendrier de la session de 5 jours |
 | `DEMO_PREFLIGHT.md`, `preflight_demo.py` | contrôle préalable de la session et déroulement dans MT5 ; l'outil lit des fichiers et ne peut rien autoriser |
 | `secret_scan.py` | recherche des identifiants dans le dépôt, l'historique et les résultats, sans jamais les afficher |

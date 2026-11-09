@@ -1,4 +1,6 @@
-# Lancement sur le compte démo MetaQuotes-Demo — procédure préparée, **non autorisée à ce jour**
+# Lancement sur le compte démo MetaQuotes-Demo — autorisé pour Pilot 0.3.1 du 2026-11-16 au 2026-11-20 seulement
+
+**AUTORISÉ PAR ÉCRIT LE 2026-11-09, ET SEULEMENT POUR :** le robot `ATO_Gold_Pilot_Demo` (Pilot 0.3.1 et correctif `c0425dbdb3000f4d`), le nouveau compte MetaQuotes-Demo, **du lundi 16 au vendredi 20 novembre 2026**, avec un plafond de 0,10 lot. Avant le 16 et après le 20, aucun ordre. Binaire à attacher : `ATO_Gold_Pilot_Demo.ex5`, sha256 `0b034b77d94df8f1ab48050048ec94dcf1d456b02580e1cbb0a27158632fa51c`. Procédure à suivre : `DEMO_ACCOUNT_SETUP.md` et `DEMO_PREFLIGHT.md`. Le texte ci-dessous décrit la préparation, faite.
 
 Ce document et le correctif `demo/ATO_Gold_Pilot_demo.patch` préparent un éventuel lancement de **ATO Gold Pilot 0.3.1**, qui remplace `ATO_Gold_EA` pour cet usage. Le contrôle à faire avant toute session, avec le déroulement détaillé dans MT5, est dans `DEMO_PREFLIGHT.md`. **Ils n'autorisent aucun
 ordre.** Tant que l'étape 2 n'a pas eu lieu :

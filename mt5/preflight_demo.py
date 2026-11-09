@@ -125,6 +125,15 @@ def technical_checks(version: str, source_hash: str) -> list[tuple[str, bool, st
     rehearsal = [evidence(p.OUT / f"pilot_rehearsal_{y}.json") for y in p.REHEARSALS]
     c.append(("répétitions en ticks réels sans erreur d'exécution (faites sur 0.3.0)", all(r and r["exec_errors"] == 0 for r in rehearsal), ", ".join(str(r["source_sha256"]) for r in rehearsal if r)))
 
+    demo_file = p.HERE / "experts" / f"{p.DEMO_EXPERT}.mq5"
+    c.append(("robot démo autorisé : exactement la source figée plus le correctif", demo_file.exists() and p.demo_source() == demo_file.read_text(encoding="utf-8"), demo_file.name))
+    record = evidence(p.DEMO_RECORD) or {}
+    installed = INSTALLED / f"{p.DEMO_EXPERT}.ex5"
+    same_binary = bool(record) and installed.exists() and sha256(installed) == record.get("binary_sha256")
+    c.append(("binaire démo installé = binaire rejoué et enregistré (aucune recompilation depuis)", same_binary, (record.get("binary_sha256") or "")[:16]))
+    demo_run = evidence(p.OUT / "pilot_demo_2024.json")
+    gaps = p.same_trades(demo_run["summary"]["proof"]["trades"], base["summary"]["proof"]["trades"]) if demo_run and base else ["absent"]
+    c.append(("robot démo rejoué dans le testeur : mêmes trades", bool(record.get("replay_ok")) and not gaps and demo_run["failed"] == 0, f"{len(gaps)} écarts"))
     c.append(("aucun testeur ni terminal ouvert pendant ce contrôle", not terminal_running(), ""))
     c.append(("pas de fichier d'arrêt d'urgence restant", not (COMMON / "EMERGENCY_STOP").exists(), ""))
     for name in ("gold_pilot_state.txt", "gold_pilot_journal.csv"):
@@ -151,13 +160,13 @@ def security_status() -> dict:
 
 
 def human_points(sec: dict) -> list[str]:
-    out = ["Créer le NOUVEAU compte MetaQuotes-Demo et supprimer l'ancien, compromis, du terminal (DEMO_ACCOUNT_SETUP.md, sections B à D) : à confirmer par vous."]
+    out = ["Le jour même : vérifier l'empreinte du binaire démo avec shasum, contre binaire_demo ci-dessus (DEMO_ACCOUNT_SETUP.md, section G)."]
     if sec["lignes_sensibles_dans_env"]:
         out.append(f".env contient encore : {', '.join(sec['lignes_sensibles_dans_env'])}. Le code n'en a pas besoin : à retirer, sans y écrire le nouveau compte.")
     if sec["refs_distantes_exposees"]:
         out.append(f"Références publiques à purger : {', '.join(sec['refs_distantes_exposees'])} (docs/project/ASSAINISSEMENT_DEPOT.md).")
     out += ["Vérifier à l'écran, dans MT5 : contrôles C1 à C9 de DEMO_ACCOUNT_SETUP.md (démo, MetaQuotes-Demo, USD, hedging, 10 000, 1:100, XAUUSD, aucun robot, Algo Trading coupé).",
-            "Donner l'autorisation écrite, limitée au robot, au compte et à la période (DEMO_PREFLIGHT.md, section 7). Sans elle, aucun ordre."]
+            "Autorisation écrite : donnée le 2026-11-09 pour ATO_Gold_Pilot_Demo 0.3.1, du 2026-11-16 au 2026-11-20 (AGENTS.md). Hors de cette période, aucun ordre."]
     return out
 
 
@@ -178,16 +187,16 @@ def main() -> None:
     _, demo_hash = demo_source_hash()
     identity = {"robot": p.EXPERT, "version": version, "commit": git("rev-parse", "--short", f"ato-gold-pilot-{version}^{{commit}}"), "etiquette": f"ato-gold-pilot-{version}", "empreinte_sources_testeur": source_hash,
                 "empreinte_binaire_testeur": sha256(binary)[:16] if binary.exists() else None, "sha256_correctif_demo": sha256(p.DEMO_PATCH)[:16], "empreinte_sources_demo": demo_hash, "magic": int(inputs["InpMagic"]),
-                "commentaire_des_ordres": f"ATO-GOLD {version}", "binaire_demo": "n'existe pas : compilé seulement après autorisation, son empreinte sera relevée alors"}
+                "commentaire_des_ordres": f"ATO-GOLD {version}", "binaire_demo": (evidence(p.DEMO_RECORD) or {}).get("binary_sha256", "absent"), "robot_a_attacher": f"{p.DEMO_EXPERT}.ex5"}
     failed = [c for c in checks if not c[1]]
     humans = human_points(sec)
-    verdict = "TECHNIQUE_INCOMPLET" if failed else "TECHNIQUE_PRET_AUTORISATION_ABSENTE"
+    verdict = "TECHNIQUE_INCOMPLET" if failed else "TECHNIQUE_PRET"
     record = {"quand": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "identite": identity, "compte_prevu": {"serveur": "MetaQuotes-Demo", "type": "démo", "numero": "vérifié à l'écran par le propriétaire, jamais stocké ici"},
               "plafonds": limits, "plafonds_en_dollars": tables, "mesures_repetition": figures, "controles": [{"nom": n, "ok": ok, "info": i} for n, ok, i in checks], "securite": sec, "points_humains": humans, "verdict": verdict, "ordres_autorises": False}
     out = p.OUT / f"preflight_{version}.json"
     out.write_text(json.dumps(record, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
-    print(f"\nATO Gold Pilot {version} : contrôle préalable de la session démo. ORDRES AUTORISÉS : NON.")
+    print(f"\nATO Gold Pilot {version} : contrôle préalable de la session démo. Cet outil n'autorise rien ; autorisation du propriétaire : AGENTS.md (2026-11-16 → 2026-11-20).")
     for k, v in identity.items():
         print(f"  {k} : {v}")
     print("\nPlafonds :", ", ".join(f"{k}={v}" for k, v in limits.items()))

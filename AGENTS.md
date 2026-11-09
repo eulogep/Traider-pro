@@ -17,6 +17,7 @@ moteur sont dans `quant/AGENTS.md` ; elles s'appliquent en plus de celles-ci.
    - Ne jamais ajouter de route d'ordre, d'appel à un courtier, d'`order_send` ni d'`import MetaTrader5`.
    - Ne jamais activer `LIVE_TRADING_ENABLED` / `DEMO_TRADING_ENABLED` (`quant/src/ai_trader_optimizer/safety.py`).
    - `mt5/demo/` contient une variante démo **non appliquée** : ne jamais l'appliquer ni la compiler durablement sans une autorisation écrite du propriétaire pour cette version (`mt5/DEMO_PROCEDURE.md`).
+   - **Seule exception, autorisée par écrit le 2026-11-09 :** `mt5/experts/ATO_Gold_Pilot_Demo.mq5`, c'est-à-dire ATO Gold Pilot 0.3.1 (commit `4dfba2b`) plus le correctif d'empreinte `c0425dbdb3000f4d`, sur le **nouveau** compte MetaQuotes-Demo vérifié à l'écran par le propriétaire, **du lundi 16 au vendredi 20 novembre 2026** (2026-11-16 → 2026-11-20), plafond de 0,10 lot. C'est le propriétaire qui attache le robot et saisit la validation du jour ; l'agent ne le fait jamais. Toute modification de ce fichier, du correctif ou de la source testeur exige une nouvelle autorisation (`quant/tests/test_mt5_experts.py`). Aucun compte réel, aucune autre version, aucune autre période.
    - Les listes blanches de routes doivent rester vertes : `quant/tests/test_api.py` et
      `client/lib/quantApi.integration.spec.ts`.
 2. **MT5 : lecture locale et Strategy Tester seulement.** Autorisations du propriétaire :

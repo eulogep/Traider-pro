@@ -1,0 +1,11 @@
+{
+ "expert": "ATO_Gold_Pilot_Demo",
+ "version": "0.3.1",
+ "source_sha256_16": "9b3def4d4e32eebd",
+ "patch_sha256_16": "c0425dbdb3000f4d",
+ "binary_sha256": "0b034b77d94df8f1ab48050048ec94dcf1d456b02580e1cbb0a27158632fa51c",
+ "replay": "pilot_demo_2024",
+ "replay_ok": true,
+ "authorised_period": "2026-11-16 → 2026-11-20",
+ "account": "nouveau compte MetaQuotes-Demo, vérifié à l'écran par le propriétaire"
+}

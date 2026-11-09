@@ -20,8 +20,10 @@ CORE = (MT5 / "experts" / "AtoGoldCore.mqh").read_text()
 
 def test_every_expert_refuses_to_start_outside_the_tester():
     # a new expert is added consciously
-    assert {p.stem for p in EXPERTS} == {"ATO_Baseline", "ATO_ExportBars", "ATO_Gold_EA", "ATO_GoldCore_Tests", "ATO_Gold_Pilot", "ATO_PilotCore_Tests"}
+    assert {p.stem for p in EXPERTS} == {"ATO_Baseline", "ATO_ExportBars", "ATO_Gold_EA", "ATO_GoldCore_Tests", "ATO_Gold_Pilot", "ATO_PilotCore_Tests", "ATO_Gold_Pilot_Demo"}
     for p in EXPERTS:
+        if p.stem == "ATO_Gold_Pilot_Demo":
+            continue  # the only exception, authorised in writing by the owner on 2026-11-09: see test_the_authorised_demo_expert_is_exactly_the_frozen_source_plus_the_patch
         init = p.read_text().split("int OnInit()")[1].split("\n  }")[0]
         assert TESTER_GUARD.search(init) and "INIT_FAILED" in init, p.name
 
@@ -78,14 +80,16 @@ def test_the_gold_ea_never_sizes_up_after_a_loss_and_always_sends_a_stop():
 def test_the_demo_variant_is_an_unapplied_patch_that_still_refuses_real_accounts():
     """Owner's request of 2026-11-08: a demo launch is prepared, orders on a demo account are NOT authorised."""
     assert "ACCOUNT_TRADE_MODE" not in GOLD and "InpHumanApproval" not in GOLD  # the expert of the repo has no demo path
-    assert not list((MT5 / "experts").glob("*[Dd]emo*"))  # nothing the compile step could pick up
+    assert not [p for p in (MT5 / "experts").glob("*[Dd]emo*") if p.name != "ATO_Gold_Pilot_Demo.mq5"]  # nothing the compile step could pick up  # the authorised Pilot demo expert is the only one
     patch = (MT5 / "demo" / "ATO_Gold_EA_demo.patch").read_text()
     added = "\n".join(ln[1:] for ln in patch.splitlines() if ln.startswith("+") and not ln.startswith("+++"))
     assert 'AccountInfoInteger(ACCOUNT_TRADE_MODE) == ACCOUNT_TRADE_MODE_DEMO && AccountInfoString(ACCOUNT_SERVER) == "MetaQuotes-Demo"' in added
     assert "InpHumanApproval" in added and "DIAG_FAULT_FORBIDDEN" in added and "LIMITS_ABOVE_DEMO_CEILING" in added
     assert "ACCOUNT_LOGIN" not in added and "ACCOUNT_TRADE_MODE_REAL" not in added
     assert not re.search(r"(?i)\b(login|password)\s*=", added)
-    assert "NON AUTORISÉ" in (MT5 / "DEMO_PROCEDURE.md").read_text().upper()
+    # owner's authorisation of 2026-11-09 covers only the Pilot demo expert, 2026-11-16 → 2026-11-20; this ATO_Gold_EA patch stays unauthorised
+    procedure = (MT5 / "DEMO_PROCEDURE.md").read_text(encoding="utf-8")
+    assert "2026-11-16 au 2026-11-20 seulement" in procedure and "ATO_Gold_Pilot_Demo" in procedure and "Avant le 16 et après le 20, aucun ordre" in procedure
 
 
 def test_the_demo_patch_still_applies_to_the_current_expert(tmp_path):
@@ -667,7 +671,7 @@ def test_preflight_reads_the_real_limits_and_can_never_authorise():
     assert not re.search(r"\b(launch|run_test|wine|compile_experts)\(", tool) and "patch" in tool  # it starts nothing; the patch only touches a temporary copy
     assert "config" not in tool and ".dat" not in tool
     humans = f.human_points({"lignes_sensibles_dans_env": [], "refs_distantes_exposees": []})
-    assert any("NOUVEAU compte" in h for h in humans) and any("autorisation écrite" in h for h in humans)  # still open when every machine check is green
+    assert any("shasum" in h for h in humans) and any("2026-11-20" in h for h in humans)  # still open when every machine check is green
 
 
 def test_pilot_runner_compares_trades_and_checks_a_restart():
@@ -707,6 +711,26 @@ def test_session_report_always_shows_the_status_and_escapes_the_journal(tmp_path
 def test_the_tester_runner_is_headless_unless_a_run_asks_otherwise():
     src = (MT5 / "run_tester.py").read_text(encoding="utf-8")
     assert "AllowLiveTrading=0" in src and "AllowDllImport=0" in src and "getattr(a, 'visual', 0)" in src
+
+
+def test_the_authorised_demo_expert_is_exactly_the_frozen_source_plus_the_patch(tmp_path):
+    """Owner's written authorisation of 2026-11-09: Pilot 0.3.1, commit 4dfba2b, patch c0425dbdb3000f4d, new MetaQuotes-Demo account, 2026-11-16 → 2026-11-20.
+    Any other change to the demo expert, the tester source or the patch breaks this test: a new version needs a new authorisation."""
+    import hashlib
+    patch_path = MT5 / "demo" / "ATO_Gold_Pilot_demo.patch"
+    demo = MT5 / "experts" / "ATO_Gold_Pilot_Demo.mq5"
+    assert hashlib.sha256(patch_path.read_bytes()).hexdigest()[:16] == "c0425dbdb3000f4d"
+    assert hashlib.sha256(demo.read_bytes()).hexdigest()[:16] == "9b3def4d4e32eebd"
+    (tmp_path / "ATO_Gold_Pilot.mq5").write_bytes((MT5 / "experts" / "ATO_Gold_Pilot.mq5").read_bytes())
+    subprocess.run(["patch", "-s", "ATO_Gold_Pilot.mq5", str(patch_path)], cwd=tmp_path, check=True)
+    assert (tmp_path / "ATO_Gold_Pilot.mq5").read_bytes() == demo.read_bytes()
+    src = demo.read_text(encoding="utf-8")
+    assert 'AccountInfoInteger(ACCOUNT_TRADE_MODE) == ACCOUNT_TRADE_MODE_DEMO && AccountInfoString(ACCOUNT_SERVER) == "MetaQuotes-Demo"' in src
+    assert '#define ATO_VERSION "0.3.1"' in src and "InpMaxTotalLots           = 0.10;" in src and "Rentabilite NON demontree" in src
+    for forbidden in ("ACCOUNT_LOGIN", "ACCOUNT_TRADE_MODE_REAL", "WebRequest", "#import", "SendMail"):
+        assert forbidden not in src, forbidden
+    agents = (MT5.parent / "AGENTS.md").read_text(encoding="utf-8")
+    assert "2026-11-16" in agents and "2026-11-20" in agents and "ATO_Gold_Pilot_Demo" in agents
 
 
 def test_the_pilot_demo_variant_is_an_unapplied_patch_that_applies_and_refuses_real_accounts(tmp_path):

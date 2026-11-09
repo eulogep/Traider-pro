@@ -9,6 +9,7 @@
     python3 mt5/run_pilot.py compare --year 2024     # same trades as v0.1.1?
     python3 mt5/run_pilot.py rehearsal 2025          # execution rehearsal on real ticks, once per period
     python3 mt5/run_pilot.py demo-replay --year 2024 # demo patch on a temporary copy, tester only, deleted afterwards
+    python3 mt5/run_pilot.py demo-check --year 2024  # the AUTHORISED demo expert, in the tester; records the binary to attach
 
 Results are named pilot_*: they never overwrite the runs of ATO Gold EA.
 """
@@ -46,6 +47,8 @@ REFERENCE = OUT / "v0.1.1"
 FROZEN_030 = OUT / "v0.3.0"
 DEMO_PATCH = HERE / "demo" / "ATO_Gold_Pilot_demo.patch"
 DEMO_REPLAY = "ATO_Gold_Pilot_DemoReplay"
+DEMO_EXPERT = "ATO_Gold_Pilot_Demo"   # authorised by the owner on 2026-11-09 for 2026-11-16 → 2026-11-20 (AGENTS.md); the tag's source plus the patch, nothing else
+DEMO_RECORD = HERE / "demo" / "AUTHORISED_BINARY.json"
 REHEARSALS = {"2025": ("2025.05.01", "2025.12.31"), "2026": ("2026.01.01", "2026.10.31")}
 SCENARIOS["rehearsal"] = Scenario("répétition d'exécution en ticks réels")
 SCENARIOS["link_alert"] = Scenario("panne injectée : liaison coupée le 15 du mois, alertes au journal", {"InpDiagFault": 4},
@@ -158,6 +161,47 @@ def demo_replay(a: argparse.Namespace) -> bool:
             leftover.unlink(missing_ok=True)
         shutil.rmtree(work, ignore_errors=True)
         print(f"  copie temporaire supprimée : binaire présent = {binary.exists()}")
+
+
+def demo_check(a: argparse.Namespace) -> bool:
+    """The authorised demo expert, in the TESTER only: built from the frozen source and the patch, same trades as the tester version. Records the binary to attach."""
+    built = demo_source()
+    committed = (HERE / "experts" / f"{DEMO_EXPERT}.mq5").read_text(encoding="utf-8")
+    if built != committed:
+        print("FAIL  le robot démo n'est plus exactement la source figée plus le correctif : rien n'est compilé")
+        return False
+    target = MT5 / "MQL5/Experts/ATO"
+    compile_experts(only=(DEMO_EXPERT,))
+    name = f"pilot_demo_{a.year}"
+    clean(name)
+    launch(DEMO_EXPERT, file_sets(name), name, args(a, f"{a.year}.01.01", f"{a.year}.12.31"))
+    collect(name)
+    demo_hash = hashlib.sha256(committed.encode()).hexdigest()[:16]
+    run_gold.source_hash = lambda: demo_hash
+    ok = evaluate(name, "base")
+    run_gold.source_hash = source_hash
+    ok_trades = True
+    for label, ref in (("Pilot 0.3.1, testeur", OUT / f"pilot_base_{a.year}.json"), ("Pilot 0.3.0", FROZEN_030 / f"pilot_base_{a.year}.json")):
+        gaps = same_trades(trades_of(OUT / f"{name}.json"), trades_of(ref))
+        print(f"  {'PASS' if not gaps else 'FAIL'}  robot démo : mêmes trades que {label} — {len(gaps)} écarts")
+        ok_trades = ok_trades and not gaps
+    binary = target / f"{DEMO_EXPERT}.ex5"
+    record = {"expert": DEMO_EXPERT, "version": "0.3.1", "source_sha256_16": demo_hash, "patch_sha256_16": hashlib.sha256(DEMO_PATCH.read_bytes()).hexdigest()[:16],
+              "binary_sha256": hashlib.sha256(binary.read_bytes()).hexdigest(), "replay": name, "replay_ok": ok and ok_trades,
+              "authorised_period": "2026-11-16 → 2026-11-20", "account": "nouveau compte MetaQuotes-Demo, vérifié à l'écran par le propriétaire"}
+    if ok and ok_trades:
+        DEMO_RECORD.write_text(json.dumps(record, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+    print(f"  binaire à attacher : {binary.name}, sha256 {record['binary_sha256']}")
+    return ok and ok_trades
+
+
+def demo_source() -> str:
+    """The frozen tester source with the authorised patch applied, in a temporary folder."""
+    import tempfile
+    with tempfile.TemporaryDirectory() as tmp:
+        shutil.copy2(HERE / "experts" / f"{EXPERT}.mq5", Path(tmp) / f"{EXPERT}.mq5")
+        subprocess.run(["patch", "-s", f"{EXPERT}.mq5", str(DEMO_PATCH)], cwd=tmp, check=True)
+        return (Path(tmp) / f"{EXPERT}.mq5").read_text(encoding="utf-8")
 
 
 def run_core(a: argparse.Namespace) -> bool:
@@ -290,7 +334,7 @@ def rehearsal(period: str, a: argparse.Namespace) -> bool:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("command", choices=["compile", "core", "run", "protections", "restart", "compare", "rehearsal", "demo-replay"])
+    ap.add_argument("command", choices=["compile", "core", "run", "protections", "restart", "compare", "rehearsal", "demo-replay", "demo-check"])
     ap.add_argument("target", nargs="?")
     ap.add_argument("--year", default="2024")
     ap.add_argument("--model", type=int, default=0)
@@ -315,6 +359,8 @@ def main() -> None:
         ok = compare(a)
     elif a.command == "demo-replay":
         ok = demo_replay(a)
+    elif a.command == "demo-check":
+        ok = demo_check(a)
     else:
         ok = rehearsal(a.target or "", a)
     sys.exit(0 if ok else 1)

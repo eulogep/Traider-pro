@@ -2,7 +2,7 @@
 
 **Objectif fixé par le propriétaire (2026-11-09), qui remplace l'objectif v0.2 :** valider opérationnellement ATO Gold Pilot 0.3.1 sur un nouveau compte MetaQuotes-Demo. Il s'agit de vérifier que le robot ouvre, gère et clôture automatiquement des positions fictives, conformément au code figé, avec ses protections, sa journalisation et son arrêt d'urgence, et de comparer ses ordres à l'historique réel du compte. Aucun ordre sans autorisation explicite. On valide le fonctionnement technique, pas la rentabilité. Les résultats négatifs des recherches précédentes restent inchangés.
 
-**ORDRES AUTORISÉS : NON.** Ce document prépare une session ; il n'en autorise aucune. Seule votre autorisation écrite (section 7) le peut. Le robot est **techniquement fonctionnel, sa rentabilité n'est pas démontrée** : la session sert à vérifier l'exécution, pas à gagner.
+**AUTORISÉ PAR ÉCRIT LE 2026-11-09, ET SEULEMENT POUR :** le robot `ATO_Gold_Pilot_Demo` (Pilot 0.3.1 et correctif `c0425dbdb3000f4d`), le nouveau compte MetaQuotes-Demo, **du lundi 16 au vendredi 20 novembre 2026**, avec un plafond de 0,10 lot. Avant le 16 et après le 20, aucun ordre. Binaire à attacher : `ATO_Gold_Pilot_Demo.ex5`, sha256 `0b034b77d94df8f1ab48050048ec94dcf1d456b02580e1cbb0a27158632fa51c`. Le robot est **techniquement fonctionnel, sa rentabilité n'est pas démontrée** : la session sert à vérifier l'exécution, pas à gagner.
 
 État vérifié à tout moment : `python3 mt5/preflight_demo.py`. Il lit les fichiers et ne lance rien.
 
@@ -13,8 +13,8 @@
 | Commit | `4dfba2b`, branche `pilot/ato-gold-0.3` |
 | Empreinte des sources testées | `e2fcb1cf3884824f` |
 | Binaire testeur | `ab0e241ba729ceef`, valable pour ce fichier seulement |
-| Correctif démo | `mt5/demo/ATO_Gold_Pilot_demo.patch`, **non appliqué** ; empreinte `c0425dbdb3000f4d` ; sources obtenues une fois appliqué : `9b3def4d4e32eebd` |
-| Binaire démo | **n'existe pas.** Il sera compilé après votre autorisation, et je vous donnerai alors son empreinte. **Mesuré : deux compilations de la même source donnent deux binaires différents.** La source se reproduit, pas le binaire : l'empreinte vaut pour ce fichier, et toute recompilation oblige à la relever de nouveau. |
+| Correctif démo | `mt5/demo/ATO_Gold_Pilot_demo.patch`, appliqué **uniquement** dans `mt5/experts/ATO_Gold_Pilot_Demo.mq5`, la version testeur restant intacte ; empreinte `c0425dbdb3000f4d` ; sources obtenues une fois appliqué : `9b3def4d4e32eebd` |
+| Binaire démo | `ATO_Gold_Pilot_Demo.ex5`, sha256 `0b034b77d94df8f1ab48050048ec94dcf1d456b02580e1cbb0a27158632fa51c`, compilé le 2026-11-09 et rejoué dans le testeur : 187 trades, 0 écart avec la version testeur et 0.3.0. **Mesuré : deux compilations de la même source donnent deux binaires différents.** La source se reproduit, pas le binaire : l'empreinte vaut pour ce fichier, et toute recompilation oblige à la relever de nouveau. |
 | Dans MT5 | commentaire `ATO-GOLD 0.3.1`, identifiant magique `20261110` |
 
 **Version de test et version de démo.** Le correctif n'ajoute que des verrous et un libellé de panneau. Un test refuse qu'il retire une ligne de décision (signal, tendance, lots, stops). Sa copie temporaire est rejouée dans le testeur et doit prendre les mêmes trades : `run_pilot.py demo-replay`.
@@ -145,7 +145,7 @@ Ensuite seulement : j'applique le correctif, j'enregistre l'autorisation datée 
 ## 8. Déroulement et observation dans MT5
 **Avant :** `python3 mt5/preflight_demo.py` sans échec ; Mac branché et éveillé ; aucun testeur ouvert ; empreinte du binaire vérifiée.
 
-**Étape 1. Les refus, sans aucun ordre possible.** Activez *Algo Trading* : sinon, le robot refuse aussi de démarrer. Attachez le robot à XAUUSD M15 avec *Allow Algo Trading* coché, sans validation.
+**Étape 1. Les refus, sans aucun ordre possible.** Activez *Algo Trading* : sinon, le robot refuse aussi de démarrer. Attachez **`ATO_Gold_Pilot_Demo`** (Navigateur → Expert Advisors → ATO) à XAUUSD M15 avec *Allow Algo Trading* coché, sans validation. **Jamais `ATO_Gold_Pilot`** : la version testeur refuse tout compte.
 - Attendu dans *Experts* : `démarrage refusé : HUMAN_APPROVAL_MISSING_OR_EXPIRED`, et le robot quitte le graphique. **Cet essai prouve le verrou sur un vrai compte. Sans ce refus, on arrête tout.**
 
 **Étape 2. Le démarrage.** Rattachez-le avec `InpHumanApproval` = `VALIDE-DEMO-0.3.1-<AAAA.MM.JJ, date du serveur>`.

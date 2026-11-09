@@ -1,6 +1,6 @@
 # Nouveau compte MetaQuotes-Demo et préparation du lancement, pas à pas (MetaTrader 5 sur macOS)
 
-**Pour :** le propriétaire, seul à agir dans MT5. **ORDRES AUTORISÉS : NON.** Ce document conduit jusqu'à l'autorisation écrite ; il ne la donne pas. Décisions du 2026-11-09 : nouveau compte démo, ancien compte et anciens mots de passe compromis, robot identique au code figé de Pilot 0.3.1, session de 5 jours ouvrés au plus.
+**Pour :** le propriétaire, seul à agir dans MT5. **AUTORISÉ PAR ÉCRIT LE 2026-11-09, ET SEULEMENT POUR :** le robot `ATO_Gold_Pilot_Demo` (Pilot 0.3.1 et correctif `c0425dbdb3000f4d`), le nouveau compte MetaQuotes-Demo, **du lundi 16 au vendredi 20 novembre 2026**, avec un plafond de 0,10 lot. Avant le 16 et après le 20, aucun ordre. Binaire à attacher : `ATO_Gold_Pilot_Demo.ex5`, sha256 `0b034b77d94df8f1ab48050048ec94dcf1d456b02580e1cbb0a27158632fa51c`. Décisions du 2026-11-09 : nouveau compte démo, ancien compte et anciens mots de passe compromis, robot identique au code figé de Pilot 0.3.1, session de 5 jours ouvrés au plus.
 
 **Règles pendant toute la procédure :**
 - Les identifiants du nouveau compte (numéro, mot de passe, mot de passe investisseur) vont **uniquement** dans votre gestionnaire de mots de passe et dans MT5. Jamais dans le dépôt, `.env`, un message à l'assistant, une capture partagée ou un fichier de résultats.
@@ -95,9 +95,9 @@ Aucun numéro de compte dans ce message : vous seul le vérifiez à l'écran.
 
 Vous pouvez la vérifier vous-même :
 ```bash
-shasum -a 256 "$HOME/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5/MQL5/Experts/ATO/ATO_Gold_Pilot.ex5"
+shasum -a 256 "$HOME/Library/Application Support/net.metaquotes.wine.metatrader5/drive_c/Program Files/MetaTrader 5/MQL5/Experts/ATO/ATO_Gold_Pilot_Demo.ex5"
 ```
-Si l'empreinte ne correspond pas à celle que je vous donne, ne lancez rien : un fichier recompilé, même à l'identique, a une autre empreinte, et il faut alors me demander la nouvelle.
+Attendu : `0b034b77d94df8f1ab48050048ec94dcf1d456b02580e1cbb0a27158632fa51c`. Le contrôle préalable `python3 mt5/preflight_demo.py` le compare aussi. **Entre-temps, ne recompilez rien** (`run_tester.py compile` ou `run_gold.py compile` recompileraient le robot démo). Si l'empreinte ne correspond pas, ne lancez rien : un fichier recompilé, même à l'identique, a une autre empreinte, et il faut alors me demander la nouvelle.
 
 ## H. Calendrier de la session : du lundi au vendredi
 **Commencez un lundi**, après 01:00 heure serveur, quand les cotations ont repris. Le robot n'ouvre plus rien le vendredi à partir de 20:00 et clôture tout dès 22:00, heure serveur : **le vendredi soir, le compte est à plat sans aucune intervention**. La session ne peut donc pas déborder sur une sixième journée.
