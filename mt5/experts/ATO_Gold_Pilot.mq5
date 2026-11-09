@@ -9,13 +9,13 @@
 //| account needs the owner's explicit decision (DEMO_PROCEDURE.md).  |
 //+------------------------------------------------------------------+
 #property copyright "AI Trader Optimizer — simulation only"
-#property version   "0.300"
+#property version   "0.310"
 #property description "Techniquement fonctionnel, rentabilité NON démontrée. Strategy Tester uniquement."
 #include <Trade\Trade.mqh>
 #include "AtoGoldCore.mqh"
 #include "AtoPilotCore.mqh"
 
-#define ATO_VERSION "0.3.0"
+#define ATO_VERSION "0.3.1"
 #define ATO_STATUS  "Techniquement fonctionnel. Rentabilite NON demontree : perdant en simulation sur 2023 et 2024."
 
 input group "Signal (fixé a priori, non optimisé)"
@@ -46,7 +46,7 @@ input int    InpMaxExecErrors          = 5;          // Erreurs d'exécution con
 input int    InpCloseRetrySeconds      = 60;         // Marché fermé : attente avant de retenter une clôture refusée
 input int    InpNoEntryHour            = 23;         // Heure serveur sans exécution observée : aucune entrée tentée
 input int    InpMaxTickAgeSeconds      = 30;         // Cotation plus ancienne : aucune entrée
-input int    InpNoTickAlertSeconds     = 300;        // Sans cotation depuis : alerte au journal et au panneau
+input int    InpNoTickAlertSeconds     = 300;        // Sans cotation depuis : alerte au journal, au panneau et au fichier d'état
 input group "Arrêt d'urgence et journal"
 input string InpEmergencyAt            = "";         // Arrêt d'urgence programmé (AAAA.MM.JJ HH:MM), pour le tester
 input string InpEmergencyFile          = "ATO\\EMERGENCY_STOP"; // Présence de ce fichier commun = arrêt d'urgence
@@ -61,7 +61,7 @@ input bool   InpResumeState            = true;       // Reprendre l'état sauveg
 input string InpScreenshot             = "";         // Capture du graphique en fin de test visuel (preuve du panneau)
 input long   InpMagic                  = 20261110;   // Identifiant des positions du robot
 input group "Injection de panne (preuve des protections dans le testeur, 0 = aucune)"
-input int    InpDiagFault              = 0;          // 1 sans budget de risque, 2 stops invalides, 3 position sans stop
+input int    InpDiagFault              = 0;          // 1 sans budget de risque, 2 stops invalides, 3 position sans stop, 4 liaison coupée le 15 du mois
 
 CTrade    g_trade;
 AtoLimits g_lim;
@@ -69,7 +69,7 @@ AtoState  g_st;
 int       g_file = INVALID_HANDLE, g_ma = INVALID_HANDLE, g_atr = INVALID_HANDLE, g_equity = INVALID_HANDLE;
 datetime  g_lastBar = 0, g_lastMinute = 0, g_emergencyAt = 0, g_closeRetryAt = 0, g_lastTick = 0, g_lastStatus = 0, g_lastEquity = 0;
 string    g_lastError = "", g_lastBlock = "";
-bool      g_noTickAlerted = false;
+bool      g_noTickAlerted = false, g_connected = true, g_statusDirty = false;
 double    g_startEquity = 0.0;
 long      g_posIds[8];
 double    g_posNet[8];
@@ -171,9 +171,9 @@ int OnInit()
    FileSeek(g_equity, 0, SEEK_END);
    if(FileTell(g_equity) == 0)
       FileWriteString(g_equity, "time_server,balance,equity,margin,open_positions,open_lots,day_pnl,drawdown_pct,run_state\n");
-   LogEvent("START", ATO_VERSION, StringFormat("risk_pct=%.4f;max_positions=%d;max_trades_day=%d;max_total_lots=%.2f;max_daily_loss_pct=%.3f;max_drawdown_pct=%.3f;max_consec_losses=%d;donchian=%d;ema=%d;atr=%d;sl_atr=%.2f;tp_atr=%.2f;diag_fault=%d",
+   LogEvent("START", ATO_VERSION, StringFormat("risk_pct=%.4f;max_positions=%d;max_trades_day=%d;max_total_lots=%.2f;max_daily_loss_pct=%.3f;max_drawdown_pct=%.3f;max_consec_losses=%d;donchian=%d;ema=%d;atr=%d;sl_atr=%.2f;tp_atr=%.2f;diag_fault=%d;tester=%d;server=%s",
             InpRiskPct, InpMaxPositions, InpMaxTradesPerDay, InpMaxTotalLots, InpMaxDailyLossPct, InpMaxDrawdownPct, InpMaxConsecLosses, InpDonchianBars,
-            InpEmaPeriod, InpAtrPeriod, InpSlAtr, InpTpAtr, InpDiagFault));
+            InpEmaPeriod, InpAtrPeriod, InpSlAtr, InpTpAtr, InpDiagFault, MQLInfoInteger(MQL_TESTER), AccountInfoString(ACCOUNT_SERVER)));
    if(resumed)
       LogEvent("RESUME", g_st.halted ? g_st.haltReason : "ETAT_REPRIS", StringFormat("peak=%.2f;day_start=%.2f;trades_today=%d;losses=%d;halted=%d;open_positions=%d",
                g_st.peakEquity, g_st.dayStartEquity, g_st.tradesToday, g_consecLosses, g_st.halted ? 1 : 0, CountPositions()));
@@ -272,25 +272,28 @@ void PublishStatus(const datetime now, const bool force)
       rows += StringFormat("  #%I64u %s %.2f lot @ %.2f  SL %.2f  TP %.2f  P&L %.2f\n", ticket, side, vol, price, sl, tp, pnl);
       json += StringFormat("%s{\"ticket\":%I64u,\"side\":\"%s\",\"lots\":%.2f,\"open\":%.2f,\"sl\":%.2f,\"tp\":%.2f,\"pnl\":%.2f}", json == "" ? "" : ",", ticket, side, vol, price, sl, tp, pnl);
      }
-   if(g_equity != INVALID_HANDLE && (force || now - g_lastEquity >= InpEquityMinutes * 60))
+   bool publish = force || g_statusDirty;
+   g_statusDirty = false;
+   string link = !g_connected ? "COUPEE : plus de cotation ni d'ordre, les stops restent chez le courtier" : (g_noTickAlerted ? "ALERTE : aucune cotation en seance" : "normale");
+   if(g_equity != INVALID_HANDLE && (publish || now - g_lastEquity >= InpEquityMinutes * 60))
      {
       g_lastEquity = now;
       FileWriteString(g_equity, StringFormat("%s,%.2f,%.2f,%.2f,%d,%.2f,%.2f,%.3f,%s\n", TimeToString(now, TIME_DATE | TIME_SECONDS), balance, equity, margin, open, lots, dayPnl, dd, state));
       FileFlush(g_equity);
      }
-   if(!force && now - g_lastStatus < InpStatusSeconds)
+   if(!publish && now - g_lastStatus < InpStatusSeconds)
       return;
    g_lastStatus = now;
    string mode = MQLInfoInteger(MQL_TESTER) ? "TESTEUR (simulation, aucun compte)" : "COMPTE";
-   Comment(StringFormat("ATO Gold Pilot %s  |  %s\nSTATUT : %s\nEtat : %s%s\nSolde %.2f  |  Equite %.2f  |  P&L total %.2f  |  P&L jour %.2f\nDrawdown %.2f %% (limite %.2f %%)  |  Marge %.2f  |  Lots %.2f / %.2f\nOrdres : %I64d entrees, %I64d clotures, %I64d refus, %I64d erreurs\nDernier refus : %s\nDerniere erreur : %s\nPositions (%d) :\n%s",
-                        ATO_VERSION, mode, ATO_STATUS, state, g_st.halted ? " (" + g_st.haltReason + ")" : "", balance, equity, equity - g_startEquity, dayPnl, dd, InpMaxDrawdownPct, margin, lots, InpMaxTotalLots,
+   Comment(StringFormat("ATO Gold Pilot %s  |  %s\nSTATUT : %s\nEtat : %s%s\nLiaison : %s\nSolde %.2f  |  Equite %.2f  |  P&L depuis le lancement %.2f  |  P&L jour %.2f\nDrawdown %.2f %% (limite %.2f %%)  |  Marge %.2f  |  Lots %.2f / %.2f\nOrdres : %I64d entrees, %I64d clotures, %I64d refus, %I64d erreurs\nDernier refus : %s\nDerniere erreur : %s\nPositions (%d) :\n%s",
+                        ATO_VERSION, mode, ATO_STATUS, state, g_st.halted ? " (" + g_st.haltReason + ")" : "", link, balance, equity, equity - g_startEquity, dayPnl, dd, InpMaxDrawdownPct, margin, lots, InpMaxTotalLots,
                         g_entered, g_closed, g_rejected, g_errors, g_lastBlock == "" ? "aucun" : g_lastBlock, g_lastError == "" ? "aucune" : g_lastError, open, rows == "" ? "  aucune\n" : rows));
    int h = FileOpen(InpStatusFile, FILE_WRITE | FILE_TXT | FILE_ANSI | FILE_COMMON);
    if(h == INVALID_HANDLE)
       return;
-   FileWriteString(h, StringFormat("{\"version\":\"%s\",\"status\":\"%s\",\"mode\":\"%s\",\"run_state\":\"%s\",\"halt_reason\":\"%s\",\"time_server\":\"%s\",\"balance\":%.2f,\"equity\":%.2f,\"pnl_total\":%.2f,\"pnl_day\":%.2f,\"drawdown_pct\":%.3f,\"max_drawdown_pct\":%.3f,\"margin\":%.2f,\"open_lots\":%.2f,\"max_lots\":%.2f,\"entered\":%I64d,\"closed\":%I64d,\"rejected\":%I64d,\"errors\":%I64d,\"last_block\":\"%s\",\"last_error\":\"%s\",\"no_tick_alert\":%s,\"positions\":[%s]}\n",
+   FileWriteString(h, StringFormat("{\"version\":\"%s\",\"status\":\"%s\",\"mode\":\"%s\",\"run_state\":\"%s\",\"halt_reason\":\"%s\",\"time_server\":\"%s\",\"balance\":%.2f,\"equity\":%.2f,\"pnl_total\":%.2f,\"pnl_day\":%.2f,\"drawdown_pct\":%.3f,\"max_drawdown_pct\":%.3f,\"margin\":%.2f,\"open_lots\":%.2f,\"max_lots\":%.2f,\"entered\":%I64d,\"closed\":%I64d,\"rejected\":%I64d,\"errors\":%I64d,\"last_block\":\"%s\",\"last_error\":\"%s\",\"no_tick_alert\":%s,\"connected\":%s,\"positions\":[%s]}\n",
                    ATO_VERSION, ATO_STATUS, JsonSafe(mode), state, JsonSafe(g_st.haltReason), TimeToString(now, TIME_DATE | TIME_SECONDS), balance, equity, equity - g_startEquity, dayPnl, dd, InpMaxDrawdownPct, margin, lots, InpMaxTotalLots,
-                   g_entered, g_closed, g_rejected, g_errors, JsonSafe(g_lastBlock), JsonSafe(g_lastError), g_noTickAlerted ? "true" : "false", json));
+                   g_entered, g_closed, g_rejected, g_errors, JsonSafe(g_lastBlock), JsonSafe(g_lastError), g_noTickAlerted ? "true" : "false", g_connected ? "true" : "false", json));
    FileClose(h);
    SaveState();
   }
@@ -341,7 +344,7 @@ bool ClosePosition(const ulong ticket, const string why)
      }
    uint refused = g_trade.ResultRetcode();
    g_errors++;
-   g_closeRetryAt = TimeCurrent() + (refused == TRADE_RETCODE_MARKET_CLOSED ? InpCloseRetrySeconds : 1);
+   g_closeRetryAt = TimeCurrent() + AtoCloseRetrySeconds(refused, InpCloseRetrySeconds);
    g_lastError = StringFormat("%s clôture refusée, retcode %u", TimeToString(TimeCurrent(), TIME_DATE | TIME_MINUTES), refused);
    LogEvent("EXEC_ERROR", "CLOSE_FAILED", StringFormat("retcode=%u", refused));
    return(false);
@@ -450,7 +453,10 @@ void EvaluateSignal(const datetime now)
    datetime bar = iTime(_Symbol, InpSignalTF, 0);
    if(bar == 0 || bar == g_lastBar)
       return;
+   bool firstBarSeen = g_lastBar == 0;
    g_lastBar = bar;   // first tick of a new bar: the signal uses CLOSED bars only
+   if(firstBarSeen)
+      return;         // started inside this bar, after a restart too: an old signal must not open a position at once
 
    double ema[2], atrBuf[1], highs[], lows[];
    int n = InpDonchianBars;
@@ -532,15 +538,26 @@ bool InTradeSession(const datetime now)
 //--- Without ticks the robot still reads the emergency file and tells that it is blind. It cannot close on a closed market: the stops stay.
 void OnTimer()
   {
-   datetime now = TimeCurrent();
+   datetime now = TimeTradeServer();   // TimeCurrent() stands still without ticks: the panel and the status file would freeze with it
    if(!g_st.halted && FileIsExist(InpEmergencyFile, FILE_COMMON))
      {
       Halt("EMERGENCY_STOP");
       CloseAll(g_st.haltReason);
      }
-   if(g_lastTick > 0 && !g_noTickAlerted && InTradeSession(now) && TimeTradeServer() - g_lastTick > InpNoTickAlertSeconds)
+   MqlDateTime d;
+   TimeToStruct(now, d);
+   bool connected = InpDiagFault == 4 ? d.day != 15 : (MQLInfoInteger(MQL_TESTER) != 0 || TerminalInfoInteger(TERMINAL_CONNECTED) != 0);
+   string linkEvent = AtoLinkEvent(g_connected, connected);
+   if(linkEvent != "")
+     {
+      g_connected = connected;
+      g_statusDirty = true;
+      LogEvent("ALERT", linkEvent, StringFormat("last_tick=%s", TimeToString(g_lastTick, TIME_DATE | TIME_SECONDS)));
+     }
+   if(g_lastTick > 0 && !g_noTickAlerted && InTradeSession(now) && now - g_lastTick > InpNoTickAlertSeconds)
      {
       g_noTickAlerted = true;
+      g_statusDirty = true;
       LogEvent("ALERT", "NO_TICKS", StringFormat("last_tick=%s", TimeToString(g_lastTick, TIME_DATE | TIME_SECONDS)));
      }
    PublishStatus(now, false);
@@ -553,6 +570,7 @@ void OnTick()
    if(g_noTickAlerted)
      {
       g_noTickAlerted = false;
+      g_statusDirty = true;
       LogEvent("ALERT", "TICKS_BACK", "");
      }
    MqlDateTime d;
@@ -624,7 +642,7 @@ void OnTradeTransaction(const MqlTradeTransaction &trans, const MqlTradeRequest 
       return;
    g_closed++;
    string why = EnumToString((ENUM_DEAL_REASON)HistoryDealGetInteger(trans.deal, DEAL_REASON));
-   Log("CLOSED", 0, why, HistoryDealGetDouble(trans.deal, DEAL_VOLUME), HistoryDealGetDouble(trans.deal, DEAL_PRICE), 0, 0, 0, 0, 0, 0, StringFormat("net=%.2f", net));
+   Log("CLOSED", 0, why, HistoryDealGetDouble(trans.deal, DEAL_VOLUME), HistoryDealGetDouble(trans.deal, DEAL_PRICE), 0, 0, 0, 0, 0, 0, StringFormat("net=%.2f;deal=%I64u;position=%I64d", net, trans.deal, positionId));
    if(PositionSelectByTicket((ulong)positionId))
       return;   // a partial exit: the trade is judged when it is complete
    double tradeNet = slot >= 0 ? g_posNet[slot] : net;

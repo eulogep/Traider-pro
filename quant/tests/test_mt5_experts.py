@@ -608,6 +608,41 @@ def test_pilot_keeps_the_tester_lock_the_limits_and_has_no_demo_path():
     assert ORDER_CALLS.search(core) is None and "File" not in core
 
 
+def test_pilot_tells_a_lost_link_and_never_decides_on_the_bar_it_started_in():
+    src = (MT5 / "experts" / "ATO_Gold_Pilot.mq5").read_text(encoding="utf-8")
+    assert "datetime now = TimeTradeServer();" in src  # TimeCurrent() stands still without ticks: the status would freeze
+    assert "AtoLinkEvent(g_connected, connected)" in src and '\\"connected\\":%s' in src and "Liaison : %s" in src
+    assert "bool firstBarSeen = g_lastBar == 0;" in src and "if(firstBarSeen)" in src
+    assert "AtoCloseRetrySeconds(refused, InpCloseRetrySeconds)" in src
+    assert "position=%I64d" in src  # the journal can be matched to the account history, ticket by ticket
+
+
+def test_secret_scan_finds_values_and_never_prints_them(tmp_path, capsys):
+    sys.path.insert(0, str(MT5))
+    import secret_scan as s
+    text = "# comment\nVITE_PUBLIC_BUILDER_KEY=public123\nLogin: 1234567\nPassword : Abc-Def!9\nServer: MetaQuotes-Demo\nInvestor= Xyz12345\nshort: ab\n"
+    values = s.candidates(text)
+    assert sorted(k for k, _ in values) == ["investor", "login", "password"]
+    assert "public123" not in [v for _, v in values] and "MetaQuotes-Demo" not in [v for _, v in values]
+    pats = s.patterns(values)
+    (tmp_path / "a.txt").write_text("x Abc-Def!9 y\n", encoding="utf-8")
+    (tmp_path / "ok.csv").write_text("91234567,12345678\n", encoding="utf-8")  # a number inside a longer one is no leak
+    (tmp_path / "b.htm").write_bytes("login 1234567".encode("utf-16-le"))
+    (tmp_path / "ReportTester-1234567.txt").write_text("rien\n", encoding="utf-8")
+    import zipfile
+    with zipfile.ZipFile(tmp_path / "c.xlsx", "w", zipfile.ZIP_DEFLATED) as z:
+        z.writestr("sheet.xml", "<v>Xyz12345</v>")
+    found, _, _ = s.scan_tree([tmp_path], pats)
+    by_name = {Path(r["path"]).name: r for r in found}
+    assert set(by_name) == {"a.txt", "b.htm", "ReportTester-1234567.txt", "c.xlsx"}
+    assert by_name["a.txt"]["hits"] == {"password": 1} and by_name["c.xlsx"]["hits"] == {"investor": 1}
+    assert by_name["ReportTester-1234567.txt"]["in_name"] is True
+    s.report_tree(found, [], 4)
+    printed = capsys.readouterr().out
+    assert "Abc-Def!9" not in printed and "Xyz12345" not in printed
+    assert "1234567" not in printed  # a file name holding the value is masked too
+
+
 def test_pilot_runner_compares_trades_and_checks_a_restart():
     sys.path.insert(0, str(MT5))
     import run_pilot as p
@@ -654,9 +689,15 @@ def test_the_pilot_demo_variant_is_an_unapplied_patch_that_applies_and_refuses_r
     patch_path = MT5 / "demo" / "ATO_Gold_Pilot_demo.patch"
     added = "\n".join(ln[1:] for ln in patch_path.read_text(encoding="utf-8").splitlines() if ln.startswith("+") and not ln.startswith("+++"))
     assert 'AccountInfoInteger(ACCOUNT_TRADE_MODE) == ACCOUNT_TRADE_MODE_DEMO && AccountInfoString(ACCOUNT_SERVER) == "MetaQuotes-Demo"' in added
-    for guard in ("InpHumanApproval", "HUMAN_APPROVAL_MISSING_OR_EXPIRED", "DIAG_FAULT_FORBIDDEN", "LIMITS_ABOVE_DEMO_CEILING", "RESUME_STATE_REQUIRED", "ALGO_TRADING_OFF"):
+    for guard in ("InpHumanApproval", "HUMAN_APPROVAL_MISSING_OR_EXPIRED", "DIAG_FAULT_FORBIDDEN", "LIMITS_ABOVE_DEMO_CEILING", "RESUME_STATE_REQUIRED", "ALGO_TRADING_OFF", "STRATEGY_NOT_THE_TESTED_ONE", "FILES_NOT_THE_DEFAULT_ONES", "MANAGE_ONLY"):
         assert guard in added, guard
     assert "ACCOUNT_LOGIN" not in added and "ACCOUNT_TRADE_MODE_REAL" not in added and not re.search(r"(?i)\b(login|password)\s*=", added)
+    # the tested strategy, exactly: a demo session must run what the tester ran
+    for setting in ("InpSignalTF != PERIOD_H1", "InpTrendTF != PERIOD_H4", "InpDonchianBars != 20", "InpEmaPeriod != 50", "InpAtrPeriod != 14", "InpSlAtr != 2.0", "InpTpAtr != 3.0", "InpMaxTotalLots > 0.10", "InpMaxDrawdownPct > 10.0", "InpMaxDailyLossPct > 1.0"):
+        assert setting in added, setting
+    assert "gate = DemoGateBlock()" in added and "CountPositions() == 0" in added  # an expired approval must not abandon an open position
+    removed = [ln[1:] for ln in patch_path.read_text(encoding="utf-8").splitlines() if ln.startswith("-") and not ln.startswith("---")]
+    assert not any(word in ln for ln in removed for word in ("AtoBreakout", "AtoTrend", "AtoLots", "InpSlAtr", "slDist", "tpDist", "CopyBuffer"))  # the patch never touches a decision
     (tmp_path / "ATO_Gold_Pilot.mq5").write_text(src, encoding="utf-8")
     out = subprocess.run(["patch", "--dry-run", "-s", "ATO_Gold_Pilot.mq5", str(patch_path)], cwd=tmp_path, capture_output=True, text=True, check=False)
     assert out.returncode == 0, out.stdout + out.stderr

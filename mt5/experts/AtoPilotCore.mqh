@@ -43,6 +43,23 @@ bool AtoRetryAllowed(const double spreadPoints, const double maxSpreadPoints, co
    return(spreadPoints <= maxSpreadPoints && marginNeeded > 0.0 && marginFree >= marginNeeded * 1.5);
   }
 
+//--- Which alert a change of the terminal's link gives. Empty = no change.
+string AtoLinkEvent(const bool wasConnected, const bool connected)
+  {
+   if(wasConnected == connected)
+      return("");
+   return(connected ? "RECONNECTED" : "DISCONNECTED");
+  }
+
+//--- A refused close that cannot succeed soon waits; any other is retried quickly. One request per tick would flood the server and the journal.
+int AtoCloseRetrySeconds(const uint retcode, const int waitSeconds)
+  {
+   if(retcode == TRADE_RETCODE_MARKET_CLOSED || retcode == TRADE_RETCODE_TRADE_DISABLED || retcode == TRADE_RETCODE_SERVER_DISABLES_AT
+      || retcode == TRADE_RETCODE_CLIENT_DISABLES_AT || retcode == TRADE_RETCODE_CONNECTION)
+      return(waitSeconds);
+   return(1);
+  }
+
 //--- What the panel and the status file show. The order matters: the most binding state wins.
 string AtoRunState(const bool halted, const bool dayStopped, const datetime pauseUntil, const datetime now)
   {

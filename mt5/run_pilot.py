@@ -8,6 +8,7 @@
     python3 mt5/run_pilot.py restart
     python3 mt5/run_pilot.py compare --year 2024     # same trades as v0.1.1?
     python3 mt5/run_pilot.py rehearsal 2025          # execution rehearsal on real ticks, once per period
+    python3 mt5/run_pilot.py demo-replay --year 2024 # demo patch on a temporary copy, tester only, deleted afterwards
 
 Results are named pilot_*: they never overwrite the runs of ATO Gold EA.
 """
@@ -19,6 +20,7 @@ import hashlib
 import json
 import re
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 from types import SimpleNamespace
@@ -36,13 +38,18 @@ from run_gold import (
     launch,
     read_journal,
 )
-from run_tester import compile_experts
+from run_tester import compile_experts, wine
 
 EXPERT = "ATO_Gold_Pilot"
 CORE_TESTS = "ATO_PilotCore_Tests"
 REFERENCE = OUT / "v0.1.1"
+FROZEN_030 = OUT / "v0.3.0"
+DEMO_PATCH = HERE / "demo" / "ATO_Gold_Pilot_demo.patch"
+DEMO_REPLAY = "ATO_Gold_Pilot_DemoReplay"
 REHEARSALS = {"2025": ("2025.05.01", "2025.12.31"), "2026": ("2026.01.01", "2026.10.31")}
 SCENARIOS["rehearsal"] = Scenario("répétition d'exécution en ticks réels")
+SCENARIOS["link_alert"] = Scenario("panne injectée : liaison coupée le 15 du mois, alertes au journal", {"InpDiagFault": 4},
+                                   must=(("ALERT", "DISCONNECTED"), ("ALERT", "RECONNECTED")))
 
 
 def source_hash() -> str:
@@ -105,7 +112,52 @@ def run_scenario(scenario: str, a: argparse.Namespace) -> bool:
         if scenario == "emergency_file":
             EMERGENCY_FILE.unlink(missing_ok=True)
     collect(name)
-    return evaluate(name, scenario)
+    ok = evaluate(name, scenario)
+    if scenario == "link_alert":  # an alert informs, it must not change a single decision
+        gaps = same_trades(trades_of(OUT / f"{name}.json"), trades_of(OUT / f"pilot_base_{a.year}.json"))
+        print(f"  {'PASS' if not gaps else 'FAIL'}  mêmes trades que la version sans panne — {len(gaps)} écarts")
+        ok = ok and not gaps
+    return ok
+
+
+def demo_replay(a: argparse.Namespace) -> bool:
+    """The demo patch applied to a TEMPORARY copy, run in the tester only, then deleted: same trades as the frozen version? No demo binary survives."""
+    if a.year not in run_gold.DEV_YEARS:
+        sys.exit(f"Années de développement : {run_gold.DEV_YEARS}.")
+    target = MT5 / "MQL5/Experts/ATO"
+    source, binary, log = target / f"{DEMO_REPLAY}.mq5", target / f"{DEMO_REPLAY}.ex5", target / f"{DEMO_REPLAY}.log"
+    name = f"pilot_demo_replay_{a.year}"
+    clean(name)
+    work = HERE / "results" / "gold" / "_demo_replay"
+    shutil.rmtree(work, ignore_errors=True)
+    work.mkdir(parents=True)
+    try:
+        shutil.copy2(HERE / "experts" / f"{EXPERT}.mq5", work / f"{EXPERT}.mq5")
+        subprocess.run(["patch", "-s", f"{EXPERT}.mq5", str(DEMO_PATCH)], cwd=work, check=True)
+        patched = (work / f"{EXPERT}.mq5").read_text(encoding="utf-8")
+        demo_hash = hashlib.sha256(patched.encode()).hexdigest()[:16]
+        for header in sorted((HERE / "experts").glob("*.mqh")):
+            shutil.copy2(header, target / header.name)
+        source.write_text(patched, encoding="utf-8")
+        log.unlink(missing_ok=True)
+        wine("metaeditor64.exe", f"/compile:MQL5\\Experts\\ATO\\{source.name}", "/log", timeout=300)
+        text = log.read_bytes().decode("utf-16", errors="replace") if log.exists() else "journal absent"
+        if not binary.exists() or "Result: 0 errors" not in text:
+            print(text[-1500:])
+            return False
+        launch(DEMO_REPLAY, file_sets(name), name, args(a, f"{a.year}.01.01", f"{a.year}.12.31"))
+        collect(name)
+        run_gold.source_hash = lambda: demo_hash
+        ok = evaluate(name, "base")
+        run_gold.source_hash = source_hash
+        gaps = same_trades(trades_of(OUT / f"{name}.json"), trades_of(OUT / f"pilot_base_{a.year}.json"))
+        print(f"  {'PASS' if not gaps else 'FAIL'}  variante démo : mêmes trades que la version testeur — {len(gaps)} écarts ; source {demo_hash}")
+        return ok and not gaps
+    finally:
+        for leftover in (source, binary, log):
+            leftover.unlink(missing_ok=True)
+        shutil.rmtree(work, ignore_errors=True)
+        print(f"  copie temporaire supprimée : binaire présent = {binary.exists()}")
 
 
 def run_core(a: argparse.Namespace) -> bool:
@@ -138,11 +190,18 @@ def same_trades(a: list[dict], b: list[dict]) -> list[str]:
 
 
 def compare(a: argparse.Namespace) -> bool:
-    mine, ref = OUT / f"pilot_base_{a.year}.json", REFERENCE / f"gold_base_{a.year}.json"
-    gaps = same_trades(trades_of(mine), trades_of(ref))
-    print(f"{a.year} : {len(trades_of(mine))} trades Pilot, {len(trades_of(ref))} v0.1.1 ; {'IDENTIQUES' if not gaps else 'DIFFÉRENTS'}")
-    print("\n".join(gaps[:10]))
-    return not gaps
+    mine = OUT / f"pilot_base_{a.year}.json"
+    ok = True
+    for label, ref in (("v0.1.1", REFERENCE / f"gold_base_{a.year}.json"), ("Pilot 0.3.0", FROZEN_030 / f"pilot_base_{a.year}.json")):
+        if not ref.exists():
+            print(f"{a.year} : référence {label} absente : {ref}")
+            ok = False
+            continue
+        gaps = same_trades(trades_of(mine), trades_of(ref))
+        print(f"{a.year} : {len(trades_of(mine))} trades, {len(trades_of(ref))} {label} ; {'IDENTIQUES' if not gaps else 'DIFFÉRENTS'}")
+        print("\n".join(gaps[:10]))
+        ok = ok and not gaps
+    return ok
 
 
 def journal(name: str) -> list[dict]:
@@ -224,7 +283,7 @@ def rehearsal(period: str, a: argparse.Namespace) -> bool:
 
 def main() -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("command", choices=["compile", "core", "run", "protections", "restart", "compare", "rehearsal"])
+    ap.add_argument("command", choices=["compile", "core", "run", "protections", "restart", "compare", "rehearsal", "demo-replay"])
     ap.add_argument("target", nargs="?")
     ap.add_argument("--year", default="2024")
     ap.add_argument("--model", type=int, default=0)
@@ -247,6 +306,8 @@ def main() -> None:
         ok = run_restart(a)
     elif a.command == "compare":
         ok = compare(a)
+    elif a.command == "demo-replay":
+        ok = demo_replay(a)
     else:
         ok = rehearsal(a.target or "", a)
     sys.exit(0 if ok else 1)

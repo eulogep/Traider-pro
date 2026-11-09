@@ -4,7 +4,7 @@
 //| ATO\gold_pilot_tests.txt (Terminal/Common/Files).                 |
 //+------------------------------------------------------------------+
 #property copyright "AI Trader Optimizer — simulation only"
-#property version   "0.300"
+#property version   "0.310"
 #include "AtoPilotCore.mqh"
 
 int g_pass = 0, g_fail = 0, g_out = INVALID_HANDLE;
@@ -48,6 +48,18 @@ int OnInit()
    Check("état : pause terminée", AtoRunState(false, false, now, now) == "ACTIF");
    Check("état : arrêt du jour avant pause", AtoRunState(false, true, now + 60, now) == "ARRET_JOUR");
    Check("état : arrêt définitif avant tout", AtoRunState(true, true, now + 60, now) == "ARRET");
+
+   Check("liaison : inchangée connectée, aucune alerte", AtoLinkEvent(true, true) == "");
+   Check("liaison : inchangée coupée, une seule alerte", AtoLinkEvent(false, false) == "");
+   Check("liaison : coupure signalée", AtoLinkEvent(true, false) == "DISCONNECTED");
+   Check("liaison : retour signalé", AtoLinkEvent(false, true) == "RECONNECTED");
+
+   Check("clôture refusée : marché fermé, attente", AtoCloseRetrySeconds(TRADE_RETCODE_MARKET_CLOSED, 60) == 60);
+   Check("clôture refusée : pas de connexion, attente", AtoCloseRetrySeconds(TRADE_RETCODE_CONNECTION, 60) == 60);
+   Check("clôture refusée : Algo Trading coupé dans le terminal, attente", AtoCloseRetrySeconds(TRADE_RETCODE_CLIENT_DISABLES_AT, 60) == 60);
+   Check("clôture refusée : Algo Trading coupé par le serveur, attente", AtoCloseRetrySeconds(TRADE_RETCODE_SERVER_DISABLES_AT, 60) == 60);
+   Check("clôture refusée : trading désactivé, attente", AtoCloseRetrySeconds(TRADE_RETCODE_TRADE_DISABLED, 60) == 60);
+   Check("clôture refusée : prix changé, réessai rapide", AtoCloseRetrySeconds(TRADE_RETCODE_PRICE_CHANGED, 60) == 1);
 
    AtoSaved a;
    a.peakEquity = 10123.45;

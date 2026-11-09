@@ -12,7 +12,7 @@ Rien n'est repris d'un compte rendu précédent sans vérification.
 |---|---|---|
 | `Gold_Grid_V370_MT5_Baseline_2026.html` (UTF-16, 637 010 octets) | `9048261e1d5016ddbe5702e30531490e8dee9d755300b73beb3dac4c4f9309b6` | importé, **validé** |
 | `Gold_Grid_V370_MT5_Baseline_2026.xlsx` | `8a75440e24c7219a65c65ab5002fe3574102711f998d9afe6d84e06b2efd9d6e` | importé, **validé** ; **même test** que le HTML (deals identiques) |
-| `ReportTester-5058427450.xlsx` | `f6dae967a41011a1ebd2701eadf07450be2bccdbf3d0206dd0fefc6adc0ef78a` | même gabarit, non importé dans les tests |
+| `ReportTester-<compte>.xlsx` | `f6dae967a41011a1ebd2701eadf07450be2bccdbf3d0206dd0fefc6adc0ef78a` | même gabarit, non importé dans les tests |
 | `AI_Trader_Optimizer_MT5_Baseline_V370.zip` (CSV extraits du HTML + manifeste) | `5006576c8dc73ba72a766da9b41fedb3b73f02034ccdda0074d6ae506f7b129b` | importé, **partiel** : pas de résumé MT5 à rapprocher ; le manifeste est conservé comme déclaration non vérifiée |
 | Graphiques `*.png` exportés par MT5 | — | présents dans `~/Documents/`, non interprétés |
 | `.ex5` (3 robots) | — | présents dans `MQL5/Experts/` du terminal ; **jamais exécutés ni lus** |
