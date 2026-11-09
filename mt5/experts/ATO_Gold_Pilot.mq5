@@ -561,8 +561,8 @@ void OnTimer()
       g_statusDirty = true;
       LogEvent("ALERT", linkEvent, StringFormat("detected=%s;last_tick=%s", DetectedAt(), TimeToString(g_lastTick, TIME_DATE | TIME_SECONDS)));
      }
-   // the market must have been open for the whole delay: a reopening, whose last tick is old by nature, is no incident
-   if(g_lastTick > 0 && !g_noTickAlerted && InTradeSession(now) && InTradeSession(now - InpNoTickAlertSeconds) && now - g_lastTick > InpNoTickAlertSeconds)
+   // the last tick must fall in a session too: quotes pause every night while the session table already says open, which is no incident. A real cut, at any hour, gives DISCONNECTED
+   if(g_lastTick > 0 && !g_noTickAlerted && InTradeSession(now) && InTradeSession(g_lastTick) && now - g_lastTick > InpNoTickAlertSeconds)
      {
       g_noTickAlerted = true;
       g_statusDirty = true;

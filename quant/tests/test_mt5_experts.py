@@ -615,7 +615,7 @@ def test_pilot_tells_a_lost_link_and_never_decides_on_the_bar_it_started_in():
     assert "bool firstBarSeen = g_lastBar == 0;" in src and "if(firstBarSeen)" in src
     assert "AtoCloseRetrySeconds(refused, InpCloseRetrySeconds)" in src
     assert "position=%I64d" in src  # the journal can be matched to the account history, ticket by ticket
-    assert "InTradeSession(now - InpNoTickAlertSeconds)" in src  # a reopening is no incident
+    assert "InTradeSession(now) && InTradeSession(g_lastTick)" in src  # the nightly quote pause is no incident
     assert src.count("detected=") == 3  # HALT, link and quote alerts: the journal's own time stands still without ticks
     deinit = src[src.index("void OnDeinit"):]
     assert deinit.index("if(g_ready)") < deinit.index("SaveState()") < deinit.index("LogEvent(")  # a refused start must not replace the saved state
