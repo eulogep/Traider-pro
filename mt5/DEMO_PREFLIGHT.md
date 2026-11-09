@@ -1,5 +1,7 @@
 # Contrôle préalable : première session d'ATO Gold Pilot 0.3.1 sur compte démo
 
+**Objectif fixé par le propriétaire (2026-11-09), qui remplace l'objectif v0.2 :** valider opérationnellement ATO Gold Pilot 0.3.1 sur un nouveau compte MetaQuotes-Demo. Il s'agit de vérifier que le robot ouvre, gère et clôture automatiquement des positions fictives, conformément au code figé, avec ses protections, sa journalisation et son arrêt d'urgence, et de comparer ses ordres à l'historique réel du compte. Aucun ordre sans autorisation explicite. On valide le fonctionnement technique, pas la rentabilité. Les résultats négatifs des recherches précédentes restent inchangés.
+
 **ORDRES AUTORISÉS : NON.** Ce document prépare une session ; il n'en autorise aucune. Seule votre autorisation écrite (section 7) le peut. Le robot est **techniquement fonctionnel, sa rentabilité n'est pas démontrée** : la session sert à vérifier l'exécution, pas à gagner.
 
 État vérifié à tout moment : `python3 mt5/preflight_demo.py`. Il lit les fichiers et ne lance rien.
