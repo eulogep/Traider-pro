@@ -1,5 +1,53 @@
 # Changelog
 
+## Non publié — ATO Gold Pilot 0.3.0, prêt pour une démo non lancée (2026-11-09)
+
+Moteur inchangé. Stratégie inchangée : mêmes trades que v0.1.1 sur 2023 et 2024, à plafond de lots près. Aucun ordre sur un compte.
+- **`mt5/experts/ATO_Gold_Pilot.mq5`, `AtoPilotCore.mqh`** : panneau, `status.json`, courbe de capital, journal d'ordres, reprise après redémarrage, minuteur d'arrêt d'urgence, contrôle du contrat, nouveau contrôle au réessai, statut affiché en permanence.
+- **`mt5/run_pilot.py`, `mt5/session_report.py`** : 13 protections, redémarrage, comparaison trade par trade, répétition en ticks réels, tableau de suivi HTML.
+- **`mt5/PILOT_PROCEDURE.md`, `mt5/demo/ATO_Gold_Pilot_demo.patch`** : procédure et correctif démo **non appliqué**, rejoué dans le testeur sur une copie temporaire supprimée : 187 trades identiques.
+
+## Non publié — Recherche v0.3 (2026-11-09)
+- **H1 et H3 répétées sur 2020-2024, sans preuve :** H1 t = −0,12 contre l'or à même exposition, H3 sans gain net de drawdown. **2017-2019 reste fermée** : voir `../../mt5/V03_PROTOCOL.md`.
+
+## Non publié — Préparation de la recherche v0.3 (2026-11-08)
+
+Aucun test de stratégie. Moteur inchangé.
+- **`mt5/V02_ARCHIVE.md`, `results/gold/v0.2/`** : v0.2 archivée, conclusion « aucune amélioration démontrée ».
+- **`mt5/regimes_v03.py`** : régimes de marché sur 2020-2024 seulement, paniers commerciaux par régime.
+- **`docs/knowledge/KB-002`** : dossier de recherche vérifié contre le projet.
+- **`mt5/V03_ROADMAP.md`** : six hypothèses et plan MQL5, soumis au propriétaire.
+
+## Non publié — ATO Gold EA v0.2, recherche d'un avantage (2026-11-08)
+
+Moteur inchangé. Branche locale `experiment/ato-gold-v02`, qui contient v0.1.1 inchangée et l'expert séparé `ATO_Gold_EA_v02`.
+- **`mt5/V02_PROTOCOL.md`** : trois hypothèses et neuf critères, commités avant toute mesure.
+- **Six essais sur 2023 et 2024** : **aucune stratégie ne remplit les critères, aucune amélioration démontrée, les trois sont abandonnées.** 2025 et 2026 non consultées pour elles.
+  Détail : `../../mt5/RESEARCH_V02.md`.
+- **Test indépendant de S1 sur 2020-2022** (`mt5/V02_INDEPENDENT_PROTOCOL.md`, écrit avant la mesure) : échec, t = −0,36 sur 733 trades. S1 définitivement abandonnée.
+- **Sonde `InpDDValue` exécutée**, 72 essais exploratoires, à part de la campagne : `../../mt5/EXPLORATORY_DDVALUE.md`.
+- **`mt5/analyse_commercial.py`, `mt5/entry_context.py`** : comportements observables des robots commerciaux, et résultat de leur première entrée sans ajout.
+- **v0.1.1 vérifiée** : base identique à v0.1.0 sur 2023 et 2024, 13 scénarios de protection, 36 tests du cœur.
+- **Grille des robots commerciaux terminée** : 204 essais valides. `mt5/select_grid.py` applique le plan, `mt5/run_validation.py` n'autorise qu'un passage par étape.
+- **Campagne terminée : aucun réglage testé ne convient.** V3.70 et X V4.1 réussissent 2025 puis échouent au final sur 2026 (stop-out, DD 95,75 et 95,08 %). Gold EA n'a aucun réglage éligible. Détail : `../../mt5/OPTIMIZATION_PLAN.md`.
+
+## Non publié — ATO Gold EA v0.1 (2026-11-08)
+
+Moteur et code de recherche inchangés. Détail : `../../mt5/ATO_GOLD_EA.md`.
+- **`mt5/experts/ATO_Gold_EA.mq5`** : robot MQL5 autonome, réservé au testeur. Compilé à 0 erreur et **exécuté** sur 2024 :
+  187 transactions complètes, 31/31 contrôles, **−379,82 $ en simulation** (facteur de profit 0,916, drawdown 7,52 %).
+  Techniquement fonctionnel, non rentable sur cette période. Détail : `../../mt5/ITERATIONS.md`.
+- **`mt5/grid_pause.py`** : pause et reprise de la grille entre deux essais, avec point de reprise. Utilisée une fois
+  (118 s), sans perte ni changement d'ordre.
+- **`mt5/EXPLORATORY_DDVALUE.md`** : test exploratoire écrit d'avance, séparé de la campagne, pas encore lancé.
+- **`AtoGoldCore.mqh`, `ATO_GoldCore_Tests.mq5`** : règles de décision pures et leurs tests dans le testeur.
+- **`mt5/run_gold.py`** : 14 scénarios, dont 13 protections qui doivent être vues en action ; contrôle de chaque run ;
+  verdict qui ne présente jamais un robot sans trade ou perdant comme un succès. Refuse de démarrer pendant la grille.
+- **`mt5/behaviour.py`** : comportement observé d'un robot d'après son rapport, sans hypothèse sur son algorithme.
+- **`mt5/DEMO_PROCEDURE.md`, `mt5/demo/`** : lancement démo préparé, **non autorisé** ; correctif non appliqué.
+- **Correction** : `run_tester.py compile` efface l'ancien journal, qui pouvait faire passer un échec pour un succès.
+- **Tests** : `test_mt5_experts.py` couvre le nouveau robot et les contrôles de run.
+
 ## Non publié — Test dans MetaTrader 5 (2026-11-08)
 
 Moteur et code de recherche inchangés. Détail : `MT5_TEST_BASELINE_2026.md`.

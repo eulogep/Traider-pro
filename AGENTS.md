@@ -16,6 +16,7 @@ moteur sont dans `quant/AGENTS.md` ; elles s'appliquent en plus de celles-ci.
 1. **Aucun ordre sur un compte, réel ou démo.** Seuls les ordres simulés par le Strategy Tester sont permis (règle 2).
    - Ne jamais ajouter de route d'ordre, d'appel à un courtier, d'`order_send` ni d'`import MetaTrader5`.
    - Ne jamais activer `LIVE_TRADING_ENABLED` / `DEMO_TRADING_ENABLED` (`quant/src/ai_trader_optimizer/safety.py`).
+   - `mt5/demo/` contient une variante démo **non appliquée** : ne jamais l'appliquer ni la compiler durablement sans une autorisation écrite du propriétaire pour cette version (`mt5/DEMO_PROCEDURE.md`).
    - Les listes blanches de routes doivent rester vertes : `quant/tests/test_api.py` et
      `client/lib/quantApi.integration.spec.ts`.
 2. **MT5 : lecture locale et Strategy Tester seulement.** Autorisations du propriétaire :
@@ -28,6 +29,7 @@ moteur sont dans `quant/AGENTS.md` ; elles s'appliquent en plus de celles-ci.
    - ne jamais lire `config/` ni `*.dat`, ni lire, passer ou stocker un identifiant ;
    - ne jamais attacher un robot à un graphique ni autoriser le trading en direct ;
    - ne jamais exécuter un `.ex5` de tiers, ni dans le backend ni dans le testeur, sans accord explicite pour ce robot.
+     Accord donné le 2026-11-08 pour les trois robots du trader pilote, dans le testeur uniquement (`mt5/run_external_ea.py`), sans décompilation ni copie.
    - Le mot « mt5 » n'est permis que sur les routes en lecture seule listées dans ces tests. On étend la liste
      explicitement ; on ne renomme jamais une route pour la contourner.
 3. **Aucun secret** dans le code, les tests, les logs ou les commits. `.env` ne contient que des placeholders ; le

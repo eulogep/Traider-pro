@@ -33,6 +33,11 @@ hypothèses qualifiées, pont MT5 local en lecture seule, page « Bot Analysis �
 
 ## v0.5.x — suite du laboratoire
 0. **Fait** : Strategy Tester piloté en ligne de commande et contrôle croisé avec le moteur (`MT5_TEST_BASELINE_2026.md`).
+0. **ATO Gold Pilot 0.3.0** prêt pour une première session démo, en attente d'autorisation écrite (`../../mt5/PILOT_PROCEDURE.md`). **Recherche v0.3** séparée : H1 et H3 répétées, 2017-2019 fermée (`../../mt5/V03_PROTOCOL.md`).
+0. **Trois premières hypothèses de stratégie rejetées** sur 2023-2024 (`../../mt5/RESEARCH_V02.md`) ; toute nouvelle idée exige un nouveau protocole.
+0. **Priorité actuelle** : ATO Gold EA, un robot MT5 à nous, compilé et exécuté dans le testeur avec un historique
+   vérifiable (`../../mt5/ATO_GOLD_EA.md`, état dans `../../mt5/ITERATIONS.md`). Le compte démo reste soumis à une
+   autorisation explicite (`../../mt5/DEMO_PROCEDURE.md`).
 1. Importer les rapports des deux autres EAs (« Gold Grid Strategy X V4.1 », « Gold EA ») et d'autres périodes de V3.70.
 2. Comparaison de configurations : tableau de plusieurs simulations d'un même robot.
 3. Si l'EA a un réglage équivalent, le rejouer dans le Strategy Tester et comparer, au lieu d'approximer.

@@ -45,13 +45,19 @@ def terminal_running() -> bool:
     return any(ln.startswith("C:\\") and ("\\terminal64.exe" in ln or "\\metatester64.exe" in ln) for ln in out.splitlines())
 
 
-def compile_experts() -> None:
+def compile_experts(only: tuple[str, ...] | None = None) -> None:
+    """MetaEditor only: no terminal is started, so this is safe while a test is running."""
     target = MT5 / "MQL5/Experts/ATO"
     target.mkdir(parents=True, exist_ok=True)
+    for header in sorted((HERE / "experts").glob("*.mqh")):
+        shutil.copy2(header, target / header.name)
     failed = False
     for src in sorted((HERE / "experts").glob("ATO_*.mq5")):
+        if only is not None and src.stem not in only:
+            continue
         shutil.copy2(src, target / src.name)
         log = target / f"{src.stem}.log"
+        log.unlink(missing_ok=True)  # an old log next to an old binary must not read as a success
         wine("metaeditor64.exe", f"/compile:MQL5\\Experts\\ATO\\{src.name}", "/log", timeout=300)
         text = log.read_bytes().decode("utf-16", errors="replace") if log.exists() else "journal absent"
         last = [ln for ln in text.splitlines() if ln.strip()][-1:]
@@ -71,10 +77,11 @@ def run_test(expert: str, sets: dict, name: str, a) -> Path:
     ini_dir.mkdir(parents=True, exist_ok=True)
     (MT5 / "ATO").mkdir(exist_ok=True)  # MT5 does not create the report folder
     report = f"ATO\\{name}"
+    period = getattr(a, "period", "M1")
     lines = ["[Experts]", "AllowLiveTrading=0", "AllowDllImport=0", "", "[Tester]",
-             f"Expert=ATO\\{expert}", f"Symbol={a.symbol}", "Period=M1", "Optimization=0", f"Model={a.model}",
+             f"Expert=ATO\\{expert}", f"Symbol={a.symbol}", f"Period={period}", "Optimization=0", f"Model={a.model}",
              f"FromDate={a.from_date}", f"ToDate={a.to_date}", "ForwardMode=0", f"Deposit={a.deposit}", "Currency=USD",
-             f"Leverage={a.leverage}", "ExecutionMode=0", "UseLocal=1", "UseRemote=0", "UseCloud=0", "Visual=0",
+             f"Leverage={a.leverage}", "ExecutionMode=0", "UseLocal=1", "UseRemote=0", "UseCloud=0", f"Visual={getattr(a, 'visual', 0)}",
              f"Report={report}", "ReplaceReport=1", "ShutdownTerminal=1"]
     if sets:
         set_file = MT5 / "MQL5/Profiles/Tester" / f"{name}.set"
@@ -84,7 +91,7 @@ def run_test(expert: str, sets: dict, name: str, a) -> Path:
     ini = ini_dir / f"{name}.ini"
     ini.write_text("\r\n".join(lines) + "\r\n", encoding="utf-16")
     t0 = time.time()
-    print(f"Testeur : {expert} {a.symbol} M1 modèle {a.model}, {a.from_date} → {a.to_date}…", flush=True)
+    print(f"Testeur : {expert} {a.symbol} {period} modèle {a.model}, {a.from_date} → {a.to_date}…", flush=True)
     subprocess.Popen([str(WINE), f"{WIN_MT5}\\terminal64.exe", f"/config:C:\\users\\user\\Documents\\ATO\\{name}.ini"],
                      env=ENV, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     time.sleep(10)

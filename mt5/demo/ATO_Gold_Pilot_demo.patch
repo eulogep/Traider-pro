@@ -1,0 +1,101 @@
+--- a/mt5/experts/ATO_Gold_Pilot.mq5
++++ b/mt5/experts/ATO_Gold_Pilot.mq5
+@@ -4,13 +4,13 @@
+ //| panel, status file, equity log, order journal, restart state.     |
+ //| Spec: mt5/PILOT_PROCEDURE.md. NO profit is assumed or shown.      |
+ //|                                                                   |
+-//| STRATEGY TESTER ONLY in this version: it refuses to start         |
+-//| anywhere else and re-checks before every order. Running on a demo |
+-//| account needs the owner's explicit decision (DEMO_PROCEDURE.md).  |
++//| DEMO VARIANT (mt5/demo/): runs in the tester or on a               |
++//| MetaQuotes-Demo account with a human approval valid for one day.  |
++//| It refuses every other account. See mt5/DEMO_PROCEDURE.md.        |
+ //+------------------------------------------------------------------+
+ #property copyright "AI Trader Optimizer — simulation only"
+ #property version   "0.300"
+-#property description "Techniquement fonctionnel, rentabilité NON démontrée. Strategy Tester uniquement."
++#property description "Techniquement fonctionnel, rentabilité NON démontrée. Testeur ou compte MetaQuotes-Demo validé, jamais un compte réel."
+ #include <Trade\Trade.mqh>
+ #include "AtoGoldCore.mqh"
+ #include "AtoPilotCore.mqh"
+@@ -62,6 +62,8 @@
+ input long   InpMagic                  = 20261110;   // Identifiant des positions du robot
+ input group "Injection de panne (preuve des protections dans le testeur, 0 = aucune)"
+ input int    InpDiagFault              = 0;          // 1 sans budget de risque, 2 stops invalides, 3 position sans stop
++input group "Validation humaine (compte démo)"
++input string InpHumanApproval          = "";         // VALIDE-DEMO-<version>-<AAAA.MM.JJ du jour, heure serveur>
+ 
+ CTrade    g_trade;
+ AtoLimits g_lim;
+@@ -97,11 +99,40 @@
+    Log(event, 0, reason, 0, 0, 0, 0, 0, 0, 0, 0, detail);
+   }
+ 
+-int OnInit()
++//--- Closing is always allowed on an account that we may trade at all; a real account is refused, whatever the settings.
++bool AccountAllowed()
+   {
+-   if(!MQLInfoInteger(MQL_TESTER))
++   if(MQLInfoInteger(MQL_TESTER))
++      return(true);
++   return(AccountInfoInteger(ACCOUNT_TRADE_MODE) == ACCOUNT_TRADE_MODE_DEMO && AccountInfoString(ACCOUNT_SERVER) == "MetaQuotes-Demo");
++  }
++
++//--- Opening also needs today's human approval and the prudent limits; injected faults are refused.
++string DemoGateBlock()
++  {
++   if(MQLInfoInteger(MQL_TESTER))
++      return("");
++   if(!AccountAllowed())
++      return("NOT_THE_DEMO_ACCOUNT");
++   if(InpHumanApproval != "VALIDE-DEMO-" + ATO_VERSION + "-" + TimeToString(TimeCurrent(), TIME_DATE))
++      return("HUMAN_APPROVAL_MISSING_OR_EXPIRED");
++   if(InpDiagFault != 0)
++      return("DIAG_FAULT_FORBIDDEN");
++   if(!InpResumeState)
++      return("RESUME_STATE_REQUIRED");
++   if(InpRiskPct > 0.5 || InpMaxDailyLossPct > 1.0 || InpMaxDrawdownPct > 10.0 || InpMaxPositions > 1 || InpMaxTotalLots > 0.10)
++      return("LIMITS_ABOVE_DEMO_CEILING");
++   if(!TerminalInfoInteger(TERMINAL_TRADE_ALLOWED) || !MQLInfoInteger(MQL_TRADE_ALLOWED))
++      return("ALGO_TRADING_OFF");
++   return("");
++  }
++
++int OnInit()
++  {
++   string gate = DemoGateBlock();
++   if(gate != "")
+      {
+-      Print("ATO Gold Pilot : réservé au Strategy Tester dans cette version, démarrage refusé.");
++      Print("ATO Gold Pilot : démarrage refusé : ", gate);
+       return(INIT_FAILED);
+      }
+    string contract = AtoContractBlock(_Symbol, SymbolInfoDouble(_Symbol, SYMBOL_TRADE_CONTRACT_SIZE), SymbolInfoString(_Symbol, SYMBOL_CURRENCY_PROFIT),
+@@ -324,7 +355,7 @@
+ 
+ bool ClosePosition(const ulong ticket, const string why)
+   {
+-   if(!MQLInfoInteger(MQL_TESTER))
++   if(!AccountAllowed())
+       return(false);
+    if(TimeCurrent() < g_closeRetryAt)
+       return(false);   // a refused close waits: one request per tick would flood the server, and the position keeps its stop meanwhile
+@@ -398,7 +429,7 @@
+ //--- The only place that opens a position. Second lock, then bounded retries on price-related refusals only.
+ bool OpenPosition(const int dir, const double lots, const double slDist, const double tpDist, const double risk, const double atr, const int trend)
+   {
+-   if(!MQLInfoInteger(MQL_TESTER))
++   if(DemoGateBlock() != "")
+       return(false);
+    for(int attempt = 1; attempt <= 3; attempt++)
+      {
+@@ -503,6 +534,9 @@
+    if(lots > 0.0 && (!OrderCalcMargin(type, _Symbol, lots, entry, margin) || AccountInfoDouble(ACCOUNT_MARGIN_FREE) < margin * 1.5))
+       blocks += "MARGIN_INSUFFICIENT;";
+ 
++   string gate = DemoGateBlock();
++   if(gate != "")
++      blocks += gate + ";";
+    if(blocks != "")
+      {
+       g_rejected++;

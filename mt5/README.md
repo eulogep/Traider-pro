@@ -7,8 +7,18 @@ l'historique du serveur, et les comparer au moteur Python. Simulation uniquement
 |---|---|
 | `experts/ATO_ExportBars.mq5` | extrait les bougies réelles en CSV (aucune fonction d'ordre) |
 | `experts/ATO_Baseline.mq5` | la stratégie de référence, avec les mêmes règles que le moteur Python |
+| `experts/ATO_Gold_EA.mq5`, `AtoGoldCore.mqh`, `ATO_GoldCore_Tests.mq5` | notre robot autonome et ses tests : [`ATO_GOLD_EA.md`](ATO_GOLD_EA.md), résultats dans [`ITERATIONS.md`](ITERATIONS.md) |
 | `run_tester.py` | compile, écrit la configuration de lancement, lance le testeur, récupère les résultats |
+| `experts/ATO_Gold_Pilot.mq5`, `AtoPilotCore.mqh`, `ATO_PilotCore_Tests.mq5` | version de pilotage, même stratégie : [`PILOT_PROCEDURE.md`](PILOT_PROCEDURE.md). Testeur uniquement ; la démo est un correctif non appliqué |
+| `run_pilot.py`, `session_report.py` | scénarios, redémarrage, comparaison trade par trade, tableau de suivi HTML |
+| `run_gold.py` | ATO Gold EA : scénarios, contrôles de chaque run, comparaison aux robots commerciaux |
+| `run_external_ea.py`, `run_grid.py`, `OPTIMIZATION_PLAN.md` | robots du trader pilote dans le testeur, grille de sélection et son plan fixé d'avance |
+| `grid_pause.py` | pause et reprise de la grille entre deux essais, avec point de reprise contrôlé |
+| `select_grid.py` | applique les critères du plan aux essais enregistrés, en lecture seule |
+| `EXPLORATORY_DDVALUE.md` | test exploratoire de `InpDDValue`, séparé de la campagne, pas encore lancé |
+| `summarize_external.py`, `summarize_gold.py`, `behaviour.py` | résumé d'un rapport MT5 ; comportement observé d'un robot |
 | `compare_engines.py` | compare MT5 et le moteur Python : signaux, trades, résultat |
+| `DEMO_PROCEDURE.md`, `demo/` | lancement sur compte démo : préparé, **non autorisé**, correctif non appliqué |
 | `results/` | sorties brutes, régénérables, hors Git |
 
 ```bash
@@ -23,10 +33,16 @@ cd quant && .venv/bin/python ../mt5/compare_engines.py --model 4
 Dernier résultat : [`../quant/docs/MT5_TEST_BASELINE_2026.md`](../quant/docs/MT5_TEST_BASELINE_2026.md).
 
 ## Règles (vérifiées par `quant/tests/test_mt5_experts.py`)
-- Les robots refusent de démarrer hors du testeur, et `ATO_Baseline` revérifie avant chaque ordre.
+- Les robots refusent de démarrer hors du testeur ; `ATO_Baseline` et `ATO_Gold_EA` revérifient avant chaque ordre.
 - `AllowLiveTrading=0` dans la configuration de lancement ; aucun identifiant lu, passé ou stocké : le terminal utilise
   le compte qui y est déjà enregistré.
-- Seuls nos robots sont lancés, jamais un `.ex5` de tiers.
+- Seuls nos robots sont lancés, ainsi que les trois robots du trader pilote, sur accord du propriétaire du 2026-11-08,
+  dans le testeur uniquement, sans décompilation ni copie.
+- `run_gold.py` refuse de lancer un testeur tant que la grille tourne. La grille laisse le terminal fermé quelques
+  secondes entre deux essais : vérifier le terminal seul ne suffit pas. Une grille gelée sans point de reprise est aussi
+  refusée.
+- `grid_pause.py` ne tue jamais rien et gèle seulement juste après un essai enregistré. Gelée en plein essai, la grille
+  pourrait croire à tort à un délai dépassé à la reprise.
 - Ajouter un robot est un acte conscient : il faut mettre à jour le test.
 
 ## À savoir

@@ -25,6 +25,9 @@
 | [`../quant/docs/KNOWN_LIMITATIONS.md`](../quant/docs/KNOWN_LIMITATIONS.md) | tout ce que le logiciel ne fait pas ou fait de façon approchée |
 | [`../quant/docs/EXTERNAL_LAB.md`](../quant/docs/EXTERNAL_LAB.md) | importateur MT5, schéma `ato-external-sim/1`, API, limites des rapports et des `.ex5` |
 | [`../quant/docs/SECURITY_V05.md`](../quant/docs/SECURITY_V05.md) | contrôles de sécurité de l'import, du pont MT5 et des archives |
+| [`../mt5/README.md`](../mt5/README.md) | outils MetaTrader 5 : Strategy Tester, robots du trader pilote, grille de sélection |
+| [`../mt5/ATO_GOLD_EA.md`](../mt5/ATO_GOLD_EA.md) | notre robot MT5 : stratégie, risque, protections, ordre d'exécution ; état réel dans [`../mt5/ITERATIONS.md`](../mt5/ITERATIONS.md) |
+| [`../mt5/DEMO_PROCEDURE.md`](../mt5/DEMO_PROCEDURE.md) | lancement sur compte démo : préparé, **non autorisé** |
 
 ## Validation et preuves (par version)
 | Version | Document |

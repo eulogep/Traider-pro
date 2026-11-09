@@ -8,6 +8,15 @@
 - **Écarts de trades entre moteurs non analysés un par un.** Les 29 signaux propres à MT5 en ticks réels sont expliqués :
   l'historique M1 du serveur a un trou de 5 h 30 les 26–27/02/2026, couvert par les ticks.
 - **Dix mois, une seule stratégie, un seul serveur** : cela ne vaut pas pour d'autres périodes.
+- **ATO Gold EA v0.1.1** : exécuté dans le testeur sur 2023 et 2024, perdant sur les deux ; les 13 scénarios de protection sont
+  observés. État à jour : `../../mt5/ITERATIONS.md`. Limites propres au robot : `../../mt5/ATO_GOLD_EA.md`, section 9.
+- **Heure sans exécution** : sur les 15 runs examinés, aucune entrée ni clôture de 23:00 à 23:59 (heure du serveur), retcode 10018, alors
+  que les cotations continuent. Le testeur refuse donc les ordres pendant cette heure ; on ignore si un compte réel se comporte pareil.
+- **Rapprochement avec MT5** : `23/23` n'est pas atteint sur tous les essais (`18/23` à `22/23` selon l'essai). Causes identifiées : MT5 compte un
+  trade à 0,00 $ comme gagnant, et la définition du montant des pertes consécutives diffère. Aucun des 5 critères du plan n'est touché.
+- **ATO Gold Pilot** : panneau jamais capturé en image, redémarrage avec position ouverte, coupure réseau et clôture partielle non observés hors testeur. Test visuel sans fermeture automatique du terminal. Voir `../../mt5/PILOT_PROCEDURE.md`.
+- **Comparaison aux robots commerciaux** : Gold EA n'est testé que sur 2024, en OHLC M1, contre chaque tick pour les autres.
+- **Robots commerciaux** : seul leur comportement observable est étudié. Leur algorithme reste inconnu.
 
 ## Laboratoire de robots externes (v0.5)
 - **Pas d'identifiant de position** dans les rapports du testeur. L'appariement ouverture ↔ clôture est reconstruit et

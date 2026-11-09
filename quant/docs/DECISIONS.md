@@ -125,4 +125,36 @@ nos robots (`mt5/`) refusent de démarrer hors du testeur, aucun ordre n'atteint
 manipulé. Le package `MetaTrader5` reste exclu (Windows uniquement, et il permettrait d'envoyer des ordres). Les `.ex5`
 de tiers ne sont pas lancés : leur analyse continue de passer par leurs rapports.
 
+**D-36 · (0.5) Les trois robots du trader pilote dans le testeur**, sur accord explicite du propriétaire (2026-11-08) :
+liste fermée, testeur uniquement, `AllowLiveTrading=0`, ni décompilation ni copie. Complète D-35 : pour ces trois robots
+seulement, le `.ex5` est lancé. Tout autre `.ex5` de tiers reste exclu. Leur grille suit un plan fixé d'avance
+(`../../mt5/OPTIMIZATION_PLAN.md`).
+
+**D-37 · (0.5) ATO Gold EA : stratégie simple, limites sur l'équité, démo hors du binaire.** Cassure de Donchian avec
+tendance d'unité supérieure plutôt qu'une combinaison d'indicateurs, avec des paramètres courants fixés avant tout test.
+Limites évaluées sur l'équité à chaque tick, parce que le solde de V3.70 masquait l'effondrement. Les protections doivent
+être observées en action : une injection de panne, à 0 par défaut, permet d'atteindre celles que le budget de risque
+empêcherait sinon de se déclencher. La variante démo est un correctif non appliqué plutôt qu'un paramètre : aucune
+option du binaire du dépôt ne peut ouvrir un compte. 2025 et 2026 restent réservées à une version gelée.
+
 **D-15 · Python 3.12 pour l'environnement local** : Python 3.15 (défaut Homebrew) n'a pas de roues pandas.
+
+## 2026-11-08 — Recherche d'un avantage (ATO Gold EA v0.2)
+
+**D-v02-1 · Rejet des trois hypothèses du protocole v0.2.** Aucune ne remplit les neuf critères fixés avant les mesures. S1 est positive les deux années mais ne bat pas la dérive de l'or
+chaque année (t = 1,25) : l'écarter malgré un net positif est le rôle même du critère 6, car 2023 et 2024 sont deux années de forte hausse. *Écarté :* assouplir un seuil après lecture, ou relancer
+une variante sur les mêmes années. *Écarté aussi :* consulter 2025 pour S1 « pour voir » : le protocole réserve ces années à une stratégie retenue.
+
+**D-v02-2 · Clôture de la campagne des robots commerciaux : aucun réglage ne convient.** Conclusion prévue par le plan après l'échec au final. *Écarté :* rejouer 2026 avec une taille plus petite, ce que le plan interdit de présenter comme validé.
+
+**D-v02-3 · Test de S1 sur 2020-2022, années jamais utilisées, plutôt que nouveau réglage sur 2023-2024.** Seule façon de séparer un avantage de la hausse de l'or sans consommer 2025-2026. Choisir S1 après lecture est un biais assumé : seuils inchangés, un critère manqué abandonne S1. Résultat : abandon.
+
+**D-v03-1 · Découpage v0.3 : 2020-2024 exploration, 2017-2019 sélection, 2015-2016 validation, 2025-2026 stress seulement, futur en final.** 2025-2026 sont déjà connues et ne valident plus rien. *Écarté :* garder 2025-2026 comme validation, ce qui ignorerait ce que nous savons déjà de ces années. Proposition soumise au propriétaire.
+
+**D-v03-2 · Retrait de deux idées après exploration : retour à la moyenne en range et cassure après compression.** Aucun appui sur 2020-2024 (ratio de variance proche de 1 ; l'amplitude suit le niveau présent). Retirées avant tout test, sans essai consommé.
+
+## 2026-11-09 — Produit et recherche séparés
+
+**D-pilot-1 · Un produit distinct, `ATO_Gold_Pilot`, plutôt qu'une modification de `ATO_Gold_EA`.** Les expériences terminées restent intactes, et l'identité des trades avec v0.1.1 sert de preuve de non-régression. Stratégie volontairement inchangée et perdante en simulation : on teste l'exécution, pas un avantage. La démo reste un correctif non appliqué.
+
+**D-v03-3 · 2017-2019 non ouverte.** H1 n'atteint pas le seuil d'information écrit à l'avance (46 changements sur 5 ans, soit environ 28 sur 3 ans) ; H3 ne montre pas d'effet sur la répétition. *Écarté :* baisser le seuil de 30 après lecture ; consommer une période réservée sans perspective de conclusion.
