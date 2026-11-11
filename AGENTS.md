@@ -72,6 +72,7 @@ quant/                  moteur Python 3.12 (paquet ai_trader_optimizer) — voir
 docs/                   audits indépendants, passations Codex, base de connaissances, plan de projet
 e2e/                    parcours navigateur réels (Chrome headless + vraie API)
 mt5/                    robots MQL5 (testeur uniquement), pilotage du Strategy Tester, comparaison avec le moteur
+trading-research-library/ ressources externes (vidéos, dépôts, articles) : fiches, concepts, registre des expériences ; aucun code externe exécuté
 archive/                code conservé pour mémoire, jamais importé (exclu du typage et du build)
 showcase/data/          réponses de l'API pré-calculées pour la vitrine statique Netlify (générées, à commiter)
 ```
@@ -98,6 +99,7 @@ pnpm showcase:data && pnpm build:showcase && node e2e/showcase-smoke.mjs   # vit
 | **Une route d'API** | 1. handler dans `quant/src/ai_trader_optimizer/api/app.py`<br>2. ajout **conscient** à `ALLOWED_ROUTES` (`quant/tests/test_api.py`)<br>3. type dans `shared/quant-api.ts`, méthode dans `client/lib/quantApi.ts`<br>4. si elle reçoit un fichier : l'ajouter à `UPLOAD_PATHS` (`api/security.py`) |
 | **Un calcul financier** | 1. en Python, avec test<br>2. si cela change des décisions du moteur : nouvelle `ENGINE_VERSION` |
 | **Une source externe (article, recherche)** | fiche `docs/knowledge/KB-NNN_*.md` (affirmation → état du code → exact ? → décision) avant de coder |
+| **Une vidéo, un dépôt, une idée de stratégie** | `python3 trading-research-library/tools/library.py add …`, fiche relue, puis `validate` (`trading-research-library/README.md`) ; jamais de stratégie validée sans expérience enregistrée |
 | **Un rapport MT5 de référence** | `quant/tests/fixtures/mt5/`, avec mise à jour de `SHA256SUMS` |
 
 ## 5. Documentation à tenir à jour

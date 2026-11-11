@@ -1,0 +1,587 @@
+{
+ "version": 1,
+ "resources": [
+  {
+   "id": "RL-0001",
+   "title": "Reel : Liquidity Sweep, change of character, break of structure, fair value gap",
+   "type": "video",
+   "source_url": "https://www.instagram.com/reel/DfN5sGSobZT/",
+   "author": "compte Instagram non identifié dans la transcription",
+   "shared_by": "propriétaire du projet (reel Instagram)",
+   "added": "2026-11-11",
+   "category": "strategies",
+   "secondary": [],
+   "markets": [
+    "inconnu"
+   ],
+   "topic": "SMC : sweep, CHoCH, BOS, retour dans le FVG",
+   "concepts": [
+    "C-LIQUIDITY-SWEEP",
+    "C-MARKET-STRUCTURE-SMC"
+   ],
+   "priority": "P2",
+   "priority_reason": "règles plus explicites que la moyenne (entrée, stop, objectif, annulation), mais six définitions à figer avant tout test",
+   "status": "analysé",
+   "fiche": "01_STRATEGIES/RL-0001.md",
+   "source": {
+    "path": "sources/RL-0001/source.txt",
+    "sha256": "158d891d2ae9a3346e84c37c5a2d85f030106741146c88826e5ab7a5943187cf",
+    "bytes": 1118,
+    "original_name": "DfN5sGSobZT_transcription.txt"
+   },
+   "media": [
+    {
+     "original_name": "DfN5sGSobZT.mp4",
+     "sha256": "39c99e28cf8f57066d3fd644d104930f080def425ef592e646102cea2e1ab5e2",
+     "bytes": 1762412,
+     "stored": false
+    }
+   ],
+   "claims_unverified": [],
+   "experiments": []
+  },
+  {
+   "id": "RL-0002",
+   "title": "Reel : balayage asiatique du haut ou du bas de New York, puis retournement (or)",
+   "type": "video",
+   "source_url": "https://www.instagram.com/reel/DaN2apuMzTA/",
+   "author": "compte Instagram non identifié dans la transcription",
+   "shared_by": "propriétaire du projet (reel Instagram)",
+   "added": "2026-11-11",
+   "category": "strategies",
+   "secondary": [
+    "ai_tools",
+    "risk_management"
+   ],
+   "markets": [
+    "metaux",
+    "forex"
+   ],
+   "topic": "balayage de l'extrême de fin de New York pendant l'Asie, retournement",
+   "concepts": [
+    "C-LIQUIDITY-SWEEP",
+    "C-SESSION-EFFECTS"
+   ],
+   "priority": "P2",
+   "priority_reason": "mécanisme daté et réfutable sur nos données ; stop, objectif et fenêtre absents ; deux idées voisines déjà rejetées (EXP-0001, EXP-0003) ; performances annoncées sans poids",
+   "status": "analysé",
+   "fiche": "01_STRATEGIES/RL-0002.md",
+   "source": {
+    "path": "sources/RL-0002/source.txt",
+    "sha256": "be2c5c0fd3c27c95ec48dbc4219f3f2a36e3c900bf6f996cd632e0f9ad4c740a",
+    "bytes": 2526,
+    "original_name": "DaN2apuMzTA_transcription.txt"
+   },
+   "media": [
+    {
+     "original_name": "DaN2apuMzTA.mp4",
+     "sha256": "344abad45669069702bf311ad55bfe50752460187cc1db06f5d9b31abf4ba24b",
+     "bytes": 11952439,
+     "stored": false
+    }
+   ],
+   "claims_unverified": [
+    "I think I have like a ninety percent win rate with this entry, and it's so simple, and I want you to try it tonight.",
+    "And as soon as it grabs that high or low, it reverses every single time.",
+    "So you just enter on that low being taken out, and voila, bro, easy money made.",
+    "I used the code sent by AI to compile this into a Forex trading bot, and I launched a backtest on the last six months, so since the beginning of two thousand and twenty-six, and I'm quite speechless",
+    "As you can see here, it was profitable on all these pairs right here, and we achieved major profits.",
+    "We made over eighty thousand dollars in the last, um, six months if we would have ran on all these pairs, which is around eighty percent, give or take,",
+    "It took around a hundred trades, um, per pair on these last six months, and it has a quite an okay profit factor."
+   ],
+   "experiments": [
+    "EXP-0008"
+   ]
+  },
+  {
+   "id": "RL-0003",
+   "title": "Reel : « Night Shift », scanner nocturne de jetons crypto",
+   "type": "video",
+   "source_url": "https://www.instagram.com/reel/DfVRPcox9Up/",
+   "author": "compte Instagram non identifié dans la transcription",
+   "shared_by": "propriétaire du projet (reel Instagram)",
+   "added": "2026-11-11",
+   "category": "bots_platforms",
+   "secondary": [
+    "risk_management",
+    "bots_platforms"
+   ],
+   "markets": [
+    "crypto"
+   ],
+   "topic": "scanner nocturne de jetons Solana",
+   "concepts": [
+    "C-MEMECOIN-SCANNER",
+    "C-RISK-GATES"
+   ],
+   "priority": "P4",
+   "priority_reason": "non vérifiable : aucune règle d'entrée ni de sortie, contenu promotionnel ; limites de risque déjà présentes chez nous",
+   "status": "analysé",
+   "fiche": "05_BOTS_AND_PLATFORMS/RL-0003.md",
+   "source": {
+    "path": "sources/RL-0003/source.txt",
+    "sha256": "8a907a2d26496f011b4644b34f46eb882c96ba201104e36ba6c223fb445359f5",
+    "bytes": 1142,
+    "original_name": "DfVRPcox9Up_transcription.txt"
+   },
+   "media": [
+    {
+     "original_name": "DfVRPcox9Up.mp4",
+     "sha256": "c10180a82038f6c2fa4aec8fb089860dd93ae4b45fadfab37b81a818afeb7711",
+     "bytes": 10637779,
+     "stored": false
+    }
+   ],
+   "claims_unverified": [
+    "This Crox trading bot went from one thousand five hundred dollars to almost eight thousand dollars overnight, and it's called Night Shift.",
+    "So the results for the whole night was forty-seven trades, forty-one winners, six losses, and nine skipped trades, all displayed on his phone."
+   ],
+   "experiments": []
+  },
+  {
+   "id": "RL-0004",
+   "title": "Reel : connecteur Claude – plateforme crypto par MCP",
+   "type": "video",
+   "source_url": "https://www.instagram.com/reel/DfNJwxWIWW8/",
+   "author": "compte Instagram non identifié dans la transcription",
+   "shared_by": "propriétaire du projet (reel Instagram)",
+   "added": "2026-11-11",
+   "category": "ai_tools",
+   "secondary": [
+    "bots_platforms"
+   ],
+   "markets": [
+    "crypto"
+   ],
+   "topic": "connecteur MCP entre Claude et une plateforme crypto",
+   "concepts": [
+    "C-LLM-TRADING-AGENT"
+   ],
+   "priority": "P4",
+   "priority_reason": "aucune stratégie, contenu promotionnel ; connexion à une plateforme interdite par les règles du projet",
+   "status": "analysé",
+   "fiche": "03_AI_TOOLS/RL-0004.md",
+   "source": {
+    "path": "sources/RL-0004/source.txt",
+    "sha256": "ccc4d03b80e64e0aedab90a7a41a58b913cadbd3372fbfcbdaa4568e18387f95",
+    "bytes": 1922,
+    "original_name": "DfNJwxWIWW8_transcription.txt"
+   },
+   "media": [
+    {
+     "original_name": "DfNJwxWIWW8.mp4",
+     "sha256": "4cc3c770fe298f4f5421ac604d601439e316fbde7339852c0e03804c8e3cf57b",
+     "bytes": 15508532,
+     "stored": false
+    }
+   ],
+   "claims_unverified": [
+    "Ça, c'est ma stratégie de trading qui m'a permis de passer de quarante mille dollars à plus de deux cent trente mille dollars en seulement trois mois."
+   ],
+   "experiments": []
+  },
+  {
+   "id": "RL-0005",
+   "title": "Reel : « skill trader », onze skills Claude pour le day trading",
+   "type": "video",
+   "source_url": "https://www.instagram.com/reel/DfhxNJcsrEx/",
+   "author": "compte Instagram non identifié dans la transcription",
+   "shared_by": "propriétaire du projet (reel Instagram)",
+   "added": "2026-11-11",
+   "category": "ai_tools",
+   "secondary": [
+    "risk_management"
+   ],
+   "markets": [
+    "inconnu"
+   ],
+   "topic": "promotion du dépôt day-trader-skill",
+   "concepts": [
+    "C-LLM-TRADING-AGENT",
+    "C-OUTCOME-REPLAY"
+   ],
+   "priority": "P4",
+   "priority_reason": "redondante avec RL-0006 et contredite par lui (« close to a coin flip »)",
+   "status": "analysé",
+   "fiche": "03_AI_TOOLS/RL-0005.md",
+   "source": {
+    "path": "sources/RL-0005/source.txt",
+    "sha256": "e10f04a6ffb67116fd273a8b7a15e344fbf36dc9806a0d9bfc5e9a673912dba9",
+    "bytes": 1294,
+    "original_name": "DfhxNJcsrEx_transcription.txt"
+   },
+   "media": [
+    {
+     "original_name": "DfhxNJcsrEx.mp4",
+     "sha256": "08e6be7c7ce25615e2e23831402c91d2e56226e3e30093dec1219ba46897604a",
+     "bytes": 7707014,
+     "stored": false
+    }
+   ],
+   "claims_unverified": [
+    "Tu peux maintenant faire des trades gagnants automatiquement directement dans Claude."
+   ],
+   "experiments": []
+  },
+  {
+   "id": "RL-0006",
+   "title": "Dépôt GitHub Jakeschincariol/day-trader-skill (11 skills Claude de day trading)",
+   "type": "repository",
+   "source_url": "https://github.com/Jakeschincariol/day-trader-skill",
+   "author": "Jakeschincariol",
+   "shared_by": "propriétaire du projet",
+   "added": "2026-11-11",
+   "category": "ai_tools",
+   "secondary": [
+    "bots_platforms"
+   ],
+   "markets": [
+    "actions"
+   ],
+   "topic": "chaîne de skills : ORB, rejeu des issues, porte de risque, validation humaine",
+   "concepts": [
+    "C-LLM-TRADING-AGENT",
+    "C-OUTCOME-REPLAY",
+    "C-RISK-GATES",
+    "C-OPENING-RANGE-BREAKOUT"
+   ],
+   "priority": "P3",
+   "priority_reason": "aucun avantage revendiqué ; méthode de rejeu et garde-fous à réécrire chez nous ; marché non couvert par nos données",
+   "status": "analysé",
+   "fiche": "03_AI_TOOLS/RL-0006.md",
+   "source": null,
+   "media": [],
+   "claims_unverified": [],
+   "experiments": []
+  },
+  {
+   "id": "RL-0007",
+   "title": "Dépôt GitHub Conway-Research/automaton (agent IA autonome doté d'un portefeuille)",
+   "type": "repository",
+   "source_url": "https://github.com/Conway-Research/automaton",
+   "author": "Conway-Research",
+   "shared_by": "propriétaire du projet",
+   "added": "2026-11-11",
+   "category": "ai_tools",
+   "secondary": [
+    "bots_platforms"
+   ],
+   "markets": [
+    "inconnu"
+   ],
+   "topic": "agent autonome avec portefeuille, auto-modification, réplication",
+   "concepts": [
+    "C-LLM-TRADING-AGENT"
+   ],
+   "priority": "P4",
+   "priority_reason": "hors périmètre du trading et contraire aux règles du projet ; référence sur les garde-fous d'agents",
+   "status": "analysé",
+   "fiche": "03_AI_TOOLS/RL-0007.md",
+   "source": null,
+   "media": [],
+   "claims_unverified": [],
+   "experiments": []
+  },
+  {
+   "source": null,
+   "media": [],
+   "claims_unverified": [],
+   "shared_by": "propriétaire du projet",
+   "secondary": [
+    "risk_management"
+   ],
+   "id": "RL-0008",
+   "title": "Dossier de recherche « performance trading » (attribué à Hermes), 160 fichiers",
+   "type": "dossier",
+   "source_url": "local : docs/research/2026-11-08-performance-trading/ (non suivi par git)",
+   "author": "Hermes (attribution du propriétaire, confirmée indirectement)",
+   "added": "2026-11-08",
+   "category": "market_research",
+   "markets": [
+    "metaux",
+    "forex"
+   ],
+   "topic": "méthodes de validation, coûts, données point-in-time, momentum, annonces",
+   "concepts": [],
+   "priority": "P3",
+   "priority_reason": "déjà exploité : a fourni le découpage des données et les hypothèses de la v0.3, closes négatives",
+   "status": "analysé",
+   "fiche": "../docs/knowledge/KB-002_recherche_performance_2026-11-08.md",
+   "experiments": []
+  },
+  {
+   "source": null,
+   "media": [],
+   "claims_unverified": [],
+   "shared_by": "propriétaire du projet",
+   "secondary": [
+    "market_research"
+   ],
+   "id": "RL-0009",
+   "title": "Synthèse « Du backtest fragile à la plateforme de recherche financière »",
+   "type": "article",
+   "source_url": "local : docs/knowledge/sources/2026-11-05_du-backtest-fragile-a-la-plateforme-de-recherche.md",
+   "author": "propriétaire du projet",
+   "added": "2026-11-05",
+   "category": "risk_management",
+   "markets": [
+    "metaux",
+    "forex"
+   ],
+   "topic": "détection grille et martingale, robustesse, DSR, stress de coûts",
+   "concepts": [],
+   "priority": "P3",
+   "priority_reason": "déjà exploitée : page Audit d'EA et backlog",
+   "status": "analysé",
+   "fiche": "../docs/knowledge/KB-001_recherche_backtest_fragile.md",
+   "experiments": []
+  },
+  {
+   "source": null,
+   "media": [],
+   "claims_unverified": [],
+   "shared_by": "propriétaire du projet",
+   "secondary": [
+    "risk_management"
+   ],
+   "id": "RL-0010",
+   "title": "Robots commerciaux du trader pilote : Gold Grid V3.70, Gold Grid X V4.1, Gold EA",
+   "type": "robot",
+   "source_url": "local : binaires .ex5 tiers, testeur uniquement (accord du 2026-11-08)",
+   "author": "éditeurs tiers, non identifiés",
+   "added": "2026-11-08",
+   "category": "bots_platforms",
+   "markets": [
+    "metaux"
+   ],
+   "topic": "grille, empilement de positions, lots croissants",
+   "concepts": [
+    "C-RISK-GATES"
+   ],
+   "priority": "P4",
+   "priority_reason": "rejetés par EXP-0006 : stop-out sur le final 2026, drawdown supérieur à 95 %",
+   "status": "rejeté",
+   "fiche": "../mt5/RESEARCH_V02.md",
+   "experiments": [
+    "EXP-0006"
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "id": "C-LIQUIDITY-SWEEP",
+   "name": "Balayage de liquidité puis retournement",
+   "fiche": "07_KNOWLEDGE_BASE/concepts/C-LIQUIDITY-SWEEP.md",
+   "resources": [
+    "RL-0001",
+    "RL-0002"
+   ]
+  },
+  {
+   "id": "C-MARKET-STRUCTURE-SMC",
+   "name": "Structure de marché « smart money » : BOS, CHoCH, FVG",
+   "fiche": "07_KNOWLEDGE_BASE/concepts/C-MARKET-STRUCTURE-SMC.md",
+   "resources": [
+    "RL-0001"
+   ]
+  },
+  {
+   "id": "C-SESSION-EFFECTS",
+   "name": "Comportements liés aux séances (Asie, Londres, New York)",
+   "fiche": "07_KNOWLEDGE_BASE/concepts/C-SESSION-EFFECTS.md",
+   "resources": [
+    "RL-0002"
+   ]
+  },
+  {
+   "id": "C-OPENING-RANGE-BREAKOUT",
+   "name": "Cassure d'un range d'ouverture ou de séance",
+   "fiche": "07_KNOWLEDGE_BASE/concepts/C-OPENING-RANGE-BREAKOUT.md",
+   "resources": [
+    "RL-0006"
+   ]
+  },
+  {
+   "id": "C-LLM-TRADING-AGENT",
+   "name": "Agent IA relié à un compte ou à une plateforme de trading",
+   "fiche": "07_KNOWLEDGE_BASE/concepts/C-LLM-TRADING-AGENT.md",
+   "resources": [
+    "RL-0004",
+    "RL-0005",
+    "RL-0006",
+    "RL-0007"
+   ]
+  },
+  {
+   "id": "C-MEMECOIN-SCANNER",
+   "name": "Scanner de jetons nouvellement lancés",
+   "fiche": "07_KNOWLEDGE_BASE/concepts/C-MEMECOIN-SCANNER.md",
+   "resources": [
+    "RL-0003"
+   ]
+  },
+  {
+   "id": "C-OUTCOME-REPLAY",
+   "name": "Rejeu des issues possibles d'un trade (Monte-Carlo, historique de la règle)",
+   "fiche": "07_KNOWLEDGE_BASE/concepts/C-OUTCOME-REPLAY.md",
+   "resources": [
+    "RL-0005",
+    "RL-0006"
+   ]
+  },
+  {
+   "id": "C-RISK-GATES",
+   "name": "Garde-fous de risque avant et pendant l'exécution",
+   "fiche": "07_KNOWLEDGE_BASE/concepts/C-RISK-GATES.md",
+   "resources": [
+    "RL-0003",
+    "RL-0006",
+    "RL-0010"
+   ]
+  }
+ ],
+ "experiments": [
+  {
+   "id": "EXP-0001",
+   "title": "v0.2 S1 : dérive de la séance asiatique, achat seulement",
+   "fiche": "06_EXPERIMENTS/EXP-0001_v02_S1_seance_asiatique.md",
+   "status": "rejeté",
+   "code_version": "ATO_Gold_EA_v02, empreinte 824dcfb37244032b, branche experiment/ato-gold-v02 (0dffc27)",
+   "markets": [
+    "metaux"
+   ],
+   "periods": "2023, 2024 ; test indépendant 2020, 2021, 2022",
+   "costs": "MetaTrader 5, Strategy Tester, XAUUSD M15, modèle 0, 10 000 USD, 1:100, sans commission, spread des bougies (minimal, optimiste)",
+   "metrics": "net, trades, taux de gain, profit factor, drawdown, t sur blocs, comparaison à l'or détenu",
+   "concepts": [
+    "C-SESSION-EFFECTS"
+   ],
+   "resources": [],
+   "result": "rejetée : +163,53 $ (2023) et +655,68 $ (2024), t = 1,25 ; test indépendant 2020-2022 : t = −0,36, −593,36 $ en 2022 ; +527,63 $ pour +886,91 $ de hausse de l'or à même exposition"
+  },
+  {
+   "id": "EXP-0002",
+   "title": "v0.2 S2 : repli RSI(2) dans la tendance H4",
+   "fiche": "06_EXPERIMENTS/EXP-0002_v02_S2_repli_tendance.md",
+   "status": "rejeté",
+   "code_version": "ATO_Gold_EA_v02, empreinte 824dcfb37244032b",
+   "markets": [
+    "metaux"
+   ],
+   "periods": "2023, 2024",
+   "costs": "MetaTrader 5, Strategy Tester, XAUUSD M15, modèle 0, 10 000 USD, 1:100, sans commission, spread des bougies (minimal, optimiste)",
+   "metrics": "net, trades, taux de gain, profit factor, drawdown",
+   "concepts": [],
+   "resources": [],
+   "result": "rejetée : +600,53 $ (2023) puis −913,43 $ (2024), PF 1,205 puis 0,710"
+  },
+  {
+   "id": "EXP-0003",
+   "title": "v0.2 S3 : cassure du range asiatique (02:00-09:00) entre 10:00 et 15:00",
+   "fiche": "06_EXPERIMENTS/EXP-0003_v02_S3_cassure_range_asiatique.md",
+   "status": "rejeté",
+   "code_version": "ATO_Gold_EA_v02, empreinte 824dcfb37244032b",
+   "markets": [
+    "metaux"
+   ],
+   "periods": "2023, 2024",
+   "costs": "MetaTrader 5, Strategy Tester, XAUUSD M15, modèle 0, 10 000 USD, 1:100, sans commission, spread des bougies (minimal, optimiste)",
+   "metrics": "net, trades, taux de gain, profit factor, drawdown, t",
+   "concepts": [
+    "C-SESSION-EFFECTS",
+    "C-OPENING-RANGE-BREAKOUT"
+   ],
+   "resources": [],
+   "result": "rejetée : −59,14 $ (2023) puis +187,73 $ (2024), t = 0,18"
+  },
+  {
+   "id": "EXP-0004",
+   "title": "v0.3 H1 : momentum lent sur 63 jours",
+   "fiche": "06_EXPERIMENTS/EXP-0004_v03_H1_momentum.md",
+   "status": "rejeté",
+   "code_version": "ATO_Gold_EA_v03, branche experiment/ato-gold-v03 (82ae37d, clôture ef9e9e4)",
+   "markets": [
+    "metaux"
+   ],
+   "periods": "répétition 2020-2024 seulement ; 2017-2019 et 2015-2016 non consommées",
+   "costs": "XAUUSD M15, modèle 0, 10 000 USD, 1:100 ; décisions sur coûts stressés : spread × 2,5, swap × 1,5",
+   "metrics": "t de la différence avec l'or à même exposition, centile du placebo, changements de position, drawdown",
+   "concepts": [],
+   "resources": [],
+   "result": "rejetée sur la répétition : t = −0,12 contre l'or à même exposition, 79,3ᵉ centile du placebo, 46 changements en 5 ans"
+  },
+  {
+   "id": "EXP-0005",
+   "title": "v0.3 H3 : exposition à l'or gérée par la volatilité",
+   "fiche": "06_EXPERIMENTS/EXP-0005_v03_H3_volatilite.md",
+   "status": "rejeté",
+   "code_version": "ATO_Gold_EA_v03, branche experiment/ato-gold-v03 (82ae37d, clôture ef9e9e4)",
+   "markets": [
+    "metaux"
+   ],
+   "periods": "répétition 2020-2024 seulement",
+   "costs": "XAUUSD M15, modèle 0, 10 000 USD, 1:100 ; coûts stressés : spread × 2,5, swap × 1,5",
+   "metrics": "drawdown moyen contre lot fixe, net stressé",
+   "concepts": [],
+   "resources": [],
+   "result": "rejetée : drawdown moyen 4,23 % contre 4,40 % à lot fixe (15 % de baisse exigés) ; net stressé +882,88 $ contre +732,86 $"
+  },
+  {
+   "id": "EXP-0006",
+   "title": "Robots commerciaux du trader pilote (grille, empilement) : sélection, validation 2025, final 2026",
+   "fiche": "06_EXPERIMENTS/EXP-0006_robots_commerciaux.md",
+   "status": "rejeté",
+   "code_version": "binaires tiers V3.70, X V4.1, Gold EA, testeur uniquement ; plan mt5/OPTIMIZATION_PLAN.md",
+   "markets": [
+    "metaux"
+   ],
+   "periods": "sélection 2023-2024, validation 2025, final 2026 (modèle 4)",
+   "costs": "MetaTrader 5, Strategy Tester ; sélection en modèle 0, final en modèle 4 (ticks réels)",
+   "metrics": "net, drawdown, profit factor, trades, stop-out",
+   "concepts": [],
+   "resources": [
+    "RL-0010"
+   ],
+   "result": "rejetés : validation 2025 réussie (V3.70 +53 516,87 $, DD 24,05 %), puis final 2026 en échec : V3.70 −6 990,16 $, DD 95,75 % ; X V4.1 −6 140,96 $, DD 95,08 %, stop-out"
+  },
+  {
+   "id": "EXP-0007",
+   "title": "ATO Gold EA v0.1.1 / Pilot 0.3.1 : cassure Donchian H1, tendance EMA H4, stops ATR",
+   "fiche": "06_EXPERIMENTS/EXP-0007_ato_gold_donchian.md",
+   "status": "rejeté",
+   "code_version": "ATO_Gold_EA v0.1.1 ; ATO Gold Pilot 0.3.1 (étiquette ato-gold-pilot-0.3.1, mêmes trades)",
+   "markets": [
+    "metaux"
+   ],
+   "periods": "2023, 2024 ; répétitions 2025-05 → 2026-10 (non vierges)",
+   "costs": "MetaTrader 5, Strategy Tester, XAUUSD M15, modèle 0, 10 000 USD, 1:100, sans commission, spread des bougies (minimal, optimiste)",
+   "metrics": "net, trades, profit factor, drawdown, protections, erreurs d'exécution",
+   "concepts": [
+    "C-RISK-GATES"
+   ],
+   "resources": [],
+   "result": "aucun avantage : −805,16 $ (2023), −379,82 $ (2024). Conservé seulement comme robot de validation opérationnelle (démo du 16 au 20 novembre 2026), sans valeur de rentabilité"
+  },
+  {
+   "id": "EXP-0008",
+   "title": "Balayage asiatique du haut ou du bas de fin de séance New York, puis retournement (XAUUSD)",
+   "fiche": "06_EXPERIMENTS/EXP-0008_balayage_asiatique_propose.md",
+   "status": "proposé",
+   "code_version": "aucun : non codé",
+   "markets": [
+    "metaux"
+   ],
+   "periods": "à fixer par un protocole écrit ; ne consomme aucune période réservée sans décision du propriétaire",
+   "costs": "à fixer : au minimum les conditions de EXP-0001 à EXP-0003 et le stress de coûts de la v0.3",
+   "metrics": "à fixer avant toute mesure : net stressé, t sur rendements journaliers, placebo, comparaison à EXP-0003",
+   "concepts": [
+    "C-LIQUIDITY-SWEEP",
+    "C-SESSION-EFFECTS"
+   ],
+   "resources": [
+    "RL-0002"
+   ],
+   "result": null
+  }
+ ]
+}

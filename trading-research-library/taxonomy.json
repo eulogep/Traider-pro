@@ -1,0 +1,368 @@
+{
+ "version": 1,
+ "categories": {
+  "strategies": {
+   "folder": "01_STRATEGIES",
+   "label": "Stratégies et règles de trading",
+   "keywords": [
+    "entry",
+    "entrée",
+    "sell",
+    "buy",
+    "achat",
+    "vente",
+    "stop",
+    "target",
+    "objectif",
+    "breakout",
+    "cassure",
+    "sweep",
+    "reversal",
+    "setup",
+    "signal",
+    "fair value gap",
+    "break of structure",
+    "order block",
+    "session",
+    "high",
+    "low"
+   ]
+  },
+  "risk_management": {
+   "folder": "02_RISK_MANAGEMENT",
+   "label": "Protections, money management, gestion du risque",
+   "keywords": [
+    "drawdown",
+    "stop loss",
+    "max loss",
+    "budget",
+    "position size",
+    "taille",
+    "lot",
+    "risk",
+    "risque",
+    "daily loss",
+    "perte",
+    "kill switch",
+    "arrêt"
+   ]
+  },
+  "ai_tools": {
+   "folder": "03_AI_TOOLS",
+   "label": "Claude Skills, MCP, agents, automatisations",
+   "keywords": [
+    "claude",
+    "skill",
+    "mcp",
+    "agent",
+    "ia",
+    "ai",
+    "llm",
+    "gpt",
+    "connecteur",
+    "connector",
+    "prompt",
+    "automat"
+   ]
+  },
+  "market_research": {
+   "folder": "04_MARKET_RESEARCH",
+   "label": "Recherches sur les marchés et les actifs",
+   "keywords": [
+    "régime",
+    "regime",
+    "volatilit",
+    "corrélation",
+    "correlation",
+    "macro",
+    "saisonnal",
+    "seasonal",
+    "liquidité",
+    "liquidity",
+    "microstructure"
+   ]
+  },
+  "bots_platforms": {
+   "folder": "05_BOTS_AND_PLATFORMS",
+   "label": "Robots existants et infrastructures de trading",
+   "keywords": [
+    "bot",
+    "robot",
+    "expert advisor",
+    "ea",
+    "platform",
+    "plateforme",
+    "exchange",
+    "échange",
+    "broker",
+    "courtier",
+    "metatrader",
+    "mt5",
+    "github"
+   ]
+  }
+ },
+ "other_folders": {
+  "experiments": "06_EXPERIMENTS",
+  "knowledge": "07_KNOWLEDGE_BASE",
+  "reports": "08_REPORTS",
+  "inbox": "00_INBOX"
+ },
+ "markets": {
+  "forex": [
+   "forex",
+   "fx",
+   "eurusd",
+   "gbpusd",
+   "usdjpy",
+   "pairs",
+   "paires",
+   "currency",
+   "devise"
+  ],
+  "metaux": [
+   "gold",
+   "l'or",
+   "xauusd",
+   "silver",
+   "xagusd",
+   "métaux",
+   "metals",
+   "platinum"
+  ],
+  "indices": [
+   "index",
+   "indice",
+   "nasdaq",
+   "s&p",
+   "sp500",
+   "dax",
+   "us30",
+   "nas100"
+  ],
+  "actions": [
+   "stock",
+   "action",
+   "shares",
+   "tsla",
+   "aapl",
+   "equity",
+   "nyse"
+  ],
+  "crypto": [
+   "crypto",
+   "bitcoin",
+   "btc",
+   "eth",
+   "sol",
+   "token",
+   "coin",
+   "memecoin",
+   "pump",
+   "exchange crypto",
+   "échange crypto"
+  ],
+  "matieres_premieres": [
+   "oil",
+   "pétrole",
+   "wti",
+   "brent",
+   "gas",
+   "commodit"
+  ]
+ },
+ "concepts": {
+  "C-LIQUIDITY-SWEEP": {
+   "name": "Balayage de liquidité puis retournement",
+   "fiche": "07_KNOWLEDGE_BASE/concepts/C-LIQUIDITY-SWEEP.md",
+   "keywords": [
+    "sweep",
+    "grab",
+    "grabs",
+    "hunts",
+    "stops resting",
+    "liquidity",
+    "liquidité",
+    "trapped",
+    "takes out",
+    "take out",
+    "balayage"
+   ]
+  },
+  "C-MARKET-STRUCTURE-SMC": {
+   "name": "Structure de marché « smart money » : BOS, CHoCH, FVG",
+   "fiche": "07_KNOWLEDGE_BASE/concepts/C-MARKET-STRUCTURE-SMC.md",
+   "keywords": [
+    "break of structure",
+    "change of character",
+    "fair value gap",
+    "order block",
+    "smart traders",
+    "smart money",
+    "bos",
+    "choch",
+    "fvg"
+   ]
+  },
+  "C-SESSION-EFFECTS": {
+   "name": "Comportements liés aux séances (Asie, Londres, New York)",
+   "fiche": "07_KNOWLEDGE_BASE/concepts/C-SESSION-EFFECTS.md",
+   "keywords": [
+    "asia session",
+    "asian session",
+    "séance asiatique",
+    "asia opens",
+    "new york",
+    "london",
+    "londres",
+    "session"
+   ]
+  },
+  "C-OPENING-RANGE-BREAKOUT": {
+   "name": "Cassure d'un range d'ouverture ou de séance",
+   "fiche": "07_KNOWLEDGE_BASE/concepts/C-OPENING-RANGE-BREAKOUT.md",
+   "keywords": [
+    "opening range",
+    "range d'ouverture",
+    "opening-range",
+    "orb",
+    "breakout",
+    "cassure du range",
+    "closed above their"
+   ]
+  },
+  "C-LLM-TRADING-AGENT": {
+   "name": "Agent IA relié à un compte ou à une plateforme de trading",
+   "fiche": "07_KNOWLEDGE_BASE/concepts/C-LLM-TRADING-AGENT.md",
+   "keywords": [
+    "claude",
+    "mcp",
+    "skill",
+    "connecteur",
+    "connector",
+    "agent",
+    "ai trading",
+    "trade for you",
+    "trader pour toi",
+    "autonomous",
+    "autonome"
+   ]
+  },
+  "C-MEMECOIN-SCANNER": {
+   "name": "Scanner de jetons nouvellement lancés",
+   "fiche": "07_KNOWLEDGE_BASE/concepts/C-MEMECOIN-SCANNER.md",
+   "keywords": [
+    "pump",
+    "rug pull",
+    "memecoin",
+    "new tokens",
+    "suspicious tokens",
+    "sol",
+    "night shift"
+   ]
+  },
+  "C-OUTCOME-REPLAY": {
+   "name": "Rejeu des issues possibles d'un trade (Monte-Carlo, historique de la règle)",
+   "fiche": "07_KNOWLEDGE_BASE/concepts/C-OUTCOME-REPLAY.md",
+   "keywords": [
+    "time machine",
+    "replay",
+    "rejoue",
+    "monte carlo",
+    "10,000",
+    "scenarios",
+    "scénarios",
+    "simulated sessions",
+    "bootstrap"
+   ]
+  },
+  "C-RISK-GATES": {
+   "name": "Garde-fous de risque avant et pendant l'exécution",
+   "fiche": "07_KNOWLEDGE_BASE/concepts/C-RISK-GATES.md",
+   "keywords": [
+    "risk manager",
+    "daily loss",
+    "max loss",
+    "stop the whole session",
+    "fixed budget",
+    "kill switch",
+    "limits",
+    "pass or block",
+    "budget"
+   ]
+  }
+ },
+ "statuses": [
+  "nouveau",
+  "analysé",
+  "formalisé",
+  "prêt_à_tester",
+  "testé",
+  "retenu",
+  "rejeté",
+  "inconclusif"
+ ],
+ "final_statuses": [
+  "retenu",
+  "rejeté",
+  "inconclusif"
+ ],
+ "priorities": {
+  "P1": "valeur expérimentale élevée et mise en œuvre réaliste",
+  "P2": "prometteur, mais demande des données ou une adaptation",
+  "P3": "idée à surveiller",
+  "P4": "rejetée, non vérifiable ou redondante"
+ },
+ "rule_signals": [
+  "entry",
+  "entrée",
+  "enter",
+  "stop",
+  "target",
+  "objectif",
+  "close above",
+  "close below",
+  "closes below",
+  "closes above",
+  "exit",
+  "sortie",
+  "take-profit",
+  "stop-loss"
+ ],
+ "promotion_signals": [
+  "comment",
+  "commente",
+  "dm",
+  "link in bio",
+  "lien en bio",
+  "subscribe",
+  "abonne",
+  "abonné",
+  "follow",
+  "élèves",
+  "module complet"
+ ],
+ "claim_patterns": [
+  "\\d[\\d\\s.,]*\\s?%",
+  "\\$\\s?\\d",
+  "\\d[\\d\\s.,]*\\s?(dollars|euros|€)",
+  "win rate",
+  "taux de réussite",
+  "\\b(thousand|mille|hundred|cent)\\b",
+  "\\b(ninety|eighty|forty|quatre-vingt|quarante|deux cent)\\b",
+  "profit",
+  "winners",
+  "gagnant",
+  "every single time",
+  "à chaque fois",
+  "easy money"
+ ],
+ "experiment_statuses": [
+  "proposé",
+  "protocole_figé",
+  "en_cours",
+  "retenu",
+  "rejeté",
+  "inconclusif"
+ ]
+}

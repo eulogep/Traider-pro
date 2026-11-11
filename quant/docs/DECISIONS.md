@@ -161,6 +161,12 @@ une variante sur les mêmes années. *Écarté aussi :* consulter 2025 pour S1 �
 
 **D-pilot-3 · Le robot ne lit pas le numéro de compte.** Le propriétaire veut une autorisation limitée au compte concerné ; le robot refuse tout compte réel et tout autre serveur, mais ne distingue pas deux comptes démo du même serveur. Lire `ACCOUNT_LOGIN` lèverait ce doute, mais irait contre la règle interdisant de lire un identifiant et contre un test : à décider par le propriétaire, pas par l'agent. En attendant, il vérifie à l'écran.
 
+**D-lib-1 · Une bibliothèque qui référence, plutôt qu'une seconde base de connaissances (2026-11-11).** `docs/knowledge/` garde les fiches qui confrontent une source au code, `mt5/` les protocoles et les résultats ; la bibliothèque les relie par des identifiants. *Écarté :* déplacer ou recopier ces documents, ce qui aurait créé deux versions d'un même résultat.
+
+**D-lib-2 · Transcriptions de tiers conservées localement, non publiées.** Le dépôt est public et ces textes appartiennent à leurs auteurs ; l'empreinte dans `catalog.json` suffit à prouver qu'une copie est intacte. Les fiches citent de courts extraits. À revoir si le propriétaire en décide autrement.
+
+**D-lib-3 · Aucune priorité P1 à l'import initial.** Aucune des sept ressources ne fournit des règles complètes ; les deux plus codables (RL-0001, RL-0002) restent P2. Les performances annoncées n'entrent jamais dans la priorité.
+
 **D-pilot-4 · Nouveau compte démo plutôt que réécriture d'historique (propriétaire, 2026-11-09).** L'ancien compte et ses mots de passe sont compromis ; le numéro publié devient celui d'un compte abandonné, et aucune empreinte de référence n'est touchée. Session de 5 jours ouvrés au plus, du lundi au vendredi, robot identique à `ato-gold-pilot-0.3.1` plus le correctif d'empreinte `c0425dbdb3000f4d`. 0.3.0 n'est jamais utilisée sur un compte. Aucune optimisation lancée.
 
 **D-v03-4 · H1 et H3 closes, H5 non lancée (propriétaire, 2026-11-09).** Résultats négatifs sur la seule répétition 2020-2024. Critères, chiffres et code inchangés ; périodes réservées non consommées. Toute nouvelle stratégie sera justifiée avant tout essai : `../../mt5/V03_CLOSURE.md`.

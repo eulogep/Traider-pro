@@ -1,0 +1,6 @@
+[00:00.0 - 00:04.0] FICHIER DE DÉMONSTRATION FICTIF, écrit pour tester l'import. Il ne vient d'aucune vidéo réelle.
+[00:04.0 - 00:09.0] Every London open, price grabs the Asian session high, then reverses.
+[00:09.0 - 00:14.0] Entry: sell when a five minute candle closes back below the Asian high after the sweep.
+[00:14.0 - 00:18.0] Stop above the sweep wick. Target the Asian low.
+[00:18.0 - 00:22.0] I have a ninety five percent win rate and made 12,000 dollars last month on gold.
+[00:22.0 - 00:25.0] Comment LONDON and I will DM you the bot.
