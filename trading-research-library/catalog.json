@@ -411,6 +411,39 @@
    "experiments": [
     "EXP-0006"
    ]
+  },
+  {
+   "id": "RL-0011",
+   "title": "Dépôt GitHub tradesdontlie/tradingview-mcp (pont MCP vers TradingView Desktop par le port de débogage)",
+   "type": "repository",
+   "source_url": "https://github.com/tradesdontlie/tradingview-mcp",
+   "author": "tradesdontlie",
+   "shared_by": "le propriétaire du projet",
+   "added": "2026-11-11",
+   "category": "ai_tools",
+   "secondary": [
+    "bots_platforms"
+   ],
+   "markets": [
+    "multi"
+   ],
+   "topic": "pont MCP et CLI vers TradingView Desktop par CDP : Pine, Strategy Tester, Replay, lecture du graphique",
+   "concepts": [
+    "C-LLM-TRADING-AGENT"
+   ],
+   "priority": "P4",
+   "priority_reason": "révisée depuis P2 : aucune hypothèse de trading ; extraire données ou résultats pour mesure est interdit par TradingView (sections 3 et 12) et par l'auteur ; risques de sécurité (port de débogage, JavaScript arbitraire, mise à jour distante)",
+   "status": "analysé",
+   "fiche": "03_AI_TOOLS/RL-0011.md",
+   "source": null,
+   "media": [],
+   "claims_unverified": [],
+   "experiments": [],
+   "source_commit": "c05b8f5755ed8e64ea242de88ddbf46aa24d56a4",
+   "license": "MIT (code seul) + notice : aucun droit sur TradingView",
+   "utility": "faible",
+   "utility_modules": [],
+   "utility_reason": "révisée depuis élevée : rien d'intégrable, données et résultats TradingView exclus de notre chaîne ; restent deux idées de conception d'outils pour agent (sorties compactes, arbre de décision), à réécrire seulement si un accès d'agent en lecture seule à notre API est autorisé"
   }
  ],
  "concepts": [
@@ -455,7 +488,8 @@
     "RL-0004",
     "RL-0005",
     "RL-0006",
-    "RL-0007"
+    "RL-0007",
+    "RL-0011"
    ]
   },
   {

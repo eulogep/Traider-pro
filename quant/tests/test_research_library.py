@@ -78,8 +78,14 @@ def test_the_five_videos_and_two_repositories_are_indexed_with_full_fiches():
         for i, title in enumerate(SECTIONS, 1):
             assert f"## {i}. {title}" in fiche, (rid, title)
         assert "INCONNU" in fiche.upper() or "inconnu" in fiche
-    repos = {r["source_url"] for r in res.values() if r["type"] == "repository"}
-    assert repos == {"https://github.com/Jakeschincariol/day-trader-skill", "https://github.com/Conway-Research/automaton"}
+    repos = {r["source_url"]: r for r in res.values() if r["type"] == "repository"}
+    assert {"https://github.com/Jakeschincariol/day-trader-skill", "https://github.com/Conway-Research/automaton",
+            "https://github.com/tradesdontlie/tradingview-mcp"} <= set(repos)  # the library grows: later imports are allowed
+    for r in repos.values():
+        if not r["fiche"].startswith("../"):
+            fiche = (LIB / r["fiche"]).read_text(encoding="utf-8")
+            for i, title in enumerate(SECTIONS, 1):
+                assert f"## {i}. {title}" in fiche, (r["id"], title)
 
 
 def test_local_sources_are_immutable_copies_of_the_transcriptions():
@@ -111,9 +117,10 @@ def test_announced_performance_never_raises_a_priority(lib):
 
 
 def test_import_demo_end_to_end(lib, copy):
+    expected = lib.next_id(copy, lib.load(copy, "catalog.json"))
     entry = lib.add(copy, file=DEMO, title="Démo", shared_by="test", today="2026-11-11")
     rid = entry["id"]
-    assert rid == "RL-0011" and entry["status"] == "nouveau"
+    assert rid == expected and entry["status"] == "nouveau"
     stored = copy / entry["source"]["path"]
     assert stored.read_bytes() == DEMO.read_bytes() and entry["source"]["sha256"] == hashlib.sha256(DEMO.read_bytes()).hexdigest()
     assert not stored.stat().st_mode & stat.S_IWUSR
@@ -126,8 +133,8 @@ def test_import_demo_end_to_end(lib, copy):
     draft = copy / "00_INBOX" / f"{rid}.md"
     draft.write_text(draft.read_text(encoding="utf-8").replace(lib.DRAFT_MARK, ""), encoding="utf-8")
     lib.validate(copy, rid, category="strategies", priority="P3", markets=["metaux"], utility="faible", utility_reason="démo : rien à intégrer")
-    assert [r["id"] for r in lib.search(copy, market="metaux", concept="C-LIQUIDITY-SWEEP")] == ["RL-0002", "RL-0011"]
-    assert {r["id"] for r in lib.search(copy, priority="P3", status="analysé", category="strategies")} == {"RL-0011"}
+    assert [r["id"] for r in lib.search(copy, market="metaux", concept="C-LIQUIDITY-SWEEP")] == ["RL-0002", rid]
+    assert {r["id"] for r in lib.search(copy, priority="P3", status="analysé", category="strategies")} == {rid}
     assert f"| {rid} |" in (copy / "INDEX.md").read_text(encoding="utf-8")
     assert lib.verify(copy) == []
     os.chmod(stored, stat.S_IRUSR | stat.S_IWUSR)

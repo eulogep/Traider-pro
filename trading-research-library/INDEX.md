@@ -16,27 +16,28 @@
 | RL-0008 | Dossier de recherche « performance trading » (attribué à Hermes), 160 fichiers | local : docs/research/2026-11-08-performance-trading/ (non suivi par git) | Hermes (attribution du propriétaire, confirmée indirectement) | propriétaire du projet | 2026-11-08 | market_research | risk_management | metaux, forex | méthodes de validation, coûts, données point-in-time, momentum, annonces | P3 | élevée | analysé | [fiche](../docs/knowledge/KB-002_recherche_performance_2026-11-08.md) |
 | RL-0009 | Synthèse « Du backtest fragile à la plateforme de recherche financière » | local : docs/knowledge/sources/2026-11-05_du-backtest-fragile-a-la-plateforme-de-recherche.md | propriétaire du projet | propriétaire du projet | 2026-11-05 | risk_management | market_research | metaux, forex | détection grille et martingale, robustesse, DSR, stress de coûts | P3 | élevée | analysé | [fiche](../docs/knowledge/KB-001_recherche_backtest_fragile.md) |
 | RL-0010 | Robots commerciaux du trader pilote : Gold Grid V3.70, Gold Grid X V4.1, Gold EA | local : binaires .ex5 tiers, testeur uniquement (accord du 2026-11-08) | éditeurs tiers, non identifiés | propriétaire du projet | 2026-11-08 | bots_platforms | risk_management | metaux | grille, empilement de positions, lots croissants | P4 | faible | rejeté | [fiche](../mt5/RESEARCH_V02.md) |
+| RL-0011 | Dépôt GitHub tradesdontlie/tradingview-mcp (pont MCP vers TradingView Desktop par le port de débogage) | https://github.com/tradesdontlie/tradingview-mcp | tradesdontlie | le propriétaire du projet | 2026-11-11 | ai_tools | bots_platforms | multi | pont MCP et CLI vers TradingView Desktop par CDP : Pine, Strategy Tester, Replay, lecture du graphique | P4 | faible | analysé | [fiche](03_AI_TOOLS/RL-0011.md) |
 
 ## Par priorité
 - **P1** (valeur expérimentale élevée et mise en œuvre réaliste) : aucune
 - **P2** (prometteur, mais demande des données ou une adaptation) : RL-0001, RL-0002
 - **P3** (idée à surveiller) : RL-0006, RL-0008, RL-0009
-- **P4** (rejetée, non vérifiable ou redondante) : RL-0003, RL-0004, RL-0005, RL-0007, RL-0010
+- **P4** (rejetée, non vérifiable ou redondante) : RL-0003, RL-0004, RL-0005, RL-0007, RL-0010, RL-0011
 
 ## Par utilité technique
 - **élevée** (apporte au projet une méthode, une donnée ou un garde-fou qui lui manque, réutilisable presque tel quel) : RL-0008 (validation_recherche, robots_mt5); RL-0009 (audit_ea, validation_recherche)
 - **moyenne** (utile après réécriture ou adaptation dans notre code) : RL-0001 (moteur_backtest); RL-0002 (moteur_backtest, robots_mt5); RL-0006 (risk_guardian, validation_recherche)
-- **faible** (référence ou comparateur seulement, rien à intégrer) : RL-0007 (aucun module); RL-0010 (audit_ea)
+- **faible** (référence ou comparateur seulement, rien à intégrer) : RL-0007 (aucun module); RL-0010 (audit_ea); RL-0011 (aucun module)
 - **nulle** (rien à intégrer, ou contraire aux règles du projet) : RL-0003 (aucun module); RL-0004 (aucun module); RL-0005 (aucun module)
 
 ## Par statut
-- **analysé** : RL-0001, RL-0003, RL-0004, RL-0005, RL-0006, RL-0007, RL-0008, RL-0009
+- **analysé** : RL-0001, RL-0003, RL-0004, RL-0005, RL-0006, RL-0007, RL-0008, RL-0009, RL-0011
 - **formalisé** : RL-0002
 - **rejeté** : RL-0010
 
 ## Concepts communs
 - [C-LIQUIDITY-SWEEP](07_KNOWLEDGE_BASE/concepts/C-LIQUIDITY-SWEEP.md) — Balayage de liquidité puis retournement : RL-0001, RL-0002
-- [C-LLM-TRADING-AGENT](07_KNOWLEDGE_BASE/concepts/C-LLM-TRADING-AGENT.md) — Agent IA relié à un compte ou à une plateforme de trading : RL-0004, RL-0005, RL-0006, RL-0007
+- [C-LLM-TRADING-AGENT](07_KNOWLEDGE_BASE/concepts/C-LLM-TRADING-AGENT.md) — Agent IA relié à un compte ou à une plateforme de trading : RL-0004, RL-0005, RL-0006, RL-0007, RL-0011
 - [C-MARKET-STRUCTURE-SMC](07_KNOWLEDGE_BASE/concepts/C-MARKET-STRUCTURE-SMC.md) — Structure de marché « smart money » : BOS, CHoCH, FVG : RL-0001
 - [C-MEMECOIN-SCANNER](07_KNOWLEDGE_BASE/concepts/C-MEMECOIN-SCANNER.md) — Scanner de jetons nouvellement lancés : RL-0003
 - [C-OPENING-RANGE-BREAKOUT](07_KNOWLEDGE_BASE/concepts/C-OPENING-RANGE-BREAKOUT.md) — Cassure d'un range d'ouverture ou de séance : RL-0006
