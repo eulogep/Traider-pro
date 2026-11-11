@@ -62,7 +62,7 @@ def test_the_index_is_generated_and_has_every_required_column(lib):
     text = (LIB / "INDEX.md").read_text(encoding="utf-8")
     assert text == lib.render_text(LIB)
     header = next(ln for ln in text.splitlines() if ln.startswith("| Id |"))
-    for column in ("Id", "Titre", "Source", "Auteur", "Partagé par", "Ajout", "Catégorie", "Secondaires", "Marchés", "Stratégie ou technologie", "Priorité", "Statut", "Fiche"):
+    for column in ("Id", "Titre", "Source", "Auteur", "Partagé par", "Ajout", "Catégorie", "Secondaires", "Marchés", "Stratégie ou technologie", "Priorité", "Utilité technique", "Statut", "Fiche"):
         assert f" {column} " in header, column
     for r in catalog()["resources"]:
         assert f"| {r['id']} |" in text
@@ -122,10 +122,10 @@ def test_import_demo_end_to_end(lib, copy):
     assert any("EXP-0003" in r for r in entry["proposal"]["reasons"])     # and past negative results are pointed at
     assert entry["claims_unverified"] and entry["proposal"]["priority"] != "P1"
     with pytest.raises(lib.LibraryError, match="brouillon"):
-        lib.validate(copy, rid, category="strategies", priority="P2")
+        lib.validate(copy, rid, category="strategies", priority="P2", utility="faible", utility_reason="démo")
     draft = copy / "00_INBOX" / f"{rid}.md"
     draft.write_text(draft.read_text(encoding="utf-8").replace(lib.DRAFT_MARK, ""), encoding="utf-8")
-    lib.validate(copy, rid, category="strategies", priority="P3", markets=["metaux"])
+    lib.validate(copy, rid, category="strategies", priority="P3", markets=["metaux"], utility="faible", utility_reason="démo : rien à intégrer")
     assert [r["id"] for r in lib.search(copy, market="metaux", concept="C-LIQUIDITY-SWEEP")] == ["RL-0002", "RL-0011"]
     assert {r["id"] for r in lib.search(copy, priority="P3", status="analysé", category="strategies")} == {"RL-0011"}
     assert f"| {rid} |" in (copy / "INDEX.md").read_text(encoding="utf-8")
@@ -166,9 +166,11 @@ def test_executables_and_binaries_are_refused(lib, copy, tmp_path):
 
 
 def test_status_moves_one_step_at_a_time_and_verdicts_need_a_tested_experiment(lib, copy):
+    assert {r["id"]: r["status"] for r in catalog()["resources"]}["RL-0002"] == "formalisé"  # formalised in EXP-0008, 2026-11-11
     with pytest.raises(lib.LibraryError, match="une étape à la fois"):
         lib.set_status(copy, "RL-0002", "testé")
-    lib.set_status(copy, "RL-0002", "formalisé")
+    with pytest.raises(lib.LibraryError, match="une étape à la fois"):
+        lib.set_status(copy, "RL-0003", "prêt_à_tester", experiment="EXP-0008")
     lib.set_status(copy, "RL-0001", "formalisé")
     with pytest.raises(lib.LibraryError, match="exige une expérience"):
         lib.set_status(copy, "RL-0001", "prêt_à_tester")
@@ -190,6 +192,48 @@ def test_past_negative_results_are_kept_word_for_word():
     assert exps["EXP-0008"]["status"] == "proposé" and exps["EXP-0008"]["result"] is None
     for x in exps.values():
         assert (LIB / x["fiche"]).exists()
+
+
+def test_priority_and_technical_utility_are_two_separate_assessments(lib, copy):
+    taxonomy, res = lib.load(LIB, "taxonomy.json"), catalog()["resources"]
+    for r in res:
+        assert r["utility"] in taxonomy["utility_levels"] and r["utility_reason"].strip(), r["id"]
+        assert set(r["utility_modules"]) <= set(taxonomy["modules"]), r["id"]
+    pairs = {(r["priority"], r["utility"]) for r in res}
+    assert ("P3", "élevée") in pairs and ("P4", "faible") in pairs  # the two scales really are independent
+    # utility is a human judgement: never proposed, so announced gains cannot reach it either
+    assert "utility" not in lib.propose("95% win rate, 80,000 dollars, easy money", taxonomy, catalog())
+    entry = lib.add(copy, file=DEMO, title="Démo", today="2026-11-11")
+    draft = copy / "00_INBOX" / f"{entry['id']}.md"
+    assert "Utilité technique : non évaluée" in draft.read_text(encoding="utf-8")
+    draft.write_text(draft.read_text(encoding="utf-8").replace(lib.DRAFT_MARK, ""), encoding="utf-8")
+    with pytest.raises(lib.LibraryError, match="raison"):
+        lib.validate(copy, entry["id"], category="strategies", priority="P3", utility="moyenne", utility_reason=" ")
+    with pytest.raises(lib.LibraryError, match="utilité inconnue"):
+        lib.validate(copy, entry["id"], category="strategies", priority="P3", utility="haute", utility_reason="x")
+    with pytest.raises(lib.LibraryError, match="module inconnu"):
+        lib.validate(copy, entry["id"], category="strategies", priority="P3", utility="moyenne", utility_reason="x", modules=["mt5_demo"])
+    # a re-assessment keeps the previous one and never moves the status
+    before = next(r for r in lib.load(copy, "catalog.json")["resources"] if r["id"] == "RL-0006")
+    after = lib.assess(copy, "RL-0006", utility="faible", reason="test de réévaluation", today="2026-11-12")
+    assert after["utility"] == "faible" and after["priority"] == before["priority"] and after["status"] == before["status"]
+    assert after["assessment_history"][-1]["utility"] == before["utility"] == "moyenne"
+    with pytest.raises(lib.LibraryError, match="raison"):
+        lib.assess(copy, "RL-0006", priority="P1", reason="")
+    assert [r["id"] for r in lib.search(copy, utility="faible", module="risk_guardian")] == ["RL-0006"]
+    assert lib.verify(copy) == []
+
+
+def test_exp_0008_is_formalised_only_through_its_comparison_with_the_rejected_asian_experiments():
+    exp = next(x for x in catalog()["experiments"] if x["id"] == "EXP-0008")
+    assert "EXP-0001" in exp["comparison"] and "EXP-0003" in exp["comparison"]
+    assert exp["status"] == "proposé" and exp["result"] is None and exp["code_version"].startswith("aucun")  # written, not frozen, not run
+    fiche = (LIB / exp["fiche"]).read_text(encoding="utf-8")
+    comparison, protocol = fiche.split("## 2. Règles", 1)
+    assert "EXP-0001 (v0.2 S1)" in comparison and "EXP-0003 (v0.2 S3)" in comparison and "**Conclusion.**" in comparison
+    for gate in ("G1", "G2", "G3"):
+        assert gate in protocol
+    assert "t ≥ 2,4" in protocol and "n'est pas autorisé aujourd'hui" in protocol
 
 
 def test_the_library_never_touches_the_demo_robot():

@@ -6,6 +6,10 @@ Aucun changement du moteur ni du robot ATO Gold Pilot 0.3.1 Demo ; aucun backtes
 - **`tools/library.py`** : import d'un texte ou d'un lien (empreinte SHA-256, copie en lecture seule, brouillon de fiche en 14 sections), proposition de catégorie et de priorité sans effet des gains annoncés, détection des doublons exacts et par concept, validation, statuts gardés, recherche, vérification d'intégrité.
 - **Sept ressources analysées** : cinq vidéos Instagram (RL-0001 à RL-0005) et deux dépôts GitHub (RL-0006, RL-0007), lus en lecture seule ; trois ressources existantes référencées (RL-0008 à RL-0010). Aucune n'est P1.
 - **Tests** : `quant/tests/test_research_library.py`.
+- **Décisions du propriétaire, 2026-11-11, appliquées le même jour** :
+  - **utilité technique** (élevée / moyenne / faible / nulle, modules concernés, raison écrite), distincte de la priorité P1-P4, pour les dix ressources ; exigée par `validate` ; nouvelle commande `assess`, qui réévalue en conservant l'évaluation précédente ; recherche par `--utility` et `--module` ;
+  - **EXP-0008 comparée à EXP-0001 et EXP-0003**, puis formalisée : protocole version 1 rédigé, non figé, non codé, non lancé. RL-0002 passe à `formalisé`. Le rapport d'import initial reçoit une correction datée : EXP-0008 n'est pas « opposée » à EXP-0003 ;
+  - transcriptions toujours conservées localement, hors git.
 
 ## Non publié — ATO Gold Pilot 0.3.1, préparation de la première session démo (2026-11-09)
 

@@ -21,6 +21,11 @@
    ],
    "priority": "P2",
    "priority_reason": "règles plus explicites que la moyenne (entrée, stop, objectif, annulation), mais six définitions à figer avant tout test",
+   "utility": "moyenne",
+   "utility_modules": [
+    "moteur_backtest"
+   ],
+   "utility_reason": "le moteur n'a aucun détecteur de structure (points pivots, BOS, CHoCH, FVG) ; une fois définis par écrit, ces détecteurs serviraient sur tous les marchés, que la stratégie de la vidéo marche ou non",
    "status": "analysé",
    "fiche": "01_STRATEGIES/RL-0001.md",
    "source": {
@@ -64,7 +69,13 @@
    ],
    "priority": "P2",
    "priority_reason": "mécanisme daté et réfutable sur nos données ; stop, objectif et fenêtre absents ; deux idées voisines déjà rejetées (EXP-0001, EXP-0003) ; performances annoncées sans poids",
-   "status": "analysé",
+   "utility": "moyenne",
+   "utility_modules": [
+    "moteur_backtest",
+    "robots_mt5"
+   ],
+   "utility_reason": "niveaux de la séance précédente en heure serveur, avec changements d'heure et heure sans exécution : le moteur filtre des fenêtres horaires mais ne calcule pas ces niveaux ; réutilisable pour toute hypothèse de séance, sur tout marché",
+   "status": "formalisé",
    "fiche": "01_STRATEGIES/RL-0002.md",
    "source": {
     "path": "sources/RL-0002/source.txt",
@@ -116,6 +127,9 @@
    ],
    "priority": "P4",
    "priority_reason": "non vérifiable : aucune règle d'entrée ni de sortie, contenu promotionnel ; limites de risque déjà présentes chez nous",
+   "utility": "nulle",
+   "utility_modules": [],
+   "utility_reason": "jetons Solana nouvellement lancés : aucune donnée de ce marché chez nous, aucune règle à reprendre ; nos limites de risque couvrent déjà le budget fixe montré",
    "status": "analysé",
    "fiche": "05_BOTS_AND_PLATFORMS/RL-0003.md",
    "source": {
@@ -159,6 +173,9 @@
    ],
    "priority": "P4",
    "priority_reason": "aucune stratégie, contenu promotionnel ; connexion à une plateforme interdite par les règles du projet",
+   "utility": "nulle",
+   "utility_modules": [],
+   "utility_reason": "relier un agent à une plateforme de trading est interdit par les règles du projet ; un connecteur de données en lecture seule serait une autre ressource, à autoriser séparément",
    "status": "analysé",
    "fiche": "03_AI_TOOLS/RL-0004.md",
    "source": {
@@ -202,6 +219,9 @@
    ],
    "priority": "P4",
    "priority_reason": "redondante avec RL-0006 et contredite par lui (« close to a coin flip »)",
+   "utility": "nulle",
+   "utility_modules": [],
+   "utility_reason": "tout ce qui est utilisable se trouve dans le dépôt RL-0006 ; la vidéo n'ajoute rien",
    "status": "analysé",
    "fiche": "03_AI_TOOLS/RL-0005.md",
    "source": {
@@ -247,6 +267,12 @@
    ],
    "priority": "P3",
    "priority_reason": "aucun avantage revendiqué ; méthode de rejeu et garde-fous à réécrire chez nous ; marché non couvert par nos données",
+   "utility": "moyenne",
+   "utility_modules": [
+    "risk_guardian",
+    "validation_recherche"
+   ],
+   "utility_reason": "deux idées à réécrire chez nous, sans rien installer : une porte de risque qui autorise ou bloque avant l'ordre (à comparer au Risk Guardian, qui existe déjà) et le rejeu de l'historique d'une règle",
    "status": "analysé",
    "fiche": "03_AI_TOOLS/RL-0006.md",
    "source": null,
@@ -275,6 +301,9 @@
    ],
    "priority": "P4",
    "priority_reason": "hors périmètre du trading et contraire aux règles du projet ; référence sur les garde-fous d'agents",
+   "utility": "faible",
+   "utility_modules": [],
+   "utility_reason": "référence sur les garde-fous d'un agent autonome ; rien à intégrer, l'architecture (portefeuille, auto-modification) est contraire aux règles du projet",
    "status": "analysé",
    "fiche": "03_AI_TOOLS/RL-0007.md",
    "source": null,
@@ -305,6 +334,12 @@
    "concepts": [],
    "priority": "P3",
    "priority_reason": "déjà exploité : a fourni le découpage des données et les hypothèses de la v0.3, closes négatives",
+   "utility": "élevée",
+   "utility_modules": [
+    "validation_recherche",
+    "robots_mt5"
+   ],
+   "utility_reason": "déjà intégrée en partie : découpage des périodes et stress de coûts de la v0.3, repris par EXP-0008 ; données point-in-time et annonces restent à exploiter",
    "status": "analysé",
    "fiche": "../docs/knowledge/KB-002_recherche_performance_2026-11-08.md",
    "experiments": []
@@ -332,6 +367,12 @@
    "concepts": [],
    "priority": "P3",
    "priority_reason": "déjà exploitée : page Audit d'EA et backlog",
+   "utility": "élevée",
+   "utility_modules": [
+    "audit_ea",
+    "validation_recherche"
+   ],
+   "utility_reason": "déjà intégrée : détection grille et martingale de l'Audit d'EA ; DSR, Monte-Carlo par blocs, limite hebdomadaire et spread variable restent au backlog de KB-001",
    "status": "analysé",
    "fiche": "../docs/knowledge/KB-001_recherche_backtest_fragile.md",
    "experiments": []
@@ -360,6 +401,11 @@
    ],
    "priority": "P4",
    "priority_reason": "rejetés par EXP-0006 : stop-out sur le final 2026, drawdown supérieur à 95 %",
+   "utility": "faible",
+   "utility_modules": [
+    "audit_ea"
+   ],
+   "utility_reason": "comparateurs rapportés à côté de nos essais (protocole v0.2) et cas réels pour l'Audit d'EA ; rien à reprendre de leur logique, rejetée par EXP-0006",
    "status": "rejeté",
    "fiche": "../mt5/RESEARCH_V02.md",
    "experiments": [
@@ -567,13 +613,13 @@
    "title": "Balayage asiatique du haut ou du bas de fin de séance New York, puis retournement (XAUUSD)",
    "fiche": "06_EXPERIMENTS/EXP-0008_balayage_asiatique_propose.md",
    "status": "proposé",
-   "code_version": "aucun : non codé",
+   "code_version": "aucun : non codé ; un expert de recherche distinct, jamais dérivé du robot démo, sera commité avant la répétition si le propriétaire l'autorise",
    "markets": [
     "metaux"
    ],
-   "periods": "à fixer par un protocole écrit ; ne consomme aucune période réservée sans décision du propriétaire",
-   "costs": "à fixer : au minimum les conditions de EXP-0001 à EXP-0003 et le stress de coûts de la v0.3",
-   "metrics": "à fixer avant toute mesure : net stressé, t sur rendements journaliers, placebo, comparaison à EXP-0003",
+   "periods": "protocole v1 : répétition 2020-2024 (portes G1-G3, ne décide rien) ; sélection 2017-2019 sur décision du propriétaire ; validation 2015-2016 ; stress 2025 → 2026-10 ; final prospectif ≥ 6 mois",
+   "costs": "conditions de mt5/V03_PROTOCOL.md : XAUUSD M15, modèle 0, 10 000 USD, 1:100 ; décisions sur spread × 2,5 en ticks réels ; glissement sévère 0,30 $ par côté rapporté à part ; aucun swap par construction",
+   "metrics": "rendements nets journaliers stressés, t ≥ 2,4 sur blocs hebdomadaires (Bonferroni, 3 hypothèses asiatiques), 95e centile du placebo, net > C-S1 et C-SENS, drawdown < 10 %, pire trade ≤ 1,5 %, ≥ 50 trades par an",
    "concepts": [
     "C-LIQUIDITY-SWEEP",
     "C-SESSION-EFFECTS"
@@ -581,7 +627,8 @@
    "resources": [
     "RL-0002"
    ],
-   "result": null
+   "result": null,
+   "comparison": "comparée à EXP-0001 et EXP-0003 le 2026-11-11 : diffère par le niveau de référence, la condition et le sens ; recouvre les heures de S1 (porte G1) ; aucune position commune avec S3 (porte G3)"
   }
  ]
 }

@@ -4,10 +4,11 @@
     python3 trading-research-library/tools/library.py add --file T.txt --title "…" [--url U] [--shared-by X] [--author Y] [--media V.mp4]
     python3 trading-research-library/tools/library.py add --url https://github.com/o/r --title "…" --type repository
     python3 trading-research-library/tools/library.py dupes --file T.txt          # doublon exact (empreinte) et concepts proches
-    python3 trading-research-library/tools/library.py validate RL-0008 --category strategies --priority P2 [--status analysé]
+    python3 trading-research-library/tools/library.py validate RL-0012 --category strategies --priority P2 --utility moyenne --module moteur_backtest --reason "…" --utility-reason "…"
+    python3 trading-research-library/tools/library.py assess RL-0002 [--priority P3] [--utility faible] [--module …] --reason "…"   # réévaluation, historique conservé
     python3 trading-research-library/tools/library.py status RL-0002 formalisé [--experiment EXP-0008]
     python3 trading-research-library/tools/library.py link RL-0002 EXP-0008        # rattache sans changer le statut
-    python3 trading-research-library/tools/library.py search [--category C] [--market M] [--priority P] [--status S] [--concept C] [--text T]
+    python3 trading-research-library/tools/library.py search [--category C] [--market M] [--priority P] [--utility U] [--module M] [--status S] [--concept C] [--text T]
     python3 trading-research-library/tools/library.py verify                      # intégrité : empreintes, liens, statuts, INDEX.md à jour
     python3 trading-research-library/tools/library.py render                      # régénère INDEX.md depuis catalog.json
 
@@ -17,6 +18,9 @@ Règles :
 - Une source importée est copiée dans sources/<id>/, en lecture seule, avec son empreinte SHA-256. Elle ne change plus.
 - Catégorie et priorité ne sont que des PROPOSITIONS : une personne les valide. Une performance annoncée n'augmente
   jamais une priorité ; elle est listée comme affirmation non vérifiée.
+- Deux évaluations distinctes : la PRIORITÉ de recherche (P1-P4, l'idée vaut-elle un test ?) et l'UTILITÉ TECHNIQUE
+  (élevée / moyenne / faible / nulle : que peut en reprendre le code d'AI Trader Optimizer ?). L'utilité n'est jamais
+  proposée automatiquement : une personne la fixe, avec sa raison et les modules concernés.
 - Aucun statut retenu / rejeté / inconclusif sans expérience enregistrée qui porte un résultat. Rien n'est jamais
   validé automatiquement.
 """
@@ -40,7 +44,7 @@ REFUSED_SUFFIXES = {".py", ".sh", ".bash", ".zsh", ".js", ".mjs", ".ts", ".exe",
                     ".bat", ".cmd", ".ps1", ".jar", ".app", ".pkg", ".dmg", ".command", ".scpt", ".html", ".htm"}
 MAX_BYTES = 1_000_000
 DRAFT_MARK = "<!-- BROUILLON : à relire et compléter par une personne avant validation -->"
-INDEX_FIELDS = ("id", "title", "source_url", "author", "shared_by", "added", "category", "secondary", "markets", "topic", "priority", "status", "fiche")
+INDEX_FIELDS = ("id", "title", "source_url", "author", "shared_by", "added", "category", "secondary", "markets", "topic", "priority", "utility", "status", "fiche")
 
 
 class LibraryError(Exception):
@@ -219,7 +223,7 @@ def draft_fiche(e: dict, text: str | None) -> str:
         ("6. Gestion du risque présentée", unknown),
         ("7. Performances annoncées et résultats vérifiés", f"Annoncées (extraites automatiquement) :\n{claims}\n\nVérifiées : **aucune**."),
         ("8. Hypothèses implicites et informations manquantes", "À rédiger."),
-        ("9. Mise en œuvre possible dans AI Trader Optimizer", "À rédiger."),
+        ("9. Mise en œuvre possible dans AI Trader Optimizer", "À rédiger.\n\n**Utilité technique : à évaluer** (élevée / moyenne / faible / nulle), avec les modules concernés et la raison. Elle est distincte de la priorité."),
         ("10. Difficulté de développement", "À évaluer."),
         ("11. Risques techniques et financiers", "À évaluer."),
         ("12. Expériences nécessaires", "Aucune expérience tant que la fiche n'est pas formalisée (`06_EXPERIMENTS/README.md`)."),
@@ -227,12 +231,20 @@ def draft_fiche(e: dict, text: str | None) -> str:
         ("14. Liens", f"Concepts : {', '.join(e['concepts']) or 'aucun'}. Ressources proches : {links}."),
     ]
     body = "\n\n".join(f"## {h}\n{t}" for h, t in sections)
-    return f"# {e['id']} — {e['title']}\n\n{DRAFT_MARK}\n\n**Statut : nouveau. Priorité : non validée.** Une priorité ne prouve aucune performance.\n\n{body}\n"
+    return f"# {e['id']} — {e['title']}\n\n{DRAFT_MARK}\n\n**Statut : nouveau. Priorité : non validée. Utilité technique : non évaluée.** Une priorité ne prouve aucune performance.\n\n{body}\n"
 
 
 # ---------- validation et statuts ----------
-def validate(root: Path, rid: str, *, category: str, priority: str, status: str = "analysé", reason: str | None = None,
-             markets: list[str] | None = None, topic: str | None = None) -> dict:
+def _check_utility(taxonomy: dict, utility: str | None, modules: list[str] | None) -> None:
+    if utility is not None and utility not in taxonomy["utility_levels"]:
+        raise LibraryError(f"utilité inconnue : {utility} ({' / '.join(taxonomy['utility_levels'])})")
+    for m in modules or []:
+        if m not in taxonomy["modules"]:
+            raise LibraryError(f"module inconnu : {m} ({', '.join(taxonomy['modules'])})")
+
+
+def validate(root: Path, rid: str, *, category: str, priority: str, utility: str, utility_reason: str, modules: list[str] | None = None,
+             status: str = "analysé", reason: str | None = None, markets: list[str] | None = None, topic: str | None = None) -> dict:
     taxonomy, catalog = load(root, "taxonomy.json"), load(root, "catalog.json")
     entry_path, fiche_path = root / "00_INBOX" / f"{rid}.json", root / "00_INBOX" / f"{rid}.md"
     if not entry_path.exists():
@@ -241,6 +253,9 @@ def validate(root: Path, rid: str, *, category: str, priority: str, status: str 
         raise LibraryError(f"catégorie inconnue : {category}")
     if priority not in taxonomy["priorities"]:
         raise LibraryError(f"priorité inconnue : {priority}")
+    _check_utility(taxonomy, utility, modules)
+    if not (utility_reason or "").strip():
+        raise LibraryError("l'utilité technique exige une raison écrite (--utility-reason)")
     if status not in ("nouveau", "analysé"):
         raise LibraryError("à la validation, le statut est nouveau ou analysé : la suite passe par `status`, avec ses preuves")
     fiche = fiche_path.read_text(encoding="utf-8")
@@ -250,7 +265,8 @@ def validate(root: Path, rid: str, *, category: str, priority: str, status: str 
     folder = taxonomy["categories"][category]["folder"]
     dest = root / folder / f"{rid}.md"
     dest.write_text(fiche, encoding="utf-8")
-    entry.update({"category": category, "priority": priority, "priority_reason": reason or "; ".join(entry["proposal"]["reasons"]), "status": status,
+    entry.update({"category": category, "priority": priority, "priority_reason": reason or "; ".join(entry["proposal"]["reasons"]),
+                  "utility": utility, "utility_modules": modules or [], "utility_reason": utility_reason, "status": status,
                   "fiche": f"{folder}/{rid}.md"})
     if markets:
         entry["markets"] = markets
@@ -266,6 +282,34 @@ def validate(root: Path, rid: str, *, category: str, priority: str, status: str 
     save_catalog(root, catalog)
     entry_path.unlink()
     fiche_path.unlink()
+    render(root)
+    return entry
+
+
+def assess(root: Path, rid: str, *, reason: str, priority: str | None = None, utility: str | None = None, modules: list[str] | None = None,
+           today: str | None = None) -> dict:
+    """Re-assess priority and/or technical utility. The previous assessment is kept in `assessment_history`; the status never moves."""
+    taxonomy, catalog = load(root, "taxonomy.json"), load(root, "catalog.json")
+    entry = next((r for r in catalog["resources"] if r["id"] == rid), None)
+    if entry is None:
+        raise LibraryError(f"{rid} absent de l'index")
+    if not (reason or "").strip():
+        raise LibraryError("une réévaluation exige une raison écrite (--reason)")
+    if priority is None and utility is None and modules is None:
+        raise LibraryError("rien à réévaluer : donner --priority, --utility ou --module")
+    if priority is not None and priority not in taxonomy["priorities"]:
+        raise LibraryError(f"priorité inconnue : {priority}")
+    _check_utility(taxonomy, utility, modules)
+    entry.setdefault("assessment_history", []).append(
+        {"until": today or date.today().isoformat(), "priority": entry["priority"], "priority_reason": entry["priority_reason"],
+         "utility": entry.get("utility"), "utility_modules": entry.get("utility_modules", []), "utility_reason": entry.get("utility_reason")})
+    if priority is not None:
+        entry["priority"], entry["priority_reason"] = priority, reason
+    if utility is not None or modules is not None:
+        entry["utility"] = utility or entry.get("utility")
+        entry["utility_modules"] = modules if modules is not None else entry.get("utility_modules", [])
+        entry["utility_reason"] = reason
+    save_catalog(root, catalog)
     render(root)
     return entry
 
@@ -323,7 +367,7 @@ def link(root: Path, rid: str, experiment: str) -> dict:
 
 
 # ---------- recherche et index ----------
-def search(root: Path, *, category=None, market=None, priority=None, status=None, concept=None, text=None) -> list[dict]:
+def search(root: Path, *, category=None, market=None, priority=None, utility=None, module=None, status=None, concept=None, text=None) -> list[dict]:
     out = []
     for r in load(root, "catalog.json")["resources"]:
         if category and category not in [r["category"], *r.get("secondary", [])]:
@@ -331,6 +375,10 @@ def search(root: Path, *, category=None, market=None, priority=None, status=None
         if market and market not in r["markets"]:
             continue
         if priority and r["priority"] != priority:
+            continue
+        if utility and r.get("utility") != utility:
+            continue
+        if module and module not in r.get("utility_modules", []):
             continue
         if status and r["status"] != status:
             continue
@@ -355,17 +403,22 @@ def render_text(root: Path) -> str:
     res = sorted(catalog["resources"], key=lambda r: r["id"])
     lines = ["# Index de la bibliothèque de recherche", "",
              "**Généré par `tools/library.py render` depuis `catalog.json` : ne pas éditer à la main.** Une priorité n'est jamais une preuve de performance. Les performances citées dans les fiches sont annoncées par leurs auteurs, non vérifiées sauf mention contraire.", "",
-             "| Id | Titre | Source | Auteur | Partagé par | Ajout | Catégorie | Secondaires | Marchés | Stratégie ou technologie | Priorité | Statut | Fiche |",
-             "|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
+             "**Deux évaluations distinctes.** La priorité (P1-P4) dit si l'idée vaut un test. L'utilité technique dit ce que le code d'AI Trader Optimizer peut en reprendre, que la stratégie marche ou non.", "",
+             "| Id | Titre | Source | Auteur | Partagé par | Ajout | Catégorie | Secondaires | Marchés | Stratégie ou technologie | Priorité | Utilité technique | Statut | Fiche |",
+             "|---|---|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for r in res:
         link = f"[fiche]({r['fiche']})" if r["fiche"] else "—"
         url = r["source_url"] if r["source_url"].startswith("http") else r["source_url"]
         lines.append("| " + " | ".join([r["id"], _cell(r["title"]), _cell(url), _cell(r["author"]), _cell(r["shared_by"]), r["added"], _cell(r["category"]),
-                                        _cell(r.get("secondary")), _cell(r["markets"]), _cell(r["topic"]), _cell(r["priority"]), _cell(r["status"]), link]) + " |")
+                                        _cell(r.get("secondary")), _cell(r["markets"]), _cell(r["topic"]), _cell(r["priority"]), _cell(r.get("utility")), _cell(r["status"]), link]) + " |")
     lines += ["", "## Par priorité"]
     for p, label in taxonomy["priorities"].items():
         ids = [r["id"] for r in res if r["priority"] == p]
         lines.append(f"- **{p}** ({label}) : {', '.join(ids) or 'aucune'}")
+    lines += ["", "## Par utilité technique"]
+    for u, label in taxonomy["utility_levels"].items():
+        rows = [f"{r['id']} ({', '.join(r.get('utility_modules', [])) or 'aucun module'})" for r in res if r.get("utility") == u]
+        lines.append(f"- **{u}** ({label}) : {'; '.join(rows) or 'aucune'}")
     lines += ["", "## Par statut"]
     for s in taxonomy["statuses"]:
         ids = [r["id"] for r in res if r["status"] == s]
@@ -424,6 +477,13 @@ def verify(root: Path) -> list[str]:
             problems.append(f"{rid} : priorité invalide {r['priority']}")
         if r["status"] not in taxonomy["statuses"]:
             problems.append(f"{rid} : statut invalide {r['status']}")
+        if r.get("utility") not in taxonomy["utility_levels"]:
+            problems.append(f"{rid} : utilité technique invalide ou absente {r.get('utility')}")
+        elif not (r.get("utility_reason") or "").strip():
+            problems.append(f"{rid} : utilité technique sans raison écrite")
+        for m in r.get("utility_modules", []):
+            if m not in taxonomy["modules"]:
+                problems.append(f"{rid} : module inconnu {m}")
         if r["status"] in taxonomy["final_statuses"] + ["testé", "prêt_à_tester"] and not r["experiments"]:
             problems.append(f"{rid} : statut {r['status']} sans expérience liée")
         for m in r["markets"]:
@@ -477,10 +537,19 @@ def main(argv: list[str] | None = None) -> int:
     v.add_argument("id")
     v.add_argument("--category", required=True)
     v.add_argument("--priority", required=True)
+    v.add_argument("--utility", required=True)
+    v.add_argument("--utility-reason", required=True)
+    v.add_argument("--module", action="append")
     v.add_argument("--status", default="analysé")
     v.add_argument("--reason")
     v.add_argument("--market", action="append")
     v.add_argument("--topic")
+    w = sub.add_parser("assess")
+    w.add_argument("id")
+    w.add_argument("--priority")
+    w.add_argument("--utility")
+    w.add_argument("--module", action="append")
+    w.add_argument("--reason", required=True)
     s = sub.add_parser("status")
     s.add_argument("id")
     s.add_argument("new")
@@ -489,7 +558,7 @@ def main(argv: list[str] | None = None) -> int:
     k.add_argument("id")
     k.add_argument("experiment")
     q = sub.add_parser("search")
-    for k in ("category", "market", "priority", "status", "concept", "text"):
+    for k in ("category", "market", "priority", "utility", "module", "status", "concept", "text"):
         q.add_argument(f"--{k}")
     sub.add_parser("verify")
     sub.add_parser("render")
@@ -505,7 +574,7 @@ def main(argv: list[str] | None = None) -> int:
             for r in p["reasons"]:
                 print(f"  - {r}")
             print(f"  ressources proches : {', '.join(e['duplicates']['related']) or 'aucune'}")
-            print(f"  ensuite : compléter la fiche, retirer la marque BROUILLON, puis `validate {e['id']} --category … --priority …`")
+            print(f"  ensuite : compléter la fiche, retirer la marque BROUILLON, puis `validate {e['id']} --category … --priority … --utility … --utility-reason …`")
         elif args.cmd == "dupes":
             text = read_text_source(args.file) if args.file else None
             digest = sha256_of(args.file) if args.file else None
@@ -514,8 +583,12 @@ def main(argv: list[str] | None = None) -> int:
             print(f"concepts reconnus : {', '.join(res['concepts']) or 'aucun'}")
             print(f"ressources sur les mêmes concepts : {', '.join(res['related']) or 'aucune'}")
         elif args.cmd == "validate":
-            e = validate(root, args.id, category=args.category, priority=args.priority, status=args.status, reason=args.reason, markets=args.market, topic=args.topic)
-            print(f"{e['id']} indexée : {e['fiche']}, {e['priority']}, {e['status']}")
+            e = validate(root, args.id, category=args.category, priority=args.priority, utility=args.utility, utility_reason=args.utility_reason,
+                         modules=args.module, status=args.status, reason=args.reason, markets=args.market, topic=args.topic)
+            print(f"{e['id']} indexée : {e['fiche']}, {e['priority']}, utilité {e['utility']}, {e['status']}")
+        elif args.cmd == "assess":
+            e = assess(root, args.id, reason=args.reason, priority=args.priority, utility=args.utility, modules=args.module)
+            print(f"{e['id']} : priorité {e['priority']}, utilité {e['utility']} ({', '.join(e['utility_modules']) or 'aucun module'}) ; statut inchangé : {e['status']} ; évaluation précédente conservée")
         elif args.cmd == "status":
             e = set_status(root, args.id, args.new, args.experiment)
             print(f"{e['id']} : {e['status']}")
@@ -523,9 +596,9 @@ def main(argv: list[str] | None = None) -> int:
             e = link(root, args.id, args.experiment)
             print(f"{e['id']} liée à {args.experiment} ; statut inchangé : {e['status']}")
         elif args.cmd == "search":
-            res = search(root, **{k: getattr(args, k) for k in ("category", "market", "priority", "status", "concept", "text")})
+            res = search(root, **{k: getattr(args, k) for k in ("category", "market", "priority", "utility", "module", "status", "concept", "text")})
             for r in res:
-                print(f"{r['id']}  {r['priority']}  {r['status']:<12} {r['category']:<16} {', '.join(r['markets']):<18} {r['title']}")
+                print(f"{r['id']}  {r['priority']}  {r.get('utility') or '—':<8} {r['status']:<12} {r['category']:<16} {', '.join(r['markets']):<18} {r['title']}")
             print(f"{len(res)} ressource(s)")
         elif args.cmd == "render":
             render(root)

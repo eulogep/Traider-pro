@@ -42,8 +42,11 @@ python3 trading-research-library/tools/library.py add --file ma_transcription.tx
 python3 trading-research-library/tools/library.py add --url https://github.com/o/r --type repository --title "…"     # lien seul, rien téléchargé
 # 3. une personne complète la fiche (14 sections), corrige au besoin les concepts dans 00_INBOX/<id>.json, retire la marque BROUILLON
 # 4. validation : la fiche rejoint son dossier, l'index est régénéré
-python3 trading-research-library/tools/library.py validate RL-0012 --category strategies --priority P2 --market forex --reason "…"
+python3 trading-research-library/tools/library.py validate RL-0012 --category strategies --priority P2 --market forex --reason "…" \
+    --utility moyenne --module moteur_backtest --utility-reason "…"
 python3 trading-research-library/tools/library.py verify
+# plus tard : réévaluer la priorité ou l'utilité ; l'évaluation précédente est conservée dans assessment_history
+python3 trading-research-library/tools/library.py assess RL-0012 --priority P3 --reason "…"
 ```
 
 ## Retrouver
@@ -52,6 +55,7 @@ python3 trading-research-library/tools/library.py search --category strategies
 python3 trading-research-library/tools/library.py search --market crypto --priority P4
 python3 trading-research-library/tools/library.py search --status analysé --concept C-LIQUIDITY-SWEEP
 python3 trading-research-library/tools/library.py search --text "fair value gap"
+python3 trading-research-library/tools/library.py search --utility moyenne --module risk_guardian
 ```
 
 ## Du statut à l'expérience
@@ -64,7 +68,11 @@ python3 trading-research-library/tools/library.py search --text "fair value gap"
 - Une expérience précise la version du code, les marchés, les périodes, les coûts, les mesures et le résultat. Ses statuts : `proposé → protocole_figé → en_cours → retenu / rejeté / inconclusif`.
 - Les règles de `mt5/V03_PROTOCOL.md` restent valables : périodes réservées, critères écrits avant la mesure, aucun réglage choisi d'après les résultats.
 
-## Priorités
+## Deux évaluations distinctes
+- **La priorité de recherche (P1 à P4)** dit si l'idée vaut un test.
+- **L'utilité technique** dit ce que le code d'AI Trader Optimizer peut reprendre de la ressource, que la stratégie marche ou non. Un dépôt rejeté comme stratégie peut contenir un garde-fou utile ; une stratégie prometteuse peut ne rien apporter au code.
+
+### Priorités
 | | Sens |
 |---|---|
 | P1 | valeur expérimentale élevée et mise en œuvre réaliste |
@@ -72,7 +80,18 @@ python3 trading-research-library/tools/library.py search --text "fair value gap"
 | P3 | idée à surveiller |
 | P4 | rejetée, non vérifiable ou redondante |
 
-La proposition automatique ne regarde que des signaux de règles (entrée, stop, objectif, clôture), les signaux de promotion (« commente », « DM », « lien en bio ») et les expériences déjà faites sur le même concept. Une personne la confirme ou la change, avec une raison écrite.
+### Utilité technique
+| | Sens |
+|---|---|
+| élevée | apporte une méthode, une donnée ou un garde-fou qui manque, réutilisable presque tel quel |
+| moyenne | utile après réécriture ou adaptation dans notre code |
+| faible | référence ou comparateur seulement, rien à intégrer |
+| nulle | rien à intégrer, ou contraire aux règles du projet |
+
+Elle cite les **modules** concernés : `moteur_backtest`, `risk_guardian`, `validation_recherche`, `audit_ea`, `simulations_externes`, `robots_mt5` (robots de recherche, jamais le robot démo), `donnees`, `bibliotheque`. Elle n'est **jamais proposée automatiquement** : une personne la fixe à la validation, avec une raison écrite. « Utile » ne veut jamais dire « à installer » : un code tiers est réécrit chez nous, jamais exécuté.
+
+### Comment la priorité est proposée
+La proposition automatique ne regarde que des signaux de règles (entrée, stop, objectif, clôture), les signaux de promotion (« commente », « DM », « lien en bio ») et les expériences déjà faites sur le même concept. Une personne la confirme ou la change, avec une raison écrite. Une réévaluation passe par `assess`, qui garde l'évaluation précédente et ne change jamais le statut.
 
 ## Tests
 `quant/tests/test_research_library.py`, lancés avec `pnpm quant:test`. Ils couvrent la cohérence du catalogue, l'index généré, l'intégrité des sources, l'import de bout en bout, les doublons, le refus des exécutables, l'absence d'effet des gains annoncés et les règles de statut.

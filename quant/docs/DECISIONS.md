@@ -167,6 +167,10 @@ une variante sur les mêmes années. *Écarté aussi :* consulter 2025 pour S1 �
 
 **D-lib-3 · Aucune priorité P1 à l'import initial.** Aucune des sept ressources ne fournit des règles complètes ; les deux plus codables (RL-0001, RL-0002) restent P2. Les performances annoncées n'entrent jamais dans la priorité.
 
+**D-lib-4 · Priorité et utilité technique séparées (propriétaire, 2026-11-11).** La priorité dit si l'idée vaut un test ; l'utilité dit ce que notre code peut en reprendre, que la stratégie marche ou non : RL-0009 est P3 mais d'utilité élevée, RL-0010 est rejetée mais reste un comparateur. L'utilité n'est jamais proposée automatiquement, et toute réévaluation garde la précédente. *Écarté :* une note unique, qui aurait mélangé « à tester » et « à réutiliser ».
+
+**D-lib-5 · EXP-0008 formalisée après comparaison, pas lancée (propriétaire, 2026-11-11).** Elle diffère de S1 et de S3 par le niveau de référence, la condition et le sens, et deux de ces différences se contrôlent sans regarder un résultat : les portes G1 et G3. Seuil t ≥ 2,4, car c'est la troisième hypothèse testée sur la séance asiatique. Stop, objectif et taille repris de la v0.2, faute d'indication dans la source. Le protocole n'est ni figé ni codé ; tout essai attend l'approbation du propriétaire et une autorisation de backtest.
+
 **D-pilot-4 · Nouveau compte démo plutôt que réécriture d'historique (propriétaire, 2026-11-09).** L'ancien compte et ses mots de passe sont compromis ; le numéro publié devient celui d'un compte abandonné, et aucune empreinte de référence n'est touchée. Session de 5 jours ouvrés au plus, du lundi au vendredi, robot identique à `ato-gold-pilot-0.3.1` plus le correctif d'empreinte `c0425dbdb3000f4d`. 0.3.0 n'est jamais utilisée sur un compte. Aucune optimisation lancée.
 
 **D-v03-4 · H1 et H3 closes, H5 non lancée (propriétaire, 2026-11-09).** Résultats négatifs sur la seule répétition 2020-2024. Critères, chiffres et code inchangés ; périodes réservées non consommées. Toute nouvelle stratégie sera justifiée avant tout essai : `../../mt5/V03_CLOSURE.md`.

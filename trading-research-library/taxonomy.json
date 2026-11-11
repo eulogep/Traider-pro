@@ -313,6 +313,22 @@
   "P3": "idée à surveiller",
   "P4": "rejetée, non vérifiable ou redondante"
  },
+ "utility_levels": {
+  "élevée": "apporte au projet une méthode, une donnée ou un garde-fou qui lui manque, réutilisable presque tel quel",
+  "moyenne": "utile après réécriture ou adaptation dans notre code",
+  "faible": "référence ou comparateur seulement, rien à intégrer",
+  "nulle": "rien à intégrer, ou contraire aux règles du projet"
+ },
+ "modules": {
+  "moteur_backtest": "quant/src/ai_trader_optimizer/backtest, features, strategies",
+  "risk_guardian": "quant/src/ai_trader_optimizer/risk",
+  "validation_recherche": "quant/src/ai_trader_optimizer/research, quant/research_campaign",
+  "audit_ea": "quant/src/ai_trader_optimizer/ea_audit",
+  "simulations_externes": "quant/src/ai_trader_optimizer/external_lab",
+  "robots_mt5": "mt5/ (robots de recherche, testeur seulement ; jamais le robot démo)",
+  "donnees": "quant/src/ai_trader_optimizer/data et historiques de marché",
+  "bibliotheque": "trading-research-library/"
+ },
  "rule_signals": [
   "entry",
   "entrée",

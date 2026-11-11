@@ -27,6 +27,7 @@
 
 ## Ce qui ressort
 1. **RL-0002 recoupe nos résultats négatifs.** Deux hypothèses sur la séance asiatique de l'or ont déjà été rejetées (EXP-0001 et EXP-0003). RL-0002 en propose une troisième, de sens opposé à EXP-0003 : se retourner après le balayage au lieu de suivre la cassure. Elle tombe à l'heure où, sur notre serveur, le spread double et où aucune exécution n'est possible entre 23:00 et 23:59. Une expérience est **proposée**, pas lancée : EXP-0008.
+   *Correction du 2026-11-11, après la comparaison règle par règle demandée par le propriétaire :* « de sens opposé à EXP-0003 » est inexact. S3 suivait la cassure du range asiatique pendant Londres ; EXP-0008 prend un autre niveau (fin de New York la veille), à un autre moment (l'Asie), et se retourne. Le détail est dans la fiche d'EXP-0008.
 2. **Les performances annoncées ne valent rien en l'état** : 90 % de gain, 80 000 $ en six mois, 1 500 → 8 000 $ en une nuit, 40 000 → 230 000 $ en trois mois. Aucune ne vient avec des règles complètes, des coûts ou un test hors échantillon. Elles sont citées dans les fiches, sans effet sur les priorités.
 3. **La vidéo RL-0005 contredit sa propre source.** Elle promet des « trades gagnants automatiquement » ; le dépôt qu'elle présente conclut « close to a coin flip », exige deux « yes » humains avant un ordre et paper-trade par défaut.
 4. **Trois ressources sur sept relient une IA à un compte.** RL-0004 et RL-0007 le font sans validation humaine. Le projet l'interdit, et ces fiches expliquent pourquoi.
