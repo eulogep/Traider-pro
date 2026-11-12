@@ -1,0 +1,25 @@
+{
+ "XAUUSD_M1_mqdemo": {
+  "symbol": "XAUUSD",
+  "source": "exports M1 du Strategy Tester, serveur MetaQuotes-Demo (mt5/results/export_XAUUSD_M1_*.csv de la copie principale, lus sans les modifier)",
+  "terms": "données du serveur de démonstration, usage local de recherche ; non redistribuées (hors git)",
+  "format": "mt5_export",
+  "timezone": "Europe/Athens",
+  "base_minutes": 1,
+  "point": 0.01,
+  "splits": {
+   "dev": ["2020-01-01", "2024-12-31"],
+   "sel": ["2017-01-01", "2019-12-31"],
+   "val": ["2015-01-01", "2016-12-31"],
+   "stress": ["2025-01-01", "2026-10-31"]
+  },
+  "sealed": ["sel", "val"],
+  "costs": {
+   "nominal": {"spread_mult": 1.0, "slippage": 0.0, "commission": 0.0, "swap_mult": 1.0},
+   "stressed": {"spread_mult": 2.5, "slippage": 0.05, "commission": 0.0, "swap_mult": 1.5},
+   "severe": {"spread_mult": 4.0, "slippage": 0.30, "commission": 0.0, "swap_mult": 1.5}
+  },
+  "swap_rate_per_night": {"long": 0.000053, "short": 0.000019},
+  "swap_note": "coût par nuit en fraction du prix, d'après trois trades de 2024 seulement (mt5/V03_ROADMAP.md) : ordre de grandeur, triplé le mercredi"
+ }
+}
