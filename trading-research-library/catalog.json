@@ -736,7 +736,8 @@
     "C-OPENING-RANGE-BREAKOUT"
    ],
    "resources": [],
-   "result": "inconclusive : 378 essais, aucun candidat, aucun t ≥ 2,5 ; bande de bruit positive dans 12 configurations sur 12, Reality Check p = 0,063, meilleure configuration t = 1,95 qui n'échoue qu'au seuil de significativité ; toutes les autres familles négatives ou indiscernables du hasard"
+   "result": "inconclusive : 378 essais, aucun candidat, aucun t ≥ 2,5 ; bande de bruit positive dans 12 configurations sur 12, Reality Check p = 0,063, meilleure configuration t = 1,95 qui n'échoue qu'au seuil de significativité ; toutes les autres familles négatives ou indiscernables du hasard",
+   "audit_note": "Audit indépendant du 2026-11-12, constat 5 : la mesure en portefeuille n'est pas celle d'un seul livre (poids variables, placebo non pondéré, N non cumulé). Mesure à refaire ; le verdict (aucun candidat) n'en dépend pas."
   }
  ]
 }

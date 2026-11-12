@@ -1,0 +1,83 @@
+{
+ "XAUUSD_M1_mqdemo": {
+  "trials": 378,
+  "changed": 4,
+  "max_abs_net_change": 0.503,
+  "mean_abs_net_change": 0.005,
+  "corr_t": 1.0,
+  "recorded": {
+   "t_ge_2_5": 0,
+   "max_t": 2.195,
+   "net_pos": 37
+  },
+  "corrected": {
+   "t_ge_2_5": 0,
+   "max_t": 2.195,
+   "net_pos": 37,
+   "best": {
+    "family": "imom_asia_london",
+    "trial": "a9067ccd",
+    "recorded_t": 2.195
+   }
+  },
+  "noise_band": {
+   "recorded_pos": 11,
+   "corrected_pos": 11,
+   "corrected_max_t": 1.496
+  }
+ },
+ "BTCUSDT_5m_binance": {
+  "trials": 378,
+  "changed": 245,
+  "max_abs_net_change": 12.515,
+  "mean_abs_net_change": 0.689,
+  "corr_t": 0.9998,
+  "recorded": {
+   "t_ge_2_5": 1,
+   "max_t": 2.672,
+   "net_pos": 98
+  },
+  "corrected": {
+   "t_ge_2_5": 1,
+   "max_t": 2.672,
+   "net_pos": 98,
+   "best": {
+    "family": "meanrev_boll",
+    "trial": "c3088596",
+    "recorded_t": 2.672
+   }
+  },
+  "noise_band": {
+   "recorded_pos": 12,
+   "corrected_pos": 12,
+   "corrected_max_t": 2.101
+  }
+ },
+ "ETHUSDT_5m_binance": {
+  "trials": 378,
+  "changed": 264,
+  "max_abs_net_change": 13.835,
+  "mean_abs_net_change": 0.703,
+  "corr_t": 0.9999,
+  "recorded": {
+   "t_ge_2_5": 1,
+   "max_t": 2.523,
+   "net_pos": 84
+  },
+  "corrected": {
+   "t_ge_2_5": 1,
+   "max_t": 2.565,
+   "net_pos": 84,
+   "best": {
+    "family": "sweep_ny_asia",
+    "trial": "b1e3afc7",
+    "recorded_t": 2.523
+   }
+  },
+  "noise_band": {
+   "recorded_pos": 12,
+   "corrected_pos": 12,
+   "corrected_max_t": 2.317
+  }
+ }
+}

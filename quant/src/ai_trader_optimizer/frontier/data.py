@@ -145,9 +145,11 @@ def load(dataset: str, role: str, *, candidate: str | None = None, registry: Reg
     spec = specs(spec_path)[dataset]
     if role not in spec["splits"]:
         raise DataError(f"rôle inconnu pour {dataset} : {role}")
-    if role in spec.get("sealed", []):
+    if role in spec.get("sealed", []) or role == "stress":
+        # Sealed periods AND the stress period: only for a frozen candidate, after its own unsealing (lab.run_candidate).
         reg = registry or Registry(REGISTRY_PATH)
-        if not candidate or candidate not in reg.unsealed(dataset, role) or reg.frozen(candidate) is None:
+        frozen = reg.frozen(candidate) if candidate else None
+        if frozen is None or dataset not in [frozen["dataset"], *frozen.get("datasets", [])] or candidate not in reg.unsealed(dataset, role):
             raise DataError(f"{dataset}/{role} est une période scellée : il faut un candidat gelé et son descellement dans le registre")
     start, end = (pd.Timestamp(x) for x in spec["splits"][role])
     parts = []

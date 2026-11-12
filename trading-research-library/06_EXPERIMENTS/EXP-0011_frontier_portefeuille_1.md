@@ -18,5 +18,5 @@ La bande de bruit (momentum intrajournalier d'après Zarattini, Aziz et Barbon 2
 
 Toutes les autres familles sont négatives ou indiscernables du hasard en portefeuille, y compris le balayage de fin de New York issu de RL-0002.
 
-## Réserve
-L'audit indépendant du simulateur n'a pas encore pu être mené à terme. Ces résultats en dépendent.
+## Réserve de l'audit indépendant (2026-11-12)
+La mesure en portefeuille n'est pas celle d'un seul livre : un actif y pèse 100 % quand il cote seul et un tiers quand trois cotent, le placebo n'a pas les mêmes poids, et le nombre d'essais devrait se cumuler sur les quatre jeux. **Cette mesure est à refaire.** Son verdict, aucun candidat, n'en dépend pas.

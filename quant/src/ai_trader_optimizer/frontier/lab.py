@@ -70,6 +70,18 @@ def committed_hypothesis(path: Path) -> dict:
     return hyp
 
 
+def series_hash(daily: pd.Series) -> str:
+    """Fingerprint of a daily return series: recorded with the result, verified every time the series is read."""
+    return hashlib.sha256(daily.index.asi8.tobytes() + daily.to_numpy(dtype="float64").tobytes()).hexdigest()
+
+
+def check_same_hypothesis(reg: Registry, family: str, dataset: str, hyp: dict) -> None:
+    """A hypothesis file that changed after its first trial is another hypothesis: it needs another label."""
+    earlier = {t.get("hypothesis_sha256") for t in reg.trials(dataset=dataset, family=family)} - {None}
+    if earlier and earlier != {hyp["_sha256"]}:
+        raise LabError(f"la fiche {hyp['id']} a changé depuis ses premiers essais : une grille modifiée exige une nouvelle étiquette")
+
+
 def results_dir(dataset: str, role: str) -> Path:
     path = lab_dir() / "results" / dataset / role
     path.mkdir(parents=True, exist_ok=True)
@@ -116,15 +128,19 @@ def _work(job: tuple[str, str, dict]) -> tuple[str, dict]:
     tid, family, params = job
     body, daily = measure(_STATE["ctx"], _STATE["bars"], family, params, seed=int(tid[:8], 16))
     daily.to_frame("ret").to_parquet(results_dir(_STATE["bars"].dataset, _STATE["bars"].role) / f"{tid}.parquet")
-    return tid, body
+    return tid, {**body, "daily_sha256": series_hash(daily)}
 
 
-def run_hypothesis(path: Path, *, role: str = "dev", workers: int = 1, registry: Registry | None = None, candidate: str | None = None) -> list[dict]:
-    """Every configuration of a committed hypothesis on one role of its dataset. Returns the recorded results."""
+def run_hypothesis(path: Path, *, role: str = "dev", workers: int = 1, registry: Registry | None = None) -> list[dict]:
+    """Every configuration of a committed hypothesis on DEV. Any other period goes through `run_candidate`, one frozen
+    configuration at a time: a grid is never run on a sealed or stress period."""
+    if role != "dev":
+        raise LabError("une grille ne se mesure que sur DEV : les périodes scellées et de stress passent par un candidat gelé")
     hyp = committed_hypothesis(path)
     reg = registry or Registry(REGISTRY_PATH)
     fn, dataset, code = hyp["family"], hyp["dataset"], code_hash()
     family = hyp.get("label", fn)  # one registry family per hypothesis file: its grid defines the neighbours
+    check_same_hypothesis(reg, family, dataset, hyp)
     configs = grid(hyp["grid"])
     # A question already asked is never asked again, even after the code has changed: its recorded answer stands.
     done = {canonical(t["params"]): t for t in reg.trials(dataset=dataset, role=role, family=family)}
@@ -141,7 +157,7 @@ def run_hypothesis(path: Path, *, role: str = "dev", workers: int = 1, registry:
         reg.append("reserve", {"trial": tid, "family": family, "fn": fn, "dataset": dataset, "role": role, "params": params, "scenario": "stressed",
                                "code": code, "hypothesis": hyp["id"], "hypothesis_sha256": hyp["_sha256"], "commit": hyp["_commit"]})
     if jobs:
-        bars = load(dataset, role, candidate=candidate, registry=reg)
+        bars = load(dataset, role, registry=reg)
         _STATE.update(bars=bars, ctx=Ctx(bars.frame, bars.spec["timezone"], base_minutes=bars.spec.get("base_minutes", 1)))
         if workers > 1:
             import multiprocessing
@@ -154,9 +170,56 @@ def run_hypothesis(path: Path, *, role: str = "dev", workers: int = 1, registry:
     return [t for t in reg.trials(dataset=dataset, role=role, family=family) if t["result"] is not None]
 
 
+# ---------------------------------------------------------------- frozen candidates and guarded periods
+def freeze_candidate(trial: str, candidate: str, *, registry: Registry | None = None, hypotheses_dir: Path | None = None) -> dict:
+    """Freeze ONE configuration that passed every DEV criterion of the protocol: rule, parameters and code are fixed."""
+    reg = registry or Registry(REGISTRY_PATH)
+    source = next((t for t in reg.trials(role="dev") if t["trial"] == trial and t["result"] is not None), None)
+    if source is None:
+        raise LabError(f"essai DEV inconnu ou sans résultat : {trial}")
+    if "components" in source:
+        raise LabError("un portefeuille ne se gèle pas ici : sa mesure est à refaire (audit indépendant, constat 5)")
+    if trial not in evaluate(source["dataset"], registry=reg, hypotheses_dir=hypotheses_dir)["candidates"]:
+        raise LabError(f"{trial} ne passe pas les critères D1 à D8 du protocole : seul un candidat peut être gelé")
+    body = {"candidate": candidate, "source_trial": trial, "dataset": source["dataset"], "family": source["family"], "fn": source["fn"],
+            "params": source["params"], "code": code_hash()}
+    reg.append("freeze", body)
+    return body
+
+
+def run_candidate(candidate: str, role: str, *, registry: Registry | None = None) -> dict:
+    """The frozen configuration, once, on a sealed or stress period. The opening is written BEFORE the bars are read and
+    cannot be repeated: a crash after it has consumed the period for this candidate."""
+    reg = registry or Registry(REGISTRY_PATH)
+    frozen = reg.frozen(candidate)
+    if frozen is None:
+        raise LabError(f"candidat non gelé : {candidate}")
+    if role == "dev":
+        raise LabError("un candidat gelé ne se remesure pas sur DEV")
+    if frozen["code"] != code_hash():
+        raise LabError("le code a changé depuis le gel : la mesure ne serait plus celle du candidat gelé")
+    dataset, family, fn, params = frozen["dataset"], frozen["family"], frozen["fn"], frozen["params"]
+    reg.append("unseal", {"dataset": dataset, "role": role, "candidate": candidate})
+    tid = trial_id(family, dataset, role, params, "stressed", frozen["code"])
+    reg.append("reserve", {"trial": tid, "family": family, "fn": fn, "dataset": dataset, "role": role, "params": params, "scenario": "stressed",
+                           "code": frozen["code"], "candidate": candidate})
+    bars = load(dataset, role, candidate=candidate, registry=reg)
+    body, daily = measure(Ctx(bars.frame, bars.spec["timezone"], base_minutes=bars.spec.get("base_minutes", 1)), bars, fn, params, seed=int(tid[:8], 16))
+    daily.to_frame("ret").to_parquet(results_dir(dataset, role) / f"{tid}.parquet")
+    reg.append("result", {"trial": tid, **body, "daily_sha256": series_hash(daily)})
+    return {"trial": tid, **body}
+
+
 # ---------------------------------------------------------------- judgement
-def _daily(dataset: str, role: str, tid: str) -> pd.Series:
-    return pd.read_parquet(results_dir(dataset, role) / f"{tid}.parquet")["ret"]
+def _daily(dataset: str, role: str, tid: str, expected: str | None = None) -> pd.Series:
+    """A stored daily series, refused if it no longer matches the fingerprint recorded with its result."""
+    daily = pd.read_parquet(results_dir(dataset, role) / f"{tid}.parquet")["ret"]
+    if expected is None:
+        manifest = REGISTRY_PATH.parent / "daily_hashes_2026-11-12.json"   # trials measured before fingerprints were recorded
+        expected = json.loads(manifest.read_text(encoding="utf-8")).get(tid) if manifest.exists() else None
+    if expected is not None and series_hash(daily) != expected:
+        raise LabError(f"série journalière de l'essai {tid} modifiée depuis sa mesure : jugement refusé")
+    return daily
 
 
 def _neighbours(params: dict, others: list[dict], spec: dict) -> list[int]:
@@ -190,7 +253,7 @@ def evaluate(dataset: str, role: str = "dev", registry: Registry | None = None, 
     trials = [t for t in reg.trials(dataset=dataset, role=role) if t["result"] is not None]
     if not trials:
         return {"dataset": dataset, "role": role, "trials": 0, "families": {}, "rows": []}
-    dailies = {t["trial"]: _daily(dataset, role, t["trial"]) for t in trials}
+    dailies = {t["trial"]: _daily(dataset, role, t["trial"], t["result"].get("daily_sha256")) for t in trials}
     sharpes = np.array([stats.sharpe(dailies[t["trial"]].to_numpy()) for t in trials])
     n_trials, var_sr = len(trials), float(sharpes.var(ddof=1)) if len(trials) > 1 else 0.0
     null_var = 1.0 / len(next(iter(dailies.values())))  # variance of a Sharpe estimate under the null (deviation 1)

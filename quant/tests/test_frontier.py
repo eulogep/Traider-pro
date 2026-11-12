@@ -185,6 +185,36 @@ def test_no_family_can_see_the_future(family):
     pd.testing.assert_series_equal(past.loc[settled, "t_expiry"], same.loc[settled, "t_expiry"])
 
 
+def test_an_open_ended_intent_is_a_trade_only_if_its_stop_or_target_is_hit_before_the_data_ends():
+    bars = bars_of([(100, 100.2, 99.9, 100.1), (100.1, 100.3, 98.5, 98.6), (98.6, 98.7, 98.5, 98.6)])
+    stopped = simulate_trades(bars, intent("2024-01-08 10:00", 1, 1.0, 5.0, "2024-01-09 10:00"), Costs())
+    assert len(stopped) == 1 and stopped.iloc[0]["reason"] == "stop"
+    assert len(simulate_trades(bars, intent("2024-01-08 10:00", 1, 9.0, 9.0, "2024-01-09 10:00"), Costs())) == 0   # unresolved: not a trade
+
+
+def test_a_round_the_clock_market_has_no_look_ahead_on_the_day_new_york_changes_its_clock():
+    """On 2021-11-07 New York repeats an hour: session minutes must keep increasing, and decisions must not move."""
+    rng = np.random.default_rng(11)
+    idx = pd.date_range("2021-10-10", "2021-11-20", freq="5min", inclusive="left")
+    close = 60_000.0 + np.cumsum(rng.normal(0.0, 40.0, len(idx)))
+    open_ = np.r_[60_000.0, close[:-1]]
+    full = pd.DataFrame({"open": open_, "high": np.maximum(open_, close) + 20.0, "low": np.minimum(open_, close) - 20.0, "close": close,
+                         "spread": 6.0, "tickvol": 1.0}, index=pd.DatetimeIndex(idx, name="ts"))
+    ctx = Ctx(full, "UTC", base_minutes=5)
+    lengths = pd.Series(ctx.day_end - ctx.day_start, index=pd.DatetimeIndex(ctx.days))
+    assert lengths[pd.Timestamp("2021-11-07")] == 300 and lengths[pd.Timestamp("2021-11-04")] == 288   # a 25-hour session, counted as such
+    cut = pd.Timestamp("2021-11-07 12:00")
+    for family in ("imom", "noise", "sweep", "orb"):
+        a = FAMILIES[family](ctx, **PARAMS[family])
+        b = FAMILIES[family](Ctx(full[full.index < cut], "UTC", base_minutes=5), **PARAMS[family])
+        past, same = (x[x["t_decision"] < cut - pd.Timedelta(hours=2)].reset_index(drop=True) for x in (a, b))
+        assert len(past) > 3, family
+        pd.testing.assert_frame_equal(past[["t_decision", "side", "stop", "target"]], same[["t_decision", "side", "stop", "target"]])
+    for family in ("orb", "sweep"):   # a decision is stamped at the close of the 5-minute bar it used, never before
+        t = FAMILIES[family](ctx, **PARAMS[family])["t_decision"]
+        assert (t.dt.minute % 5 == 0).all() and (t.dt.second == 0).all()
+
+
 def test_sessions_follow_new_york_time_across_a_clock_change_mismatch():
     """In the weeks when the US has changed clocks and Europe has not, the 18:00 New York reopening is 00:00 on the server."""
     idx = pd.DatetimeIndex(["2024-03-08 01:00", "2024-03-12 00:00", "2024-04-02 01:00"])
@@ -222,11 +252,30 @@ def test_ingest_validates_and_a_sealed_period_needs_a_frozen_candidate(lab_env):
     assert dev.frame.index.min().year == 2024 and dev.frame["spread"].iloc[0] == pytest.approx(0.08)
     with pytest.raises(data.DataError, match="scellée"):
         data.load("T", "sel", registry=reg)
-    reg.append("unseal", {"dataset": "T", "role": "sel", "candidate": "C1"})
+    with pytest.raises(RegistryError, match="gelé AVANT"):
+        reg.append("unseal", {"dataset": "T", "role": "sel", "candidate": "C1"})         # nothing opens before a freeze
+    with pytest.raises(RegistryError, match="gel incomplet"):
+        reg.append("freeze", {"candidate": "C1", "family": "tod", "params": {}})          # a freeze that fixes nothing is refused
+    frozen = {"dataset": "T", "family": "tod", "fn": "tod", "params": {"window": [0, 540], "side": 1, "stop_k": 1.0}, "code": "c0de", "source_trial": "t"}
+    reg.append("freeze", {"candidate": "C1", **frozen})
     with pytest.raises(data.DataError, match="scellée"):
-        data.load("T", "sel", candidate="C1", registry=reg)             # unsealed but never frozen: still refused
-    reg.append("freeze", {"candidate": "C1", "family": "tod", "params": {}})
+        data.load("T", "sel", candidate="C1", registry=reg)                              # frozen, not opened yet
+    reg.append("unseal", {"dataset": "T", "role": "sel", "candidate": "C1"})
     assert len(data.load("T", "sel", candidate="C1", registry=reg).frame) > 30_000
+    with pytest.raises(data.DataError, match="scellée"):
+        data.load("T", "sel", candidate="C2", registry=reg)                              # opened for C1 only
+    with pytest.raises(RegistryError, match="un seul passage"):
+        reg.append("unseal", {"dataset": "T", "role": "sel", "candidate": "C1"})
+    with pytest.raises(RegistryError, match="déjà gelé"):
+        reg.append("freeze", {"candidate": "C1", **frozen})
+    for c in ("C2", "C3", "C4"):
+        reg.append("freeze", {"candidate": c, **frozen})
+    with pytest.raises(RegistryError, match="pas été gelé pour ce jeu"):
+        reg.append("unseal", {"dataset": "U", "role": "sel", "candidate": "C2"})
+    reg.append("unseal", {"dataset": "T", "role": "sel", "candidate": "C2"})
+    reg.append("unseal", {"dataset": "T", "role": "sel", "candidate": "C3"})
+    with pytest.raises(RegistryError, match="au plus 3"):
+        reg.append("unseal", {"dataset": "T", "role": "sel", "candidate": "C4"})         # the fourth candidate of the mission is refused
     _export(lab_env / "other.csv", synthetic(days=60, seed=99, start="2024-01-08"))
     with pytest.raises(data.DataError, match="ne se remplace pas"):
         data.ingest("T", [lab_env / "other.csv"])
@@ -258,6 +307,15 @@ def test_a_hypothesis_must_be_committed_and_the_whole_chain_runs_on_a_driftless_
     assert len(done) == 4 and len(reg.entries()) == 8                       # four reservations, four results
     again = lab.run_hypothesis(path, registry=reg)
     assert len(again) == 4 and len(reg.entries()) == 8                      # nothing is measured twice
+    assert all(len(t["result"]["daily_sha256"]) == 64 for t in again)
+    with pytest.raises(RegistryError, match="déjà réservé"):
+        reg.append("reserve", {"trial": "another-id", "family": "tod_test", "dataset": "T", "role": "dev", "params": again[0]["params"]})   # N cannot be inflated
+    with pytest.raises(lab.LabError, match="que sur DEV"):
+        lab.run_hypothesis(path, role="sel", registry=reg)                   # a grid never runs on a sealed period
+    with pytest.raises(lab.LabError, match="ne passe pas"):
+        lab.freeze_candidate(again[0]["trial"], "C9", registry=reg, hypotheses_dir=lab_env / "none")   # only a candidate can be frozen
+    with pytest.raises(lab.LabError, match="non gelé"):
+        lab.run_candidate("C9", "sel", registry=reg)
     path.write_text(json.dumps({**hyp, "grid": {**hyp["grid"], "stop_k": [9.0]}}), encoding="utf-8")
     with pytest.raises(lab.LabError, match="commité"):
         lab.run_hypothesis(path, registry=reg)                              # edited after the fact: refused
@@ -265,6 +323,14 @@ def test_a_hypothesis_must_be_committed_and_the_whole_chain_runs_on_a_driftless_
     assert ev["trials"] == 4 and ev["candidates"] == []                     # a driftless random walk has no candidate
     assert all(not x["candidate"] and x["severe_pct"] <= x["net_pct"] <= x["nominal_pct"] for x in ev["rows"])
     assert "Aucun de ces chiffres" in lab.report_markdown(ev)
+    git("add", "FH-T.json")
+    git("commit", "-q", "-m", "grille modifiée après coup")
+    with pytest.raises(lab.LabError, match="a changé depuis ses premiers essais"):
+        lab.run_hypothesis(path, registry=reg)                              # even committed, an edited grid needs a new label
+    stored = lab.results_dir("T", "dev") / f"{again[0]['trial']}.parquet"
+    (pd.read_parquet(stored) + 0.001).to_parquet(stored)                    # a stored series nudged upwards
+    with pytest.raises(lab.LabError, match="modifiée depuis sa mesure"):
+        lab.evaluate("T", registry=reg, hypotheses_dir=lab_env / "none")
 
 
 def test_a_portfolio_applies_one_setting_to_every_asset_and_averages_the_assets_that_trade(lab_env):

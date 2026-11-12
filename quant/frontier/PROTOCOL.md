@@ -99,3 +99,19 @@ Tout écart à ce protocole est écrit ci-dessous, daté, **avant** d'être exé
 - **La variante de l'écart n° 1 est conservée comme analyse exploratoire,** étiquetée comme telle dans chaque rapport (`exploratory_*`). Elle ne donne droit à aucune période scellée et ne peut pas rendre une stratégie admissible.
 - **Cause du problème dans l'estimateur.** La formule de Bailey et López de Prado suppose des essais centrés sur zéro sous l'hypothèse nulle. Ici, les coûts déplacent la moyenne de nombreux essais très en dessous de zéro : la variance entre essais mélange alors le bruit d'estimation et la dispersion des coûts, ce qui surestime le « maximum attendu par chance ». La bonne définition n'est pas tranchée ici.
 - **Suite.** L'estimateur est soumis à un audit indépendant, qui doit proposer une définition **sur des arguments de principe et sur données synthétiques, sans voir les résultats de la mission.** Toute correction passera par un nouvel écart, daté, validé par le propriétaire avant usage.
+
+
+**Écart n° 2 — PROPOSÉ le 2026-11-12, NON APPLIQUÉ, en attente de la décision du propriétaire.**
+Il vient de l'audit indépendant (`reports/2026-11-12_AUDIT_INDEPENDANT.md`), mené sur données synthétiques, sans vue sur les résultats de la mission. Tant qu'il n'est pas validé, **les verdicts officiels restent ceux du protocole d'origine**.
+
+| Point | Protocole d'origine | Proposition de l'audit | Effet |
+|---|---|---|---|
+| 2a. Sharpe déflaté (D2) | variance observée des Sharpe des essais | variance théorique 1/T, N = tous les essais du jeu ; **critère gardé éliminatoire à 0,90** | moins sévère que l'origine, plus sévère que l'écart n° 1 refusé |
+| 2b. Plateau (D5) | tout voisin à un pas de grille | voisins sur les axes ordonnés seulement, sens opposé exclu, nombre minimal de voisins | moins sévère |
+| 2c. Placebo (D4) | sens aléatoire aux mêmes instants | sens conservé, instants décalés ; excès sur la dérive testé et non comparé | **plus sévère** pour les règles acheteuses |
+| 2d. Portefeuille | moyenne des actifs qui cotent | poids fixes d'un tiers ou calendrier commun ; placebo aux mêmes poids ; N cumulé sur les jeux | à refaire sous une nouvelle étiquette |
+| 2e. Reality Check | statistique brute | version studentisée (Hansen SPA ou maximum des t) | plus puissante |
+
+Aucun essai enregistré ne change de verdict avec 2a : le meilleur Sharpe déflaté sur variance théorique est de 0,33, pour un seuil de 0,90.
+
+**Corrections déjà faites, qui ne touchent aucun critère** (défauts de garde, d'intégrité et de calendrier) : constats 2, 6, 7 et 8 de l'audit. Les essais déjà enregistrés ne sont pas remesurés.

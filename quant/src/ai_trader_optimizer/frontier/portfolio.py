@@ -19,10 +19,12 @@ from .lab import (
     PLACEBO_DRAWS,
     SCREEN_BUDGET,
     LabError,
+    check_same_hypothesis,
     code_hash,
     committed_hypothesis,
     measure_detail,
     results_dir,
+    series_hash,
 )
 from .registry import Registry, canonical, trial_id
 from .strategies import Ctx, grid
@@ -53,7 +55,7 @@ def _work(job: tuple[str, str, dict, str, str]) -> tuple[str, dict]:
         parts.append({**measure_detail(ctx, bars, fn, params, seed=int(tid[:8], 16) + n), "dataset": bars.dataset})
     body, daily = combine(parts)
     daily.to_frame("ret").to_parquet(results_dir(name, role) / f"{tid}.parquet")
-    return tid, body
+    return tid, {**body, "daily_sha256": series_hash(daily)}
 
 
 def run_portfolio(path: Path, *, role: str = "dev", workers: int = 1, registry: Registry | None = None) -> list[dict]:
@@ -64,6 +66,7 @@ def run_portfolio(path: Path, *, role: str = "dev", workers: int = 1, registry: 
     reg = registry or Registry(REGISTRY_PATH)
     fn, name, code = hyp["family"], hyp["dataset"], code_hash()
     family = hyp.get("label", fn)
+    check_same_hypothesis(reg, family, name, hyp)
     done = {canonical(t["params"]): t for t in reg.trials(dataset=name, role=role, family=family)}
     jobs = []
     for params in grid(hyp["grid"]):

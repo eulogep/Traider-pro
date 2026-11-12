@@ -31,19 +31,26 @@ class Ctx:
         self.bars = bars
         self.base = base_minutes
         idx = bars.index
-        ny = idx.tz_localize(tz, ambiguous="NaT", nonexistent="NaT").tz_convert("America/New_York").tz_localize(None)
-        if ny.isna().any():
+        aware = idx.tz_localize(tz, ambiguous="NaT", nonexistent="NaT")
+        if aware.isna().any():
             raise ValueError("horodatage serveur ambigu pendant une séance : conversion de fuseau impossible")
-        shifted = ny + pd.Timedelta(hours=6)
+        shifted = aware.tz_convert("America/New_York").tz_localize(None) + pd.Timedelta(hours=6)
         self.ts = idx.to_numpy()
-        self.sess_min = (shifted.hour * 60 + shifted.minute).to_numpy(np.int64)
-        day = shifted.normalize().to_numpy()
+        day_label = shifted.normalize()
+        # Minutes REALLY elapsed since the 18:00 New York reopening of the session day. On the two days a year when New
+        # York changes its clock inside a 24/7 session, the wall clock repeats or skips an hour: elapsed time does not,
+        # so a session minute never points before the bar that carries it (independent audit, finding 7).
+        start = (day_label - pd.Timedelta(hours=6)).tz_localize("America/New_York").tz_convert("UTC")
+        self.sess_min = ((aware.tz_convert("UTC") - start) // pd.Timedelta(minutes=1)).to_numpy(np.int64)
+        day = day_label.to_numpy()
         self.day_start = np.flatnonzero(np.r_[True, day[1:] != day[:-1]])
         self.day_end = np.r_[self.day_start[1:], len(idx)]
         self.days = day[self.day_start]
         self.n_days = len(self.days)
         code = np.repeat(np.arange(self.n_days), self.day_end - self.day_start)
         self.key = code * DAY_KEY + self.sess_min
+        if len(self.key) > 1 and not (np.diff(self.key) > 0).all():
+            raise ValueError("minutes de séance non croissantes : le calendrier ne peut pas être construit sans risque de fuite")
         self.o, self.h, self.lo, self.c = (bars[k].to_numpy() for k in ("open", "high", "low", "close"))
         self.day_high = np.maximum.reduceat(self.h, self.day_start)
         self.day_low = np.minimum.reduceat(self.lo, self.day_start)
@@ -130,7 +137,7 @@ def orb(ctx: Ctx, *, open_min: int, range_min: int, bar_min: int, stop_mode: str
         else:
             stop = float(stop_mode) * atr
         stop = max(stop, 0.05 * atr)
-        rows.append((ctx.ts[q] + ONE_MIN, side, stop, target_r * stop if target_r > 0 else np.inf, ctx.time_at(d, exit_min)))
+        rows.append((ctx.ts[q] + ctx.base * ONE_MIN, side, stop, target_r * stop if target_r > 0 else np.inf, ctx.time_at(d, exit_min)))
     return _frame(rows)
 
 
@@ -180,7 +187,7 @@ def sweep(ctx: Ctx, *, ref: str, trig_start: int, trig_end: int, bar_min: int, m
                 continue
             k = pick[0]
         stop = stop_k * atr
-        t_dec, t_exp = ctx.ts[last[k]] + ONE_MIN, ctx.time_at(d, exit_min)
+        t_dec, t_exp = ctx.ts[last[k]] + ctx.base * ONE_MIN, ctx.time_at(d, exit_min)
         if t_exp > t_dec:
             rows.append((t_dec, side, stop, target_r * stop if target_r > 0 else np.inf, t_exp))
     return _frame(rows)

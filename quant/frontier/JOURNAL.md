@@ -3,14 +3,14 @@
 Mandat du propriétaire : 2026-11-11. Échéance visée : 2026-11-25. Branche `frontier/operation`, worktree `../traider-pro-frontier`.
 Ce journal dit où en est la mission, ce qui est décidé et ce qui bloque. Les chiffres sont des simulations.
 
-## État au 2026-11-12
+## État au 2026-11-12 (soir)
 | Livrable du mandat | État |
 |---|---|
-| A. Laboratoire quantitatif | **fait, première version** : `quant/src/ai_trader_optimizer/frontier/` (données, deux simulateurs, statistiques, registre chaîné, six familles, juge D1-D8), 20 tests |
+| A. Laboratoire quantitatif | **fait, audité** : `quant/src/ai_trader_optimizer/frontier/` ; audit indépendant sans défaut critique, corrections de garde et d'intégrité faites ; 23 tests |
 | B. Recherche expérimentale | **en cours** : 52 fiches d'hypothèses, 1 512 essais (or, BTC, ETH, portefeuille), tous enregistrés |
 | C. Optimisation et validation | **non commencé** : aucun candidat, donc aucune période scellée ouverte |
-| D. Robots | **non commencé pour la mission** : aucune stratégie n'a mérité un robot ; cadre technique du Pilot 0.3.1 réutilisable |
-| E. Sécurité opérationnelle | existant (Risk Guardian, protections du Pilot) ; moteur de risque indépendant multi-actifs **à faire** |
+| D. Robots | **robot générique fait** : spécification Python testée (26 tests d'incidents), portage MQL5 `ATO_Frontier_EA` compilé dans un environnement MT5 isolé ; **jamais exécuté dans le Strategy Tester** (pas de compte dans l'environnement isolé) ; stratégie de référence sans avantage démontré |
+| E. Sécurité opérationnelle | **moteur de risque indépendant fait et testé** (`frontier/risk.py`, `AtoFrontierRisk.mqh`) ; documents `mt5/FRONTIER_ROBOT.md` et `mt5/BROKER_CHECKLIST.md` |
 | F. Bibliothèque | **à jour** : EXP-0009 (or), EXP-0010 (crypto), EXP-0011 (portefeuille) |
 | G. Package pour Thybor | **non commencé** |
 | H. Bilan final | à produire le 25 novembre |
@@ -37,12 +37,15 @@ Ce journal dit où en est la mission, ce qui est décidé et ce qui bloque. Les 
 1. **Données forex, indices, actions :** aucune source locale. Deux voies : exporter l'historique du serveur MT5 après le 20 novembre (ou avant, sur un terminal isolé autorisé), ou une source publique journalière pour les stratégies lentes.
 2. **Coûts réels des CFD crypto et de l'or chez un courtier cible :** les chiffres utilisés sont des ordres de grandeur. Il faut la fiche de conditions d'un courtier réel.
 3. **Revue de littérature interrompue** par la limite d'usage : les sources des fiches sont citées de mémoire, marquées « à vérifier ».
-4. **Audit indépendant du simulateur :** lancé le 2026-11-12, interrompu deux fois par la limite d'usage ; à reprendre. Tous les résultats en dépendent.
+4. **Écart n° 2 du protocole, proposé par l'audit indépendant, en attente de la décision du propriétaire** (Sharpe déflaté sur variance théorique gardé éliminatoire, plateau, placebo, portefeuille).
+6. **Strategy Tester dans l'environnement isolé :** impossible sans qu'un compte démo distinct y soit connecté par le propriétaire.
+7. **Simulation « 50 € → 3 000 € en deux jours » :** aucune trace dans les dossiers accessibles ; résultat non vérifié.
+8. **Branche du robot démo :** modifications non commitées d'un autre agent (session Codex du 2026-11-11, 14 h 44) dans la copie principale ; `mt5/` et le binaire démo sont intacts ; à ranger par le propriétaire.
 5. **Statut commercial du projet :** si les robots sont vendus ou loués, les données Binance ne peuvent plus servir.
 
 ## Prochaines étapes
 1. Bande de bruit : version plus fidèle à l'article (stop suiveur), pré-enregistrée, peu de configurations. La mesure en portefeuille est faite (EXP-0011).
 2. Tendance diversifiée à pas journalier, avec ciblage de volatilité (simulateur par positions déjà écrit).
-3. Audit indépendant du simulateur et des statistiques.
+3. Refaire la mesure en portefeuille (constat 5 de l'audit) une fois l'écart n° 2 tranché.
 4. Si un candidat passe D1 à D8 : annonce au propriétaire, puis ouverture de SEL au tour suivant.
 5. Moteur de risque indépendant et robot de recherche MQL5, compilés après la session démo.

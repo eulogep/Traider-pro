@@ -16,6 +16,7 @@ from pathlib import Path
 
 GENESIS = "0" * 64
 KINDS = ("reserve", "result", "freeze", "unseal", "deviation", "note")
+MAX_CANDIDATES_PER_DATASET = 3   # protocol, section 2
 
 
 class RegistryError(RuntimeError):
@@ -68,6 +69,28 @@ class Registry:
                 raise RegistryError(f"l'essai {body['trial']} a déjà un résultat : il n'est jamais réécrit")
             if kind == "result" and not any(e["kind"] == "reserve" and e["body"]["trial"] == body["trial"] for e in entries):
                 raise RegistryError(f"l'essai {body['trial']} n'a pas été réservé avant son exécution")
+            if kind == "reserve":
+                same = [e for e in entries if e["kind"] == "reserve" and (e["body"]["trial"] == body["trial"] or all(
+                    e["body"].get(k) == body.get(k) for k in ("family", "dataset", "role", "params")))]
+                if same:
+                    raise RegistryError(f"essai déjà réservé ({same[0]['body']['trial']}) : une question ne se compte qu'une fois")
+            if kind == "freeze":
+                missing = [k for k in ("candidate", "dataset", "family", "fn", "params", "code", "source_trial") if k not in body]
+                if missing:
+                    raise RegistryError(f"gel incomplet, champs manquants : {', '.join(missing)}")
+                if any(e["kind"] == "freeze" and e["body"]["candidate"] == body["candidate"] for e in entries):
+                    raise RegistryError(f"le candidat {body['candidate']} est déjà gelé : un gel ne se refait pas")
+            if kind == "unseal":
+                frozen = next((e["body"] for e in entries if e["kind"] == "freeze" and e["body"]["candidate"] == body.get("candidate")), None)
+                if frozen is None:
+                    raise RegistryError("descellement refusé : le candidat doit être gelé AVANT l'ouverture d'une période")
+                if body.get("dataset") not in [frozen["dataset"], *frozen.get("datasets", [])]:
+                    raise RegistryError("descellement refusé : ce candidat n'a pas été gelé pour ce jeu de données")
+                opened = [e["body"] for e in entries if e["kind"] == "unseal" and e["body"]["dataset"] == body["dataset"]]
+                if any(o["candidate"] == body["candidate"] and o["role"] == body["role"] for o in opened):
+                    raise RegistryError("descellement refusé : un seul passage par candidat et par période")
+                if len({o["candidate"] for o in opened} | {body["candidate"]}) > MAX_CANDIDATES_PER_DATASET:
+                    raise RegistryError(f"descellement refusé : au plus {MAX_CANDIDATES_PER_DATASET} candidats par jeu de données pour toute la mission")
             e = {"seq": len(entries) + 1, "prev": entries[-1]["hash"] if entries else GENESIS,
                  "at": at or datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "kind": kind, "body": body}
             e["hash"] = hashlib.sha256(canonical(e).encode()).hexdigest()

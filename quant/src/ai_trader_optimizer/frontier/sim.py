@@ -72,8 +72,10 @@ def simulate_trades(bars: pd.DataFrame, intents: pd.DataFrame, costs: Costs, *, 
     rows, free_from = [], 0
     for k in range(len(it)):
         i, j, side, stop = int(first[k]), int(last[k]), int(sides[k]), float(stops[k])
-        if i >= n or j >= n or j <= i or ts[i] - t_dec[k] > delay or not stop > 0 or side not in (1, -1):
+        if i >= n or j <= i or ts[i] - t_dec[k] > delay or not stop > 0 or side not in (1, -1):
             continue
+        open_ended = j >= n          # the expiry lies beyond the data: only a stop or a target can still close the trade
+        j = min(j, n)
         if one_at_a_time and i < free_from:
             continue
         target = float(targets[k]) if np.isfinite(targets[k]) and targets[k] > 0 else np.inf
@@ -93,6 +95,8 @@ def simulate_trades(bars: pd.DataFrame, intents: pd.DataFrame, costs: Costs, *, 
             reason = "stop"
         elif kt < j - i:
             x, price, reason = i + kt, target_px, "target"
+        elif open_ended:
+            continue                 # unresolved at the end of the data: not a trade
         else:
             x = j
             price = o[x] - costs.slippage if side > 0 else o[x] + sp[x] + costs.slippage
