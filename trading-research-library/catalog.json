@@ -716,6 +716,27 @@
     "RL-0002"
    ],
    "result": "rejetée : 378 configurations par actif, aucun candidat ; BTC 98 positives au coût stressé, ETH 84 ; une seule configuration par actif à t ≥ 2,5, aucune ne passe les huit critères ; piste commune aux trois actifs, non significative par configuration : bande de bruit (12 sur 12 positives sur BTC et ETH, Reality Check p = 0,07 et 0,022)"
+  },
+  {
+   "id": "EXP-0011",
+   "title": "Frontier, portefeuille à réglage unique sur trois actifs (or, BTC, ETH) : les 13 familles composées",
+   "fiche": "06_EXPERIMENTS/EXP-0011_frontier_portefeuille_1.md",
+   "status": "inconclusif",
+   "code_version": "laboratoire Frontier, branche frontier/operation, commit 11757ee ; registre chaîné quant/frontier/registry/trials.jsonl",
+   "markets": [
+    "metaux",
+    "crypto"
+   ],
+   "periods": "périodes DEV des composants seulement (or 2020-2024 ; crypto 2017-08 → 2022-03) ; aucune période scellée ouverte",
+   "costs": "ceux d'EXP-0009 et d'EXP-0010 : coûts stressés de l'or mesurés sur le serveur de démonstration, coûts crypto modélisés à vérifier",
+   "metrics": "critères D1 à D8 de quant/frontier/PROTOCOL.md sur le rendement journalier moyen des actifs qui cotent",
+   "concepts": [
+    "C-SESSION-EFFECTS",
+    "C-LIQUIDITY-SWEEP",
+    "C-OPENING-RANGE-BREAKOUT"
+   ],
+   "resources": [],
+   "result": "inconclusive : 378 essais, aucun candidat, aucun t ≥ 2,5 ; bande de bruit positive dans 12 configurations sur 12, Reality Check p = 0,063, meilleure configuration t = 1,95 qui n'échoue qu'au seuil de significativité ; toutes les autres familles négatives ou indiscernables du hasard"
   }
  ]
 }

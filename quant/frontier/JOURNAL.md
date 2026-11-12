@@ -7,16 +7,17 @@ Ce journal dit où en est la mission, ce qui est décidé et ce qui bloque. Les 
 | Livrable du mandat | État |
 |---|---|
 | A. Laboratoire quantitatif | **fait, première version** : `quant/src/ai_trader_optimizer/frontier/` (données, deux simulateurs, statistiques, registre chaîné, six familles, juge D1-D8), 20 tests |
-| B. Recherche expérimentale | **en cours** : 39 fiches d'hypothèses, 1 134 essais sur trois actifs (or, BTC, ETH), tous enregistrés |
+| B. Recherche expérimentale | **en cours** : 52 fiches d'hypothèses, 1 512 essais (or, BTC, ETH, portefeuille), tous enregistrés |
 | C. Optimisation et validation | **non commencé** : aucun candidat, donc aucune période scellée ouverte |
 | D. Robots | **non commencé pour la mission** : aucune stratégie n'a mérité un robot ; cadre technique du Pilot 0.3.1 réutilisable |
 | E. Sécurité opérationnelle | existant (Risk Guardian, protections du Pilot) ; moteur de risque indépendant multi-actifs **à faire** |
-| F. Bibliothèque | **à jour** : EXP-0009 (or) et EXP-0010 (crypto), liées aux ressources |
+| F. Bibliothèque | **à jour** : EXP-0009 (or), EXP-0010 (crypto), EXP-0011 (portefeuille) |
 | G. Package pour Thybor | **non commencé** |
 | H. Bilan final | à produire le 25 novembre |
 
 ## Résultats à ce jour
-- **Aucun candidat** sur 1 134 configurations pré-enregistrées (or 378, BTC 378, ETH 378).
+- **Aucun candidat** sur 1 512 essais pré-enregistrés : or 378, BTC 378, ETH 378, portefeuille à réglage unique 378 (EXP-0011, inconclusif).
+- **En portefeuille,** la bande de bruit reste positive dans ses 12 configurations (Reality Check p = 0,063), mais sa meilleure configuration plafonne à t = 1,95 pour un seuil de 2,5.
 - **Idées classées négatives sur les trois actifs :** fenêtres horaires, momentum de fin de séance, balayage du range asiatique par Londres, extrêmes de la veille.
 - **Piste commune, non significative par configuration :** bande de bruit (momentum intrajournalier), positive dans 35 cas sur 36.
 - **Pistes isolées :** momentum Asie → Londres sur l'or (t = 2,20) ; balayage de fin de New York sur ETH (t = 2,52) ; Bollinger sur BTC (t = 2,67, ne survit pas au coût sévère).
@@ -34,11 +35,11 @@ Ce journal dit où en est la mission, ce qui est décidé et ce qui bloque. Les 
 1. **Données forex, indices, actions :** aucune source locale. Deux voies : exporter l'historique du serveur MT5 après le 20 novembre (ou avant, sur un terminal isolé autorisé), ou une source publique journalière pour les stratégies lentes.
 2. **Coûts réels des CFD crypto et de l'or chez un courtier cible :** les chiffres utilisés sont des ordres de grandeur. Il faut la fiche de conditions d'un courtier réel.
 3. **Revue de littérature interrompue** par la limite d'usage : les sources des fiches sont citées de mémoire, marquées « à vérifier ».
-4. **Audit indépendant du simulateur :** à confier à un agent distinct de celui qui l'a écrit.
+4. **Audit indépendant du simulateur :** lancé le 2026-11-12, interrompu deux fois par la limite d'usage ; à reprendre. Tous les résultats en dépendent.
 5. **Statut commercial du projet :** si les robots sont vendus ou loués, les données Binance ne peuvent plus servir.
 
 ## Prochaines étapes
-1. Fiche d'hypothèse « bande de bruit, réglage unique sur trois actifs », puis mesure en portefeuille. Version plus fidèle à l'article (stop suiveur).
+1. Bande de bruit : version plus fidèle à l'article (stop suiveur), pré-enregistrée, peu de configurations. La mesure en portefeuille est faite (EXP-0011).
 2. Tendance diversifiée à pas journalier, avec ciblage de volatilité (simulateur par positions déjà écrit).
 3. Audit indépendant du simulateur et des statistiques.
 4. Si un candidat passe D1 à D8 : annonce au propriétaire, puis ouverture de SEL au tour suivant.
