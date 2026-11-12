@@ -35,7 +35,7 @@
 | Retour à la moyenne Bollinger (`meanrev_boll`) | 48 | 13 | 4 | 0,71 | rien de significatif |
 
 - **Aucune configuration ne passe les huit critères.** Aucune n'atteint t ≥ 2,5.
-- Sur 378 essais, la chance seule donnerait un Sharpe annualisé maximal d'environ 1,31. Le meilleur essai est à 0,96.
+- Selon le protocole, le Sharpe annualisé maximal attendu par chance sur ces 378 essais est de 3,08 ; le meilleur essai est à 0,96. (Lecture exploratoire, hors protocole : 1,31 avec la variance théorique.)
 - Reality Check de White par famille : la plus petite valeur p est 0,21. Aucune famille ne se distingue du hasard.
 
 ### Les deux pistes, sans les surestimer
@@ -57,7 +57,7 @@
 L'idée de RL-0002 (balayage de fin de New York pendant l'Asie, puis retournement) a été mesurée ici sous 64 variantes, avec les séances en heure de New York. Au coût stressé, 4 sont positives et aucune n'est significative (meilleur t = 0,17). **Recommandation : ne pas consommer 2017-2019 pour EXP-0008.** Son protocole v1 reste « proposé », inchangé ; la décision revient au propriétaire.
 
 ## 4. Écart de méthode
-Le calcul du Sharpe déflaté a été corrigé (écart n° 1 du protocole) après ce criblage. Aucun verdict ne change : zéro candidat avec l'ancienne règle comme avec la nouvelle.
+Après ce criblage, j'avais proposé de modifier le calcul du Sharpe déflaté (écart n° 1). **Le propriétaire l'a refusé le 2026-11-12.** Les verdicts de ce rapport sont ceux du protocole d'origine ; la variante n'est conservée que comme analyse exploratoire étiquetée. Zéro candidat dans les deux lectures.
 
 ## 5. Suite
 1. **Données multi-actifs** : c'est le verrou. Sans elles, la mission reste sur l'or.

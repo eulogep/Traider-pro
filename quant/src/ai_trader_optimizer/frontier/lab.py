@@ -33,7 +33,9 @@ from .strategies import FAMILIES, Ctx, grid
 RISK_FRAC = 0.005          # capital risked per trade at the stop: the normalised size of the protocol
 SCREEN_BUDGET = 300        # configurations per family and dataset (protocol, section 6)
 PLACEBO_DRAWS = 1000
-CRITERIA = {"min_trades": 150, "min_t": 2.5, "max_rc_p": 0.10,  # D2 as amended by deviation 1 of the protocol (2026-11-12)
+# D2 is the ORIGINAL criterion of the protocol (t and deflated Sharpe on the observed variance of the trials).
+# `max_rc_p` only feeds the exploratory reading: deviation 1 was refused by the owner on 2026-11-12.
+CRITERIA = {"min_trades": 150, "min_t": 2.5, "min_dsr": 0.90, "max_rc_p": 0.10,
              "min_years_frac": 0.60, "min_placebo_pct": 95.0, "min_plateau": 0.70,
             "plateau_t": 1.0, "wf_t": 1.5, "max_dd_pct": 12.0, "worst_day_pct": -3.0}
 _STATE: dict = {}
@@ -212,10 +214,11 @@ def evaluate(dataset: str, role: str = "dev", registry: Registry | None = None, 
             near = _neighbours(t["params"], plist, spec) if spec else []
             good = [k for k in near if members[k]["result"]["metrics"]["net_pct"] > 0 and members[k]["result"]["metrics"]["t_nw"] >= CRITERIA["plateau_t"]]
             plateau = len(good) / len(near) if near else None
-            dsr = stats.deflated_sharpe(dailies[t["trial"]].to_numpy(), null_var, n_trials)
+            dsr = stats.deflated_sharpe(dailies[t["trial"]].to_numpy(), var_sr, n_trials)             # protocol
+            dsr_null = stats.deflated_sharpe(dailies[t["trial"]].to_numpy(), null_var, n_trials)      # exploratory
             checks = {
                 "D1": m.get("trades", 0) >= CRITERIA["min_trades"],
-                "D2": m["t_nw"] >= CRITERIA["min_t"] and rc <= CRITERIA["max_rc_p"],
+                "D2": m["t_nw"] >= CRITERIA["min_t"] and dsr >= CRITERIA["min_dsr"],
                 "D3": m["years"] > 0 and m["years_positive"] / m["years"] >= CRITERIA["min_years_frac"] and m["first_half_pct"] > 0 and m["second_half_pct"] > 0,
                 "D4": r["placebo_pct"] >= CRITERIA["min_placebo_pct"] and r["total_r"] > r["drift_r"],
                 "D5": plateau is not None and plateau >= CRITERIA["min_plateau"],
@@ -225,20 +228,28 @@ def evaluate(dataset: str, role: str = "dev", registry: Registry | None = None, 
             }
             rows.append({"trial": t["trial"], "family": family, "params": t["params"], "trades": m.get("trades", 0), "net_pct": m["net_pct"],
                          "nominal_pct": r["nominal"]["net_pct"], "severe_pct": r["severe"]["net_pct"], "t_nw": m["t_nw"], "sharpe_ann": m["sharpe_ann"],
-                         "dsr": round(dsr, 4), "max_dd_pct": m["max_dd_pct"], "placebo_pct": r["placebo_pct"], "plateau": None if plateau is None else round(plateau, 3),
+                         "dsr": round(dsr, 4), "dsr_null_variance": round(dsr_null, 4), "max_dd_pct": m["max_dd_pct"], "placebo_pct": r["placebo_pct"], "plateau": None if plateau is None else round(plateau, 3),
                          "years_positive": f"{m['years_positive']}/{m['years']}", "checks": checks, "passed": sum(checks.values()),
-                         "candidate": all(checks.values())})
+                         "candidate": all(checks.values()),
+                         # EXPLORATORY, never a verdict: D2 replaced by "t and family Reality Check" (refused deviation 1)
+                         "exploratory_d2": m["t_nw"] >= CRITERIA["min_t"] and rc <= CRITERIA["max_rc_p"],
+                         "exploratory_candidate": all(v for k, v in checks.items() if k != "D2") and m["t_nw"] >= CRITERIA["min_t"] and rc <= CRITERIA["max_rc_p"]})
     rows.sort(key=lambda x: (-x["passed"], -x["dsr"], -x["t_nw"]))
     return {"dataset": dataset, "role": role, "trials": n_trials, "var_sharpe": var_sr,
-            "expected_max_sharpe_ann": round(stats.expected_max_sharpe(null_var, n_trials) * math.sqrt(stats.TRADING_DAYS), 3),
+            "expected_max_sharpe_ann": round(stats.expected_max_sharpe(var_sr, n_trials) * math.sqrt(stats.TRADING_DAYS), 3),
+            "exploratory": {"note": "analyse exploratoire, hors protocole : écart n° 1 refusé par le propriétaire le 2026-11-12",
+                            "expected_max_sharpe_ann_null_variance": round(stats.expected_max_sharpe(null_var, n_trials) * math.sqrt(stats.TRADING_DAYS), 3),
+                            "candidates": [x["trial"] for x in rows if x["exploratory_candidate"]]},
             "families": families, "rows": rows, "candidates": [x["trial"] for x in rows if x["candidate"]]}
 
 
 def report_markdown(ev: dict, top: int = 15) -> str:
     lines = [f"# Frontier — jugement de {ev['dataset']} / {ev['role']}", "",
              "**Simulations, coûts stressés.** Aucun de ces chiffres n'est une performance réalisable ; un résultat sur DEV n'est jamais une preuve.", "",
-             f"- Essais comptés : **{ev['trials']}**. Sharpe annualisé qu'un chercheur sans talent atteindrait par chance sur ce nombre d'essais : **{ev.get('expected_max_sharpe_ann', 0)}**.",
-             f"- Candidats (les huit critères D1 à D8) : **{len(ev.get('candidates', []))}**.", "", "## Par famille",
+             f"- Essais comptés : **{ev['trials']}**. Sharpe annualisé maximal attendu par chance, selon le protocole (variance observée des essais) : **{ev.get('expected_max_sharpe_ann', 0)}**.",
+             f"- **Candidats selon le protocole d'origine (D1 à D8) : {len(ev.get('candidates', []))}.**",
+             f"- *Analyse exploratoire, hors protocole (écart n° 1 refusé le 2026-11-12) :* avec la variance théorique, le maximum attendu par chance serait {ev.get('exploratory', {}).get('expected_max_sharpe_ann_null_variance', 0)} ; avec D2 remplacé par « t ≥ 2,5 et Reality Check ≤ 0,10 », {len(ev.get('exploratory', {}).get('candidates', []))} configuration(s) passeraient. Cette lecture ne donne droit à rien.",
+             "", "## Par famille",
              "| Famille | Essais | Net > 0 | Walk-forward net % | t | Reality Check p |", "|---|---|---|---|---|---|"]
     for name, f in ev["families"].items():
         lines.append(f"| {name} | {f['trials']} | {f['positive']} | {f['walk_forward']['net_pct']} | {f['walk_forward']['t_nw']} | {f['reality_check_p']} |")

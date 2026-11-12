@@ -93,3 +93,9 @@ Tout écart à ce protocole est écrit ci-dessous, daté, **avant** d'être exé
   - D2 devient : **t ≥ 2,5 et Reality Check de la famille p ≤ 0,10.**
 - **Pourquoi.** Le contrôle des fausses découvertes repose sur SEL puis VAL, périodes scellées, avec au plus 3 candidats par jeu et un seuil corrigé du nombre de candidats. DEV ne sert qu'à choisir ces trois essais. Un filtre impossible à franchir sur DEV rendrait SEL et VAL inutiles, sans rien protéger de plus.
 - **Limite assumée.** Cet écart est décidé après avoir vu des résultats : il est donc signalé au propriétaire, qui peut le refuser. Les seuils de SEL et de VAL restent inchangés.
+
+**Décision du propriétaire, 2026-11-12 : l'écart n° 1 est REFUSÉ.** Il ne fait pas partie du protocole.
+- **Les verdicts officiels restent ceux du protocole d'origine :** D2 = t ≥ 2,5 **et** Sharpe déflaté ≥ 0,90 calculé avec la variance observée des Sharpe des essais. Le juge (`lab.evaluate`) est revenu à cette règle.
+- **La variante de l'écart n° 1 est conservée comme analyse exploratoire,** étiquetée comme telle dans chaque rapport (`exploratory_*`). Elle ne donne droit à aucune période scellée et ne peut pas rendre une stratégie admissible.
+- **Cause du problème dans l'estimateur.** La formule de Bailey et López de Prado suppose des essais centrés sur zéro sous l'hypothèse nulle. Ici, les coûts déplacent la moyenne de nombreux essais très en dessous de zéro : la variance entre essais mélange alors le bruit d'estimation et la dispersion des coûts, ce qui surestime le « maximum attendu par chance ». La bonne définition n'est pas tranchée ici.
+- **Suite.** L'estimateur est soumis à un audit indépendant, qui doit proposer une définition **sur des arguments de principe et sur données synthétiques, sans voir les résultats de la mission.** Toute correction passera par un nouvel écart, daté, validé par le propriétaire avant usage.

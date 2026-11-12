@@ -28,7 +28,9 @@ Ce journal dit où en est la mission, ce qui est décidé et ce qui bloque. Les 
 | 2026-11-12 | Aucun lancement du terminal MT5 avant le 2026-11-21 | c'est l'environnement de la session démo du 16 au 20 novembre ; les robots de la mission seront compilés et testés ensuite, ou plus tôt sur autorisation d'un terminal isolé |
 | 2026-11-12 | Laboratoire dans un nouveau paquet, sans toucher aux modules scellés | les empreintes de code des runs existants restent valides |
 | 2026-11-12 | Séances calculées en heure de New York | règle le décalage de changement d'heure relevé pour EXP-0008 (point B2) |
-| 2026-11-12 | Écart n° 1 du protocole : Sharpe déflaté rapporté, non éliminatoire | l'estimateur initial rendait le critère infranchissable ; aucun verdict ne change ; **à confirmer par le propriétaire** |
+| 2026-11-12 | Écart n° 1 du protocole **refusé par le propriétaire** | verdicts officiels selon le protocole d'origine ; la variante reste une analyse exploratoire étiquetée ; estimateur soumis à un audit indépendant, sans vue sur les résultats |
+| 2026-11-12 | Second terminal MT5 autorisé par le propriétaire, **s'il est réellement isolé** | compilation, tests techniques et Strategy Tester seulement ; aucun ordre ; sinon ne pas ouvrir MT5 et documenter |
+| 2026-11-12 | Toute donnée dont la licence n'autorise pas explicitement l'usage commercial est réservée à la recherche personnelle | décision du propriétaire |
 | 2026-11-12 | Données crypto de l'archive publique Binance, hors git | conditions vérifiées : recherche personnelle hors production permise ; usage commercial exclu |
 
 ## Blocages et questions ouvertes
