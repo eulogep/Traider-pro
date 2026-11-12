@@ -114,7 +114,8 @@ def run_hypothesis(path: Path, *, role: str = "dev", workers: int = 1, registry:
     """Every configuration of a committed hypothesis on one role of its dataset. Returns the recorded results."""
     hyp = committed_hypothesis(path)
     reg = registry or Registry(REGISTRY_PATH)
-    family, dataset, code = hyp["family"], hyp["dataset"], code_hash()
+    fn, dataset, code = hyp["family"], hyp["dataset"], code_hash()
+    family = hyp.get("label", fn)  # one registry family per hypothesis file: its grid defines the neighbours
     configs = grid(hyp["grid"])
     done = {t["trial"]: t for t in reg.trials(dataset=dataset, role=role, family=family)}
     jobs = []
@@ -122,12 +123,12 @@ def run_hypothesis(path: Path, *, role: str = "dev", workers: int = 1, registry:
         tid = trial_id(family, dataset, role, params, "stressed", code)
         if tid in done and done[tid]["result"] is not None:
             continue
-        jobs.append((tid, family, params))
+        jobs.append((tid, fn, params))
     new = [j for j in jobs if j[0] not in done]
     if role == "dev" and len(done) + len(new) > SCREEN_BUDGET:
         raise LabError(f"budget dépassé pour {family} sur {dataset} : {len(done)} essais faits, {len(new)} demandés, plafond {SCREEN_BUDGET}")
     for tid, _, params in new:
-        reg.append("reserve", {"trial": tid, "family": family, "dataset": dataset, "role": role, "params": params, "scenario": "stressed",
+        reg.append("reserve", {"trial": tid, "family": family, "fn": fn, "dataset": dataset, "role": role, "params": params, "scenario": "stressed",
                                "code": code, "hypothesis": hyp["id"], "hypothesis_sha256": hyp["_sha256"], "commit": hyp["_commit"]})
     if jobs:
         bars = load(dataset, role, candidate=candidate, registry=reg)
@@ -186,7 +187,7 @@ def evaluate(dataset: str, role: str = "dev", registry: Registry | None = None, 
     for path in sorted(Path(hypotheses_dir or REGISTRY_PATH.parents[1] / "hypotheses").glob("*.json")):
         h = json.loads(path.read_text(encoding="utf-8"))
         if h["dataset"] == dataset:
-            grids[h["family"]] = h["grid"]
+            grids[h.get("label", h["family"])] = h["grid"]
     families, rows = {}, []
     for family in sorted({t["family"] for t in trials}):
         members = [t for t in trials if t["family"] == family]

@@ -1,0 +1,50 @@
+{
+ "id": "FH-03",
+ "label": "sweep_asia_london",
+ "family": "sweep",
+ "dataset": "XAUUSD_M1_mqdemo",
+ "role": "dev",
+ "registered": "2026-11-12",
+ "mechanism": "Londres prendrait un extrême du range asiatique avant de repartir dans l'autre sens (« Judas swing » de la pratique smart money, RL-0001).",
+ "sources": [
+  {
+   "ref": "aucune source académique connue ; RL-0001 et pratique dite smart money",
+   "verified": false,
+   "note": "citée de mémoire le 2026-11-12, à vérifier : la revue de littérature a été interrompue"
+  }
+ ],
+ "rule": "Niveaux : range de l'Asie (18:00 à 03:00 NY). Pendant la matinée de Londres (03:00 à 08:20 NY), contre la première prise d'un niveau ; mêmes variantes que FH-02 ; sortie à 13:30 ou 16:00 NY.",
+ "prior_in_project": "EXP-0003 suivait la cassure du range asiatique : rejetée (t = 0,18). Ici l'hypothèse est inverse, sur la même famille de niveaux.",
+ "comparators": "placebo à sens aléatoire aux mêmes instants (95e centile) ; dérive de l'or à exposition égale ; voisins de grille",
+ "configurations": 16,
+ "grid": {
+  "ref": [
+   "asia"
+  ],
+  "trig_start": [
+   540
+  ],
+  "trig_end": [
+   860
+  ],
+  "bar_min": [
+   15
+  ],
+  "mode": [
+   "immediate",
+   "confirm"
+  ],
+  "stop_k": [
+   0.25,
+   0.5
+  ],
+  "target_r": [
+   0.0,
+   1.0
+  ],
+  "exit_min": [
+   1170,
+   1320
+  ]
+ }
+}

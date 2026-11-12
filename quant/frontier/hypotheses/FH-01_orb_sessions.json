@@ -1,0 +1,53 @@
+{
+ "id": "FH-01",
+ "label": "orb_sessions",
+ "family": "orb",
+ "dataset": "XAUUSD_M1_mqdemo",
+ "role": "dev",
+ "registered": "2026-11-12",
+ "mechanism": "Une séance qui ouvre concentre l'information ; la sortie du range des premières minutes prolongerait le mouvement.",
+ "sources": [
+  {
+   "ref": "Zarattini & Aziz (2023), Can Day Trading Really Be Profitable? (ORB sur actions et ETF)",
+   "verified": false,
+   "note": "citée de mémoire le 2026-11-12, à vérifier : la revue de littérature a été interrompue"
+  },
+  {
+   "ref": "Holmberg, Lönnbark & Lundström (2013), Assessing the profitability of intraday opening range breakout strategies",
+   "verified": false,
+   "note": "citée de mémoire le 2026-11-12, à vérifier : la revue de littérature a été interrompue"
+  }
+ ],
+ "rule": "Range des 15, 30 ou 60 premières minutes de Londres (03:00 NY), du COMEX (08:20) ou des actions US (09:30) ; entrée sur la première clôture 5 min hors du range ; stop à l'autre bord ou au milieu ; objectif 1R, 2R ou aucun ; sortie à 13:30 ou 16:00 NY.",
+ "prior_in_project": "RL-0006 (Day Trader Skill) conclut lui-même « close to a coin flip » sur actions. EXP-0003 (cassure du range asiatique) rejetée.",
+ "comparators": "placebo à sens aléatoire aux mêmes instants (95e centile) ; dérive de l'or à exposition égale ; voisins de grille",
+ "configurations": 108,
+ "grid": {
+  "open_min": [
+   540,
+   860,
+   930
+  ],
+  "range_min": [
+   15,
+   30,
+   60
+  ],
+  "bar_min": [
+   5
+  ],
+  "stop_mode": [
+   "range",
+   "half"
+  ],
+  "target_r": [
+   1.0,
+   2.0,
+   0.0
+  ],
+  "exit_min": [
+   1170,
+   1320
+  ]
+ }
+}

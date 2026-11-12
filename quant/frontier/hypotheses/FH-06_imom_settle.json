@@ -1,0 +1,46 @@
+{
+ "id": "FH-06",
+ "label": "imom_settle",
+ "family": "imom",
+ "dataset": "XAUUSD_M1_mqdemo",
+ "role": "dev",
+ "registered": "2026-11-12",
+ "mechanism": "Momentum intrajournalier : le mouvement du début de séance américaine prédirait celui de la dernière heure avant la fixation du COMEX (rééquilibrages, couverture).",
+ "sources": [
+  {
+   "ref": "Gao, Han, Li & Zhou (2018), Market intraday momentum, Journal of Financial Economics (première demi-heure → dernière demi-heure, sur ETF d'actions)",
+   "verified": false,
+   "note": "citée de mémoire le 2026-11-12, à vérifier : la revue de littérature a été interrompue"
+  }
+ ],
+ "rule": "Signe du mouvement entre la clôture de la veille (ou 08:20 NY) et 10:00 NY ; position de 12:30 à 13:30 NY dans le même sens (+1) ou en sens inverse (−1) ; seuil 0 ou 0,25 ATR journalier ; stop 1 ATR.",
+ "prior_in_project": "Aucun essai antérieur. L'hypothèse publiée est le sens +1 ; le sens −1 est testé et compté.",
+ "comparators": "placebo à sens aléatoire aux mêmes instants (95e centile) ; dérive de l'or à exposition égale ; voisins de grille",
+ "configurations": 8,
+ "grid": {
+  "ref_min": [
+   -1,
+   860
+  ],
+  "sig_min": [
+   960
+  ],
+  "entry_min": [
+   1110
+  ],
+  "exit_min": [
+   1170
+  ],
+  "direction": [
+   1,
+   -1
+  ],
+  "threshold": [
+   0.0,
+   0.25
+  ],
+  "stop_k": [
+   1.0
+  ]
+ }
+}

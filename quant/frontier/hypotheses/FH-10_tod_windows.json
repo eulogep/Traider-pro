@@ -1,0 +1,67 @@
+{
+ "id": "FH-10",
+ "label": "tod_windows",
+ "family": "tod",
+ "dataset": "XAUUSD_M1_mqdemo",
+ "role": "dev",
+ "registered": "2026-11-12",
+ "mechanism": "Dérives liées à l'heure : l'or monterait pendant certaines séances et baisserait pendant d'autres (demande physique asiatique, fixations de Londres).",
+ "sources": [
+  {
+   "ref": "littérature sur les rendements de l'or par séance et autour des fixations de Londres ; références précises à vérifier",
+   "verified": false,
+   "note": "citée de mémoire le 2026-11-12, à vérifier : la revue de littérature a été interrompue"
+  }
+ ],
+ "rule": "Tenir un sens fixe sur une fenêtre fixe, chaque jour : Asie, matinée de Londres, COMEX, après-midi, et leurs moitiés ; stop 1 ATR journalier.",
+ "prior_in_project": "EXP-0001 (achat de 02:00 à 10:00 serveur) rejetée : gain inférieur à la simple hausse de l'or. Le critère D4 compare donc à la dérive.",
+ "comparators": "placebo à sens aléatoire aux mêmes instants (95e centile) ; dérive de l'or à exposition égale ; voisins de grille",
+ "configurations": 18,
+ "grid": {
+  "window": [
+   [
+    0,
+    540
+   ],
+   [
+    540,
+    860
+   ],
+   [
+    860,
+    1170
+   ],
+   [
+    1170,
+    1380
+   ],
+   [
+    0,
+    180
+   ],
+   [
+    180,
+    360
+   ],
+   [
+    360,
+    540
+   ],
+   [
+    540,
+    700
+   ],
+   [
+    700,
+    860
+   ]
+  ],
+  "side": [
+   1,
+   -1
+  ],
+  "stop_k": [
+   1.0
+  ]
+ }
+}

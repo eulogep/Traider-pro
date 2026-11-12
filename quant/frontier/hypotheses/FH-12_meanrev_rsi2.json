@@ -1,0 +1,46 @@
+{
+ "id": "FH-12",
+ "label": "meanrev_rsi2",
+ "family": "meanrev",
+ "dataset": "XAUUSD_M1_mqdemo",
+ "role": "dev",
+ "registered": "2026-11-12",
+ "mechanism": "Retour à la moyenne à court terme : un excès de quelques barres serait corrigé (fourniture de liquidité).",
+ "sources": [
+  {
+   "ref": "Connors & Alvarez (2008), Short Term Trading Strategies That Work (RSI 2, ouvrage de praticien, non académique)",
+   "verified": false,
+   "note": "citée de mémoire le 2026-11-12, à vérifier : la revue de littérature a été interrompue"
+  }
+ ],
+ "rule": "RSI(2) sous 5, 10 ou 15 : achat (au-dessus de 95, 90, 85 : vente), sur barres de 15 ou 60 min ; avec ou sans filtre de tendance SMA 200 ; sortie au passage par 50 ou après 8 ou 24 barres ; stop 0,5 ou 1 ATR journalier.",
+ "prior_in_project": "EXP-0002 (v0.2 S2 : RSI(2) H1 dans la tendance H4) rejetée : −913,43 $. Aucun retour à la moyenne en H1 sur 2020-2024 (V03_ROADMAP).",
+ "comparators": "placebo à sens aléatoire aux mêmes instants (95e centile) ; dérive de l'or à exposition égale ; voisins de grille",
+ "configurations": 48,
+ "grid": {
+  "bar_min": [
+   15,
+   60
+  ],
+  "kind": [
+   "rsi2"
+  ],
+  "level": [
+   5.0,
+   10.0,
+   15.0
+  ],
+  "trend": [
+   0,
+   200
+  ],
+  "max_bars": [
+   8,
+   24
+  ],
+  "stop_k": [
+   0.5,
+   1.0
+  ]
+ }
+}

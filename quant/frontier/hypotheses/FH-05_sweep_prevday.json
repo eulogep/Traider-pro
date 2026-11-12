@@ -1,0 +1,49 @@
+{
+ "id": "FH-05",
+ "label": "sweep_prevday",
+ "family": "sweep",
+ "dataset": "XAUUSD_M1_mqdemo",
+ "role": "dev",
+ "registered": "2026-11-12",
+ "mechanism": "Le plus haut et le plus bas de la veille seraient des niveaux où les cassures échouent plus souvent qu'elles ne se prolongent.",
+ "sources": [
+  {
+   "ref": "aucune source académique connue ; pratique courante (PDH/PDL)",
+   "verified": false,
+   "note": "citée de mémoire le 2026-11-12, à vérifier : la revue de littérature a été interrompue"
+  }
+ ],
+ "rule": "Niveaux : extrêmes de la séance précédente. De 03:00 à 13:30 NY, contre la première prise ; mêmes variantes ; sortie à 16:00 NY.",
+ "prior_in_project": "Aucun essai antérieur dans le projet.",
+ "comparators": "placebo à sens aléatoire aux mêmes instants (95e centile) ; dérive de l'or à exposition égale ; voisins de grille",
+ "configurations": 8,
+ "grid": {
+  "ref": [
+   "prev_day"
+  ],
+  "trig_start": [
+   540
+  ],
+  "trig_end": [
+   1170
+  ],
+  "bar_min": [
+   15
+  ],
+  "mode": [
+   "immediate",
+   "confirm"
+  ],
+  "stop_k": [
+   0.25,
+   0.5
+  ],
+  "target_r": [
+   0.0,
+   1.0
+  ],
+  "exit_min": [
+   1320
+  ]
+ }
+}

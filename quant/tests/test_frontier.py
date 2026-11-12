@@ -21,7 +21,7 @@ PARAMS = {
     "orb": {"open_min": 540, "range_min": 30, "bar_min": 5, "stop_mode": "range", "target_r": 1.0, "exit_min": 860},
     "sweep": {"ref": "ny_late_3", "trig_start": 0, "trig_end": 540, "bar_min": 15, "mode": "immediate", "stop_k": 0.25, "target_r": 0.0, "exit_min": 600},
     "imom": {"ref_min": -1, "sig_min": 960, "entry_min": 1110, "exit_min": 1170, "direction": 1, "threshold": 0.0, "stop_k": 0.5},
-    "tod": {"start_min": 0, "end_min": 540, "side": 1, "stop_k": 1.0},
+    "tod": {"window": [0, 540], "side": 1, "stop_k": 1.0},
     "noise": {"open_min": 930, "exit_min": 1320, "step_min": 30, "lookback": 5, "band": 1.0, "stop_k": 0.5},
     "meanrev": {"bar_min": 60, "kind": "rsi2", "level": 10.0, "trend": 0, "max_bars": 12, "stop_k": 0.5},
 }
@@ -134,10 +134,10 @@ def test_short_trade_buys_back_at_the_ask():
 def test_costs_only_ever_reduce_a_result_and_overlapping_or_stale_intents_are_refused():
     bars = synthetic(days=6)
     ctx = Ctx(bars, "Europe/Athens")
-    intents = FAMILIES["tod"](ctx, start_min=540, end_min=860, side=1, stop_k=1.0)
+    intents = FAMILIES["tod"](ctx, window=[540, 860], side=1, stop_k=1.0)
     assert len(intents) == 0                                                    # no ATR yet: 14 finished days are needed
     bars = synthetic(days=40)
-    intents = FAMILIES["tod"](Ctx(bars, "Europe/Athens"), start_min=540, end_min=860, side=1, stop_k=1.0)
+    intents = FAMILIES["tod"](Ctx(bars, "Europe/Athens"), window=[540, 860], side=1, stop_k=1.0)
     nominal = simulate_trades(bars, intents, Costs())["r"].sum()
     stressed = simulate_trades(bars, intents, Costs(spread_mult=2.5, slippage=0.05))["r"].sum()
     severe = simulate_trades(bars, intents, Costs(spread_mult=4.0, slippage=0.30, commission=0.02))["r"].sum()
@@ -239,7 +239,7 @@ def test_ingest_validates_and_a_sealed_period_needs_a_frozen_candidate(lab_env):
 def test_a_hypothesis_must_be_committed_and_the_whole_chain_runs_on_a_driftless_walk(lab_env):
     hyp_dir = lab_env / "hypotheses"
     hyp_dir.mkdir()
-    hyp = {"id": "FH-T", "family": "tod", "dataset": "T", "grid": {"start_min": [0, 540], "end_min": [860], "side": [1, -1], "stop_k": [1.0]}}
+    hyp = {"id": "FH-T", "family": "tod", "dataset": "T", "label": "tod_test", "grid": {"window": [[0, 540], [540, 860]], "side": [1, -1], "stop_k": [1.0]}}
     path = hyp_dir / "FH-T.json"
     path.write_text(json.dumps(hyp), encoding="utf-8")
     reg = Registry(lab_env / "trials.jsonl")

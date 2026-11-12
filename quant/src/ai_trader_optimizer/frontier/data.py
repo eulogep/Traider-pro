@@ -83,11 +83,11 @@ def ingest(dataset: str, files: list[Path], spec_path: Path | None = None) -> di
         digest = sha256_file(path)
         bars = read_mt5_export(Path(path), spec["point"])
         for year, part in bars.groupby(bars.index.year):
+            if len(part) < 1000:  # a few bars of the previous year at the head of an export
+                continue
             known = manifest["years"].get(str(year))
             if known and known["source_sha256"] != digest:
                 raise DataError(f"{dataset} {year} déjà ingéré depuis une autre source : une année ne se remplace pas")
-            if len(part) < 1000:  # a few bars of the previous year at the head of an export
-                continue
             part.to_parquet(target / f"{year}.parquet")
             manifest["years"][str(year)] = {"source": Path(path).name, "source_sha256": digest, **validate(part)}
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")

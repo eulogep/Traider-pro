@@ -1,0 +1,46 @@
+{
+ "id": "FH-13",
+ "label": "meanrev_boll",
+ "family": "meanrev",
+ "dataset": "XAUUSD_M1_mqdemo",
+ "role": "dev",
+ "registered": "2026-11-12",
+ "mechanism": "Même mécanisme que FH-12, mesuré par l'écart aux bandes de Bollinger.",
+ "sources": [
+  {
+   "ref": "Bollinger (2001), Bollinger on Bollinger Bands (ouvrage de praticien)",
+   "verified": false,
+   "note": "citée de mémoire le 2026-11-12, à vérifier : la revue de littérature a été interrompue"
+  }
+ ],
+ "rule": "Clôture sous la bande basse (20 ; 2, 2,5 ou 3 écarts types) : achat (au-dessus de la bande haute : vente) ; sortie à la moyenne ou après 8 ou 24 barres ; mêmes filtres et stops que FH-12.",
+ "prior_in_project": "Voir FH-12.",
+ "comparators": "placebo à sens aléatoire aux mêmes instants (95e centile) ; dérive de l'or à exposition égale ; voisins de grille",
+ "configurations": 48,
+ "grid": {
+  "bar_min": [
+   15,
+   60
+  ],
+  "kind": [
+   "boll"
+  ],
+  "level": [
+   2.0,
+   2.5,
+   3.0
+  ],
+  "trend": [
+   0,
+   200
+  ],
+  "max_bars": [
+   8,
+   24
+  ],
+  "stop_k": [
+   0.5,
+   1.0
+  ]
+ }
+}

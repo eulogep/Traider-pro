@@ -200,8 +200,9 @@ def imom(ctx: Ctx, *, ref_min: int, sig_min: int, entry_min: int, exit_min: int,
     return _frame(rows)
 
 
-def tod(ctx: Ctx, *, start_min: int, end_min: int, side: int, stop_k: float, weekday: int = -1) -> pd.DataFrame:
-    """Time-of-day drift: hold one side over a fixed session window, every day (or one weekday, 0 = Monday)."""
+def tod(ctx: Ctx, *, window: list[int], side: int, stop_k: float, weekday: int = -1) -> pd.DataFrame:
+    """Time-of-day drift: hold one side over a fixed session window [start, end), every day (or one weekday, 0 = Monday)."""
+    start_min, end_min = window
     rows = []
     wd = (pd.DatetimeIndex(ctx.days).dayofweek).to_numpy()
     for d in range(ctx.n_days):
