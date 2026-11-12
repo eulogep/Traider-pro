@@ -43,7 +43,9 @@
     }
    ],
    "claims_unverified": [],
-   "experiments": []
+   "experiments": [
+    "EXP-0009"
+   ]
   },
   {
    "id": "RL-0002",
@@ -101,7 +103,8 @@
     "It took around a hundred trades, um, per pair on these last six months, and it has a quite an okay profit factor."
    ],
    "experiments": [
-    "EXP-0008"
+    "EXP-0008",
+    "EXP-0009"
    ]
   },
   {
@@ -278,7 +281,9 @@
    "source": null,
    "media": [],
    "claims_unverified": [],
-   "experiments": []
+   "experiments": [
+    "EXP-0009"
+   ]
   },
   {
    "id": "RL-0007",
@@ -663,6 +668,31 @@
    ],
    "result": null,
    "comparison": "comparée à EXP-0001 et EXP-0003 le 2026-11-11 : diffère par le niveau de référence, la condition et le sens ; recouvre les heures de S1 (porte G1) ; aucune position commune avec S3 (porte G3)"
+  },
+  {
+   "id": "EXP-0009",
+   "title": "Frontier, criblage n° 1 de l'or : 13 hypothèses intrajournalières pré-enregistrées (cassures, balayages, momentum, heures, retour à la moyenne)",
+   "fiche": "06_EXPERIMENTS/EXP-0009_frontier_criblage_1_or.md",
+   "status": "rejeté",
+   "code_version": "laboratoire Frontier, branche frontier/operation, commits c3ed4a3 (code), df6ba4e (hypothèses), 6136187 (résultats) ; registre chaîné quant/frontier/registry/trials.jsonl",
+   "markets": [
+    "metaux"
+   ],
+   "periods": "DEV 2020-01-01 → 2024-12-31 seulement (déjà consultée) ; aucune période scellée ouverte",
+   "costs": "XAUUSD M1 du serveur de démonstration ; décisions au coût stressé : spread enregistré × 2,5 plus 0,05 $ de glissement par ordre au marché ; nominal et sévère (× 4, 0,30 $) rapportés",
+   "metrics": "net, t de Newey-West, Sharpe déflaté, Reality Check de White, placebo à sens aléatoire, dérive à exposition égale, plateau de grille, walk-forward ; critères D1 à D8 de quant/frontier/PROTOCOL.md",
+   "concepts": [
+    "C-LIQUIDITY-SWEEP",
+    "C-SESSION-EFFECTS",
+    "C-OPENING-RANGE-BREAKOUT",
+    "C-MARKET-STRUCTURE-SMC"
+   ],
+   "resources": [
+    "RL-0002",
+    "RL-0001",
+    "RL-0006"
+   ],
+   "result": "rejetée : 378 configurations, aucun candidat ; meilleur t = 2,20 (seuil 2,5) ; Reality Check par famille p ≥ 0,21 ; au coût nominal 186 sur 378 positives, au coût stressé 37 ; balayage de fin de New York pendant l'Asie (idée de RL-0002) : 4 sur 64 positives au coût stressé, meilleur t = 0,17 ; deux pistes faibles non significatives (momentum Asie → Londres, bande de bruit au COMEX)"
   }
  ]
 }

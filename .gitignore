@@ -46,3 +46,6 @@ __pycache__/
 # Bibliothèque de recherche : copies brutes des sources de tiers (transcriptions), conservées localement
 # avec leur empreinte dans catalog.json ; non publiées dans ce dépôt public. Vidéos jamais copiées.
 /trading-research-library/sources/*/
+
+# Frontier : verrou du registre chaîné (fichier technique)
+/quant/frontier/registry/*.lock

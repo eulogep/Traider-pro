@@ -178,9 +178,9 @@ def test_status_moves_one_step_at_a_time_and_verdicts_need_a_tested_experiment(l
         lib.set_status(copy, "RL-0002", "testé")
     with pytest.raises(lib.LibraryError, match="une étape à la fois"):
         lib.set_status(copy, "RL-0003", "prêt_à_tester", experiment="EXP-0008")
-    lib.set_status(copy, "RL-0001", "formalisé")
+    lib.set_status(copy, "RL-0004", "formalisé")  # a resource no experiment is linked to
     with pytest.raises(lib.LibraryError, match="exige une expérience"):
-        lib.set_status(copy, "RL-0001", "prêt_à_tester")
+        lib.set_status(copy, "RL-0004", "prêt_à_tester")
     lib.set_status(copy, "RL-0002", "prêt_à_tester", experiment="EXP-0008")
     lib.set_status(copy, "RL-0002", "testé")
     with pytest.raises(lib.LibraryError, match="rien n'est validé sans test"):
