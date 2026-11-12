@@ -1,0 +1,49 @@
+{
+ "id": "FH-28",
+ "label": "imom_asia_london",
+ "family": "imom",
+ "dataset": "BTCUSDT_5m_binance",
+ "role": "dev",
+ "registered": "2026-11-12",
+ "mechanism": "Le mouvement de l'Asie se prolongerait (ou se corrigerait) pendant Londres.",
+ "sources": [
+  {
+   "ref": "analogue des effets de séance en change ; aucune source précise vérifiée pour l'or",
+   "verified": false,
+   "note": "citée de mémoire le 2026-11-12, à vérifier : la revue de littérature a été interrompue"
+  }
+ ],
+ "rule": "Signe du mouvement entre la clôture de la veille (ou la réouverture de 18:00 NY) et 03:00 NY ; position de 03:00 NY à 08:20 ou 13:30 NY.",
+ "prior_in_project": "Aucun essai antérieur sur la crypto dans le projet. RL-0003 et RL-0004 (ressources crypto de la bibliothèque) ne donnent aucune règle testable.",
+ "comparators": "placebo à sens aléatoire aux mêmes instants (95e centile) ; dérive de l'or à exposition égale ; voisins de grille",
+ "configurations": 16,
+ "grid": {
+  "ref_min": [
+   -1,
+   0
+  ],
+  "sig_min": [
+   540
+  ],
+  "entry_min": [
+   540
+  ],
+  "exit_min": [
+   860,
+   1170
+  ],
+  "direction": [
+   1,
+   -1
+  ],
+  "threshold": [
+   0.0,
+   0.25
+  ],
+  "stop_k": [
+   1.0
+  ]
+ },
+ "transposed_from": "FH-08",
+ "transposition_note": "Même règle et même grille que pour l'or, appliquées telles quelles à BTCUSDT (barres de 5 min, marché ouvert 24 h sur 24). Les séances restent définies par l'heure de New York ; le mécanisme supposé est moins justifié pour un marché sans pause quotidienne. Aucune grille n'a été choisie d'après des résultats crypto."
+}

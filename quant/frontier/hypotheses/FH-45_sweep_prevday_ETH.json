@@ -1,0 +1,51 @@
+{
+ "id": "FH-45",
+ "label": "sweep_prevday",
+ "family": "sweep",
+ "dataset": "ETHUSDT_5m_binance",
+ "role": "dev",
+ "registered": "2026-11-12",
+ "mechanism": "Le plus haut et le plus bas de la veille seraient des niveaux où les cassures échouent plus souvent qu'elles ne se prolongent.",
+ "sources": [
+  {
+   "ref": "aucune source académique connue ; pratique courante (PDH/PDL)",
+   "verified": false,
+   "note": "citée de mémoire le 2026-11-12, à vérifier : la revue de littérature a été interrompue"
+  }
+ ],
+ "rule": "Niveaux : extrêmes de la séance précédente. De 03:00 à 13:30 NY, contre la première prise ; mêmes variantes ; sortie à 16:00 NY.",
+ "prior_in_project": "Aucun essai antérieur sur la crypto dans le projet. RL-0003 et RL-0004 (ressources crypto de la bibliothèque) ne donnent aucune règle testable.",
+ "comparators": "placebo à sens aléatoire aux mêmes instants (95e centile) ; dérive de l'or à exposition égale ; voisins de grille",
+ "configurations": 8,
+ "grid": {
+  "ref": [
+   "prev_day"
+  ],
+  "trig_start": [
+   540
+  ],
+  "trig_end": [
+   1170
+  ],
+  "bar_min": [
+   15
+  ],
+  "mode": [
+   "immediate",
+   "confirm"
+  ],
+  "stop_k": [
+   0.25,
+   0.5
+  ],
+  "target_r": [
+   0.0,
+   1.0
+  ],
+  "exit_min": [
+   1320
+  ]
+ },
+ "transposed_from": "FH-05",
+ "transposition_note": "Même règle et même grille que pour l'or, appliquées telles quelles à ETHUSDT (barres de 5 min, marché ouvert 24 h sur 24). Les séances restent définies par l'heure de New York ; le mécanisme supposé est moins justifié pour un marché sans pause quotidienne. Aucune grille n'a été choisie d'après des résultats crypto."
+}

@@ -1,0 +1,69 @@
+{
+ "id": "FH-30",
+ "label": "tod_windows",
+ "family": "tod",
+ "dataset": "BTCUSDT_5m_binance",
+ "role": "dev",
+ "registered": "2026-11-12",
+ "mechanism": "Dérives liées à l'heure : l'or monterait pendant certaines séances et baisserait pendant d'autres (demande physique asiatique, fixations de Londres).",
+ "sources": [
+  {
+   "ref": "littérature sur les rendements de l'or par séance et autour des fixations de Londres ; références précises à vérifier",
+   "verified": false,
+   "note": "citée de mémoire le 2026-11-12, à vérifier : la revue de littérature a été interrompue"
+  }
+ ],
+ "rule": "Tenir un sens fixe sur une fenêtre fixe, chaque jour : Asie, matinée de Londres, COMEX, après-midi, et leurs moitiés ; stop 1 ATR journalier.",
+ "prior_in_project": "Aucun essai antérieur sur la crypto dans le projet. RL-0003 et RL-0004 (ressources crypto de la bibliothèque) ne donnent aucune règle testable.",
+ "comparators": "placebo à sens aléatoire aux mêmes instants (95e centile) ; dérive de l'or à exposition égale ; voisins de grille",
+ "configurations": 18,
+ "grid": {
+  "window": [
+   [
+    0,
+    540
+   ],
+   [
+    540,
+    860
+   ],
+   [
+    860,
+    1170
+   ],
+   [
+    1170,
+    1380
+   ],
+   [
+    0,
+    180
+   ],
+   [
+    180,
+    360
+   ],
+   [
+    360,
+    540
+   ],
+   [
+    540,
+    700
+   ],
+   [
+    700,
+    860
+   ]
+  ],
+  "side": [
+   1,
+   -1
+  ],
+  "stop_k": [
+   1.0
+  ]
+ },
+ "transposed_from": "FH-10",
+ "transposition_note": "Même règle et même grille que pour l'or, appliquées telles quelles à BTCUSDT (barres de 5 min, marché ouvert 24 h sur 24). Les séances restent définies par l'heure de New York ; le mécanisme supposé est moins justifié pour un marché sans pause quotidienne. Aucune grille n'a été choisie d'après des résultats crypto."
+}

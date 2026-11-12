@@ -27,8 +27,9 @@ ONE_MIN = np.timedelta64(1, "m")
 class Ctx:
     """Bars plus the session calendar and the per-day quantities every family needs. Built once per dataset role."""
 
-    def __init__(self, bars: pd.DataFrame, tz: str, atr_days: int = 14):
+    def __init__(self, bars: pd.DataFrame, tz: str, atr_days: int = 14, base_minutes: int = 1):
         self.bars = bars
+        self.base = base_minutes
         idx = bars.index
         ny = idx.tz_localize(tz, ambiguous="NaT", nonexistent="NaT").tz_convert("America/New_York").tz_localize(None)
         if ny.isna().any():
@@ -116,7 +117,7 @@ def orb(ctx: Ctx, *, open_min: int, range_min: int, bar_min: int, stop_mode: str
             continue
         hi, lo = hi_all[d], lo_all[d]
         _, _, close, last = _blocks(ctx, b, x, open_min + range_min, bar_min)
-        full = (ctx.sess_min[last] - (open_min + range_min)) % bar_min == bar_min - 1  # the block really closed on its last minute
+        full = (ctx.sess_min[last] - (open_min + range_min)) % bar_min == bar_min - ctx.base  # the block really closed on its last base bar
         out = np.flatnonzero(full & ((close > hi) | (close < lo)))
         if not len(out):
             continue

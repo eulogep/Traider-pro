@@ -52,6 +52,22 @@ def read_mt5_export(path: Path, point: float) -> pd.DataFrame:
     return out
 
 
+def read_binance_klines(path: Path, spread_bps: float) -> pd.DataFrame:
+    """Bars of a Binance public-archive kline file (zip or csv, no header): index = bar open time in UTC.
+
+    The archive has no quotes: the spread is MODELLED as `spread_bps` basis points of the close (the dataset spec
+    says where the figure comes from). Open times are in milliseconds, and in microseconds from 2025 on.
+    """
+    df = pd.read_csv(path, header=None, usecols=[0, 1, 2, 3, 4, 8], names=["t", "open", "high", "low", "close", "trades"])
+    df = df[pd.to_numeric(df["t"], errors="coerce").notna()].astype(float)
+    t = df["t"].to_numpy(np.int64)
+    ms = np.where(t > 10 ** 14, t // 1000, t)
+    out = pd.DataFrame({"open": df["open"].to_numpy(), "high": df["high"].to_numpy(), "low": df["low"].to_numpy(), "close": df["close"].to_numpy(),
+                        "spread": df["close"].to_numpy() * spread_bps / 1e4, "tickvol": df["trades"].to_numpy()},
+                       index=pd.DatetimeIndex(pd.to_datetime(ms, unit="ms"), name="ts"))
+    return out
+
+
 def validate(bars: pd.DataFrame) -> dict:
     """Integrity counters. A hard defect raises; soft ones are counted and written to the manifest."""
     idx = bars.index
@@ -71,25 +87,42 @@ def validate(bars: pd.DataFrame) -> dict:
 
 
 def ingest(dataset: str, files: list[Path], spec_path: Path | None = None) -> dict:
-    """Raw → clean, one parquet per calendar year, with a manifest (source hashes, integrity counters). Idempotent per year."""
+    """Raw → clean, one parquet per calendar year, with a manifest (source hashes, integrity counters).
+
+    A year is built from every file that brings it at least 1,000 bars; once written from given sources it is
+    never replaced by others.
+    """
     spec = specs(spec_path)[dataset]
-    if spec["format"] != "mt5_export":
+    readers = {"mt5_export": lambda f: read_mt5_export(f, spec["point"]), "binance_klines": lambda f: read_binance_klines(f, spec["spread_bps"])}
+    if spec["format"] not in readers:
         raise DataError(f"format inconnu : {spec['format']}")
     target = lab_dir() / "clean" / dataset
     target.mkdir(parents=True, exist_ok=True)
     manifest_path = target / "manifest.json"
     manifest = json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {"dataset": dataset, "years": {}}
-    for path in sorted(files):
-        digest = sha256_file(path)
-        bars = read_mt5_export(Path(path), spec["point"])
-        for year, part in bars.groupby(bars.index.year):
-            if len(part) < 1000:  # a few bars of the previous year at the head of an export
-                continue
-            known = manifest["years"].get(str(year))
-            if known and known["source_sha256"] != digest:
-                raise DataError(f"{dataset} {year} déjà ingéré depuis une autre source : une année ne se remplace pas")
-            part.to_parquet(target / f"{year}.parquet")
-            manifest["years"][str(year)] = {"source": Path(path).name, "source_sha256": digest, **validate(part)}
+    frames, sources = [], {}
+    for path in sorted(Path(f) for f in files):
+        bars = readers[spec["format"]](path)
+        counts = bars.groupby(bars.index.year).size()
+        kept = counts[counts >= 1000].index
+        # A stray bar of a neighbouring year at the edge of a file is dropped: alone, it would make a one-bar "day"
+        # and distort every daily quantity (range, ATR) around it.
+        frames.append(bars[bars.index.year.isin(kept)])
+        for year in kept:
+            sources.setdefault(int(year), []).append((path.name, sha256_file(path)))
+    merged = pd.concat(frames).sort_index()
+    merged = merged[~merged.index.duplicated(keep="first")]
+    for year, part in merged.groupby(merged.index.year):
+        src = sources.get(int(year))
+        if not src:
+            continue
+        digest = src[0][1] if len(src) == 1 else hashlib.sha256("".join(d for _, d in src).encode()).hexdigest()
+        known = manifest["years"].get(str(year))
+        if known and known["source_sha256"] != digest:
+            raise DataError(f"{dataset} {year} déjà ingéré depuis une autre source : une année ne se remplace pas")
+        part.to_parquet(target / f"{year}.parquet")
+        manifest["years"][str(year)] = {"source": src[0][0] if len(src) == 1 else f"{len(src)} fichiers, de {src[0][0]} à {src[-1][0]}",
+                                        "source_sha256": digest, **validate(part)}
     manifest_path.write_text(json.dumps(manifest, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     return manifest
 

@@ -8,18 +8,166 @@
   "base_minutes": 1,
   "point": 0.01,
   "splits": {
-   "dev": ["2020-01-01", "2024-12-31"],
-   "sel": ["2017-01-01", "2019-12-31"],
-   "val": ["2015-01-01", "2016-12-31"],
-   "stress": ["2025-01-01", "2026-10-31"]
+   "dev": [
+    "2020-01-01",
+    "2024-12-31"
+   ],
+   "sel": [
+    "2017-01-01",
+    "2019-12-31"
+   ],
+   "val": [
+    "2015-01-01",
+    "2016-12-31"
+   ],
+   "stress": [
+    "2025-01-01",
+    "2026-10-31"
+   ]
   },
-  "sealed": ["sel", "val"],
+  "sealed": [
+   "sel",
+   "val"
+  ],
   "costs": {
-   "nominal": {"spread_mult": 1.0, "slippage": 0.0, "commission": 0.0, "swap_mult": 1.0},
-   "stressed": {"spread_mult": 2.5, "slippage": 0.05, "commission": 0.0, "swap_mult": 1.5},
-   "severe": {"spread_mult": 4.0, "slippage": 0.30, "commission": 0.0, "swap_mult": 1.5}
+   "nominal": {
+    "spread_mult": 1.0,
+    "slippage": 0.0,
+    "commission": 0.0,
+    "swap_mult": 1.0
+   },
+   "stressed": {
+    "spread_mult": 2.5,
+    "slippage": 0.05,
+    "commission": 0.0,
+    "swap_mult": 1.5
+   },
+   "severe": {
+    "spread_mult": 4.0,
+    "slippage": 0.3,
+    "commission": 0.0,
+    "swap_mult": 1.5
+   }
   },
-  "swap_rate_per_night": {"long": 0.000053, "short": 0.000019},
-  "swap_note": "coût par nuit en fraction du prix, d'après trois trades de 2024 seulement (mt5/V03_ROADMAP.md) : ordre de grandeur, triplé le mercredi"
+  "swap_rate_per_night": {
+   "long": 5.3e-05,
+   "short": 1.9e-05
+  },
+  "swap_note": "coût par nuit en fraction du prix, d'après trois trades de 2024 seulement (mt5/V03_ROADMAP.md) : ordre de grandeur, triplé le mercredi",
+  "known_gaps": "chaque export annuel s'arrête le 30 décembre : le 31 décembre manque (une demi-séance par an). La barre isolée du 31 présente en tête du fichier suivant est écartée."
+ },
+ "BTCUSDT_5m_binance": {
+  "symbol": "BTCUSDT",
+  "source": "archive publique de Binance, https://data.binance.vision/data/spot/monthly/klines/BTCUSDT/5m/ (fichiers mensuels, somme de contrôle vérifiée)",
+  "terms": "Binance Vision Dataset Terms v1.0 (2026-08-26), CC BY-NC-SA 4.0 : backtest historique permis pour une recherche strictement personnelle et hors production ; interdits : exécution réelle, intégration dans un produit commercial ou une plateforme de robots, redistribution. Données conservées hors git, jamais embarquées dans un robot ni livrées.",
+  "format": "binance_klines",
+  "timezone": "UTC",
+  "base_minutes": 5,
+  "spread_bps": 4.0,
+  "splits": {
+   "dev": [
+    "2017-08-17",
+    "2022-03-31"
+   ],
+   "sel": [
+    "2022-04-01",
+    "2024-07-31"
+   ],
+   "val": [
+    "2024-08-01",
+    "2026-04-30"
+   ],
+   "stress": [
+    "2026-05-01",
+    "2026-10-31"
+   ]
+  },
+  "splits_note": "50 % / 25 % / 20 % / 6 mois de l'historique 2017-08 → 2026-10, bornes fixées le 2026-11-12 avant toute lecture de prix hors du premier fichier de test (2020-01, DEV)",
+  "sealed": [
+   "sel",
+   "val"
+  ],
+  "costs": {
+   "nominal": {
+    "spread_mult": 1.0,
+    "slippage": 0.0,
+    "commission": 0.0,
+    "swap_mult": 1.0
+   },
+   "stressed": {
+    "spread_mult": 1.5,
+    "slippage": 0.0,
+    "commission": 0.0,
+    "swap_mult": 1.5
+   },
+   "severe": {
+    "spread_mult": 3.0,
+    "slippage": 0.0,
+    "commission": 0.0,
+    "swap_mult": 1.5
+   }
+  },
+  "costs_note": "le robot s'exécuterait sur un CFD crypto d'un courtier MT5, pas sur Binance : spread modélisé à 4.0 points de base du prix, financement de 0,05 % par nuit à l'achat et 0,02 % à la vente. Ordres de grandeur cités de mémoire, à vérifier auprès d'un courtier réel avant toute conclusion.",
+  "swap_rate_per_night": {
+   "long": 0.0005,
+   "short": 0.0002
+  }
+ },
+ "ETHUSDT_5m_binance": {
+  "symbol": "ETHUSDT",
+  "source": "archive publique de Binance, https://data.binance.vision/data/spot/monthly/klines/ETHUSDT/5m/ (fichiers mensuels, somme de contrôle vérifiée)",
+  "terms": "Binance Vision Dataset Terms v1.0 (2026-08-26), CC BY-NC-SA 4.0 : backtest historique permis pour une recherche strictement personnelle et hors production ; interdits : exécution réelle, intégration dans un produit commercial ou une plateforme de robots, redistribution. Données conservées hors git, jamais embarquées dans un robot ni livrées.",
+  "format": "binance_klines",
+  "timezone": "UTC",
+  "base_minutes": 5,
+  "spread_bps": 6.0,
+  "splits": {
+   "dev": [
+    "2017-08-17",
+    "2022-03-31"
+   ],
+   "sel": [
+    "2022-04-01",
+    "2024-07-31"
+   ],
+   "val": [
+    "2024-08-01",
+    "2026-04-30"
+   ],
+   "stress": [
+    "2026-05-01",
+    "2026-10-31"
+   ]
+  },
+  "splits_note": "50 % / 25 % / 20 % / 6 mois de l'historique 2017-08 → 2026-10, bornes fixées le 2026-11-12 avant toute lecture de prix hors du premier fichier de test (2020-01, DEV)",
+  "sealed": [
+   "sel",
+   "val"
+  ],
+  "costs": {
+   "nominal": {
+    "spread_mult": 1.0,
+    "slippage": 0.0,
+    "commission": 0.0,
+    "swap_mult": 1.0
+   },
+   "stressed": {
+    "spread_mult": 1.5,
+    "slippage": 0.0,
+    "commission": 0.0,
+    "swap_mult": 1.5
+   },
+   "severe": {
+    "spread_mult": 3.0,
+    "slippage": 0.0,
+    "commission": 0.0,
+    "swap_mult": 1.5
+   }
+  },
+  "costs_note": "le robot s'exécuterait sur un CFD crypto d'un courtier MT5, pas sur Binance : spread modélisé à 6.0 points de base du prix, financement de 0,05 % par nuit à l'achat et 0,02 % à la vente. Ordres de grandeur cités de mémoire, à vérifier auprès d'un courtier réel avant toute conclusion.",
+  "swap_rate_per_night": {
+   "long": 0.0005,
+   "short": 0.0002
+  }
  }
 }

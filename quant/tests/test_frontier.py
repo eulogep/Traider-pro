@@ -230,6 +230,11 @@ def test_ingest_validates_and_a_sealed_period_needs_a_frozen_candidate(lab_env):
     _export(lab_env / "other.csv", synthetic(days=60, seed=99, start="2024-01-08"))
     with pytest.raises(data.DataError, match="ne se remplace pas"):
         data.ingest("T", [lab_env / "other.csv"])
+    stray = pd.concat([synthetic(days=1, start="2022-12-30").tail(1), synthetic(days=30, seed=5, start="2022-01-10").iloc[:0]])
+    _export(lab_env / "edge.csv", pd.concat([stray, synthetic(days=2, seed=4, start="2025-01-06")]))
+    data.ingest("T", [lab_env / "edge.csv"])
+    years = json.loads((lab_env / "lab" / "clean" / "T" / "manifest.json").read_text(encoding="utf-8"))["years"]
+    assert "2022" not in years and "2025" in years      # one stray bar of another year is dropped: it would be a one-bar "day"
     broken = synthetic(days=3)
     broken.iloc[5, broken.columns.get_loc("high")] = broken["low"].iloc[5] - 1.0
     with pytest.raises(data.DataError, match="incohérentes"):

@@ -134,7 +134,7 @@ def run_hypothesis(path: Path, *, role: str = "dev", workers: int = 1, registry:
                                "code": code, "hypothesis": hyp["id"], "hypothesis_sha256": hyp["_sha256"], "commit": hyp["_commit"]})
     if jobs:
         bars = load(dataset, role, candidate=candidate, registry=reg)
-        _STATE.update(bars=bars, ctx=Ctx(bars.frame, bars.spec["timezone"]))
+        _STATE.update(bars=bars, ctx=Ctx(bars.frame, bars.spec["timezone"], base_minutes=bars.spec.get("base_minutes", 1)))
         if workers > 1:
             import multiprocessing
             with ProcessPoolExecutor(max_workers=workers, mp_context=multiprocessing.get_context("fork")) as pool:

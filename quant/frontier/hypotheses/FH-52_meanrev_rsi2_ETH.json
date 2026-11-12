@@ -1,0 +1,48 @@
+{
+ "id": "FH-52",
+ "label": "meanrev_rsi2",
+ "family": "meanrev",
+ "dataset": "ETHUSDT_5m_binance",
+ "role": "dev",
+ "registered": "2026-11-12",
+ "mechanism": "Retour à la moyenne à court terme : un excès de quelques barres serait corrigé (fourniture de liquidité).",
+ "sources": [
+  {
+   "ref": "Connors & Alvarez (2008), Short Term Trading Strategies That Work (RSI 2, ouvrage de praticien, non académique)",
+   "verified": false,
+   "note": "citée de mémoire le 2026-11-12, à vérifier : la revue de littérature a été interrompue"
+  }
+ ],
+ "rule": "RSI(2) sous 5, 10 ou 15 : achat (au-dessus de 95, 90, 85 : vente), sur barres de 15 ou 60 min ; avec ou sans filtre de tendance SMA 200 ; sortie au passage par 50 ou après 8 ou 24 barres ; stop 0,5 ou 1 ATR journalier.",
+ "prior_in_project": "Aucun essai antérieur sur la crypto dans le projet. RL-0003 et RL-0004 (ressources crypto de la bibliothèque) ne donnent aucune règle testable.",
+ "comparators": "placebo à sens aléatoire aux mêmes instants (95e centile) ; dérive de l'or à exposition égale ; voisins de grille",
+ "configurations": 48,
+ "grid": {
+  "bar_min": [
+   15,
+   60
+  ],
+  "kind": [
+   "rsi2"
+  ],
+  "level": [
+   5.0,
+   10.0,
+   15.0
+  ],
+  "trend": [
+   0,
+   200
+  ],
+  "max_bars": [
+   8,
+   24
+  ],
+  "stop_k": [
+   0.5,
+   1.0
+  ]
+ },
+ "transposed_from": "FH-12",
+ "transposition_note": "Même règle et même grille que pour l'or, appliquées telles quelles à ETHUSDT (barres de 5 min, marché ouvert 24 h sur 24). Les séances restent définies par l'heure de New York ; le mécanisme supposé est moins justifié pour un marché sans pause quotidienne. Aucune grille n'a été choisie d'après des résultats crypto."
+}
