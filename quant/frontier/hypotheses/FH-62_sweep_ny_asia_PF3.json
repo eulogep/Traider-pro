@@ -1,0 +1,59 @@
+{
+ "id": "FH-62",
+ "label": "sweep_ny_asia",
+ "family": "sweep",
+ "dataset": "PF3_XAU_BTC_ETH",
+ "role": "dev",
+ "registered": "2026-11-12",
+ "mechanism": "Les extrêmes de fin de séance new-yorkaise seraient une cible de liquidité que l'Asie va chercher avant de se retourner (RL-0002, vidéo).",
+ "sources": [
+  {
+   "ref": "aucune source académique connue pour les « liquidity sweeps » ; idée issue de RL-0002 et de la pratique dite smart money",
+   "verified": false,
+   "note": "citée de mémoire le 2026-11-12, à vérifier : la revue de littérature a été interrompue"
+  }
+ ],
+ "rule": "Niveaux : plus haut et plus bas des 2, 3 ou 4 dernières heures avant 17:00 NY, ou de toute la séance précédente. Pendant l'Asie (18:00 à 03:00 NY), vente après la prise du haut, achat après celle du bas, en blocs de 15 min ; immédiat ou après clôture de retour ; stop 0,25 ou 0,5 ATR journalier ; objectif 1R ou aucun ; sortie à 03:00 ou 04:00 NY.",
+ "prior_in_project": "Composition des essais déjà mesurés par actif (EXP-0009, EXP-0010) : aucune nouvelle règle, aucun nouveau paramètre. Les criblages par actif ont été vus avant cette fiche : la bande de bruit y était positive dans 35 cas sur 36.",
+ "comparators": "placebo à sens aléatoire aux mêmes instants (95e centile) ; dérive de l'or à exposition égale ; voisins de grille",
+ "configurations": 64,
+ "grid": {
+  "ref": [
+   "ny_late_2",
+   "ny_late_3",
+   "ny_late_4",
+   "prev_day"
+  ],
+  "trig_start": [
+   0
+  ],
+  "trig_end": [
+   540
+  ],
+  "bar_min": [
+   15
+  ],
+  "mode": [
+   "immediate",
+   "confirm"
+  ],
+  "stop_k": [
+   0.25,
+   0.5
+  ],
+  "target_r": [
+   0.0,
+   1.0
+  ],
+  "exit_min": [
+   540,
+   600
+  ]
+ },
+ "datasets": [
+  "XAUUSD_M1_mqdemo",
+  "BTCUSDT_5m_binance",
+  "ETHUSDT_5m_binance"
+ ],
+ "portfolio_note": "Une seule règle et un seul réglage pour les trois actifs : rendement journalier = moyenne des actifs qui cotent ce jour-là, chacun à la taille normalisée. Les 13 familles sont composées, pas seulement celle qui semblait la meilleure aux criblages par actif, pour que le compte des essais reste honnête. Les périodes DEV des composants diffèrent (or 2020-2024, crypto 2017-08 → 2022-03) : elles ne se recouvrent que de 2020-01 à 2022-03."
+}

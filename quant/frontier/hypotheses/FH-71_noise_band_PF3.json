@@ -1,0 +1,50 @@
+{
+ "id": "FH-71",
+ "label": "noise_band",
+ "family": "noise",
+ "dataset": "PF3_XAU_BTC_ETH",
+ "role": "dev",
+ "registered": "2026-11-12",
+ "mechanism": "Momentum intrajournalier à bande de bruit : un prix qui s'écarte de l'ouverture de plus que son écart habituel à cette heure signalerait un déséquilibre qui se poursuit jusqu'à la clôture.",
+ "sources": [
+  {
+   "ref": "Zarattini, Aziz & Barbon (2024), Beat the Market: An Effective Intraday Momentum Strategy for S&P500 ETF (SPY)",
+   "verified": false,
+   "note": "citée de mémoire le 2026-11-12, à vérifier : la revue de littérature a été interrompue"
+  }
+ ],
+ "rule": "Ancre : prix à l'ouverture de Londres, du COMEX ou des actions US. Toutes les 30 min, entrée si le prix sort de la bande « écart absolu moyen à cette heure sur 14 jours » × 1 ou 1,5 ; une entrée par jour ; stop 0,5 ou 1 ATR ; sortie à 16:00 NY. Adaptation : stop fixe au lieu du stop suiveur de l'article.",
+ "prior_in_project": "Composition des essais déjà mesurés par actif (EXP-0009, EXP-0010) : aucune nouvelle règle, aucun nouveau paramètre. Les criblages par actif ont été vus avant cette fiche : la bande de bruit y était positive dans 35 cas sur 36.",
+ "comparators": "placebo à sens aléatoire aux mêmes instants (95e centile) ; dérive de l'or à exposition égale ; voisins de grille",
+ "configurations": 12,
+ "grid": {
+  "open_min": [
+   540,
+   860,
+   930
+  ],
+  "exit_min": [
+   1320
+  ],
+  "step_min": [
+   30
+  ],
+  "lookback": [
+   14
+  ],
+  "band": [
+   1.0,
+   1.5
+  ],
+  "stop_k": [
+   0.5,
+   1.0
+  ]
+ },
+ "datasets": [
+  "XAUUSD_M1_mqdemo",
+  "BTCUSDT_5m_binance",
+  "ETHUSDT_5m_binance"
+ ],
+ "portfolio_note": "Une seule règle et un seul réglage pour les trois actifs : rendement journalier = moyenne des actifs qui cotent ce jour-là, chacun à la taille normalisée. Les 13 familles sont composées, pas seulement celle qui semblait la meilleure aux criblages par actif, pour que le compte des essais reste honnête. Les périodes DEV des composants diffèrent (or 2020-2024, crypto 2017-08 → 2022-03) : elles ne se recouvrent que de 2020-01 à 2022-03."
+}

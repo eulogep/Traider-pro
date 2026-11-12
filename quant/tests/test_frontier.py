@@ -267,6 +267,20 @@ def test_a_hypothesis_must_be_committed_and_the_whole_chain_runs_on_a_driftless_
     assert "Aucun de ces chiffres" in lab.report_markdown(ev)
 
 
+def test_a_portfolio_applies_one_setting_to_every_asset_and_averages_the_assets_that_trade(lab_env):
+    from ai_trader_optimizer.frontier import portfolio
+    reg = Registry(lab_env / "trials.jsonl")
+    bars = data.load("T", "dev", registry=reg)
+    ctx = Ctx(bars.frame, "Europe/Athens")
+    one = {**lab.measure_detail(ctx, bars, "tod", {"window": [540, 860], "side": 1, "stop_k": 1.0}, seed=1), "dataset": "T"}
+    half = {**one, "dataset": "U", "daily": {s: d.iloc[: len(d) // 2] for s, d in one["daily"].items()}}   # a second asset with a shorter history
+    body, daily = portfolio.combine([one, half])
+    first = one["daily"]["stressed"]
+    assert daily.iloc[0] == pytest.approx(first.iloc[0]) and daily.iloc[-1] == pytest.approx(first.iloc[-1])   # mean of identical series, then the only one left
+    assert body["total_r"] == pytest.approx(2 * one["body"]["total_r"], abs=1e-3) and set(body["components"]) == {"T", "U"}
+    assert body["severe"]["net_pct"] <= body["metrics"]["net_pct"] <= body["nominal"]["net_pct"]
+
+
 def test_grid_is_the_full_product_and_the_lab_reaches_no_broker():
     assert len(grid({"a": [1, 2, 3], "b": ["x", "y"]})) == 6
     src = "".join(p.read_text(encoding="utf-8") for p in Path(lab.__file__).parent.glob("*.py"))

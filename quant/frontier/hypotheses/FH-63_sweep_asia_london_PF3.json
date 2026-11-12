@@ -1,0 +1,56 @@
+{
+ "id": "FH-63",
+ "label": "sweep_asia_london",
+ "family": "sweep",
+ "dataset": "PF3_XAU_BTC_ETH",
+ "role": "dev",
+ "registered": "2026-11-12",
+ "mechanism": "Londres prendrait un extrême du range asiatique avant de repartir dans l'autre sens (« Judas swing » de la pratique smart money, RL-0001).",
+ "sources": [
+  {
+   "ref": "aucune source académique connue ; RL-0001 et pratique dite smart money",
+   "verified": false,
+   "note": "citée de mémoire le 2026-11-12, à vérifier : la revue de littérature a été interrompue"
+  }
+ ],
+ "rule": "Niveaux : range de l'Asie (18:00 à 03:00 NY). Pendant la matinée de Londres (03:00 à 08:20 NY), contre la première prise d'un niveau ; mêmes variantes que FH-02 ; sortie à 13:30 ou 16:00 NY.",
+ "prior_in_project": "Composition des essais déjà mesurés par actif (EXP-0009, EXP-0010) : aucune nouvelle règle, aucun nouveau paramètre. Les criblages par actif ont été vus avant cette fiche : la bande de bruit y était positive dans 35 cas sur 36.",
+ "comparators": "placebo à sens aléatoire aux mêmes instants (95e centile) ; dérive de l'or à exposition égale ; voisins de grille",
+ "configurations": 16,
+ "grid": {
+  "ref": [
+   "asia"
+  ],
+  "trig_start": [
+   540
+  ],
+  "trig_end": [
+   860
+  ],
+  "bar_min": [
+   15
+  ],
+  "mode": [
+   "immediate",
+   "confirm"
+  ],
+  "stop_k": [
+   0.25,
+   0.5
+  ],
+  "target_r": [
+   0.0,
+   1.0
+  ],
+  "exit_min": [
+   1170,
+   1320
+  ]
+ },
+ "datasets": [
+  "XAUUSD_M1_mqdemo",
+  "BTCUSDT_5m_binance",
+  "ETHUSDT_5m_binance"
+ ],
+ "portfolio_note": "Une seule règle et un seul réglage pour les trois actifs : rendement journalier = moyenne des actifs qui cotent ce jour-là, chacun à la taille normalisée. Les 13 familles sont composées, pas seulement celle qui semblait la meilleure aux criblages par actif, pour que le compte des essais reste honnête. Les périodes DEV des composants diffèrent (or 2020-2024, crypto 2017-08 → 2022-03) : elles ne se recouvrent que de 2020-01 à 2022-03."
+}

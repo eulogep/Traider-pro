@@ -74,17 +74,17 @@ def results_dir(dataset: str, role: str) -> Path:
     return path
 
 
-def measure(ctx: Ctx, bars: Bars, family: str, params: dict, seed: int) -> tuple[dict, pd.Series]:
-    """One configuration under the three cost scenarios, with its placebo and its drift benchmark."""
+def measure_detail(ctx: Ctx, bars: Bars, family: str, params: dict, seed: int) -> dict:
+    """One configuration under the three cost scenarios, with its placebo and its drift benchmark, pieces kept apart."""
     intents = FAMILIES[family](ctx, **params)
     frame, calendar = bars.frame, bars.calendar
     by_scenario = {s: simulate_trades(frame, intents, Costs.from_spec(bars.spec, s)) for s in ("stressed", "nominal", "severe")}
     trades = by_scenario["stressed"]
-    daily = stats.daily_returns(trades, calendar, RISK_FRAC)
-    body = {"intents": int(len(intents)), "metrics": stats.metrics(daily, trades)}
+    daily = {s: stats.daily_returns(t, calendar, RISK_FRAC) for s, t in by_scenario.items()}
+    body = {"intents": int(len(intents)), "metrics": stats.metrics(daily["stressed"], trades)}
     for s in ("nominal", "severe"):
-        d = stats.daily_returns(by_scenario[s], calendar, RISK_FRAC)
-        body[s] = {"net_pct": round(float(d.sum()) * 100.0, 4), "t_nw": round(stats.nw_tstat(d.to_numpy()), 3), "trades": int(len(by_scenario[s]))}
+        body[s] = {"net_pct": round(float(daily[s].sum()) * 100.0, 4), "t_nw": round(stats.nw_tstat(daily[s].to_numpy()), 3), "trades": int(len(by_scenario[s]))}
+    draws, actual = np.zeros(PLACEBO_DRAWS), 0.0
     if len(trades):
         taken = intents.loc[trades["intent"]]
         costs = Costs.from_spec(bars.spec, "stressed")
@@ -101,7 +101,13 @@ def measure(ctx: Ctx, bars: Bars, family: str, params: dict, seed: int) -> tuple
                      "drift_r": round(float((trades["side"] * drift_per_bar * trades["bars"] / trades["stop"]).sum()), 4)})
     else:
         body.update({"total_r": 0.0, "placebo_pct": 0.0, "all_long_r": 0.0, "all_short_r": 0.0, "drift_r": 0.0})
-    return body, daily
+    return {"body": body, "daily": daily, "trades": trades, "draws": draws, "actual_r": actual}
+
+
+def measure(ctx: Ctx, bars: Bars, family: str, params: dict, seed: int) -> tuple[dict, pd.Series]:
+    """One configuration: the recorded body and its daily returns at stressed costs."""
+    d = measure_detail(ctx, bars, family, params, seed)
+    return d["body"], d["daily"]["stressed"]
 
 
 def _work(job: tuple[str, str, dict]) -> tuple[str, dict]:
@@ -264,7 +270,9 @@ def main(argv: list[str] | None = None) -> int:
             for year, info in sorted(manifest["years"].items()):
                 print(f"{year}: {info['rows']} barres, {info['days']} jours, sauts > 2 % : {info['jumps_over_2pct']}, trous > 3 jours : {info['gaps_over_3_days']}")
         elif args.cmd == "run":
-            done = run_hypothesis(args.hypothesis, workers=args.workers)
+            from .portfolio import run_portfolio
+            is_portfolio = "datasets" in json.loads(args.hypothesis.read_text(encoding="utf-8"))
+            done = (run_portfolio if is_portfolio else run_hypothesis)(args.hypothesis, workers=args.workers)
             print(f"{len(done)} essais enregistrés pour {args.hypothesis.name}")
         elif args.cmd == "evaluate":
             ev = evaluate(args.dataset)

@@ -1,0 +1,73 @@
+{
+ "id": "FH-70",
+ "label": "tod_windows",
+ "family": "tod",
+ "dataset": "PF3_XAU_BTC_ETH",
+ "role": "dev",
+ "registered": "2026-11-12",
+ "mechanism": "Dérives liées à l'heure : l'or monterait pendant certaines séances et baisserait pendant d'autres (demande physique asiatique, fixations de Londres).",
+ "sources": [
+  {
+   "ref": "littérature sur les rendements de l'or par séance et autour des fixations de Londres ; références précises à vérifier",
+   "verified": false,
+   "note": "citée de mémoire le 2026-11-12, à vérifier : la revue de littérature a été interrompue"
+  }
+ ],
+ "rule": "Tenir un sens fixe sur une fenêtre fixe, chaque jour : Asie, matinée de Londres, COMEX, après-midi, et leurs moitiés ; stop 1 ATR journalier.",
+ "prior_in_project": "Composition des essais déjà mesurés par actif (EXP-0009, EXP-0010) : aucune nouvelle règle, aucun nouveau paramètre. Les criblages par actif ont été vus avant cette fiche : la bande de bruit y était positive dans 35 cas sur 36.",
+ "comparators": "placebo à sens aléatoire aux mêmes instants (95e centile) ; dérive de l'or à exposition égale ; voisins de grille",
+ "configurations": 18,
+ "grid": {
+  "window": [
+   [
+    0,
+    540
+   ],
+   [
+    540,
+    860
+   ],
+   [
+    860,
+    1170
+   ],
+   [
+    1170,
+    1380
+   ],
+   [
+    0,
+    180
+   ],
+   [
+    180,
+    360
+   ],
+   [
+    360,
+    540
+   ],
+   [
+    540,
+    700
+   ],
+   [
+    700,
+    860
+   ]
+  ],
+  "side": [
+   1,
+   -1
+  ],
+  "stop_k": [
+   1.0
+  ]
+ },
+ "datasets": [
+  "XAUUSD_M1_mqdemo",
+  "BTCUSDT_5m_binance",
+  "ETHUSDT_5m_binance"
+ ],
+ "portfolio_note": "Une seule règle et un seul réglage pour les trois actifs : rendement journalier = moyenne des actifs qui cotent ce jour-là, chacun à la taille normalisée. Les 13 familles sont composées, pas seulement celle qui semblait la meilleure aux criblages par actif, pour que le compte des essais reste honnête. Les périodes DEV des composants diffèrent (or 2020-2024, crypto 2017-08 → 2022-03) : elles ne se recouvrent que de 2020-01 à 2022-03."
+}
