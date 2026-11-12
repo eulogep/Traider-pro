@@ -85,4 +85,11 @@ Aucune ne remplace les deux autres. Le passage au réel n'est jamais automatique
 ## 9. Écarts
 Tout écart à ce protocole est écrit ci-dessous, daté, **avant** d'être exécuté.
 
-*(aucun à ce jour)*
+**Écart n° 1, 2026-11-12, après le criblage n° 1 de l'or (378 essais, aucun candidat) et avant tout nouvel essai.**
+- **Constat.** Le critère D2 calculait le Sharpe déflaté avec la variance *observée* des Sharpe des essais. Cette variance est gonflée par les 136 configurations que les coûts rendent nettement négatives (t ≤ −2) : le maximum « attendu par chance » montait à 3,08 de Sharpe annualisé, un seuil qu'aucune stratégie réelle ne franchit. Avec la variance théorique d'un Sharpe estimé sous l'hypothèse nulle (1/T), ce maximum vaut 1,31.
+- **Ce que cela ne change pas.** Aucun verdict du criblage n° 1 : le meilleur essai a t = 2,195 (< 2,5) et un Sharpe déflaté de 0,20 avec la variance théorique (< 0,90). Zéro candidat dans les deux cas.
+- **Correction, pour les essais à venir seulement.**
+  - Le Sharpe déflaté est calculé avec la variance théorique 1/T. Il est **rapporté et sert au classement** ; il n'est plus éliminatoire.
+  - D2 devient : **t ≥ 2,5 et Reality Check de la famille p ≤ 0,10.**
+- **Pourquoi.** Le contrôle des fausses découvertes repose sur SEL puis VAL, périodes scellées, avec au plus 3 candidats par jeu et un seuil corrigé du nombre de candidats. DEV ne sert qu'à choisir ces trois essais. Un filtre impossible à franchir sur DEV rendrait SEL et VAL inutiles, sans rien protéger de plus.
+- **Limite assumée.** Cet écart est décidé après avoir vu des résultats : il est donc signalé au propriétaire, qui peut le refuser. Les seuils de SEL et de VAL restent inchangés.

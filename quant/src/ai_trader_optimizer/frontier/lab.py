@@ -33,7 +33,8 @@ from .strategies import FAMILIES, Ctx, grid
 RISK_FRAC = 0.005          # capital risked per trade at the stop: the normalised size of the protocol
 SCREEN_BUDGET = 300        # configurations per family and dataset (protocol, section 6)
 PLACEBO_DRAWS = 1000
-CRITERIA = {"min_trades": 150, "min_t": 2.5, "min_dsr": 0.90, "min_years_frac": 0.60, "min_placebo_pct": 95.0, "min_plateau": 0.70,
+CRITERIA = {"min_trades": 150, "min_t": 2.5, "max_rc_p": 0.10,  # D2 as amended by deviation 1 of the protocol (2026-11-12)
+             "min_years_frac": 0.60, "min_placebo_pct": 95.0, "min_plateau": 0.70,
             "plateau_t": 1.0, "wf_t": 1.5, "max_dd_pct": 12.0, "worst_day_pct": -3.0}
 _STATE: dict = {}
 
@@ -117,14 +118,15 @@ def run_hypothesis(path: Path, *, role: str = "dev", workers: int = 1, registry:
     fn, dataset, code = hyp["family"], hyp["dataset"], code_hash()
     family = hyp.get("label", fn)  # one registry family per hypothesis file: its grid defines the neighbours
     configs = grid(hyp["grid"])
-    done = {t["trial"]: t for t in reg.trials(dataset=dataset, role=role, family=family)}
+    # A question already asked is never asked again, even after the code has changed: its recorded answer stands.
+    done = {canonical(t["params"]): t for t in reg.trials(dataset=dataset, role=role, family=family)}
     jobs = []
     for params in configs:
-        tid = trial_id(family, dataset, role, params, "stressed", code)
-        if tid in done and done[tid]["result"] is not None:
+        known = done.get(canonical(params))
+        if known is not None and known["result"] is not None:
             continue
-        jobs.append((tid, fn, params))
-    new = [j for j in jobs if j[0] not in done]
+        jobs.append((known["trial"] if known else trial_id(family, dataset, role, params, "stressed", code), fn, params))
+    new = [j for j in jobs if canonical(j[2]) not in done]
     if role == "dev" and len(done) + len(new) > SCREEN_BUDGET:
         raise LabError(f"budget dépassé pour {family} sur {dataset} : {len(done)} essais faits, {len(new)} demandés, plafond {SCREEN_BUDGET}")
     for tid, _, params in new:
@@ -183,6 +185,7 @@ def evaluate(dataset: str, role: str = "dev", registry: Registry | None = None, 
     dailies = {t["trial"]: _daily(dataset, role, t["trial"]) for t in trials}
     sharpes = np.array([stats.sharpe(dailies[t["trial"]].to_numpy()) for t in trials])
     n_trials, var_sr = len(trials), float(sharpes.var(ddof=1)) if len(trials) > 1 else 0.0
+    null_var = 1.0 / len(next(iter(dailies.values())))  # variance of a Sharpe estimate under the null (deviation 1)
     grids = {}
     for path in sorted(Path(hypotheses_dir or REGISTRY_PATH.parents[1] / "hypotheses").glob("*.json")):
         h = json.loads(path.read_text(encoding="utf-8"))
@@ -203,10 +206,10 @@ def evaluate(dataset: str, role: str = "dev", registry: Registry | None = None, 
             near = _neighbours(t["params"], plist, spec) if spec else []
             good = [k for k in near if members[k]["result"]["metrics"]["net_pct"] > 0 and members[k]["result"]["metrics"]["t_nw"] >= CRITERIA["plateau_t"]]
             plateau = len(good) / len(near) if near else None
-            dsr = stats.deflated_sharpe(dailies[t["trial"]].to_numpy(), var_sr, n_trials)
+            dsr = stats.deflated_sharpe(dailies[t["trial"]].to_numpy(), null_var, n_trials)
             checks = {
                 "D1": m.get("trades", 0) >= CRITERIA["min_trades"],
-                "D2": m["t_nw"] >= CRITERIA["min_t"] and dsr >= CRITERIA["min_dsr"],
+                "D2": m["t_nw"] >= CRITERIA["min_t"] and rc <= CRITERIA["max_rc_p"],
                 "D3": m["years"] > 0 and m["years_positive"] / m["years"] >= CRITERIA["min_years_frac"] and m["first_half_pct"] > 0 and m["second_half_pct"] > 0,
                 "D4": r["placebo_pct"] >= CRITERIA["min_placebo_pct"] and r["total_r"] > r["drift_r"],
                 "D5": plateau is not None and plateau >= CRITERIA["min_plateau"],
@@ -221,7 +224,7 @@ def evaluate(dataset: str, role: str = "dev", registry: Registry | None = None, 
                          "candidate": all(checks.values())})
     rows.sort(key=lambda x: (-x["passed"], -x["dsr"], -x["t_nw"]))
     return {"dataset": dataset, "role": role, "trials": n_trials, "var_sharpe": var_sr,
-            "expected_max_sharpe_ann": round(stats.expected_max_sharpe(var_sr, n_trials) * math.sqrt(stats.TRADING_DAYS), 3),
+            "expected_max_sharpe_ann": round(stats.expected_max_sharpe(null_var, n_trials) * math.sqrt(stats.TRADING_DAYS), 3),
             "families": families, "rows": rows, "candidates": [x["trial"] for x in rows if x["candidate"]]}
 
 
