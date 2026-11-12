@@ -104,7 +104,8 @@
    ],
    "experiments": [
     "EXP-0008",
-    "EXP-0009"
+    "EXP-0009",
+    "EXP-0010"
    ]
   },
   {
@@ -693,6 +694,28 @@
     "RL-0006"
    ],
    "result": "rejetée : 378 configurations, aucun candidat ; meilleur t = 2,20 (seuil 2,5) ; Reality Check par famille p ≥ 0,21 ; au coût nominal 186 sur 378 positives, au coût stressé 37 ; balayage de fin de New York pendant l'Asie (idée de RL-0002) : 4 sur 64 positives au coût stressé, meilleur t = 0,17 ; deux pistes faibles non significatives (momentum Asie → Londres, bande de bruit au COMEX)"
+  },
+  {
+   "id": "EXP-0010",
+   "title": "Frontier, criblage n° 1 de BTCUSDT et ETHUSDT : les 13 hypothèses de l'or transposées telles quelles",
+   "fiche": "06_EXPERIMENTS/EXP-0010_frontier_criblage_1_crypto.md",
+   "status": "rejeté",
+   "code_version": "laboratoire Frontier, branche frontier/operation, commit 479f989 (code, jeux et hypothèses) ; registre chaîné quant/frontier/registry/trials.jsonl",
+   "markets": [
+    "crypto"
+   ],
+   "periods": "DEV 2017-08-17 → 2022-03-31 seulement ; SEL (2022-04 → 2024-07) et VAL (2024-08 → 2026-04) scellées, non ouvertes",
+   "costs": "barres de 5 min de l'archive publique Binance ; coûts MODÉLISÉS d'un CFD crypto : spread de 4 (BTC) et 6 (ETH) points de base × 1,5, financement 0,05 % par nuit à l'achat ; ordres de grandeur à vérifier auprès d'un courtier réel",
+   "metrics": "critères D1 à D8 de quant/frontier/PROTOCOL.md (écart n° 1 appliqué) : t de Newey-West, Reality Check, placebo, dérive, plateau, walk-forward, coût sévère, drawdown",
+   "concepts": [
+    "C-LIQUIDITY-SWEEP",
+    "C-SESSION-EFFECTS",
+    "C-OPENING-RANGE-BREAKOUT"
+   ],
+   "resources": [
+    "RL-0002"
+   ],
+   "result": "rejetée : 378 configurations par actif, aucun candidat ; BTC 98 positives au coût stressé, ETH 84 ; une seule configuration par actif à t ≥ 2,5, aucune ne passe les huit critères ; piste commune aux trois actifs, non significative par configuration : bande de bruit (12 sur 12 positives sur BTC et ETH, Reality Check p = 0,07 et 0,022)"
   }
  ]
 }

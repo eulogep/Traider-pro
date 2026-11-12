@@ -1,0 +1,45 @@
+# Opération Frontier — journal de mission
+
+Mandat du propriétaire : 2026-11-11. Échéance visée : 2026-11-25. Branche `frontier/operation`, worktree `../traider-pro-frontier`.
+Ce journal dit où en est la mission, ce qui est décidé et ce qui bloque. Les chiffres sont des simulations.
+
+## État au 2026-11-12
+| Livrable du mandat | État |
+|---|---|
+| A. Laboratoire quantitatif | **fait, première version** : `quant/src/ai_trader_optimizer/frontier/` (données, deux simulateurs, statistiques, registre chaîné, six familles, juge D1-D8), 20 tests |
+| B. Recherche expérimentale | **en cours** : 39 fiches d'hypothèses, 1 134 essais sur trois actifs (or, BTC, ETH), tous enregistrés |
+| C. Optimisation et validation | **non commencé** : aucun candidat, donc aucune période scellée ouverte |
+| D. Robots | **non commencé pour la mission** : aucune stratégie n'a mérité un robot ; cadre technique du Pilot 0.3.1 réutilisable |
+| E. Sécurité opérationnelle | existant (Risk Guardian, protections du Pilot) ; moteur de risque indépendant multi-actifs **à faire** |
+| F. Bibliothèque | **à jour** : EXP-0009 (or) et EXP-0010 (crypto), liées aux ressources |
+| G. Package pour Thybor | **non commencé** |
+| H. Bilan final | à produire le 25 novembre |
+
+## Résultats à ce jour
+- **Aucun candidat** sur 1 134 configurations pré-enregistrées (or 378, BTC 378, ETH 378).
+- **Idées classées négatives sur les trois actifs :** fenêtres horaires, momentum de fin de séance, balayage du range asiatique par Londres, extrêmes de la veille.
+- **Piste commune, non significative par configuration :** bande de bruit (momentum intrajournalier), positive dans 35 cas sur 36.
+- **Pistes isolées :** momentum Asie → Londres sur l'or (t = 2,20) ; balayage de fin de New York sur ETH (t = 2,52) ; Bollinger sur BTC (t = 2,67, ne survit pas au coût sévère).
+
+## Décisions prises sous le mandat
+| Date | Décision | Raison |
+|---|---|---|
+| 2026-11-12 | Aucun lancement du terminal MT5 avant le 2026-11-21 | c'est l'environnement de la session démo du 16 au 20 novembre ; les robots de la mission seront compilés et testés ensuite, ou plus tôt sur autorisation d'un terminal isolé |
+| 2026-11-12 | Laboratoire dans un nouveau paquet, sans toucher aux modules scellés | les empreintes de code des runs existants restent valides |
+| 2026-11-12 | Séances calculées en heure de New York | règle le décalage de changement d'heure relevé pour EXP-0008 (point B2) |
+| 2026-11-12 | Écart n° 1 du protocole : Sharpe déflaté rapporté, non éliminatoire | l'estimateur initial rendait le critère infranchissable ; aucun verdict ne change ; **à confirmer par le propriétaire** |
+| 2026-11-12 | Données crypto de l'archive publique Binance, hors git | conditions vérifiées : recherche personnelle hors production permise ; usage commercial exclu |
+
+## Blocages et questions ouvertes
+1. **Données forex, indices, actions :** aucune source locale. Deux voies : exporter l'historique du serveur MT5 après le 20 novembre (ou avant, sur un terminal isolé autorisé), ou une source publique journalière pour les stratégies lentes.
+2. **Coûts réels des CFD crypto et de l'or chez un courtier cible :** les chiffres utilisés sont des ordres de grandeur. Il faut la fiche de conditions d'un courtier réel.
+3. **Revue de littérature interrompue** par la limite d'usage : les sources des fiches sont citées de mémoire, marquées « à vérifier ».
+4. **Audit indépendant du simulateur :** à confier à un agent distinct de celui qui l'a écrit.
+5. **Statut commercial du projet :** si les robots sont vendus ou loués, les données Binance ne peuvent plus servir.
+
+## Prochaines étapes
+1. Fiche d'hypothèse « bande de bruit, réglage unique sur trois actifs », puis mesure en portefeuille. Version plus fidèle à l'article (stop suiveur).
+2. Tendance diversifiée à pas journalier, avec ciblage de volatilité (simulateur par positions déjà écrit).
+3. Audit indépendant du simulateur et des statistiques.
+4. Si un candidat passe D1 à D8 : annonce au propriétaire, puis ouverture de SEL au tour suivant.
+5. Moteur de risque indépendant et robot de recherche MQL5, compilés après la session démo.
