@@ -12,8 +12,8 @@ Ce journal dit où en est la mission, ce qui est décidé et ce qui bloque. Les 
 | D. Robots | **robot générique fait** : spécification Python testée (26 tests d'incidents), portage MQL5 `ATO_Frontier_EA` compilé dans un environnement MT5 isolé ; **jamais exécuté dans le Strategy Tester** (pas de compte dans l'environnement isolé) ; stratégie de référence sans avantage démontré |
 | E. Sécurité opérationnelle | **moteur de risque indépendant fait et testé** (`frontier/risk.py`, `AtoFrontierRisk.mqh`) ; documents `mt5/FRONTIER_ROBOT.md` et `mt5/BROKER_CHECKLIST.md` |
 | F. Bibliothèque | **à jour** : EXP-0009 (or), EXP-0010 (crypto), EXP-0011 (portefeuille) |
-| G. Package pour Thybor | **non commencé** |
-| H. Bilan final | à produire le 25 novembre |
+| G. Package pour Thybor | **première version** : `python3 mt5/frontier_package.py` assemble sources et documents (aucun binaire, aucune donnée) ; lettre d'accompagnement `mt5/FRONTIER_PACKAGE_LISEZMOI.md` |
+| H. Bilan final | classement et décision d'éligibilité au 2026-11-13 : `reports/2026-11-13_CLASSEMENT_ET_ELIGIBILITE.md` (aucune stratégie éligible) ; bilan final à produire le 25 novembre |
 
 ## Résultats à ce jour
 - **Aucun candidat** sur 1 512 essais pré-enregistrés : or 378, BTC 378, ETH 378, portefeuille à réglage unique 378 (EXP-0011, inconclusif).

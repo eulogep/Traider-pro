@@ -67,3 +67,20 @@ def test_the_isolated_environment_tool_never_launches_a_terminal_nor_touches_the
     assert not re.search(r"(?i)\b(login|password)\s*=", ENV)
     writes = [ln for ln in ENV.splitlines() if "DEMO_PREFIX" in ln and re.search(r"write|unlink|copy|mkdir|rmtree", ln)]
     assert writes == []                                                                 # the demo prefix is only compared and listed
+
+
+def test_the_presentation_package_holds_sources_and_documents_only(tmp_path):
+    import importlib.util
+    import zipfile
+
+    spec = importlib.util.spec_from_file_location("frontier_package", MT5 / "frontier_package.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    sums = mod.build(tmp_path / "package.zip")
+    with zipfile.ZipFile(tmp_path / "package.zip") as z:
+        names = sorted(n.split("/", 1)[1] for n in z.namelist())
+        readme = z.read("ATO_Frontier_0.1.0/LISEZ-MOI.md").decode("utf-8")
+    assert names == sorted([*mod.FILES, "SHA256SUMS"]) and len(sums) == len(mod.FILES)
+    assert not [n for n in names if n.endswith((".ex5", ".csv", ".parquet", ".zip", ".dat"))]      # no binary, no market data, no account file
+    for must in ("que dans le Strategy Tester", "aucune stratégie gagnante", "refuse de démarrer", "non, aucune", "Un stop n'est pas une garantie"):
+        assert must in readme, must
