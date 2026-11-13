@@ -20,6 +20,7 @@ Ce journal dit où en est la mission, ce qui est décidé et ce qui bloque. Les 
 - **En portefeuille,** la bande de bruit reste positive dans ses 12 configurations (Reality Check p = 0,063), mais sa meilleure configuration plafonne à t = 1,95 pour un seuil de 2,5.
 - **Idées classées négatives sur les trois actifs :** fenêtres horaires, momentum de fin de séance, balayage du range asiatique par Londres, extrêmes de la veille.
 - **Piste commune, non significative par configuration :** bande de bruit (momentum intrajournalier), positive dans 35 cas sur 36.
+- **2026-11-13, bande de bruit fidèle à la publication (EXP-0012) : rejetée.** 12 configurations, t de −0,71 à +0,28. La piste commune ne tenait qu'à mon adaptation à stop fixe : elle est déclassée.
 - **Pistes isolées :** momentum Asie → Londres sur l'or (t = 2,20) ; balayage de fin de New York sur ETH (t = 2,52) ; Bollinger sur BTC (t = 2,67, ne survit pas au coût sévère).
 
 ## Décisions prises sous le mandat

@@ -738,6 +738,25 @@
    "resources": [],
    "result": "inconclusive : 378 essais, aucun candidat, aucun t ≥ 2,5 ; bande de bruit positive dans 12 configurations sur 12, Reality Check p = 0,063, meilleure configuration t = 1,95 qui n'échoue qu'au seuil de significativité ; toutes les autres familles négatives ou indiscernables du hasard",
    "audit_note": "Audit indépendant du 2026-11-12, constat 5 : la mesure en portefeuille n'est pas celle d'un seul livre (poids variables, placebo non pondéré, N non cumulé). Mesure à refaire ; le verdict (aucun candidat) n'en dépend pas."
+  },
+  {
+   "id": "EXP-0012",
+   "title": "Frontier, bande de bruit fidèle à la publication (signal toutes les 30 min, sortie sur bande et VWAP) sur l'or, BTC et ETH",
+   "fiche": "06_EXPERIMENTS/EXP-0012_frontier_bande_de_bruit_fidele.md",
+   "status": "rejeté",
+   "code_version": "laboratoire Frontier, branche frontier/operation, commit d61efb1 (code audité et corrigé le 2026-11-12) ; registre chaîné",
+   "markets": [
+    "metaux",
+    "crypto"
+   ],
+   "periods": "DEV seulement : or 2020-2024 ; BTC et ETH 2017-08 → 2022-03 ; aucune période scellée ouverte",
+   "costs": "coûts stressés d'EXP-0009 et d'EXP-0010 ; coûts crypto modélisés, à vérifier",
+   "metrics": "critères D1 à D8 du protocole d'origine ; lecture exploratoire étiquetée à part",
+   "concepts": [
+    "C-SESSION-EFFECTS"
+   ],
+   "resources": [],
+   "result": "rejetée : 12 configurations (4 par actif), aucune positive de façon significative ; t de −0,71 à +0,28 ; or et BTC négatifs au coût stressé, ETH à peine positif (+0,4 à +1,0 %) ; aucune ne survit au coût sévère ; la piste notée dans EXP-0009 à EXP-0011 ne tenait qu'à l'adaptation à stop fixe"
   }
  ]
 }
