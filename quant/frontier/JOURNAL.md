@@ -21,6 +21,8 @@ Ce journal dit où en est la mission, ce qui est décidé et ce qui bloque. Les 
 - **Idées classées négatives sur les trois actifs :** fenêtres horaires, momentum de fin de séance, balayage du range asiatique par Londres, extrêmes de la veille.
 - **Piste commune, non significative par configuration :** bande de bruit (momentum intrajournalier), positive dans 35 cas sur 36.
 - **2026-11-13, bande de bruit fidèle à la publication (EXP-0012) : rejetée.** 12 configurations, t de −0,71 à +0,28. La piste commune ne tenait qu'à mon adaptation à stop fixe : elle est déclassée.
+- **2026-11-13, tendance sur 7 paires de change (EXP-0013) : rejetée.** Règle publiée : t = 0,93 sur 1999-2012 ; reculs courts négatifs.
+- **Total au 2026-11-13 : 1 532 essais pré-enregistrés, aucun candidat.**
 - **Pistes isolées :** momentum Asie → Londres sur l'or (t = 2,20) ; balayage de fin de New York sur ETH (t = 2,52) ; Bollinger sur BTC (t = 2,67, ne survit pas au coût sévère).
 
 ## Décisions prises sous le mandat

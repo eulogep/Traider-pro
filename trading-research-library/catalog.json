@@ -757,6 +757,22 @@
    ],
    "resources": [],
    "result": "rejetée : 12 configurations (4 par actif), aucune positive de façon significative ; t de −0,71 à +0,28 ; or et BTC négatifs au coût stressé, ETH à peine positif (+0,4 à +1,0 %) ; aucune ne survit au coût sévère ; la piste notée dans EXP-0009 à EXP-0011 ne tenait qu'à l'adaptation à stop fixe"
+  },
+  {
+   "id": "EXP-0013",
+   "title": "Frontier, momentum en série temporelle sur 7 paires de change (cours de référence de la BCE, pas journalier)",
+   "fiche": "06_EXPERIMENTS/EXP-0013_frontier_tendance_change.md",
+   "status": "rejeté",
+   "code_version": "laboratoire Frontier audité, branche frontier/operation, commit f7eb769 ; registre chaîné",
+   "markets": [
+    "forex"
+   ],
+   "periods": "DEV 1999-01-04 → 2012-12-31 seulement ; SEL (2013-2019) et VAL (2020 → 2025-06) scellées, non ouvertes",
+   "costs": "coûts MODÉLISÉS : 1 point de base par unité de position échangée et 1 % par an de financement, × 1,5 pour décider ; cours indicatifs de la BCE, sans portage",
+   "metrics": "critères D1 à D8 du protocole d'origine sur le rendement journalier d'un seul livre à poids fixes ; lecture exploratoire à part",
+   "concepts": [],
+   "resources": [],
+   "result": "rejetée : 8 configurations, aucune significative ; règle publiée (12 mois de recul, révision mensuelle) : +22,4 % en 14 ans au coût stressé, t = 0,93, Sharpe 0,24, +0,9 % au coût sévère, drawdown 18 % ; reculs de 1 et 3 mois négatifs (−10 à −26 %) ; Reality Check p = 0,47"
   }
  ]
 }
