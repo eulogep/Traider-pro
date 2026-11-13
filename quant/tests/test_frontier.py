@@ -24,6 +24,7 @@ PARAMS = {
     "tod": {"window": [0, 540], "side": 1, "stop_k": 1.0},
     "noise": {"open_min": 930, "exit_min": 1320, "step_min": 30, "lookback": 5, "band": 1.0, "stop_k": 0.5},
     "meanrev": {"bar_min": 60, "kind": "rsi2", "level": 10.0, "trend": 0, "max_bars": 12, "stop_k": 0.5},
+    "noise2": {"open_min": 930, "exit_min": 1320, "step_min": 30, "lookback": 5, "band": 1.0, "stop_k": 1.0},
 }
 
 
@@ -204,7 +205,7 @@ def test_a_round_the_clock_market_has_no_look_ahead_on_the_day_new_york_changes_
     lengths = pd.Series(ctx.day_end - ctx.day_start, index=pd.DatetimeIndex(ctx.days))
     assert lengths[pd.Timestamp("2021-11-07")] == 300 and lengths[pd.Timestamp("2021-11-04")] == 288   # a 25-hour session, counted as such
     cut = pd.Timestamp("2021-11-07 12:00")
-    for family in ("imom", "noise", "sweep", "orb"):
+    for family in ("imom", "noise", "noise2", "sweep", "orb"):
         a = FAMILIES[family](ctx, **PARAMS[family])
         b = FAMILIES[family](Ctx(full[full.index < cut], "UTC", base_minutes=5), **PARAMS[family])
         past, same = (x[x["t_decision"] < cut - pd.Timedelta(hours=2)].reset_index(drop=True) for x in (a, b))
@@ -213,6 +214,18 @@ def test_a_round_the_clock_market_has_no_look_ahead_on_the_day_new_york_changes_
     for family in ("orb", "sweep"):   # a decision is stamped at the close of the 5-minute bar it used, never before
         t = FAMILIES[family](ctx, **PARAMS[family])["t_decision"]
         assert (t.dt.minute % 5 == 0).all() and (t.dt.second == 0).all()
+
+
+def test_the_faithful_noise_band_holds_a_run_of_signals_as_one_trade_and_leaves_when_the_signal_changes():
+    bars = synthetic(days=40)
+    intents = FAMILIES["noise2"](Ctx(bars, "Europe/Athens"), **PARAMS["noise2"])
+    assert len(intents) > 10 and set(intents["side"]) <= {1, -1}
+    held = intents["t_expiry"] - intents["t_decision"]
+    assert (held >= pd.Timedelta(minutes=30)).all() and (held <= pd.Timedelta(minutes=360)).all()   # between one step and the whole window
+    assert ((held / pd.Timedelta(minutes=30)) % 1 == 0).all()                                       # entries and exits only on the 30-minute marks
+    same_day = intents.assign(day=intents["t_decision"].dt.normalize()).sort_values("t_decision")
+    for _, g in same_day.groupby("day"):                                                            # trades of a day never overlap
+        assert (g["t_decision"].iloc[1:].to_numpy() >= g["t_expiry"].iloc[:-1].to_numpy()).all()
 
 
 def test_sessions_follow_new_york_time_across_a_clock_change_mismatch():

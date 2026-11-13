@@ -237,6 +237,53 @@ def noise(ctx: Ctx, *, open_min: int, exit_min: int, step_min: int, lookback: in
     return _frame([rows_by_day[d] for d in sorted(rows_by_day)])
 
 
+def noise2(ctx: Ctx, *, open_min: int, exit_min: int, step_min: int, lookback: int, band: float, stop_k: float) -> pd.DataFrame:
+    """Noise-band intraday momentum, as close to Zarattini, Aziz & Barbon (2024) as this simulator allows.
+
+    Every `step_min` after the session open, the position is: long when price is above BOTH the upper noise boundary
+    and the session VWAP, short when below both the lower boundary and the VWAP, flat otherwise. The boundaries are
+    max(open, previous close) x (1 + sigma) and min(open, previous close) x (1 - sigma), sigma being the average
+    absolute move from the open at that time of day over the `lookback` previous days. A run of identical signals is
+    one trade, left when the signal changes (the paper's trailing stop on the boundary and the VWAP) or at `exit_min`.
+
+    Adaptations, stated in the hypothesis file: the "session" is a clock window on assets that have no opening
+    auction; volume is the tick count; size is normalised by a catastrophic stop of `stop_k` daily ATRs instead of
+    the paper's volatility target.
+    """
+    first = ctx.idx_at(open_min)
+    anchor = np.where((first >= 0) & (ctx.sess_min[np.maximum(first, 0)] < open_min + step_min), ctx.o[np.maximum(first, 0)], np.nan)
+    typical = (ctx.h + ctx.lo + ctx.c) / 3.0
+    vol = ctx.bars["tickvol"].to_numpy(dtype=float)
+    cum_pv, cum_v = np.r_[0.0, np.cumsum(typical * vol)], np.r_[0.0, np.cumsum(vol)]
+    checks = list(range(open_min + step_min, exit_min - step_min + 1, step_min))
+    signal = np.zeros((len(checks), ctx.n_days), dtype=np.int64)
+    for k, m in enumerate(checks):
+        px = ctx.price_before(m)
+        usual = pd.Series(np.abs(px / anchor - 1.0)).rolling(lookback).mean().shift(1).to_numpy()
+        upper = np.fmax(anchor, ctx.prev_close) * (1.0 + band * usual)
+        lower = np.fmin(anchor, ctx.prev_close) * (1.0 - band * usual)
+        upto = np.searchsorted(ctx.key, np.arange(ctx.n_days) * DAY_KEY + m, side="left")     # bars strictly before the check
+        start = np.maximum(first, 0)
+        volume = cum_v[upto] - cum_v[start]
+        with np.errstate(invalid="ignore", divide="ignore"):
+            vwap = np.where((first >= 0) & (volume > 0), (cum_pv[upto] - cum_pv[start]) / volume, np.nan)
+            signal[k] = np.where((px > upper) & (px > vwap), 1, np.where((px < lower) & (px < vwap), -1, 0))
+    rows = []
+    for d in np.flatnonzero(np.isfinite(ctx.atr) & (signal != 0).any(axis=0)):
+        col, k = signal[:, d], 0
+        while k < len(checks):
+            if col[k] == 0:
+                k += 1
+                continue
+            j = k + 1
+            while j < len(checks) and col[j] == col[k]:
+                j += 1
+            leave = checks[j] if j < len(checks) else exit_min
+            rows.append((ctx.time_at(d, checks[k]), int(col[k]), stop_k * ctx.atr[d], np.inf, ctx.time_at(d, leave)))
+            k = j
+    return _frame(rows)
+
+
 def _rsi(close: np.ndarray, n: int) -> np.ndarray:
     delta = np.diff(close, prepend=close[0])
     up = pd.Series(np.maximum(delta, 0.0)).ewm(alpha=1.0 / n, adjust=False).mean().to_numpy()
@@ -274,7 +321,7 @@ def meanrev(ctx: Ctx, *, bar_min: int, kind: str, level: float, trend: int, max_
     return _frame(rows)
 
 
-FAMILIES = {"orb": orb, "sweep": sweep, "imom": imom, "tod": tod, "noise": noise, "meanrev": meanrev}
+FAMILIES = {"orb": orb, "sweep": sweep, "imom": imom, "tod": tod, "noise": noise, "noise2": noise2, "meanrev": meanrev}
 
 
 def grid(spec: dict) -> list[dict]:

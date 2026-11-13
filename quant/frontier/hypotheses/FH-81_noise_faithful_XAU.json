@@ -1,0 +1,43 @@
+{
+ "id": "FH-81",
+ "label": "noise_faithful",
+ "family": "noise2",
+ "dataset": "XAUUSD_M1_mqdemo",
+ "role": "dev",
+ "registered": "2026-11-13",
+ "mechanism": "Momentum intrajournalier à bande de bruit : un prix sorti de son écart habituel à l'ouverture, et du bon côté du prix moyen pondéré de la séance, signalerait un déséquilibre qui se poursuit.",
+ "sources": [
+  {
+   "ref": "Zarattini, Aziz & Barbon (2024), Beat the Market: An Effective Intraday Momentum Strategy for S&P500 ETF (SPY)",
+   "verified": false,
+   "note": "règle citée de mémoire le 2026-11-13 ; vérification du texte en cours par un agent de littérature. Si la règle publiée diffère, cette fiche restera telle quelle et une nouvelle étiquette sera créée."
+  }
+ ],
+ "rule": "Toutes les 30 min après l'ouverture de la fenêtre : long si le prix est au-dessus de max(ouverture, clôture de la veille) × (1 + sigma) ET du VWAP de la séance ; short si sous min(ouverture, clôture de la veille) × (1 − sigma) ET sous le VWAP ; à plat sinon. sigma = écart absolu moyen à l'ouverture, à cette heure, sur 14 jours. Une suite de signaux identiques est un seul trade, quitté quand le signal change ou à 16:00 New York.",
+ "adaptations": "Fenêtre horaire (ouverture du COMEX 08:20 ou des actions US 09:30, jusqu'à 16:00 New York) sur des actifs sans enchère d'ouverture ; volume = nombre de ticks ; taille normalisée par un stop de sécurité de 1 ou 2 ATR journaliers au lieu de la cible de volatilité de l'article. L'article porte sur SPY, pas sur ces actifs.",
+ "prior_in_project": "FH-11, FH-31, FH-51 (version à stop fixe et une entrée par jour) : positive dans 35 cas sur 36 au coût stressé, aucune configuration à t ≥ 2,5 (EXP-0009, EXP-0010). Cette fiche est écrite après avoir vu ces résultats : elle teste si la règle publiée fait mieux que l'adaptation, avec 4 configurations seulement.",
+ "comparators": "placebo à sens aléatoire aux mêmes instants ; dérive à exposition égale ; version à stop fixe déjà mesurée (famille noise_band)",
+ "configurations": 4,
+ "grid": {
+  "open_min": [
+   860,
+   930
+  ],
+  "exit_min": [
+   1320
+  ],
+  "step_min": [
+   30
+  ],
+  "lookback": [
+   14
+  ],
+  "band": [
+   1.0
+  ],
+  "stop_k": [
+   1.0,
+   2.0
+  ]
+ }
+}
