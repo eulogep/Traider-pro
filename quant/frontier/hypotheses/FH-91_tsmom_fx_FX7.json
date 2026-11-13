@@ -1,0 +1,47 @@
+{
+ "id": "FH-91",
+ "label": "tsmom_fx",
+ "family": "tsmom",
+ "kind": "positions",
+ "dataset": "FX7_D_ecb",
+ "role": "dev",
+ "registered": "2026-11-13",
+ "mechanism": "Momentum en série temporelle : un actif qui a monté (baissé) sur les derniers mois continuerait, par sous-réaction initiale à l'information et comportement des intervenants qui suivent la tendance.",
+ "sources": [
+  {
+   "ref": "Moskowitz, Ooi & Pedersen (2012), Time series momentum, Journal of Financial Economics 104(2), 228-250",
+   "verified": true,
+   "note": "existence et règle (signe du rendement sur 12 mois, détention 1 mois, mise à l'échelle par la volatilité) confirmées par des sources secondaires le 2026-11-13 ; le texte de l'article n'a pas été lu"
+  },
+  {
+   "ref": "Baltas & Kosowski, Momentum Strategies in Futures Markets and Trend-following Funds",
+   "verified": true,
+   "note": "variantes hebdomadaires et journalières, les plus faibles ; source secondaire"
+  },
+  {
+   "ref": "Critiques : Kim, Tse & Wald (2016) ; Huang, Li, Wang & Zhou (2020, JFE)",
+   "verified": true,
+   "note": "sans mise à l'échelle par la volatilité, l'effet ressemble à la détention ; peu d'évidence actif par actif. À garder en tête."
+  }
+ ],
+ "rule": "Pour chacune des 7 paires : position dans le sens du rendement des 21, 63, 126 ou 252 derniers fixings, mise à l'échelle à 10 % de volatilité annuelle (volatilité sur 60 fixings, levier plafonné à 3), révisée tous les 5 ou 21 fixings. Un seul livre : un septième du capital par paire. La configuration publiée est 252 fixings de recul et 21 de détention.",
+ "adaptations": "Les articles portent sur des contrats à terme (qui incluent le portage) et 58 marchés ; ici 7 paires au comptant sur des cours indicatifs, sans portage. La cible de volatilité est de 10 % et non 40 % : sans effet sur le t.",
+ "prior_in_project": "EXP-0004 (v0.3 H1, momentum 63 jours sur l'or seul) rejetée : t = −0,12. Aucun essai antérieur sur le change. Le chercheur sait que le suivi de tendance sur le change s'est affaibli après 2008 : DEV (1999-2012) lui est donc favorable, ce que SEL et VAL trancheraient.",
+ "comparators": "placebo : mêmes tailles et mêmes dates de révision, sens tiré au hasard par paire et par période ; détention acheteuse ou vendeuse de toutes les paires à tailles égales ; voisins de grille",
+ "configurations": 8,
+ "grid": {
+  "lookback": [
+   21,
+   63,
+   126,
+   252
+  ],
+  "vol_window": [
+   60
+  ],
+  "rebalance": [
+   5,
+   21
+  ]
+ }
+}

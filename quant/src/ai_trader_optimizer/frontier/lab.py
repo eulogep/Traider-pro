@@ -25,7 +25,7 @@ import numpy as np
 import pandas as pd
 
 from . import stats
-from .data import REGISTRY_PATH, Bars, ingest, lab_dir, load
+from .data import REGISTRY_PATH, Bars, ingest, lab_dir, load, specs
 from .registry import Registry, canonical, trial_id
 from .sim import Costs, simulate_trades
 from .strategies import FAMILIES, Ctx, grid
@@ -35,7 +35,7 @@ SCREEN_BUDGET = 300        # configurations per family and dataset (protocol, se
 PLACEBO_DRAWS = 1000
 # D2 is the ORIGINAL criterion of the protocol (t and deflated Sharpe on the observed variance of the trials).
 # `max_rc_p` only feeds the exploratory reading: deviation 1 was refused by the owner on 2026-11-12.
-CRITERIA = {"min_trades": 150, "min_t": 2.5, "min_dsr": 0.90, "max_rc_p": 0.10,
+CRITERIA = {"min_trades": 150, "min_changes": 60, "min_t": 2.5, "min_dsr": 0.90, "max_rc_p": 0.10,
              "min_years_frac": 0.60, "min_placebo_pct": 95.0, "min_plateau": 0.70,
             "plateau_t": 1.0, "wf_t": 1.5, "max_dd_pct": 12.0, "worst_day_pct": -3.0}
 _STATE: dict = {}
@@ -280,7 +280,8 @@ def evaluate(dataset: str, role: str = "dev", registry: Registry | None = None, 
             dsr = stats.deflated_sharpe(dailies[t["trial"]].to_numpy(), var_sr, n_trials)             # protocol
             dsr_null = stats.deflated_sharpe(dailies[t["trial"]].to_numpy(), null_var, n_trials)      # exploratory
             checks = {
-                "D1": m.get("trades", 0) >= CRITERIA["min_trades"],
+                # a slow, position-based strategy is counted in changes of position (protocol, D1)
+                "D1": r["position_changes"] >= CRITERIA["min_changes"] if "position_changes" in r else m.get("trades", 0) >= CRITERIA["min_trades"],
                 "D2": m["t_nw"] >= CRITERIA["min_t"] and dsr >= CRITERIA["min_dsr"],
                 "D3": m["years"] > 0 and m["years_positive"] / m["years"] >= CRITERIA["min_years_frac"] and m["first_half_pct"] > 0 and m["second_half_pct"] > 0,
                 "D4": r["placebo_pct"] >= CRITERIA["min_placebo_pct"] and r["total_r"] > r["drift_r"],
@@ -339,14 +340,22 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("verify")
     args = ap.parse_args(argv)
     try:
-        if args.cmd == "ingest":
+        if args.cmd == "ingest" and specs()[args.dataset].get("kind") == "panel":
+            from .daily import ingest_panel
+            m = ingest_panel(args.dataset, args.files[0])
+            print(f"{m['rows']} fixings du {m['first']} au {m['last']}, {len(m['instruments'])} instruments, variations > 5 % : {m['moves_over_5pct']}")
+        elif args.cmd == "ingest":
             manifest = ingest(args.dataset, args.files)
             for year, info in sorted(manifest["years"].items()):
                 print(f"{year}: {info['rows']} barres, {info['days']} jours, sauts > 2 % : {info['jumps_over_2pct']}, trous > 3 jours : {info['gaps_over_3_days']}")
         elif args.cmd == "run":
             from .portfolio import run_portfolio
-            is_portfolio = "datasets" in json.loads(args.hypothesis.read_text(encoding="utf-8"))
-            done = (run_portfolio if is_portfolio else run_hypothesis)(args.hypothesis, workers=args.workers)
+            declared = json.loads(args.hypothesis.read_text(encoding="utf-8"))
+            if declared.get("kind") == "positions":
+                from .daily import run_positions
+                done = run_positions(args.hypothesis)
+            else:
+                done = (run_portfolio if "datasets" in declared else run_hypothesis)(args.hypothesis, workers=args.workers)
             print(f"{len(done)} essais enregistrés pour {args.hypothesis.name}")
         elif args.cmd == "evaluate":
             ev = evaluate(args.dataset)

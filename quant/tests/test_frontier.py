@@ -365,3 +365,63 @@ def test_grid_is_the_full_product_and_the_lab_reaches_no_broker():
     src = "".join(p.read_text(encoding="utf-8") for p in Path(lab.__file__).parent.glob("*.py"))
     for forbidden in ("order_send", "MetaTrader5", "OrderSend", "requests", "urllib", "socket", "http"):
         assert forbidden not in src, forbidden
+
+
+# ---------------------------------------------------------------- daily panels and position families
+def fx_panel(days: int = 1500, drift: float = 0.0, seed: int = 21) -> pd.DataFrame:
+    from ai_trader_optimizer.frontier.daily import PAIRS
+    rng = np.random.default_rng(seed)
+    idx = pd.bdate_range("2005-01-03", periods=days)
+    return pd.DataFrame({p: np.exp(np.cumsum(rng.normal(drift * (1 if n % 2 else -1), 0.006, days))) for n, p in enumerate(PAIRS)}, index=idx)
+
+
+def test_a_position_family_decides_at_a_fixing_and_is_paid_from_the_next_one_only():
+    from ai_trader_optimizer.frontier import daily
+    panel = fx_panel()
+    w = daily.tsmom(panel, lookback=63, vol_window=60, rebalance=5)
+    cut = panel.index[1000]
+    pd.testing.assert_frame_equal(w[w.index < cut], daily.tsmom(panel[panel.index < cut], lookback=63, vol_window=60, rebalance=5))   # no look-ahead
+    assert (w.iloc[:60] == 0).all().all() and w.abs().max().max() <= 3.0 + 1e-9                       # warm-up is flat, leverage is capped
+    assert (w.diff().abs().sum(axis=1) > 0).sum() <= len(w) // 5 + 1                                    # the book only changes on rebalancing fixings
+    two = pd.DataFrame({"A": [1.0, 1.1, 1.21, 1.21]}, index=pd.bdate_range("2024-01-01", periods=4))
+    r = daily.book_returns(two, pd.DataFrame({"A": [1.0, 1.0, 0.0, 0.0]}, index=two.index), turn_cost=0.001, hold_cost_year=0.0)
+    assert r.iloc[0] == 0.0 and r.iloc[1] == pytest.approx(0.10 - 0.001) and r.iloc[2] == pytest.approx(0.10) and r.iloc[3] == pytest.approx(-0.001)
+    free = daily.book_returns(panel, w, 0.0, 0.0).sum()
+    assert daily.book_returns(panel, w, 0.0003, 0.03).sum() < daily.book_returns(panel, w, 0.0001, 0.01).sum() < free
+
+
+def test_a_trending_panel_is_found_and_a_driftless_one_is_not(tmp_path):
+    from ai_trader_optimizer.frontier import daily
+    spec = {"costs": {s: {"turn_bps": m, "hold_pct_year": m} for s, m in (("nominal", 1.0), ("stressed", 1.5), ("severe", 3.0))}}
+    params = {"lookback": 126, "vol_window": 60, "rebalance": 21}
+    trend, start = fx_panel(drift=0.0006), pd.Timestamp("2006-01-02")
+    body, d = daily.measure_positions(trend, start, spec, "tsmom", params, seed=1)
+    assert body["metrics"]["t_nw"] > 3 and body["placebo_pct"] >= 99 and body["severe"]["net_pct"] < body["metrics"]["net_pct"] < body["nominal"]["net_pct"]
+    assert d.index.min() >= start and body["position_changes"] > 0
+    assert body["total_r"] > body["drift_r"] > -50       # half the pairs fall: holding them all long earns little, following each trend does
+    flat, _ = daily.measure_positions(fx_panel(seed=5), start, spec, "tsmom", params, seed=1)
+    assert flat["metrics"]["t_nw"] < 2.5 and flat["severe"]["net_pct"] < flat["metrics"]["net_pct"]
+
+
+def test_the_ecb_panel_is_read_into_dollar_pairs_and_its_sealed_periods_are_guarded(tmp_path, monkeypatch):
+    import zipfile
+
+    from ai_trader_optimizer.frontier import daily
+    idx = pd.bdate_range("2010-01-04", periods=40)
+    raw = pd.DataFrame({"Date": idx.strftime("%Y-%m-%d"), "USD": 1.25, "JPY": 150.0, "GBP": 0.80, "AUD": 1.60, "CAD": 1.50, "CHF": 1.00, "NZD": 2.00})
+    raw.loc[3, "NZD"] = "N/A"
+    with zipfile.ZipFile(tmp_path / "ecb.zip", "w") as z:
+        z.writestr("eurofxref-hist.csv", raw.iloc[::-1].to_csv(index=False))     # the real file is newest first
+    spec = {"P": {"kind": "panel", "format": "ecb_eurofxref", "splits": {"dev": ["2010-01-04", "2010-01-29"], "sel": ["2010-02-01", "2010-03-31"]}, "sealed": ["sel"]}}
+    (tmp_path / "datasets.json").write_text(json.dumps(spec), encoding="utf-8")
+    monkeypatch.setattr(data, "SPEC_PATH", tmp_path / "datasets.json")
+    monkeypatch.setenv("ATO_FRONTIER_DIR", str(tmp_path / "lab"))
+    m = daily.ingest_panel("P", tmp_path / "ecb.zip")
+    assert m["rows"] == 39 and m["instruments"][0] == "EURUSD"                    # the incomplete fixing is dropped
+    reg = Registry(tmp_path / "trials.jsonl")
+    panel, start = daily.load_panel("P", "dev", registry=reg)
+    assert panel.index.is_monotonic_increasing and panel.index.max() <= pd.Timestamp("2010-01-29") and start == pd.Timestamp("2010-01-04")
+    row = panel.iloc[0]
+    assert row["EURUSD"] == 1.25 and row["USDJPY"] == pytest.approx(120.0) and row["GBPUSD"] == pytest.approx(1.5625) and row["USDCHF"] == pytest.approx(0.8)
+    with pytest.raises(data.DataError, match="scellée"):
+        daily.load_panel("P", "sel", registry=reg)

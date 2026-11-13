@@ -169,5 +169,52 @@
    "long": 0.0005,
    "short": 0.0002
   }
+ },
+ "FX7_D_ecb": {
+  "kind": "panel",
+  "symbol": "EURUSD, USDJPY, GBPUSD, AUDUSD, USDCAD, USDCHF, NZDUSD",
+  "source": "cours de référence de l'euro de la Banque centrale européenne, fichier eurofxref-hist.zip (source : BCE) ; paires en dollar obtenues par division",
+  "terms": "avertissement du site de la BCE, lu le 2026-11-13 : « users of this website may make free use of the information » ; « the ECB must be cited as the source ». Données conservées hors git.",
+  "instrument_note": "Un cours INDICATIF par jour ouvré, fixé vers 14 h 10 CET : « published for information purposes only », pas un prix auquel on aurait pu traiter. Série au comptant : le différentiel de taux (portage) d'une position de change n'y figure pas. Ne pas comparer ces résultats à ceux d'un CFD ou d'un contrat à terme sans normaliser.",
+  "format": "ecb_eurofxref",
+  "timezone": "Europe/Berlin",
+  "splits": {
+   "dev": [
+    "1999-01-04",
+    "2012-12-31"
+   ],
+   "sel": [
+    "2013-01-01",
+    "2019-12-31"
+   ],
+   "val": [
+    "2020-01-01",
+    "2025-06-30"
+   ],
+   "stress": [
+    "2025-07-01",
+    "2026-10-31"
+   ]
+  },
+  "splits_note": "50 % / 25 % / 20 % / reste de l'historique 1999-01 → 2026-10, bornes fixées le 2026-11-13 avant toute lecture de prix",
+  "sealed": [
+   "sel",
+   "val"
+  ],
+  "costs": {
+   "nominal": {
+    "turn_bps": 1.0,
+    "hold_pct_year": 1.0
+   },
+   "stressed": {
+    "turn_bps": 1.5,
+    "hold_pct_year": 1.5
+   },
+   "severe": {
+    "turn_bps": 3.0,
+    "hold_pct_year": 3.0
+   }
+  },
+  "costs_note": "coûts MODÉLISÉS d'un compte de détail : demi-spread et glissement de 1 point de base par unité de position échangée, financement de 1 % par an sur l'exposition brute ; × 1,5 pour décider, × 3 en sévère. Ordres de grandeur cités de mémoire, à remplacer par les conditions du courtier (mt5/BROKER_CHECKLIST.md)."
  }
 }
