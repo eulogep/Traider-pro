@@ -1,0 +1,5 @@
+fichier,points_horaires,equite_min_usd,equite_max_usd,pire_perte_latente_usd,drawdown_equite_pct,equite_finale_usd
+pilot_base_2023_equity.csv,8735,9194.84,10185.26,-44.58,9.72,9194.84
+pilot_base_2024_equity.csv,8770,9289.72,10012.42,-42.7,7.22,9620.18
+pilot_rehearsal_2025_equity.csv,3953,9743.5,10749.94,-43.96,3.97,10635.68
+pilot_rehearsal_2026_equity.csv,4787,9980.15,10780.87,-47.73,6.07,10346.51

@@ -1,0 +1,47 @@
+{
+ "BTC": {
+  "configurations": 382,
+  "negatives_total": 284,
+  "negatives_with_a_positive_month": 284,
+  "negatives_with_a_63d_window_over_2pct": 248,
+  "negatives_with_a_63d_window_over_5pct": 144,
+  "positive_first_half_negative_total": 39,
+  "negative_first_half_positive_total": 14
+ },
+ "Change, 7 paires": {
+  "configurations": 8,
+  "negatives_total": 5,
+  "negatives_with_a_positive_month": 5,
+  "negatives_with_a_63d_window_over_2pct": 5,
+  "negatives_with_a_63d_window_over_5pct": 5,
+  "positive_first_half_negative_total": 0,
+  "negative_first_half_positive_total": 1
+ },
+ "ETH": {
+  "configurations": 382,
+  "negatives_total": 294,
+  "negatives_with_a_positive_month": 294,
+  "negatives_with_a_63d_window_over_2pct": 232,
+  "negatives_with_a_63d_window_over_5pct": 130,
+  "positive_first_half_negative_total": 28,
+  "negative_first_half_positive_total": 15
+ },
+ "Or": {
+  "configurations": 382,
+  "negatives_total": 345,
+  "negatives_with_a_positive_month": 345,
+  "negatives_with_a_63d_window_over_2pct": 271,
+  "negatives_with_a_63d_window_over_5pct": 165,
+  "positive_first_half_negative_total": 29,
+  "negative_first_half_positive_total": 9
+ },
+ "Portefeuille or+BTC+ETH": {
+  "configurations": 378,
+  "negatives_total": 308,
+  "negatives_with_a_positive_month": 308,
+  "negatives_with_a_63d_window_over_2pct": 247,
+  "negatives_with_a_63d_window_over_5pct": 164,
+  "positive_first_half_negative_total": 26,
+  "negative_first_half_positive_total": 4
+ }
+}

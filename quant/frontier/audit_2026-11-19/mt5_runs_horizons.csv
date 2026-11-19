@@ -1,0 +1,288 @@
+groupe,essai,horizon,periodes_avec_resultat,positives,negatives,pct_positives,moyenne_usd,mediane_usd,meilleure_usd,pire_usd
+ATO Gold 0.1.1,"ATO Gold EA 0.1.1, réglages par défaut, 2023",1 jour,78,27,51,34.6,-10.32,-38.36,131.5,-91.01
+ATO Gold 0.1.1,"ATO Gold EA 0.1.1, réglages par défaut, 2023",1 semaine,29,8,21,27.6,-27.76,-45.51,179.88,-139.67
+ATO Gold 0.1.1,"ATO Gold EA 0.1.1, réglages par défaut, 2023",1 mois,7,1,6,14.3,-115.02,-166.92,236.72,-349.5
+ATO Gold 0.1.1,"ATO Gold EA 0.1.1, réglages par défaut, 2023",3 mois,3,1,2,33.3,-268.39,-223.04,18.63,-600.75
+ATO Gold 0.1.1,"ATO Gold EA 0.1.1, réglages par défaut, 2023",glissant 5 jours ouvrés (corrélé),256,44,99,17.2,-15.72,0.0,179.88,-181.79
+ATO Gold 0.1.1,"ATO Gold EA 0.1.1, réglages par défaut, 2023",glissant 21 jours ouvrés (corrélé),240,32,111,13.3,-60.8,0.0,458.12,-417.67
+ATO Gold 0.1.1,"ATO Gold EA 0.1.1, réglages par défaut, 2023",glissant 63 jours ouvrés (corrélé),198,11,132,5.6,-221.89,-162.34,76.48,-850.03
+ATO Gold Pilot 0.3.1,"Pilot 0.3.1 (même stratégie), 2023",1 jour,78,27,51,34.6,-10.32,-38.36,131.5,-91.01
+ATO Gold Pilot 0.3.1,"Pilot 0.3.1 (même stratégie), 2023",1 semaine,29,8,21,27.6,-27.76,-45.51,179.88,-139.67
+ATO Gold Pilot 0.3.1,"Pilot 0.3.1 (même stratégie), 2023",1 mois,7,1,6,14.3,-115.02,-166.92,236.72,-349.5
+ATO Gold Pilot 0.3.1,"Pilot 0.3.1 (même stratégie), 2023",3 mois,3,1,2,33.3,-268.39,-223.04,18.63,-600.75
+ATO Gold Pilot 0.3.1,"Pilot 0.3.1 (même stratégie), 2023",glissant 5 jours ouvrés (corrélé),256,44,99,17.2,-15.72,0.0,179.88,-181.79
+ATO Gold Pilot 0.3.1,"Pilot 0.3.1 (même stratégie), 2023",glissant 21 jours ouvrés (corrélé),240,32,111,13.3,-60.8,0.0,458.12,-417.67
+ATO Gold Pilot 0.3.1,"Pilot 0.3.1 (même stratégie), 2023",glissant 63 jours ouvrés (corrélé),198,11,132,5.6,-221.89,-162.34,76.48,-850.03
+ATO Gold 0.1.1,"ATO Gold EA 0.1.1, réglages par défaut, 2024",1 jour,148,61,87,41.2,-2.57,-34.67,151.5,-89.92
+ATO Gold 0.1.1,"ATO Gold EA 0.1.1, réglages par défaut, 2024",1 semaine,53,26,27,49.1,-7.17,-14.57,328.14,-174.26
+ATO Gold 0.1.1,"ATO Gold EA 0.1.1, réglages par défaut, 2024",1 mois,12,5,7,41.7,-31.65,-46.73,296.69,-297.9
+ATO Gold 0.1.1,"ATO Gold EA 0.1.1, réglages par défaut, 2024",3 mois,4,2,2,50.0,-94.95,-101.11,202.15,-379.74
+ATO Gold 0.1.1,"ATO Gold EA 0.1.1, réglages par défaut, 2024",glissant 5 jours ouvrés (corrélé),258,123,135,47.7,-6.92,-5.58,328.14,-179.51
+ATO Gold 0.1.1,"ATO Gold EA 0.1.1, réglages par défaut, 2024",glissant 21 jours ouvrés (corrélé),242,107,135,44.2,-27.01,-15.7,352.63,-425.03
+ATO Gold 0.1.1,"ATO Gold EA 0.1.1, réglages par défaut, 2024",glissant 63 jours ouvrés (corrélé),200,81,119,40.5,-53.92,-98.66,559.3,-531.51
+ATO Gold Pilot 0.3.1,"Pilot 0.3.1 (même stratégie), 2024",1 jour,148,61,87,41.2,-2.57,-34.67,151.5,-89.92
+ATO Gold Pilot 0.3.1,"Pilot 0.3.1 (même stratégie), 2024",1 semaine,53,26,27,49.1,-7.17,-14.57,328.14,-174.26
+ATO Gold Pilot 0.3.1,"Pilot 0.3.1 (même stratégie), 2024",1 mois,12,5,7,41.7,-31.65,-46.73,296.69,-297.9
+ATO Gold Pilot 0.3.1,"Pilot 0.3.1 (même stratégie), 2024",3 mois,4,2,2,50.0,-94.95,-101.11,202.15,-379.74
+ATO Gold Pilot 0.3.1,"Pilot 0.3.1 (même stratégie), 2024",glissant 5 jours ouvrés (corrélé),258,123,135,47.7,-6.92,-5.58,328.14,-179.51
+ATO Gold Pilot 0.3.1,"Pilot 0.3.1 (même stratégie), 2024",glissant 21 jours ouvrés (corrélé),242,107,135,44.2,-27.01,-15.7,352.63,-425.03
+ATO Gold Pilot 0.3.1,"Pilot 0.3.1 (même stratégie), 2024",glissant 63 jours ouvrés (corrélé),200,81,119,40.5,-53.92,-98.66,559.3,-531.51
+ATO Gold Pilot 0.3.0,"Pilot 0.3.0, répétition en ticks réels, 2025",1 jour,105,51,54,48.6,6.05,-11.69,153.24,-89.48
+ATO Gold Pilot 0.3.0,"Pilot 0.3.0, répétition en ticks réels, 2025",1 semaine,35,19,16,54.3,18.16,16.88,277.58,-163.63
+ATO Gold Pilot 0.3.0,"Pilot 0.3.0, répétition en ticks réels, 2025",1 mois,8,5,3,62.5,79.46,21.79,380.7,-149.26
+ATO Gold Pilot 0.3.0,"Pilot 0.3.0, répétition en ticks réels, 2025",3 mois,3,2,1,66.7,211.89,327.91,340.76,-32.99
+ATO Gold Pilot 0.3.0,"Pilot 0.3.0, répétition en ticks réels, 2025",glissant 5 jours ouvrés (corrélé),171,97,74,56.7,17.53,18.62,277.58,-165.75
+ATO Gold Pilot 0.3.0,"Pilot 0.3.0, répétition en ticks réels, 2025",glissant 21 jours ouvrés (corrélé),155,89,66,57.4,76.95,32.87,619.8,-290.38
+ATO Gold Pilot 0.3.0,"Pilot 0.3.0, répétition en ticks réels, 2025",glissant 63 jours ouvrés (corrélé),113,91,22,80.5,351.05,438.6,807.98,-278.32
+ATO Gold Pilot 0.3.0,"Pilot 0.3.0, répétition en ticks réels, 2026",1 jour,94,46,48,48.9,3.69,-12.86,140.45,-143.53
+ATO Gold Pilot 0.3.0,"Pilot 0.3.0, répétition en ticks réels, 2026",1 semaine,39,20,19,51.3,8.88,10.98,197.7,-180.89
+ATO Gold Pilot 0.3.0,"Pilot 0.3.0, répétition en ticks réels, 2026",1 mois,10,7,3,70.0,34.65,75.76,313.52,-428.55
+ATO Gold Pilot 0.3.0,"Pilot 0.3.0, répétition en ticks réels, 2026",3 mois,4,3,1,75.0,86.63,164.19,246.61,-228.47
+ATO Gold Pilot 0.3.0,"Pilot 0.3.0, répétition en ticks réels, 2026",glissant 5 jours ouvrés (corrélé),213,101,91,47.4,5.78,0.0,296.76,-180.89
+ATO Gold Pilot 0.3.0,"Pilot 0.3.0, répétition en ticks réels, 2026",glissant 21 jours ouvrés (corrélé),197,115,82,58.4,12.95,34.03,352.62,-452.59
+ATO Gold Pilot 0.3.0,"Pilot 0.3.0, répétition en ticks réels, 2026",glissant 63 jours ouvrés (corrélé),155,106,49,68.4,104.78,172.94,496.75,-403.16
+v0.2 S1 (EXP-0001),"S1 achat pendant l'Asie, 2020",1 jour,235,118,117,50.2,0.53,0.33,74.3,-50.0
+v0.2 S1 (EXP-0001),"S1 achat pendant l'Asie, 2020",1 semaine,52,22,30,42.3,2.38,-7.99,183.06,-99.05
+v0.2 S1 (EXP-0001),"S1 achat pendant l'Asie, 2020",1 mois,12,5,7,41.7,10.32,-15.29,195.31,-157.57
+v0.2 S1 (EXP-0001),"S1 achat pendant l'Asie, 2020",3 mois,4,2,2,50.0,30.97,-7.64,187.82,-48.64
+v0.2 S1 (EXP-0001),"S1 achat pendant l'Asie, 2020",glissant 5 jours ouvrés (corrélé),258,114,139,44.2,1.88,-5.1,227.0,-150.59
+v0.2 S1 (EXP-0001),"S1 achat pendant l'Asie, 2020",glissant 21 jours ouvrés (corrélé),242,114,128,47.1,4.71,-5.74,288.61,-157.57
+v0.2 S1 (EXP-0001),"S1 achat pendant l'Asie, 2020",glissant 63 jours ouvrés (corrélé),200,90,110,45.0,5.16,-8.76,240.53,-191.85
+v0.2 S1 (EXP-0001),"S1 achat pendant l'Asie, 2021",1 jour,251,128,123,51.0,0.71,0.56,75.0,-49.84
+v0.2 S1 (EXP-0001),"S1 achat pendant l'Asie, 2021",1 semaine,52,25,27,48.1,3.42,-3.51,140.96,-113.38
+v0.2 S1 (EXP-0001),"S1 achat pendant l'Asie, 2021",1 mois,12,8,4,66.7,14.82,32.34,155.86,-160.27
+v0.2 S1 (EXP-0001),"S1 achat pendant l'Asie, 2021",3 mois,4,3,1,75.0,44.47,90.6,180.05,-183.36
+v0.2 S1 (EXP-0001),"S1 achat pendant l'Asie, 2021",glissant 5 jours ouvrés (corrélé),257,131,126,51.0,3.78,2.88,168.76,-128.62
+v0.2 S1 (EXP-0001),"S1 achat pendant l'Asie, 2021",glissant 21 jours ouvrés (corrélé),241,146,95,60.6,16.14,17.59,247.39,-216.31
+v0.2 S1 (EXP-0001),"S1 achat pendant l'Asie, 2021",glissant 63 jours ouvrés (corrélé),199,120,79,60.3,27.32,28.61,320.31,-198.06
+v0.2 S1 (EXP-0001),"S1 achat pendant l'Asie, 2022",1 jour,247,110,137,44.5,-2.4,-2.68,71.04,-48.62
+v0.2 S1 (EXP-0001),"S1 achat pendant l'Asie, 2022",1 semaine,52,18,34,34.6,-11.41,-13.1,128.95,-106.98
+v0.2 S1 (EXP-0001),"S1 achat pendant l'Asie, 2022",1 mois,12,2,10,16.7,-49.45,-76.75,160.24,-165.25
+v0.2 S1 (EXP-0001),"S1 achat pendant l'Asie, 2022",3 mois,4,1,3,25.0,-148.34,-199.13,204.69,-399.78
+v0.2 S1 (EXP-0001),"S1 achat pendant l'Asie, 2022",glissant 5 jours ouvrés (corrélé),256,98,158,38.3,-10.92,-14.4,128.95,-108.97
+v0.2 S1 (EXP-0001),"S1 achat pendant l'Asie, 2022",glissant 21 jours ouvrés (corrélé),240,68,172,28.3,-50.87,-73.52,214.73,-237.07
+v0.2 S1 (EXP-0001),"S1 achat pendant l'Asie, 2022",glissant 63 jours ouvrés (corrélé),198,11,187,5.6,-179.88,-175.75,225.87,-405.27
+v0.2 S1 (EXP-0001),"S1 achat pendant l'Asie, 2023",1 jour,245,123,122,50.2,0.67,0.32,74.4,-50.58
+v0.2 S1 (EXP-0001),"S1 achat pendant l'Asie, 2023",1 semaine,52,30,22,57.7,3.14,7.71,147.35,-135.31
+v0.2 S1 (EXP-0001),"S1 achat pendant l'Asie, 2023",1 mois,12,9,3,75.0,13.63,53.79,182.1,-265.61
+v0.2 S1 (EXP-0001),"S1 achat pendant l'Asie, 2023",3 mois,4,3,1,75.0,40.88,187.91,281.48,-493.77
+v0.2 S1 (EXP-0001),"S1 achat pendant l'Asie, 2023",glissant 5 jours ouvrés (corrélé),256,131,125,51.2,1.0,3.77,177.78,-135.31
+v0.2 S1 (EXP-0001),"S1 achat pendant l'Asie, 2023",glissant 21 jours ouvrés (corrélé),240,129,111,53.8,-4.49,17.09,281.56,-317.74
+v0.2 S1 (EXP-0001),"S1 achat pendant l'Asie, 2023",glissant 63 jours ouvrés (corrélé),198,105,93,53.0,-61.9,13.48,337.43,-498.78
+v0.2 S1 (EXP-0001),"S1 achat pendant l'Asie, 2024",1 jour,249,134,115,53.8,2.63,2.0,76.62,-52.83
+v0.2 S1 (EXP-0001),"S1 achat pendant l'Asie, 2024",1 semaine,53,30,23,56.6,12.37,7.94,172.32,-137.0
+v0.2 S1 (EXP-0001),"S1 achat pendant l'Asie, 2024",1 mois,12,7,5,58.3,54.64,32.04,292.14,-147.35
+v0.2 S1 (EXP-0001),"S1 achat pendant l'Asie, 2024",3 mois,4,3,1,75.0,163.92,186.86,297.47,-15.51
+v0.2 S1 (EXP-0001),"S1 achat pendant l'Asie, 2024",glissant 5 jours ouvrés (corrélé),258,152,106,58.9,12.19,13.63,200.76,-145.14
+v0.2 S1 (EXP-0001),"S1 achat pendant l'Asie, 2024",glissant 21 jours ouvrés (corrélé),242,155,87,64.0,46.77,52.93,330.93,-249.33
+v0.2 S1 (EXP-0001),"S1 achat pendant l'Asie, 2024",glissant 63 jours ouvrés (corrélé),200,159,41,79.5,117.2,110.31,432.71,-226.54
+v0.2 S2 repli dans la tendance (EXP-0002),"S2 repli dans la tendance, 2023",1 jour,201,125,76,62.2,2.99,7.7,108.54,-96.74
+v0.2 S2 repli dans la tendance (EXP-0002),"S2 repli dans la tendance, 2023",1 semaine,52,29,23,55.8,11.55,24.34,141.4,-112.41
+v0.2 S2 repli dans la tendance (EXP-0002),"S2 repli dans la tendance, 2023",1 mois,12,7,5,58.3,50.04,41.18,289.01,-126.4
+v0.2 S2 repli dans la tendance (EXP-0002),"S2 repli dans la tendance, 2023",3 mois,4,3,1,75.0,150.13,135.45,463.61,-133.98
+v0.2 S2 repli dans la tendance (EXP-0002),"S2 repli dans la tendance, 2023",glissant 5 jours ouvrés (corrélé),256,137,119,53.5,11.04,4.58,178.95,-133.39
+v0.2 S2 repli dans la tendance (EXP-0002),"S2 repli dans la tendance, 2023",glissant 21 jours ouvrés (corrélé),240,155,85,64.6,48.59,47.13,332.58,-210.32
+v0.2 S2 repli dans la tendance (EXP-0002),"S2 repli dans la tendance, 2023",glissant 63 jours ouvrés (corrélé),198,148,50,74.7,183.16,202.41,666.72,-370.5
+v0.2 S2 repli dans la tendance (EXP-0002),"S2 repli dans la tendance, 2024",1 jour,173,95,78,54.9,-5.28,4.28,71.28,-94.63
+v0.2 S2 repli dans la tendance (EXP-0002),"S2 repli dans la tendance, 2024",1 semaine,52,20,32,38.5,-17.57,-21.37,124.23,-154.31
+v0.2 S2 repli dans la tendance (EXP-0002),"S2 repli dans la tendance, 2024",1 mois,12,4,8,33.3,-76.12,-87.59,119.88,-355.65
+v0.2 S2 repli dans la tendance (EXP-0002),"S2 repli dans la tendance, 2024",3 mois,4,0,4,0.0,-228.36,-196.63,-4.6,-515.57
+v0.2 S2 repli dans la tendance (EXP-0002),"S2 repli dans la tendance, 2024",glissant 5 jours ouvrés (corrélé),258,107,151,41.5,-17.56,-17.14,134.42,-215.33
+v0.2 S2 repli dans la tendance (EXP-0002),"S2 repli dans la tendance, 2024",glissant 21 jours ouvrés (corrélé),242,64,178,26.4,-63.76,-75.16,249.13,-366.8
+v0.2 S2 repli dans la tendance (EXP-0002),"S2 repli dans la tendance, 2024",glissant 63 jours ouvrés (corrélé),200,48,152,24.0,-131.13,-170.25,224.24,-537.49
+v0.2 S3 cassure du range asiatique (EXP-0003),"S3 cassure du range asiatique, 2023",1 jour,181,79,102,43.6,-0.33,-40.42,73.92,-98.29
+v0.2 S3 cassure du range asiatique (EXP-0003),"S3 cassure du range asiatique, 2023",1 semaine,52,25,27,48.1,-1.14,-3.14,309.84,-191.84
+v0.2 S3 cassure du range asiatique (EXP-0003),"S3 cassure du range asiatique, 2023",1 mois,12,5,7,41.7,-4.93,-1.59,307.37,-410.66
+v0.2 S3 cassure du range asiatique (EXP-0003),"S3 cassure du range asiatique, 2023",3 mois,4,2,2,50.0,-14.78,29.75,491.36,-610.01
+v0.2 S3 cassure du range asiatique (EXP-0003),"S3 cassure du range asiatique, 2023",glissant 5 jours ouvrés (corrélé),256,128,128,50.0,-1.12,0.05,329.35,-224.48
+v0.2 S3 cassure du range asiatique (EXP-0003),"S3 cassure du range asiatique, 2023",glissant 21 jours ouvrés (corrélé),240,111,129,46.2,-14.65,-27.19,430.51,-483.99
+v0.2 S3 cassure du range asiatique (EXP-0003),"S3 cassure du range asiatique, 2023",glissant 63 jours ouvrés (corrélé),198,81,117,40.9,-128.15,-108.37,591.57,-721.78
+v0.2 S3 cassure du range asiatique (EXP-0003),"S3 cassure du range asiatique, 2024",1 jour,186,87,99,46.8,1.01,-16.07,75.9,-96.93
+v0.2 S3 cassure du range asiatique (EXP-0003),"S3 cassure du range asiatique, 2024",1 semaine,53,25,28,47.2,3.54,-5.66,279.68,-195.51
+v0.2 S3 cassure du range asiatique (EXP-0003),"S3 cassure du range asiatique, 2024",1 mois,12,6,6,50.0,15.64,1.59,430.16,-434.3
+v0.2 S3 cassure du range asiatique (EXP-0003),"S3 cassure du range asiatique, 2024",3 mois,4,3,1,75.0,46.93,22.49,202.07,-59.32
+v0.2 S3 cassure du range asiatique (EXP-0003),"S3 cassure du range asiatique, 2024",glissant 5 jours ouvrés (corrélé),258,128,130,49.6,3.01,-2.17,279.68,-195.51
+v0.2 S3 cassure du range asiatique (EXP-0003),"S3 cassure du range asiatique, 2024",glissant 21 jours ouvrés (corrélé),242,124,118,51.2,0.51,6.77,611.28,-446.56
+v0.2 S3 cassure du range asiatique (EXP-0003),"S3 cassure du range asiatique, 2024",glissant 63 jours ouvrés (corrélé),200,97,103,48.5,60.08,-11.95,668.45,-479.32
+v0.3 H1 momentum lent (EXP-0004),"H1 momentum lent, 2020",1 jour,16,6,10,37.5,24.91,-11.0,544.98,-106.37
+v0.3 H1 momentum lent (EXP-0004),"H1 momentum lent, 2020",1 semaine,15,6,9,40.0,26.57,-6.13,544.98,-106.37
+v0.3 H1 momentum lent (EXP-0004),"H1 momentum lent, 2020",1 mois,10,5,5,50.0,39.86,16.29,489.95,-209.29
+v0.3 H1 momentum lent (EXP-0004),"H1 momentum lent, 2020",3 mois,4,2,2,50.0,99.65,90.14,395.06,-176.72
+v0.3 H1 momentum lent (EXP-0004),"H1 momentum lent, 2020",glissant 5 jours ouvrés (corrélé),258,30,41,11.6,7.78,0.0,544.98,-209.29
+v0.3 H1 momentum lent (EXP-0004),"H1 momentum lent, 2020",glissant 21 jours ouvrés (corrélé),242,79,91,32.6,27.95,0.0,544.98,-209.29
+v0.3 H1 momentum lent (EXP-0004),"H1 momentum lent, 2020",glissant 63 jours ouvrés (corrélé),200,112,88,56.0,94.42,58.92,489.95,-267.14
+v0.3 H1 momentum lent (EXP-0004),"H1 momentum lent, 2021",1 jour,14,5,9,35.7,-26.3,-37.22,195.43,-105.18
+v0.3 H1 momentum lent (EXP-0004),"H1 momentum lent, 2021",1 semaine,14,5,9,35.7,-26.3,-37.22,195.43,-105.18
+v0.3 H1 momentum lent (EXP-0004),"H1 momentum lent, 2021",1 mois,9,3,6,33.3,-40.91,-91.39,195.43,-185.34
+v0.3 H1 momentum lent (EXP-0004),"H1 momentum lent, 2021",3 mois,4,1,3,25.0,-92.06,-133.37,195.43,-296.92
+v0.3 H1 momentum lent (EXP-0004),"H1 momentum lent, 2021",glissant 5 jours ouvrés (corrélé),257,22,45,8.6,-7.52,0.0,195.43,-105.18
+v0.3 H1 momentum lent (EXP-0004),"H1 momentum lent, 2021",glissant 21 jours ouvrés (corrélé),241,54,113,22.4,-33.32,0.0,195.43,-277.35
+v0.3 H1 momentum lent (EXP-0004),"H1 momentum lent, 2021",glissant 63 jours ouvrés (corrélé),199,57,142,28.6,-116.72,-101.49,195.43,-359.82
+v0.3 H1 momentum lent (EXP-0004),"H1 momentum lent, 2022",1 jour,17,7,10,41.2,-5.08,-14.78,193.18,-90.93
+v0.3 H1 momentum lent (EXP-0004),"H1 momentum lent, 2022",1 semaine,16,7,9,43.8,-5.39,-7.96,141.22,-90.93
+v0.3 H1 momentum lent (EXP-0004),"H1 momentum lent, 2022",1 mois,8,4,4,50.0,-10.79,-0.99,141.22,-152.71
+v0.3 H1 momentum lent (EXP-0004),"H1 momentum lent, 2022",3 mois,4,2,2,50.0,-21.58,-24.37,199.14,-236.71
+v0.3 H1 momentum lent (EXP-0004),"H1 momentum lent, 2022",glissant 5 jours ouvrés (corrélé),256,31,45,12.1,-2.05,0.0,193.18,-90.93
+v0.3 H1 momentum lent (EXP-0004),"H1 momentum lent, 2022",glissant 21 jours ouvrés (corrélé),240,87,92,36.2,-6.25,0.0,193.18,-174.89
+v0.3 H1 momentum lent (EXP-0004),"H1 momentum lent, 2022",glissant 63 jours ouvrés (corrélé),198,114,84,57.6,1.37,36.0,229.18,-236.71
+v0.3 H1 momentum lent (EXP-0004),"H1 momentum lent, 2023",1 jour,18,8,10,44.4,9.84,-26.63,380.02,-100.37
+v0.3 H1 momentum lent (EXP-0004),"H1 momentum lent, 2023",1 semaine,14,6,8,42.9,12.65,-26.8,327.93,-88.29
+v0.3 H1 momentum lent (EXP-0004),"H1 momentum lent, 2023",1 mois,8,3,5,37.5,22.14,-25.15,327.93,-172.67
+v0.3 H1 momentum lent (EXP-0004),"H1 momentum lent, 2023",3 mois,4,1,3,25.0,44.29,-27.27,285.28,-53.59
+v0.3 H1 momentum lent (EXP-0004),"H1 momentum lent, 2023",glissant 5 jours ouvrés (corrélé),256,32,43,12.5,2.4,0.0,380.02,-155.23
+v0.3 H1 momentum lent (EXP-0004),"H1 momentum lent, 2023",glissant 21 jours ouvrés (corrélé),240,60,113,25.0,7.35,0.0,343.8,-256.14
+v0.3 H1 momentum lent (EXP-0004),"H1 momentum lent, 2023",glissant 63 jours ouvrés (corrélé),198,62,136,31.3,13.74,-16.66,327.93,-330.06
+v0.3 H1 momentum lent (EXP-0004),"H1 momentum lent, 2024",1 jour,8,4,4,50.0,75.54,1.16,516.37,-96.26
+v0.3 H1 momentum lent (EXP-0004),"H1 momentum lent, 2024",1 semaine,7,4,3,57.1,86.33,23.33,516.37,-117.27
+v0.3 H1 momentum lent (EXP-0004),"H1 momentum lent, 2024",1 mois,5,3,2,60.0,120.86,65.95,516.37,-132.15
+v0.3 H1 momentum lent (EXP-0004),"H1 momentum lent, 2024",3 mois,2,2,0,100.0,302.16,302.16,450.17,154.15
+v0.3 H1 momentum lent (EXP-0004),"H1 momentum lent, 2024",glissant 5 jours ouvrés (corrélé),258,17,16,6.6,11.44,0.0,516.37,-132.15
+v0.3 H1 momentum lent (EXP-0004),"H1 momentum lent, 2024",glissant 21 jours ouvrés (corrélé),242,49,30,20.2,52.19,0.0,516.37,-132.15
+v0.3 H1 momentum lent (EXP-0004),"H1 momentum lent, 2024",glissant 63 jours ouvrés (corrélé),200,114,0,57.0,188.91,271.42,516.37,0.0
+v0.3 H3 exposition gérée par la volatilité (EXP-0005),"H3 exposition gérée par la volatilité, 2020",1 jour,13,6,7,46.2,34.42,-3.54,431.64,-193.22
+v0.3 H3 exposition gérée par la volatilité (EXP-0005),"H3 exposition gérée par la volatilité, 2020",1 semaine,13,6,7,46.2,34.42,-3.54,431.64,-193.22
+v0.3 H3 exposition gérée par la volatilité (EXP-0005),"H3 exposition gérée par la volatilité, 2020",1 mois,9,4,5,44.4,49.71,-3.54,431.64,-103.34
+v0.3 H3 exposition gérée par la volatilité (EXP-0005),"H3 exposition gérée par la volatilité, 2020",3 mois,4,3,1,75.0,111.85,102.83,431.64,-189.88
+v0.3 H3 exposition gérée par la volatilité (EXP-0005),"H3 exposition gérée par la volatilité, 2020",glissant 5 jours ouvrés (corrélé),258,30,32,11.6,8.71,0.0,431.64,-193.22
+v0.3 H3 exposition gérée par la volatilité (EXP-0005),"H3 exposition gérée par la volatilité, 2020",glissant 21 jours ouvrés (corrélé),242,91,63,37.6,32.11,0.0,431.64,-193.22
+v0.3 H3 exposition gérée par la volatilité (EXP-0005),"H3 exposition gérée par la volatilité, 2020",glissant 63 jours ouvrés (corrélé),200,122,78,61.0,105.55,56.59,488.23,-189.88
+v0.3 H3 exposition gérée par la volatilité (EXP-0005),"H3 exposition gérée par la volatilité, 2021",1 jour,4,2,2,50.0,-33.66,2.36,57.34,-196.68
+v0.3 H3 exposition gérée par la volatilité (EXP-0005),"H3 exposition gérée par la volatilité, 2021",1 semaine,4,2,2,50.0,-33.66,2.36,57.34,-196.68
+v0.3 H3 exposition gérée par la volatilité (EXP-0005),"H3 exposition gérée par la volatilité, 2021",1 mois,4,2,2,50.0,-33.66,2.36,57.34,-196.68
+v0.3 H3 exposition gérée par la volatilité (EXP-0005),"H3 exposition gérée par la volatilité, 2021",3 mois,3,1,2,33.3,-44.88,-14.96,19.67,-139.34
+v0.3 H3 exposition gérée par la volatilité (EXP-0005),"H3 exposition gérée par la volatilité, 2021",glissant 5 jours ouvrés (corrélé),257,10,7,3.9,-2.44,0.0,57.34,-196.68
+v0.3 H3 exposition gérée par la volatilité (EXP-0005),"H3 exposition gérée par la volatilité, 2021",glissant 21 jours ouvrés (corrélé),241,36,23,14.9,-10.55,0.0,77.01,-196.68
+v0.3 H3 exposition gérée par la volatilité (EXP-0005),"H3 exposition gérée par la volatilité, 2021",glissant 63 jours ouvrés (corrélé),199,65,65,32.7,-38.04,0.0,77.01,-196.68
+v0.3 H3 exposition gérée par la volatilité (EXP-0005),"H3 exposition gérée par la volatilité, 2022",1 jour,11,3,8,27.3,-13.62,-26.0,153.06,-170.94
+v0.3 H3 exposition gérée par la volatilité (EXP-0005),"H3 exposition gérée par la volatilité, 2022",1 semaine,11,3,8,27.3,-13.62,-26.0,153.06,-170.94
+v0.3 H3 exposition gérée par la volatilité (EXP-0005),"H3 exposition gérée par la volatilité, 2022",1 mois,6,2,4,33.3,-24.97,-48.94,193.47,-204.34
+v0.3 H3 exposition gérée par la volatilité (EXP-0005),"H3 exposition gérée par la volatilité, 2022",3 mois,4,2,2,50.0,-37.45,16.0,193.47,-375.28
+v0.3 H3 exposition gérée par la volatilité (EXP-0005),"H3 exposition gérée par la volatilité, 2022",glissant 5 jours ouvrés (corrélé),256,11,40,4.3,-3.56,0.0,153.06,-170.94
+v0.3 H3 exposition gérée par la volatilité (EXP-0005),"H3 exposition gérée par la volatilité, 2022",glissant 21 jours ouvrés (corrélé),240,41,97,17.1,-17.11,0.0,193.47,-230.34
+v0.3 H3 exposition gérée par la volatilité (EXP-0005),"H3 exposition gérée par la volatilité, 2022",glissant 63 jours ouvrés (corrélé),198,48,150,24.2,-107.99,-170.94,193.47,-375.28
+v0.3 H3 exposition gérée par la volatilité (EXP-0005),"H3 exposition gérée par la volatilité, 2023",1 jour,8,4,4,50.0,42.22,-9.97,380.02,-213.84
+v0.3 H3 exposition gérée par la volatilité (EXP-0005),"H3 exposition gérée par la volatilité, 2023",1 semaine,8,4,4,50.0,42.22,-9.97,380.02,-213.84
+v0.3 H3 exposition gérée par la volatilité (EXP-0005),"H3 exposition gérée par la volatilité, 2023",1 mois,6,2,4,33.3,56.29,-45.23,380.02,-213.84
+v0.3 H3 exposition gérée par la volatilité (EXP-0005),"H3 exposition gérée par la volatilité, 2023",3 mois,4,2,2,50.0,84.44,26.39,360.09,-75.12
+v0.3 H3 exposition gérée par la volatilité (EXP-0005),"H3 exposition gérée par la volatilité, 2023",glissant 5 jours ouvrés (corrélé),256,16,20,6.2,5.54,0.0,380.02,-213.84
+v0.3 H3 exposition gérée par la volatilité (EXP-0005),"H3 exposition gérée par la volatilité, 2023",glissant 21 jours ouvrés (corrélé),240,51,78,21.2,17.18,0.0,380.02,-213.84
+v0.3 H3 exposition gérée par la volatilité (EXP-0005),"H3 exposition gérée par la volatilité, 2023",glissant 63 jours ouvrés (corrélé),198,71,127,35.9,9.33,-70.53,380.02,-288.96
+v0.3 H3 exposition gérée par la volatilité (EXP-0005),"H3 exposition gérée par la volatilité, 2024",1 jour,4,2,2,50.0,141.81,92.13,516.37,-133.39
+v0.3 H3 exposition gérée par la volatilité (EXP-0005),"H3 exposition gérée par la volatilité, 2024",1 semaine,4,2,2,50.0,141.81,92.13,516.37,-133.39
+v0.3 H3 exposition gérée par la volatilité (EXP-0005),"H3 exposition gérée par la volatilité, 2024",1 mois,4,2,2,50.0,141.81,92.13,516.37,-133.39
+v0.3 H3 exposition gérée par la volatilité (EXP-0005),"H3 exposition gérée par la volatilité, 2024",3 mois,2,2,0,100.0,283.62,283.62,382.98,184.25
+v0.3 H3 exposition gérée par la volatilité (EXP-0005),"H3 exposition gérée par la volatilité, 2024",glissant 5 jours ouvrés (corrélé),258,10,7,3.9,12.54,0.0,516.37,-133.39
+v0.3 H3 exposition gérée par la volatilité (EXP-0005),"H3 exposition gérée par la volatilité, 2024",glissant 21 jours ouvrés (corrélé),242,42,13,17.4,60.56,0.0,516.37,-133.39
+v0.3 H3 exposition gérée par la volatilité (EXP-0005),"H3 exposition gérée par la volatilité, 2024",glissant 63 jours ouvrés (corrélé),200,114,0,57.0,196.95,205.26,516.37,0.0
+Gold Grid Strategy V3.70 (Quantum Queen),"Gold Grid Strategy V3.70 (Quantum Queen), réglage de référence 3/0, 2023",1 jour,88,88,0,100.0,85.73,59.02,653.61,8.5
+Gold Grid Strategy V3.70 (Quantum Queen),"Gold Grid Strategy V3.70 (Quantum Queen), réglage de référence 3/0, 2023",1 semaine,42,42,0,100.0,179.63,136.97,766.98,10.42
+Gold Grid Strategy V3.70 (Quantum Queen),"Gold Grid Strategy V3.70 (Quantum Queen), réglage de référence 3/0, 2023",1 mois,12,12,0,100.0,628.71,542.63,1128.12,225.43
+Gold Grid Strategy V3.70 (Quantum Queen),"Gold Grid Strategy V3.70 (Quantum Queen), réglage de référence 3/0, 2023",3 mois,4,4,0,100.0,1886.12,1930.12,2452.2,1232.06
+Gold Grid Strategy V3.70 (Quantum Queen),"Gold Grid Strategy V3.70 (Quantum Queen), réglage de référence 3/0, 2023",glissant 5 jours ouvrés (corrélé),256,212,0,82.8,146.99,111.38,833.94,0.0
+Gold Grid Strategy V3.70 (Quantum Queen),"Gold Grid Strategy V3.70 (Quantum Queen), réglage de référence 3/0, 2023",glissant 21 jours ouvrés (corrélé),240,240,0,100.0,602.7,574.8,1332.88,109.2
+Gold Grid Strategy V3.70 (Quantum Queen),"Gold Grid Strategy V3.70 (Quantum Queen), réglage de référence 3/0, 2023",glissant 63 jours ouvrés (corrélé),198,198,0,100.0,1813.44,1861.82,2644.7,956.5
+Gold Grid Strategy V3.70 (Quantum Queen),"Gold Grid Strategy V3.70 (Quantum Queen), réglage de référence 3/0, 2024",1 jour,115,115,0,100.0,142.4,96.25,1149.33,7.72
+Gold Grid Strategy V3.70 (Quantum Queen),"Gold Grid Strategy V3.70 (Quantum Queen), réglage de référence 3/0, 2024",1 semaine,47,47,0,100.0,348.43,197.73,1721.68,33.73
+Gold Grid Strategy V3.70 (Quantum Queen),"Gold Grid Strategy V3.70 (Quantum Queen), réglage de référence 3/0, 2024",1 mois,12,12,0,100.0,1364.69,1172.36,4119.04,341.48
+Gold Grid Strategy V3.70 (Quantum Queen),"Gold Grid Strategy V3.70 (Quantum Queen), réglage de référence 3/0, 2024",3 mois,4,4,0,100.0,4094.06,4619.92,5218.43,1917.97
+Gold Grid Strategy V3.70 (Quantum Queen),"Gold Grid Strategy V3.70 (Quantum Queen), réglage de référence 3/0, 2024",glissant 5 jours ouvrés (corrélé),258,235,0,91.1,317.37,188.22,2521.33,0.0
+Gold Grid Strategy V3.70 (Quantum Queen),"Gold Grid Strategy V3.70 (Quantum Queen), réglage de référence 3/0, 2024",glissant 21 jours ouvrés (corrélé),242,242,0,100.0,1392.91,1180.99,4577.32,200.9
+Gold Grid Strategy V3.70 (Quantum Queen),"Gold Grid Strategy V3.70 (Quantum Queen), réglage de référence 3/0, 2024",glissant 63 jours ouvrés (corrélé),200,200,0,100.0,4240.49,4215.69,7506.49,1851.73
+Gold Grid Strategy V3.70 (Quantum Queen),"Gold Grid Strategy V3.70 (Quantum Queen), réglage sélectionné 4/0, validation 2025",1 jour,92,92,0,100.0,581.71,352.32,3545.08,34.42
+Gold Grid Strategy V3.70 (Quantum Queen),"Gold Grid Strategy V3.70 (Quantum Queen), réglage sélectionné 4/0, validation 2025",1 semaine,42,42,0,100.0,1274.21,767.53,5653.8,35.49
+Gold Grid Strategy V3.70 (Quantum Queen),"Gold Grid Strategy V3.70 (Quantum Queen), réglage sélectionné 4/0, validation 2025",1 mois,12,12,0,100.0,4459.74,3324.38,11896.56,478.65
+Gold Grid Strategy V3.70 (Quantum Queen),"Gold Grid Strategy V3.70 (Quantum Queen), réglage sélectionné 4/0, validation 2025",3 mois,4,4,0,100.0,13379.22,11764.33,26854.44,3133.78
+Gold Grid Strategy V3.70 (Quantum Queen),"Gold Grid Strategy V3.70 (Quantum Queen), réglage sélectionné 4/0, validation 2025",glissant 5 jours ouvrés (corrélé),257,220,0,85.6,1013.45,568.96,5653.8,0.0
+Gold Grid Strategy V3.70 (Quantum Queen),"Gold Grid Strategy V3.70 (Quantum Queen), réglage sélectionné 4/0, validation 2025",glissant 21 jours ouvrés (corrélé),241,241,0,100.0,4202.29,3144.78,11896.56,478.65
+Gold Grid Strategy V3.70 (Quantum Queen),"Gold Grid Strategy V3.70 (Quantum Queen), réglage sélectionné 4/0, validation 2025",glissant 63 jours ouvrés (corrélé),199,199,0,100.0,12120.27,11020.65,26854.44,3133.78
+Gold Grid Strategy V3.70 (Quantum Queen),"Gold Grid Strategy V3.70 (Quantum Queen), réglage sélectionné 4/0, final 2026-01 → 10",1 jour,48,47,1,97.9,-145.63,751.27,9502.92,-68278.65
+Gold Grid Strategy V3.70 (Quantum Queen),"Gold Grid Strategy V3.70 (Quantum Queen), réglage sélectionné 4/0, final 2026-01 → 10",1 semaine,28,27,1,96.4,-249.65,1347.33,11924.71,-64928.99
+Gold Grid Strategy V3.70 (Quantum Queen),"Gold Grid Strategy V3.70 (Quantum Queen), réglage sélectionné 4/0, final 2026-01 → 10",1 mois,7,6,1,85.7,-998.59,4438.37,20564.69,-55130.94
+Gold Grid Strategy V3.70 (Quantum Queen),"Gold Grid Strategy V3.70 (Quantum Queen), réglage sélectionné 4/0, final 2026-01 → 10",3 mois,3,2,1,66.7,-2330.05,22814.81,25325.97,-55130.94
+Gold Grid Strategy V3.70 (Quantum Queen),"Gold Grid Strategy V3.70 (Quantum Queen), réglage sélectionné 4/0, final 2026-01 → 10",glissant 5 jours ouvrés (corrélé),213,134,5,62.9,-164.09,399.0,12845.52,-68278.65
+Gold Grid Strategy V3.70 (Quantum Queen),"Gold Grid Strategy V3.70 (Quantum Queen), réglage sélectionné 4/0, final 2026-01 → 10",glissant 21 jours ouvrés (corrélé),197,130,21,66.0,-804.35,4236.38,19904.22,-68278.65
+Gold Grid Strategy V3.70 (Quantum Queen),"Gold Grid Strategy V3.70 (Quantum Queen), réglage sélectionné 4/0, final 2026-01 → 10",glissant 63 jours ouvrés (corrélé),155,88,63,56.8,-4968.39,24486.48,38008.5,-68278.65
+Gold Grid X V4.1,"Gold Grid X V4.1, réglage de référence 3/0, 2023",1 jour,93,93,0,100.0,111.66,64.79,1205.6,8.5
+Gold Grid X V4.1,"Gold Grid X V4.1, réglage de référence 3/0, 2023",1 semaine,44,44,0,100.0,236.01,154.08,1306.84,10.03
+Gold Grid X V4.1,"Gold Grid X V4.1, réglage de référence 3/0, 2023",1 mois,12,12,0,100.0,865.37,613.5,2074.68,224.53
+Gold Grid X V4.1,"Gold Grid X V4.1, réglage de référence 3/0, 2023",3 mois,4,4,0,100.0,2596.09,2604.13,3946.75,1229.37
+Gold Grid X V4.1,"Gold Grid X V4.1, réglage de référence 3/0, 2023",glissant 5 jours ouvrés (corrélé),256,224,0,87.5,201.66,112.89,1356.28,0.0
+Gold Grid X V4.1,"Gold Grid X V4.1, réglage de référence 3/0, 2023",glissant 21 jours ouvrés (corrélé),240,240,0,100.0,810.32,666.35,2323.74,132.96
+Gold Grid X V4.1,"Gold Grid X V4.1, réglage de référence 3/0, 2023",glissant 63 jours ouvrés (corrélé),198,198,0,100.0,2359.55,2127.7,4154.65,886.75
+Gold Grid X V4.1,"Gold Grid X V4.1, réglage de référence 3/0, 2024",1 jour,111,111,0,100.0,169.03,82.24,1267.21,3.82
+Gold Grid X V4.1,"Gold Grid X V4.1, réglage de référence 3/0, 2024",1 semaine,47,47,0,100.0,399.2,199.92,1835.43,27.36
+Gold Grid X V4.1,"Gold Grid X V4.1, réglage de référence 3/0, 2024",1 mois,12,12,0,100.0,1563.52,1141.5,4450.56,245.28
+Gold Grid X V4.1,"Gold Grid X V4.1, réglage de référence 3/0, 2024",3 mois,4,4,0,100.0,4690.55,5356.49,5916.12,2133.1
+Gold Grid X V4.1,"Gold Grid X V4.1, réglage de référence 3/0, 2024",glissant 5 jours ouvrés (corrélé),258,236,0,91.5,363.5,161.05,2770.95,0.0
+Gold Grid X V4.1,"Gold Grid X V4.1, réglage de référence 3/0, 2024",glissant 21 jours ouvrés (corrélé),242,242,0,100.0,1603.87,1552.89,4850.83,217.92
+Gold Grid X V4.1,"Gold Grid X V4.1, réglage de référence 3/0, 2024",glissant 63 jours ouvrés (corrélé),200,200,0,100.0,4952.78,4938.83,8189.55,1943.22
+Gold Grid X V4.1,"Gold Grid X V4.1, réglage sélectionné 4/0, validation 2025",1 jour,104,104,0,100.0,781.44,351.3,5160.95,21.21
+Gold Grid X V4.1,"Gold Grid X V4.1, réglage sélectionné 4/0, validation 2025",1 semaine,48,48,0,100.0,1693.12,817.47,7704.22,37.4
+Gold Grid X V4.1,"Gold Grid X V4.1, réglage sélectionné 4/0, validation 2025",1 mois,12,12,0,100.0,6772.49,5144.32,21219.1,460.79
+Gold Grid X V4.1,"Gold Grid X V4.1, réglage sélectionné 4/0, validation 2025",3 mois,4,4,0,100.0,20317.46,16613.89,44783.45,3258.62
+Gold Grid X V4.1,"Gold Grid X V4.1, réglage sélectionné 4/0, validation 2025",glissant 5 jours ouvrés (corrélé),257,242,0,94.2,1537.9,802.4,12788.8,0.0
+Gold Grid X V4.1,"Gold Grid X V4.1, réglage sélectionné 4/0, validation 2025",glissant 21 jours ouvrés (corrélé),241,241,0,100.0,6079.17,4791.18,21219.1,211.01
+Gold Grid X V4.1,"Gold Grid X V4.1, réglage sélectionné 4/0, validation 2025",glissant 63 jours ouvrés (corrélé),199,199,0,100.0,17376.87,17198.06,44783.45,3258.62
+Gold Grid X V4.1,"Gold Grid X V4.1, réglage sélectionné 4/0, final 2026-01 → 10",1 jour,46,45,1,97.8,-133.5,1050.11,8521.22,-75097.56
+Gold Grid X V4.1,"Gold Grid X V4.1, réglage sélectionné 4/0, final 2026-01 → 10",1 semaine,23,22,1,95.7,-267.0,2606.6,10691.0,-71382.12
+Gold Grid X V4.1,"Gold Grid X V4.1, réglage sélectionné 4/0, final 2026-01 → 10",1 mois,7,6,1,85.7,-877.28,7810.68,17056.67,-64040.59
+Gold Grid X V4.1,"Gold Grid X V4.1, réglage sélectionné 4/0, final 2026-01 → 10",3 mois,3,2,1,66.7,-2046.99,20739.0,37160.63,-64040.59
+Gold Grid X V4.1,"Gold Grid X V4.1, réglage sélectionné 4/0, final 2026-01 → 10",glissant 5 jours ouvrés (corrélé),213,112,5,52.6,-146.07,118.8,11580.44,-75097.56
+Gold Grid X V4.1,"Gold Grid X V4.1, réglage sélectionné 4/0, final 2026-01 → 10",glissant 21 jours ouvrés (corrélé),197,130,21,66.0,-793.59,4860.0,19306.78,-75097.56
+Gold Grid X V4.1,"Gold Grid X V4.1, réglage sélectionné 4/0, final 2026-01 → 10",glissant 63 jours ouvrés (corrélé),155,88,63,56.8,-4842.72,26741.19,46453.73,-75097.56
+Gold EA (commercial),"Gold EA, lot initial 0,1, multiplicateur 1,0, perte latente max 30,0 %, 2024 (modèle OHLC M1)",1 jour,258,253,5,98.1,-15.67,26.95,300.4,-4886.9
+Gold EA (commercial),"Gold EA, lot initial 0,1, multiplicateur 1,0, perte latente max 30,0 %, 2024 (modèle OHLC M1)",1 semaine,53,48,5,90.6,-76.26,170.9,434.0,-4748.6
+Gold EA (commercial),"Gold EA, lot initial 0,1, multiplicateur 1,0, perte latente max 30,0 %, 2024 (modèle OHLC M1)",1 mois,12,9,3,75.0,-336.83,726.0,1255.5,-10108.3
+Gold EA (commercial),"Gold EA, lot initial 0,1, multiplicateur 1,0, perte latente max 30,0 %, 2024 (modèle OHLC M1)",3 mois,4,3,1,75.0,-1010.48,1928.5,2658.56,-10557.5
+Gold EA (commercial),"Gold EA, lot initial 0,1, multiplicateur 1,0, perte latente max 30,0 %, 2024 (modèle OHLC M1)",glissant 5 jours ouvrés (corrélé),258,235,23,91.1,-81.42,168.2,719.7,-6214.9
+Gold EA (commercial),"Gold EA, lot initial 0,1, multiplicateur 1,0, perte latente max 30,0 %, 2024 (modèle OHLC M1)",glissant 21 jours ouvrés (corrélé),242,171,71,70.7,-437.37,639.7,1285.2,-10391.9
+Gold EA (commercial),"Gold EA, lot initial 0,1, multiplicateur 1,0, perte latente max 30,0 %, 2024 (modèle OHLC M1)",glissant 63 jours ouvrés (corrélé),200,108,92,54.0,-1893.35,1323.25,2682.26,-10721.3
+Gold EA (commercial),"Gold EA, lot initial 0,1, multiplicateur 1,0, perte latente max 90,0 %, 2024 (modèle OHLC M1)",1 jour,168,166,2,98.8,-58.74,26.35,300.4,-14990.64
+Gold EA (commercial),"Gold EA, lot initial 0,1, multiplicateur 1,0, perte latente max 90,0 %, 2024 (modèle OHLC M1)",1 semaine,34,32,2,94.1,-290.24,175.9,434.0,-14713.9
+Gold EA (commercial),"Gold EA, lot initial 0,1, multiplicateur 1,0, perte latente max 90,0 %, 2024 (modèle OHLC M1)",1 mois,8,7,1,87.5,-1233.52,726.0,1255.5,-15684.6
+Gold EA (commercial),"Gold EA, lot initial 0,1, multiplicateur 1,0, perte latente max 90,0 %, 2024 (modèle OHLC M1)",3 mois,3,2,1,66.7,-3289.38,2485.4,2658.56,-15012.1
+Gold EA (commercial),"Gold EA, lot initial 0,1, multiplicateur 1,0, perte latente max 90,0 %, 2024 (modèle OHLC M1)",glissant 5 jours ouvrés (corrélé),258,160,10,62.0,-193.21,121.65,529.2,-14889.14
+Gold EA (commercial),"Gold EA, lot initial 0,1, multiplicateur 1,0, perte latente max 90,0 %, 2024 (modèle OHLC M1)",glissant 21 jours ouvrés (corrélé),242,144,26,59.5,-912.19,585.7,1219.2,-16423.84
+Gold EA (commercial),"Gold EA, lot initial 0,1, multiplicateur 1,0, perte latente max 90,0 %, 2024 (modèle OHLC M1)",glissant 63 jours ouvrés (corrélé),200,102,68,51.0,-3548.8,2100.78,2682.26,-16423.84
+Gold EA (commercial),"Gold EA, lot initial 0,1, multiplicateur 1,5, perte latente max 30,0 %, 2024 (modèle OHLC M1)",1 jour,258,246,12,95.3,-35.07,26.0,278.65,-3831.38
+Gold EA (commercial),"Gold EA, lot initial 0,1, multiplicateur 1,5, perte latente max 30,0 %, 2024 (modèle OHLC M1)",1 semaine,53,44,9,83.0,-170.73,156.3,366.5,-3646.08
+Gold EA (commercial),"Gold EA, lot initial 0,1, multiplicateur 1,5, perte latente max 30,0 %, 2024 (modèle OHLC M1)",1 mois,12,8,4,66.7,-754.05,643.44,1128.3,-9409.11
+Gold EA (commercial),"Gold EA, lot initial 0,1, multiplicateur 1,5, perte latente max 30,0 %, 2024 (modèle OHLC M1)",3 mois,4,1,3,25.0,-2262.16,-1350.22,2816.87,-9165.06
+Gold EA (commercial),"Gold EA, lot initial 0,1, multiplicateur 1,5, perte latente max 30,0 %, 2024 (modèle OHLC M1)",glissant 5 jours ouvrés (corrélé),258,215,43,83.3,-176.63,154.6,466.58,-6200.51
+Gold EA (commercial),"Gold EA, lot initial 0,1, multiplicateur 1,5, perte latente max 30,0 %, 2024 (modèle OHLC M1)",glissant 21 jours ouvrés (corrélé),242,153,89,63.2,-611.15,614.68,1072.49,-9514.06
+Gold EA (commercial),"Gold EA, lot initial 0,1, multiplicateur 1,5, perte latente max 30,0 %, 2024 (modèle OHLC M1)",glissant 63 jours ouvrés (corrélé),200,90,110,45.0,-1881.26,-1306.93,2853.36,-9273.49
+Gold EA (commercial),"Gold EA, lot initial 0,1, multiplicateur 1,5, perte latente max 90,0 %, 2024 (modèle OHLC M1)",1 jour,168,166,2,98.8,-58.64,26.07,444.25,-15354.9
+Gold EA (commercial),"Gold EA, lot initial 0,1, multiplicateur 1,5, perte latente max 90,0 %, 2024 (modèle OHLC M1)",1 semaine,34,32,2,94.1,-289.74,180.43,583.45,-15231.05
+Gold EA (commercial),"Gold EA, lot initial 0,1, multiplicateur 1,5, perte latente max 90,0 %, 2024 (modèle OHLC M1)",1 mois,8,7,1,87.5,-1231.4,766.91,1495.74,-16140.75
+Gold EA (commercial),"Gold EA, lot initial 0,1, multiplicateur 1,5, perte latente max 90,0 %, 2024 (modèle OHLC M1)",3 mois,3,2,1,66.7,-3283.73,2785.59,2816.87,-15453.65
+Gold EA (commercial),"Gold EA, lot initial 0,1, multiplicateur 1,5, perte latente max 90,0 %, 2024 (modèle OHLC M1)",glissant 5 jours ouvrés (corrélé),258,160,10,62.0,-193.08,125.95,691.68,-15232.65
+Gold EA (commercial),"Gold EA, lot initial 0,1, multiplicateur 1,5, perte latente max 90,0 %, 2024 (modèle OHLC M1)",glissant 21 jours ouvrés (corrélé),242,140,30,57.9,-923.11,601.38,1458.34,-16577.05
+Gold EA (commercial),"Gold EA, lot initial 0,1, multiplicateur 1,5, perte latente max 90,0 %, 2024 (modèle OHLC M1)",glissant 63 jours ouvrés (corrélé),200,98,72,49.0,-3613.12,0.0,2853.36,-16577.05
+Gold EA (commercial),"Gold EA, lot initial 0,4, multiplicateur 1,0, perte latente max 30,0 %, 2024 (modèle OHLC M1)",1 jour,238,222,16,93.3,-38.63,96.8,850.0,-6998.4
+Gold EA (commercial),"Gold EA, lot initial 0,4, multiplicateur 1,0, perte latente max 30,0 %, 2024 (modèle OHLC M1)",1 semaine,48,38,10,79.2,-191.54,528.8,1394.0,-6527.2
+Gold EA (commercial),"Gold EA, lot initial 0,4, multiplicateur 1,0, perte latente max 30,0 %, 2024 (modèle OHLC M1)",1 mois,11,7,4,63.6,-835.82,2172.4,4349.2,-15517.6
+Gold EA (commercial),"Gold EA, lot initial 0,4, multiplicateur 1,0, perte latente max 30,0 %, 2024 (modèle OHLC M1)",3 mois,4,2,2,50.0,-2298.5,-711.8,4845.2,-12615.6
+Gold EA (commercial),"Gold EA, lot initial 0,4, multiplicateur 1,0, perte latente max 30,0 %, 2024 (modèle OHLC M1)",glissant 5 jours ouvrés (corrélé),258,190,50,73.6,-186.14,503.8,1394.0,-10896.4
+Gold EA (commercial),"Gold EA, lot initial 0,4, multiplicateur 1,0, perte latente max 30,0 %, 2024 (modèle OHLC M1)",glissant 21 jours ouvrés (corrélé),242,135,105,55.8,-662.52,209.8,4133.6,-16264.0
+Gold EA (commercial),"Gold EA, lot initial 0,4, multiplicateur 1,0, perte latente max 30,0 %, 2024 (modèle OHLC M1)",glissant 63 jours ouvrés (corrélé),200,107,93,53.5,-1635.6,1316.0,9382.8,-13561.6
+Gold EA (commercial),"Gold EA, lot initial 0,4, multiplicateur 1,0, perte latente max 90,0 %, 2024 (modèle OHLC M1)",1 jour,159,158,1,99.4,-36.31,105.2,918.0,-29701.2
+Gold EA (commercial),"Gold EA, lot initial 0,4, multiplicateur 1,0, perte latente max 90,0 %, 2024 (modèle OHLC M1)",1 semaine,33,32,1,97.0,-174.93,704.0,1426.8,-29701.2
+Gold EA (commercial),"Gold EA, lot initial 0,4, multiplicateur 1,0, perte latente max 90,0 %, 2024 (modèle OHLC M1)",1 mois,8,7,1,87.5,-721.57,2904.0,4349.2,-27851.2
+Gold EA (commercial),"Gold EA, lot initial 0,4, multiplicateur 1,0, perte latente max 90,0 %, 2024 (modèle OHLC M1)",3 mois,3,2,1,66.7,-1924.19,8754.4,10634.24,-25161.2
+Gold EA (commercial),"Gold EA, lot initial 0,4, multiplicateur 1,0, perte latente max 90,0 %, 2024 (modèle OHLC M1)",glissant 5 jours ouvrés (corrélé),258,156,5,60.5,-119.83,480.0,1426.8,-29701.2
+Gold EA (commercial),"Gold EA, lot initial 0,4, multiplicateur 1,0, perte latente max 90,0 %, 2024 (modèle OHLC M1)",glissant 21 jours ouvrés (corrélé),242,140,21,57.9,-666.81,2311.0,4133.6,-29701.2
+Gold EA (commercial),"Gold EA, lot initial 0,4, multiplicateur 1,0, perte latente max 90,0 %, 2024 (modèle OHLC M1)",glissant 63 jours ouvrés (corrélé),200,98,63,49.0,-3260.72,0.0,10729.04,-29701.2
+Gold EA (commercial),"Gold EA, lot initial 0,4, multiplicateur 1,5, perte latente max 30,0 %, 2024 (modèle OHLC M1)",1 jour,258,242,16,93.8,-28.29,100.0,531.4,-5128.7
+Gold EA (commercial),"Gold EA, lot initial 0,4, multiplicateur 1,5, perte latente max 30,0 %, 2024 (modèle OHLC M1)",1 semaine,53,41,12,77.4,-137.72,556.6,1474.6,-5342.6
+Gold EA (commercial),"Gold EA, lot initial 0,4, multiplicateur 1,5, perte latente max 30,0 %, 2024 (modèle OHLC M1)",1 mois,12,6,6,50.0,-608.28,273.2,4521.8,-10003.55
+Gold EA (commercial),"Gold EA, lot initial 0,4, multiplicateur 1,5, perte latente max 30,0 %, 2024 (modèle OHLC M1)",3 mois,4,2,2,50.0,-1824.84,-792.45,1635.1,-7349.55
+Gold EA (commercial),"Gold EA, lot initial 0,4, multiplicateur 1,5, perte latente max 30,0 %, 2024 (modèle OHLC M1)",glissant 5 jours ouvrés (corrélé),258,200,58,77.5,-147.06,531.7,1474.6,-7597.2
+Gold EA (commercial),"Gold EA, lot initial 0,4, multiplicateur 1,5, perte latente max 30,0 %, 2024 (modèle OHLC M1)",glissant 21 jours ouvrés (corrélé),242,110,132,45.5,-496.63,-183.2,4300.0,-10737.95
+Gold EA (commercial),"Gold EA, lot initial 0,4, multiplicateur 1,5, perte latente max 30,0 %, 2024 (modèle OHLC M1)",glissant 63 jours ouvrés (corrélé),200,61,139,30.5,-1156.92,-1568.85,9688.2,-9377.55
+Gold EA (commercial),"Gold EA, lot initial 0,4, multiplicateur 1,5, perte latente max 90,0 %, 2024 (modèle OHLC M1)",1 jour,5,4,1,80.0,-1478.74,145.6,487.3,-8244.2
+Gold EA (commercial),"Gold EA, lot initial 0,4, multiplicateur 1,5, perte latente max 90,0 %, 2024 (modèle OHLC M1)",1 semaine,2,1,1,50.0,-3696.85,-3696.85,850.5,-8244.2
+Gold EA (commercial),"Gold EA, lot initial 0,4, multiplicateur 1,5, perte latente max 90,0 %, 2024 (modèle OHLC M1)",1 mois,1,0,1,0.0,-7393.7,-7393.7,-7393.7,-7393.7
+Gold EA (commercial),"Gold EA, lot initial 0,4, multiplicateur 1,5, perte latente max 90,0 %, 2024 (modèle OHLC M1)",3 mois,1,0,1,0.0,-7393.7,-7393.7,-7393.7,-7393.7
+Gold EA (commercial),"Gold EA, lot initial 0,4, multiplicateur 1,5, perte latente max 90,0 %, 2024 (modèle OHLC M1)",glissant 5 jours ouvrés (corrélé),258,1,5,0.4,-150.33,0.0,850.5,-8244.2
+Gold EA (commercial),"Gold EA, lot initial 0,4, multiplicateur 1,5, perte latente max 90,0 %, 2024 (modèle OHLC M1)",glissant 21 jours ouvrés (corrélé),242,0,6,0.0,-194.34,0.0,0.0,-8244.2
+Gold EA (commercial),"Gold EA, lot initial 0,4, multiplicateur 1,5, perte latente max 90,0 %, 2024 (modèle OHLC M1)",glissant 63 jours ouvrés (corrélé),200,0,6,0.0,-235.15,0.0,0.0,-8244.2

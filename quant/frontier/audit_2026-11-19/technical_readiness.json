@@ -1,0 +1,33 @@
+{
+ "date_audit": "2026-11-19",
+ "echelle": ["NON COMMENCÉ", "EN DÉVELOPPEMENT", "TESTÉ TECHNIQUEMENT", "VALIDÉ EN DÉMO", "ÉLIGIBLE AU RÉEL"],
+ "composants": [
+  {"composant": "ATO Gold Pilot 0.3.1 Demo (robot MQL5)", "etat": "TESTÉ TECHNIQUEMENT",
+   "preuves": ["contrôle préalable mt5/preflight_demo.py relancé le 2026-11-19 : TECHNIQUE_PRET, 22 sur 22", "binaire démo installé = binaire enregistré, empreinte 0b034b77d94df8f1", "rapports du Strategy Tester : protections, redémarrages, répétitions 2025 et 2026 (mt5/results/gold/pilot_*)"],
+   "limites": ["stratégie sans avantage démontré : −805,16 $ en 2023, −379,82 $ en 2024 pour 10 000 $", "aucune session démo observée : aucun fichier du robot écrit après le 2026-11-09, aucun journal du terminal du 16 au 19 novembre"]},
+  {"composant": "ATO Frontier EA 0.1.0 (robot générique MQL5)", "etat": "EN DÉVELOPPEMENT",
+   "preuves": ["compilé le 2026-11-12 dans l'environnement isolé : 0 erreur, 1 avertissement de format de version", "verrous lus dans la source : quant/tests/test_frontier_mq5.py (7 tests)"],
+   "limites": ["jamais exécuté dans le Strategy Tester : l'environnement isolé n'a pas de compte", "aucune comparaison trade par trade avec la simulation Python"]},
+  {"composant": "Moteur de risque indépendant, spécification Python", "etat": "TESTÉ TECHNIQUEMENT",
+   "preuves": ["quant/src/ai_trader_optimizer/frontier/risk.py", "tests du moteur et du robot simulé : quant/tests/test_frontier_robot.py (26 tests)"], "limites": ["jamais confronté à un courtier réel"]},
+  {"composant": "Moteur de risque MQL5 (AtoFrontierRisk.mqh)", "etat": "EN DÉVELOPPEMENT",
+   "preuves": ["compilé avec le robot", "fonctions pures, contrôlées par lecture de la source"], "limites": ["aucun test exécuté dans MetaTrader"]},
+  {"composant": "Robot générique en mode simulation (Python)", "etat": "TESTÉ TECHNIQUEMENT",
+   "preuves": ["quant/src/ai_trader_optimizer/frontier/execution.py", "26 tests d'incidents : refus, requote, exécution partielle, réponse perdue, redémarrage, position inconnue, stop absent, limites"], "limites": ["courtier simulé seulement"]},
+  {"composant": "Simulateurs du laboratoire Frontier", "etat": "TESTÉ TECHNIQUEMENT",
+   "preuves": ["audit indépendant du 2026-11-12 : aucun défaut critique (quant/frontier/reports/2026-11-12_AUDIT_INDEPENDANT.md)", "22 configurations rejouées le 2026-11-19 avec le code de leur commit : séries identiques à l'empreinte enregistrée"],
+   "limites": ["coûts de l'or mesurés sur un serveur de démonstration, coûts crypto et change modélisés", "écart n° 2 du protocole en attente de décision"]},
+  {"composant": "Tests unitaires et d'intégration Python", "etat": "TESTÉ TECHNIQUEMENT",
+   "preuves": ["2026-11-19 : 455 réussis, 1 ignoré (quant/tests)"], "limites": ["parcours navigateur e2e/ non relancés pendant la mission"]},
+  {"composant": "Strategy Tester", "etat": "TESTÉ TECHNIQUEMENT pour ATO Gold et les robots commerciaux ; NON COMMENCÉ pour ATO Frontier",
+   "preuves": ["420 rapports inventoriés (quant/frontier/audit_2026-11-19/mt5_reports_deposits.csv)"], "limites": []},
+  {"composant": "Sessions de trading démo", "etat": "NON COMMENCÉ",
+   "preuves": ["aucun fichier de journal du robot démo (gold_pilot_*) dans le dossier commun du terminal ; journaux du terminal présents pour les 13 et 14 novembre seulement (noms de fichiers lus, contenu non lu)"], "limites": ["aucun ordre démo observé"]},
+  {"composant": "Connexions MT5", "etat": "terminal démo MetaQuotes-Demo (session démo non observée) ; environnement isolé sans compte ; aucune connexion Vantage",
+   "preuves": ["mt5/frontier_env.py check : 5 contrôles réussis le 2026-11-19"], "limites": []},
+  {"composant": "Compatibilité Vantage", "etat": "NON COMMENCÉ", "preuves": [], "limites": ["mt5/BROKER_CHECKLIST.md non rempli : symboles, spreads, commissions, swaps, volumes, marges, règles des Expert Advisors inconnus"]}
+ ],
+ "strategies": {"candidates_selon_le_protocole": 0, "essais_enregistres": 1532, "eligibles_compte_demo": 0, "eligibles_compte_reel": 0},
+ "scenario_50_euros_3000_euros": "n'a jamais existé (confirmé par le propriétaire le 2026-11-19) ; aucun rapport du projet n'a un dépôt proche de 50",
+ "problemes_ouverts": ["aucune stratégie candidate", "robot Frontier jamais exécuté dans le Strategy Tester", "conditions du courtier inconnues", "écart n° 2 du protocole en attente", "mesure en portefeuille (EXP-0011) à refaire", "modifications non commitées d'un autre agent dans la copie principale (3 fichiers d'API) ; 114 fichiers ne diffèrent que par leurs fins de ligne"]
+}
