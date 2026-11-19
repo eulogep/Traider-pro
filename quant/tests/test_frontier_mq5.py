@@ -47,7 +47,7 @@ def test_reconciliation_halts_on_foreign_positions_and_closes_a_position_without
     rec = body("void Reconcile()")
     assert 'Halt("position inconnue sur le compte")' in rec and "POSITION_SL) <= 0.0" in rec and "stop absent chez le courtier" in rec
     assert '"not_executed"' in rec and '"adopted"' in rec
-    step = body("void Step()")
+    step = body("void Step(const bool fromTick)")
     assert step.index("InpHaltFile") < step.index("Reconcile();") < step.index("FrMark(") < step.index("Signal(i)")
 
 
@@ -79,8 +79,36 @@ def test_the_presentation_package_holds_sources_and_documents_only(tmp_path):
     sums = mod.build(tmp_path / "package.zip")
     with zipfile.ZipFile(tmp_path / "package.zip") as z:
         names = sorted(n.split("/", 1)[1] for n in z.namelist())
-        readme = z.read("ATO_Frontier_0.1.0/LISEZ-MOI.md").decode("utf-8")
+        readme = z.read(f"ATO_Frontier_{mod.VERSION}/LISEZ-MOI.md").decode("utf-8")
     assert names == sorted([*mod.FILES, "SHA256SUMS"]) and len(sums) == len(mod.FILES)
     assert not [n for n in names if n.endswith((".ex5", ".csv", ".parquet", ".zip", ".dat"))]      # no binary, no market data, no account file
     for must in ("que dans le Strategy Tester", "aucune stratégie gagnante", "refuse de démarrer", "non, aucune", "Un stop n'est pas une garantie"):
         assert must in readme, must
+
+
+def test_limits_added_on_2026_11_19_are_enforced_by_the_code():
+    check = RISK.split("string FrCheck(")[1]
+    assert "nombre maximal d'ordres du jour atteint" in check and "maxTotalLots - openLots" in check
+    assert "MathMin(wanted, MathMax(room, 0.0))" in check                     # the lot cap only cuts the size
+    assert "acct.ordersToday = 0;" in RISK.split("bool FrMark(")[1]          # reset at the start of the server day
+    submit = body("void Submit(")
+    assert submit.index("TERMINAL_CONNECTED") < submit.index("for(int attempt")   # no connection: nothing is sent nor remembered
+    assert "ACCOUNT_TRADE_ALLOWED" in submit and "TERMINAL_TRADE_ALLOWED" in submit
+    assert submit.index("g_acct.ordersToday++") < submit.index("OpenPosition(sym")   # counted before the order leaves
+    assert "signal trop ancien" in body("void Signal(") and "InpMaxOrdersPerDay < 1" in body("bool Setup()")
+    assert 'savedOrders' in body("bool LoadState()")                          # a restart gives no new daily allowance
+
+
+def test_the_server_day_starts_at_its_first_quote_never_on_the_timer():
+    # found on 2026-11-19 by the trade-by-trade comparison: the tester fires no timer while the market is closed
+    step = EA.split("void Step(const bool fromTick)")[1]
+    assert "void OnTimer() { Step(false); }" in EA and "void OnTick()  { Step(true); }" in EA
+    assert step.index("if(!fromTick && (long)now / 86400 != g_acct.day)") < step.index("FrMark(")
+
+
+def test_the_import_script_creates_a_custom_symbol_and_cannot_trade():
+    script = (MT5 / "scripts" / "ATO_Frontier_ImportTicks.mq5").read_text(encoding="utf-8")
+    for forbidden in ("CTrade", "OrderSend", "PositionOpen", "Buy(", "Sell(", "#import", "WebRequest", "ACCOUNT_LOGIN", "ACCOUNT_PASSWORD"):
+        assert forbidden not in script, forbidden
+    assert 'StringFind(name, ".F") < 0' in script and "CustomSymbolCreate(name" in script   # only a custom, suffixed symbol
+    assert "if(!custom)" in script                                                          # never deletes a broker symbol

@@ -1,0 +1,15 @@
+{
+ "essais": 1532,
+ "recorded_le_minus_100": 199,
+ "A_ruines_taille_fixe": 204,
+ "A_part_mediane_de_la_periode_apres_la_ruine": 0.326,
+ "B_pire_jour_pct_min": -4.745,
+ "B_compose_final_pct_min": -98.32,
+ "B_compose_final_pct_median_des_ruines": -75.34,
+ "B_jamais_a_zero": true,
+ "C_arretes_par_drawdown_10": 1190,
+ "C_parmi_les_296_positifs_arretes_avant_la_fin": 130,
+ "C_positifs_arretes_qui_auraient_fini_positifs": 119,
+ "C_ruines_arretes_avant_la_ruine": 204,
+ "C_perte_mediane_a_l_arret_des_ruines_pct": -8.835
+}

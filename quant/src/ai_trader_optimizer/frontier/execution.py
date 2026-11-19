@@ -69,7 +69,8 @@ class DonchianReference:
         if len(bars) < max(self.n, self.atr_n) + 2:
             return None
         h, lo, c = bars["high"].to_numpy(), bars["low"].to_numpy(), bars["close"].to_numpy()
-        atr = float(np.mean(h[-self.atr_n:] - lo[-self.atr_n:]))
+        prev = c[-self.atr_n - 1:-1]                                   # true range, as MetaTrader's iATR (fixed 2026-11-19)
+        atr = float(np.mean(np.maximum(h[-self.atr_n:], prev) - np.minimum(lo[-self.atr_n:], prev)))
         side = 1 if c[-1] > h[-self.n - 1:-1].max() else -1 if c[-1] < lo[-self.n - 1:-1].min() else 0
         if side == 0 or atr <= 0:
             return None
@@ -226,7 +227,7 @@ class Robot:
         a = self.acct
         state = {"signals": self.signals, "tracked": self.tracked, "peak_equity": a.peak_equity, "day": a.day.isoformat(),
                  "day_start_equity": a.day_start_equity, "halted": a.halted, "paused_day": a.paused_day.isoformat() if a.paused_day else None,
-                 "consecutive_losses": a.consecutive_losses}
+                 "consecutive_losses": a.consecutive_losses, "orders_today": a.orders_today}
         tmp = self.state_path.with_suffix(".tmp")
         tmp.write_text(json.dumps(state, ensure_ascii=False, sort_keys=True), encoding="utf-8")
         os.replace(tmp, self.state_path)  # atomic: a crash leaves the previous state, never half a file
@@ -249,6 +250,7 @@ class Robot:
             self.acct.paused_day = date.fromisoformat(s["paused_day"]) if s["paused_day"] else None
             if s["day"] == now.date().isoformat():
                 self.acct.day_start_equity = s["day_start_equity"]
+                self.acct.orders_today = s.get("orders_today", 0)   # a restart does not give a new daily allowance
             self.journal.write(now, "resume", signals=len(self.signals), positions=len(self.tracked))
         else:
             self.journal.write(now, "start", equity=equity)
@@ -285,6 +287,7 @@ class Robot:
                 self._save()
                 return log("refused", reasons=list(decision.reasons))
             self.signals[p.signal_id] = "pending"
+            self.acct.orders_today += 1           # counted before the order leaves: a lost answer still counts
             self._save()                          # write-ahead: after a crash the signal is known and will not be resent
             try:
                 res = self.broker.send(p.symbol, p.side, decision.lots, p.stop, p.target, p.signal_id)

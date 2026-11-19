@@ -1,0 +1,258 @@
+{
+ "smoke": {
+  "scenario": "smoke",
+  "deals": 16,
+  "entrees": 8,
+  "comparaison": {
+   "trades_mt5": 8,
+   "trades_python": 8,
+   "apparies_sur_l_heure_d_ouverture": 8,
+   "volumes_identiques": 8,
+   "prix_ouverture_identiques": 8,
+   "prix_cloture_identiques": 8,
+   "resultats_identiques_au_centime": 8,
+   "resultat_mt5": -369.52,
+   "resultat_python": -369.52
+  },
+  "controles": {
+   "identique_a_la_specification_python": true
+  },
+  "tous_reussis": true,
+  "duree_s": 22.0,
+  "fichiers_ecrits_dans_l_environnement_demo": 0,
+  "code_pilote": 0
+ },
+ "reference": {
+  "scenario": "reference",
+  "deals": 54,
+  "entrees": 27,
+  "comparaison": {
+   "trades_mt5": 27,
+   "trades_python": 27,
+   "apparies_sur_l_heure_d_ouverture": 27,
+   "volumes_identiques": 27,
+   "prix_ouverture_identiques": 27,
+   "prix_cloture_identiques": 27,
+   "resultats_identiques_au_centime": 27,
+   "resultat_mt5": -866.01,
+   "resultat_python": -866.01
+  },
+  "controles": {
+   "identique_a_la_specification_python": true
+  },
+  "tous_reussis": true,
+  "duree_s": 193.9,
+  "fichiers_ecrits_dans_l_environnement_demo": 0,
+  "code_pilote": 0
+ },
+ "drawdown": {
+  "scenario": "drawdown",
+  "deals": 8,
+  "entrees": 4,
+  "comparaison": {
+   "trades_mt5": 4,
+   "trades_python": 4,
+   "apparies_sur_l_heure_d_ouverture": 4,
+   "volumes_identiques": 4,
+   "prix_ouverture_identiques": 4,
+   "prix_cloture_identiques": 4,
+   "resultats_identiques_au_centime": 4,
+   "resultat_mt5": -251.1,
+   "resultat_python": -251.1
+  },
+  "drawdown_solde_max_pct": 2.51,
+  "entrees_refusees_par_le_budget": 269,
+  "arret_definitif_declenche": false,
+  "controles": {
+   "identique_a_la_specification_python": true,
+   "limite_de_3_pct_jamais_franchie": true,
+   "entrees_bloquees_par_le_budget_avant_la_limite": true
+  },
+  "tous_reussis": true,
+  "duree_s": 48.4,
+  "fichiers_ecrits_dans_l_environnement_demo": 0,
+  "code_pilote": 0
+ },
+ "daily": {
+  "scenario": "daily",
+  "deals": 120,
+  "entrees": 60,
+  "comparaison": {
+   "trades_mt5": 60,
+   "trades_python": 60,
+   "apparies_sur_l_heure_d_ouverture": 60,
+   "volumes_identiques": 60,
+   "prix_ouverture_identiques": 60,
+   "prix_cloture_identiques": 60,
+   "resultats_identiques_au_centime": 60,
+   "resultat_mt5": -933.31,
+   "resultat_python": -933.31
+  },
+  "fermetures_limite_journaliere": 18,
+  "controles": {
+   "identique_a_la_specification_python": true,
+   "fermeture_a_la_limite_journaliere": true,
+   "jamais_d_arret_definitif": true,
+   "aucune_entree_le_meme_jour_apres_la_limite": true,
+   "reprise_un_autre_jour": true
+  },
+  "tous_reussis": true,
+  "duree_s": 48.9,
+  "fichiers_ecrits_dans_l_environnement_demo": 0,
+  "code_pilote": 0
+ },
+ "lots_cap": {
+  "scenario": "lots_cap",
+  "deals": 26,
+  "entrees": 13,
+  "comparaison": {
+   "trades_mt5": 13,
+   "trades_python": 13,
+   "apparies_sur_l_heure_d_ouverture": 13,
+   "volumes_identiques": 13,
+   "prix_ouverture_identiques": 13,
+   "prix_cloture_identiques": 13,
+   "resultats_identiques_au_centime": 13,
+   "resultat_mt5": -312.21,
+   "resultat_python": -312.21
+  },
+  "controles": {
+   "identique_a_la_specification_python": true,
+   "aucun_volume_au_dessus_de_0_03": true
+  },
+  "tous_reussis": true,
+  "duree_s": 31.8,
+  "fichiers_ecrits_dans_l_environnement_demo": 0,
+  "code_pilote": 0
+ },
+ "orders_day": {
+  "scenario": "orders_day",
+  "deals": 26,
+  "entrees": 13,
+  "comparaison": {
+   "trades_mt5": 13,
+   "trades_python": 13,
+   "apparies_sur_l_heure_d_ouverture": 13,
+   "volumes_identiques": 13,
+   "prix_ouverture_identiques": 13,
+   "prix_cloture_identiques": 13,
+   "resultats_identiques_au_centime": 13,
+   "resultat_mt5": -487.08,
+   "resultat_python": -487.08
+  },
+  "max_entrees_par_jour": 1,
+  "controles": {
+   "identique_a_la_specification_python": true,
+   "au_plus_un_ordre_par_jour": true,
+   "refus_motive": true
+  },
+  "tous_reussis": true,
+  "duree_s": 32.0,
+  "fichiers_ecrits_dans_l_environnement_demo": 0,
+  "code_pilote": 0
+ },
+ "bad_limits": {
+  "scenario": "bad_limits",
+  "deals": 0,
+  "entrees": 0,
+  "controles": {
+   "aucune_transaction": true,
+   "demarrage_refuse": true
+  },
+  "tous_reussis": true,
+  "duree_s": 16.7,
+  "fichiers_ecrits_dans_l_environnement_demo": 0,
+  "code_pilote": 0
+ },
+ "bad_currency": {
+  "scenario": "bad_currency",
+  "deals": 0,
+  "entrees": 0,
+  "controles": {
+   "aucune_transaction": true,
+   "demarrage_refuse": true
+  },
+  "tous_reussis": true,
+  "duree_s": 16.4,
+  "fichiers_ecrits_dans_l_environnement_demo": 0,
+  "code_pilote": 0
+ },
+ "halt_file": {
+  "scenario": "halt_file",
+  "deals": 0,
+  "entrees": 0,
+  "controles": {
+   "aucune_transaction": true,
+   "arret_d_urgence_journalise": true
+  },
+  "tous_reussis": true,
+  "duree_s": 20.2,
+  "fichiers_ecrits_dans_l_environnement_demo": 0,
+  "code_pilote": 0
+ },
+ "bad_state": {
+  "scenario": "bad_state",
+  "deals": 0,
+  "entrees": 0,
+  "controles": {
+   "aucune_transaction": true,
+   "demarrage_refuse": true,
+   "fichier_d_etat_conserve": true
+  },
+  "tous_reussis": true,
+  "duree_s": 16.2,
+  "fichiers_ecrits_dans_l_environnement_demo": 0,
+  "code_pilote": 0
+ },
+ "continuous": {
+  "scenario": "continuous",
+  "deals": 34,
+  "entrees": 17,
+  "comparaison": {
+   "trades_mt5": 17,
+   "trades_python": 17,
+   "apparies_sur_l_heure_d_ouverture": 17,
+   "volumes_identiques": 17,
+   "prix_ouverture_identiques": 17,
+   "prix_cloture_identiques": 17,
+   "resultats_identiques_au_centime": 17,
+   "resultat_mt5": -237.57,
+   "resultat_python": -237.57
+  },
+  "controles": {
+   "identique_a_la_specification_python": true
+  },
+  "tous_reussis": true,
+  "duree_s": 47.8,
+  "fichiers_ecrits_dans_l_environnement_demo": 0,
+  "code_pilote": 0
+ },
+ "restart_a": {
+  "scenario": "restart_a",
+  "deals": 28,
+  "entrees": 14,
+  "controles": {},
+  "tous_reussis": null,
+  "duree_s": 31.6,
+  "fichiers_ecrits_dans_l_environnement_demo": 0,
+  "code_pilote": 0
+ },
+ "restart_b": {
+  "scenario": "restart_b",
+  "deals": 28,
+  "entrees": 14,
+  "trades_continu": 17,
+  "trades_en_deux_parties": 28,
+  "trades_identiques": 17,
+  "note": "limite du testeur : chaque passe repart d'un compte virtuel neuf de 10 000 $ et ferme les positions à la fin ; la seconde partie retrouve donc un budget de drawdown que le passage continu avait épuisé. Ce scénario vérifie la reprise de l'état et l'absence de renvoi ; le redémarrage sur un MÊME compte est vérifié par la spécification Python (test_restart_resumes_from_the_saved_state_without_a_duplicate)",
+  "controles": {
+   "reprise_depuis_l_etat_sauve": true,
+   "aucun_signal_de_la_premiere_partie_renvoye": true,
+   "parties_communes_identiques_au_continu": true
+  },
+  "tous_reussis": true,
+  "duree_s": 33.5,
+  "fichiers_ecrits_dans_l_environnement_demo": 0,
+  "code_pilote": 0
+ }
+}

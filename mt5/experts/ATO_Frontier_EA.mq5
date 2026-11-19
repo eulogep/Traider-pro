@@ -12,8 +12,8 @@
 //| son avantage n'est pas démontré (EXP-0007 rejetée).              |
 //+------------------------------------------------------------------+
 #property strict
-#property version   "0.100"
-#property description "ATO Frontier 0.1.0 - robot generique, testeur seulement. Aucune rentabilite demontree."
+#property version   "0.200"
+#property description "ATO Frontier 0.2.0 - robot generique, testeur seulement. Aucune rentabilite demontree."
 
 #include <Trade/Trade.mqh>
 #include "AtoFrontierRisk.mqh"
@@ -32,6 +32,9 @@ input int             InpMaxPositions       = 3;
 input int             InpMaxQuoteAgeSec     = 10;
 input int             InpMaxConsecLosses    = 4;
 input double          InpMaxSpreadPoints    = 60.0;
+input double          InpMaxTotalLots       = 1.0;           // plafond des lots ouverts, tous instruments
+input int             InpMaxOrdersPerDay    = 6;             // ordres envoyés par jour serveur
+input int             InpMaxSignalAgeSec    = 300;           // un signal évalué plus tard que cela après l'ouverture de sa barre est refusé
 input long            InpMagic              = 26111201;
 input string          InpExpectedCurrency   = "USD";
 input string          InpStateFile          = "ATO\\frontier_state.txt";
@@ -61,7 +64,9 @@ int OnInit()
      }
    if(!Setup())
       return(INIT_FAILED);
-   EventSetTimer(1);
+   // le minuteur couvre le passage de minuit et l'arrêt d'urgence sans cotation ; dans le testeur, une seconde simulée
+   // par événement ralentit tout sans rien changer (sans cotation, l'équité ne bouge pas) : 60 s y suffisent
+   EventSetTimer(MQLInfoInteger(MQL_TESTER) ? 60 : 1);
    return(INIT_SUCCEEDED);
   }
 
@@ -74,8 +79,8 @@ void OnDeinit(const int reason)
       FileClose(g_journal);
   }
 
-void OnTick()  { Step(); }
-void OnTimer() { Step(); }
+void OnTick()  { Step(true); }
+void OnTimer() { Step(false); }
 
 //+------------------------------------------------------------------+
 void Journal(const string event, const string id, const string symbol, const int side, const double lots, const double price, const double stop, const string detail)
@@ -134,6 +139,7 @@ void SaveState()
    FileWrite(h, "halt_reason=" + g_haltReason);
    FileWrite(h, "paused_day=" + IntegerToString(g_acct.pausedDay));
    FileWrite(h, "losses=" + IntegerToString(g_acct.consecutiveLosses));
+   FileWrite(h, "orders=" + IntegerToString(g_acct.ordersToday));
    int from = MathMax(0, ArraySize(g_ids) - 500);
    for(int i = from; i < ArraySize(g_ids); i++)
       FileWrite(h, "signal=" + g_ids[i] + "|" + g_status[i]);
@@ -151,6 +157,7 @@ bool LoadState()
    bool seen = false;
    long savedDay = -1;
    double savedDayStart = 0.0;
+   int savedOrders = 0;
    while(!FileIsEnding(h))
      {
       string line = FileReadString(h);
@@ -165,6 +172,7 @@ bool LoadState()
       if(key == "halt_reason") g_haltReason = val;
       if(key == "paused_day") g_acct.pausedDay = StringToInteger(val);
       if(key == "losses")     g_acct.consecutiveLosses = (int)StringToInteger(val);
+      if(key == "orders")     savedOrders = (int)StringToInteger(val);
       if(key == "signal")
         {
          int bar = StringFind(val, "|");
@@ -174,7 +182,10 @@ bool LoadState()
      }
    FileClose(h);
    if(savedDay == g_acct.day && savedDayStart > 0.0)
+     {
       g_acct.dayStart = savedDayStart;   // même journée : la limite journalière continue de courir depuis son vrai départ
+      g_acct.ordersToday = savedOrders;  // un redémarrage ne donne pas un nouveau quota d'ordres
+     }
    return(seen);   // un fichier présent mais illisible refuse le démarrage : on ne repart jamais d'un état vierge par erreur
   }
 
@@ -200,7 +211,9 @@ bool Setup()
    g_lim.maxQuoteAgeSec = InpMaxQuoteAgeSec;
    g_lim.maxConsecutiveLosses = InpMaxConsecLosses;
    g_lim.maxSpreadPoints = InpMaxSpreadPoints;
-   if(InpRiskPerTrade <= 0.0 || InpRiskPerTrade > 0.02 || InpMaxDrawdown <= 0.0 || InpMaxDailyLoss <= 0.0)
+   g_lim.maxTotalLots = InpMaxTotalLots;
+   g_lim.maxOrdersPerDay = InpMaxOrdersPerDay;
+   if(InpRiskPerTrade <= 0.0 || InpRiskPerTrade > 0.02 || InpMaxDrawdown <= 0.0 || InpMaxDailyLoss <= 0.0 || InpMaxTotalLots <= 0.0 || InpMaxOrdersPerDay < 1)
      {
       Print("ATO Frontier : limites de risque invalides (risque par trade au plus 2 %).");
       return(false);
@@ -232,6 +245,7 @@ bool Setup()
    g_acct.halted = false;
    g_acct.pausedDay = -1;
    g_acct.consecutiveLosses = 0;
+   g_acct.ordersToday = 0;
    bool fresh = !FileIsExist(InpStateFile, FILE_COMMON);
    if(!LoadState())
      {
@@ -356,8 +370,9 @@ void Reconcile()
   }
 
 //--- risque ouvert et exposition des positions du robot ; -1 si une position n'a pas de stop
-void Exposure(const string sym, int &count, int &onSymbol, double &openRisk, double &gross)
+void Exposure(const string sym, int &count, int &onSymbol, double &openRisk, double &gross, double &openLots)
   {
+   openLots = 0.0;
    count = 0;
    onSymbol = 0;
    openRisk = 0.0;
@@ -370,6 +385,7 @@ void Exposure(const string sym, int &count, int &onSymbol, double &openRisk, dou
       double vol = PositionGetDouble(POSITION_VOLUME), open = PositionGetDouble(POSITION_PRICE_OPEN), sl = PositionGetDouble(POSITION_SL), atStop = 0.0;
       ENUM_ORDER_TYPE type = (PositionGetInteger(POSITION_TYPE) == POSITION_TYPE_BUY ? ORDER_TYPE_BUY : ORDER_TYPE_SELL);
       count++;
+      openLots += vol;
       if(s == sym)
          onSymbol++;
       gross += vol * SymbolInfoDouble(s, SYMBOL_TRADE_CONTRACT_SIZE) * open;
@@ -389,6 +405,11 @@ void Submit(const string id, const string sym, const int side, const double stop
       Journal("signal", id, sym, side, 0, 0, stop, "duplicate");
       return;
      }
+   if(!TerminalInfoInteger(TERMINAL_CONNECTED))
+     {
+      Journal("signal", id, sym, side, 0, 0, stop, "no_connection");   // rien n'est envoyé ni retenu
+      return;
+     }
    for(int attempt = 1; attempt <= 2; attempt++)
      {
       MqlTick tick;
@@ -400,17 +421,20 @@ void Submit(const string id, const string sym, const int side, const double stop
       double entry = (side > 0 ? tick.ask : tick.bid), atStop = 0.0, marginPerLot = 0.0, lots = 0.0, risk = 0.0, openRisk = 0.0, gross = 0.0;
       ENUM_ORDER_TYPE type = (side > 0 ? ORDER_TYPE_BUY : ORDER_TYPE_SELL);
       int count = 0, onSymbol = 0;
-      Exposure(sym, count, onSymbol, openRisk, gross);
+      double openLots = 0.0;
+      Exposure(sym, count, onSymbol, openRisk, gross, openLots);
       double lossPerLot = (OrderCalcProfit(type, sym, 1.0, entry, stop, atStop) ? -atStop : -1.0);
       if(!OrderCalcMargin(type, sym, 1.0, entry, marginPerLot))
          marginPerLot = -1.0;
       double point = SymbolInfoDouble(sym, SYMBOL_POINT);
       string no = (marginPerLot < 0.0 ? "marge incalculable; " : "");
+      if(!TerminalInfoInteger(TERMINAL_TRADE_ALLOWED) || !AccountInfoInteger(ACCOUNT_TRADE_ALLOWED) || !AccountInfoInteger(ACCOUNT_TRADE_EXPERT))
+         no += "trading non autorise sur ce terminal ou ce compte; ";
       no += FrCheck(g_lim, g_acct, side, stop, tick.bid, tick.ask, tick.time, TimeCurrent(), point,
                     SymbolInfoInteger(sym, SYMBOL_TRADE_STOPS_LEVEL) * point, lossPerLot,
                     SymbolInfoDouble(sym, SYMBOL_VOLUME_MIN), SymbolInfoDouble(sym, SYMBOL_VOLUME_STEP), SymbolInfoDouble(sym, SYMBOL_VOLUME_MAX),
                     count, onSymbol, openRisk, gross, SymbolInfoDouble(sym, SYMBOL_TRADE_CONTRACT_SIZE) * entry,
-                    AccountInfoDouble(ACCOUNT_MARGIN), marginPerLot, lots, risk);
+                    AccountInfoDouble(ACCOUNT_MARGIN), marginPerLot, openLots, lots, risk);
       if(no != "")
         {
          Remember(id, "refused");
@@ -419,6 +443,7 @@ void Submit(const string id, const string sym, const int side, const double stop
          return;
         }
       Remember(id, "pending");
+      g_acct.ordersToday++;   // compté avant l'envoi : une réponse perdue compte aussi
       SaveState();   // écrit AVANT l'envoi : après une panne, le signal est connu et ne repart pas
       uint rc = 0;
       double filled = 0.0, price = 0.0;
@@ -462,10 +487,16 @@ void Signal(const int i)
    if(side == 0)
       return;
    string id = "D:" + sym + ":" + IntegerToString((long)iTime(sym, InpTimeframe, 1));   // unique et stable pour un même signal
+   if(TimeCurrent() - iTime(sym, InpTimeframe, 0) > InpMaxSignalAgeSec)
+     {
+      Remember(id, "refused");
+      Journal("signal", id, sym, side, 0, 0, 0, "refused: signal trop ancien");   // première cotation de la barre arrivée trop tard
+      return;
+     }
    Submit(id, sym, side, NormalizeDouble(close - side * InpStopAtr * atr[0], (int)SymbolInfoInteger(sym, SYMBOL_DIGITS)));
   }
 
-void Step()
+void Step(const bool fromTick)
   {
    if(!g_ready)
       return;
@@ -478,6 +509,14 @@ void Step()
    if(FileIsExist(InpHaltFile, FILE_COMMON) && !g_acct.halted)
       Halt("arret d'urgence demande");
    Reconcile();
+   // la journée commence à la PREMIÈRE COTATION du jour serveur, jamais sur le minuteur : le testeur ne déclenche pas
+   // le minuteur marché fermé, un terminal réel si ; la règle est ainsi la même partout (écart trouvé le 2026-11-19)
+   if(!fromTick && (long)now / 86400 != g_acct.day)
+     {
+      if(g_acct.halted)
+         Flatten(g_haltReason);
+      return;
+     }
    string reason = "";
    bool flatten = FrMark(g_lim, g_acct, AccountInfoDouble(ACCOUNT_EQUITY), now, reason);
    if(reason != "")

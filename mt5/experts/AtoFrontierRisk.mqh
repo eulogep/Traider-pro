@@ -19,6 +19,8 @@ struct FrLimits
    int               maxQuoteAgeSec;
    int               maxConsecutiveLosses;
    double            maxSpreadPoints;
+   double            maxTotalLots;        // plafond des lots ouverts : la taille est réduite, jamais augmentée
+   int               maxOrdersPerDay;     // ordres ENVOYÉS par jour serveur : une stratégie en boucle ne peut pas inonder le courtier
   };
 
 struct FrAccount
@@ -30,6 +32,7 @@ struct FrAccount
    bool              halted;
    long              pausedDay;           // aucune entrée ce jour-là ; -1 = aucune pause
    int               consecutiveLosses;
+   int               ordersToday;         // ordres envoyés depuis le début du jour serveur
   };
 
 //--- plus grand volume permis, arrondi VERS LE BAS au pas ; 0 si le lot minimal dépasserait le risque demandé
@@ -60,6 +63,7 @@ bool FrMark(const FrLimits &lim, FrAccount &acct, const double equity, const dat
       acct.day = day;
       acct.dayStart = equity;
       acct.consecutiveLosses = 0;
+      acct.ordersToday = 0;
      }
    acct.equity = equity;
    if(equity > acct.peak)
@@ -93,7 +97,7 @@ string FrCheck(const FrLimits &lim, const FrAccount &acct, const int side, const
                const double vmin, const double vstep, const double vmax,
                const int positions, const int positionsOnSymbol, const double openRisk,
                const double grossNotional, const double notionalPerLot,
-               const double marginUsed, const double marginPerLot, double &lots, double &risk)
+               const double marginUsed, const double marginPerLot, const double openLots, double &lots, double &risk)
   {
    string no = "";
    lots = 0.0;
@@ -124,9 +128,13 @@ string FrCheck(const FrLimits &lim, const FrAccount &acct, const int side, const
       no += "nombre maximal de positions atteint; ";
    if(positionsOnSymbol >= lim.maxPerSymbol)
       no += "position deja ouverte sur cet instrument : aucun renfort; ";
+   if(acct.ordersToday >= lim.maxOrdersPerDay)
+      no += "nombre maximal d'ordres du jour atteint; ";
    if(!MathIsValidNumber(lossPerLotAtStop) || lossPerLotAtStop <= 0.0)
       return(no + "perte au stop incalculable");
-   double v = FrFloorLots(acct.equity * lim.riskPerTrade / lossPerLotAtStop, vmin, vstep, vmax);
+   double wanted = acct.equity * lim.riskPerTrade / lossPerLotAtStop;
+   double room = lim.maxTotalLots - openLots;
+   double v = FrFloorLots(MathMin(wanted, MathMax(room, 0.0)), vmin, vstep, vmax);   // le plafond ne fait que réduire
    if(v <= 0.0)
       return(no + "taille sous le lot minimal : le risque demande ne peut pas etre respecte");
    double r = v * lossPerLotAtStop;

@@ -1,0 +1,29 @@
+{
+ "scenario": "drawdown",
+ "demarrage_du_robot_dans_le_testeur": "2023-01-10 00:00:00",
+ "periode": [
+  "2023.01.02",
+  "2023.07.01"
+ ],
+ "trades_mt5": 4,
+ "trades_python": 4,
+ "apparies_sur_l_heure_d_ouverture": 4,
+ "seulement_mt5": 0,
+ "seulement_python": 0,
+ "sens_identiques": 4,
+ "volumes_identiques": 4,
+ "prix_ouverture_identiques": 4,
+ "prix_cloture_identiques": 4,
+ "heures_cloture_identiques": 4,
+ "resultats_identiques_au_centime": 4,
+ "ecart_resultat_total": 0.0,
+ "resultat_mt5": -251.1,
+ "resultat_python": -251.1,
+ "frais_mt5_commission_swap": 0.0,
+ "premiers_ecarts": [],
+ "seulement_mt5_detail": [],
+ "seulement_python_detail": [],
+ "refus_python": 270,
+ "arrets_python": [],
+ "fermetures_forcees_python": 0
+}

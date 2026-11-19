@@ -40,6 +40,8 @@ class RiskLimits:
     max_margin_use: float = 0.5          # margin of all positions / equity
     max_quote_age: timedelta = timedelta(seconds=10)
     max_consecutive_losses: int = 4      # then no entry until the next day
+    max_total_lots: float = 1.0          # hard cap on the lots open at once, all instruments: the size is cut down to it
+    max_orders_per_day: int = 6          # orders SENT per server day: a strategy stuck in a loop cannot flood the broker
 
 
 @dataclass
@@ -64,6 +66,7 @@ class Account:
     halted: str | None = None            # a reason: only a human clears it
     paused_day: date | None = None       # no entry on that day
     consecutive_losses: int = 0
+    orders_today: int = 0                # orders sent since the start of the server day
 
 
 @dataclass(frozen=True)
@@ -105,7 +108,7 @@ class RiskEngine:
             acct.halted = acct.halted or "équité illisible"
             return ["flatten"]
         if now.date() != acct.day:
-            acct.day, acct.day_start_equity, acct.consecutive_losses = now.date(), equity, 0
+            acct.day, acct.day_start_equity, acct.consecutive_losses, acct.orders_today = now.date(), equity, 0, 0
         acct.equity = equity
         acct.peak_equity = max(acct.peak_equity, equity)
         if acct.peak_equity > 0 and (acct.peak_equity - equity) / acct.peak_equity >= self.limits.max_drawdown:
@@ -170,8 +173,12 @@ class RiskEngine:
             no.append("nombre maximal de positions atteint")
         if sum(1 for q in acct.positions if q.symbol == p.symbol) >= lim.max_positions_per_symbol:
             no.append("position déjà ouverte sur cet instrument : aucun renfort")
+        if acct.orders_today >= lim.max_orders_per_day:
+            no.append("nombre maximal d'ordres du jour atteint")
         risk_budget = acct.equity * lim.risk_per_trade
         lots = math.floor(risk_budget / (distance * spec.contract_size) / spec.volume_step + 1e-9) * spec.volume_step
+        room = lim.max_total_lots - sum(q.lots for q in acct.positions)
+        lots = min(lots, math.floor(max(room, 0.0) / spec.volume_step + 1e-9) * spec.volume_step)   # the cap only ever cuts the size
         lots = round(min(lots, spec.volume_max), 8)
         if lots < spec.volume_min:
             return Decision(False, 0.0, (*no, "taille sous le lot minimal : le risque demandé ne peut pas être respecté"))

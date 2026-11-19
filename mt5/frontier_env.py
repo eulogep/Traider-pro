@@ -5,9 +5,14 @@
     python3 mt5/frontier_env.py compile     # MetaEditor in the isolated prefix: ATO_Frontier_EA + its include
 
 The environment lives in its own Wine prefix (~/Library/Application Support/ato-frontier-mt5), created on
-2026-11-12 with the owner's authorisation. It holds a copy of the three MetaTrader executables and of the standard
-MQL5 headers, and NOTHING of the demo terminal: no account, no configuration, no history, no robot of the demo
-session. It has no account, so the Strategy Tester cannot run there until the owner connects a separate demo account.
+2026-11-12 with the owner's authorisation. It holds a copy of the three MetaTrader executables and NOTHING of the demo
+terminal: no configuration, no history, no robot of the demo session.
+
+Since 2026-11-19 the Strategy Tester runs here (mt5/frontier_tester.py) on a custom symbol made from the lab's data.
+Owner decision of 2026-11-19: the terminal may be logged in to one MetaQuotes-Demo account with its INVESTOR
+(read-only) password, given through a file kept outside the repository and deleted right after the start. A
+read-only login cannot send any order. Without that file, every MetaTrader process is started inside sandbox-exec
+with outbound IP denied.
 
 This script never touches the demo terminal's prefix: it refuses to work if its own paths resolve inside it, and it
 refuses to compile while a MetaTrader terminal is running. It reads no credential and launches no terminal.
@@ -30,7 +35,6 @@ EXPERTS = MT5 / "MQL5/Experts/Frontier"
 WINE = Path("/Applications/MetaTrader 5.app/Contents/SharedSupport/wine/bin/wine")
 REPO_EXPERTS = Path(__file__).resolve().parent / "experts"
 SOURCES = ("ATO_Frontier_EA.mq5", "AtoFrontierRisk.mqh")
-FORBIDDEN_IN_ENV = ("config", "Config", "Bases", "Tester", "logs", "Profiles")   # what an account-bound terminal would have
 
 
 def checks() -> list[tuple[str, bool, str]]:
@@ -38,9 +42,25 @@ def checks() -> list[tuple[str, bool, str]]:
     inside = DEMO_PREFIX.resolve() in ROOT.resolve().parents or ROOT.resolve() == DEMO_PREFIX.resolve()
     out.append(("l'environnement Frontier est hors du préfixe de la session démo", not inside, str(ROOT)))
     out.append(("préfixe Wine et exécutables présents", (PREFIX / "drive_c").is_dir() and (MT5 / "metaeditor64.exe").is_file(), str(MT5)))
-    present = [n for n in FORBIDDEN_IN_ENV if (MT5 / n).exists() and any((MT5 / n).iterdir())] if MT5.is_dir() else []
-    accounts = [str(p.relative_to(MT5)) for p in MT5.rglob("accounts.dat")] if MT5.is_dir() else []
-    out.append(("aucun compte, aucune configuration ni historique dans l'environnement", not accounts and "Bases" not in present, ", ".join(present + accounts) or "rien"))
+    # Since 2026-11-19 the terminal of this prefix is launched by mt5/frontier_tester.py. Owner decision of 2026-11-19:
+    # it may be logged in to ONE MetaQuotes-Demo account with its INVESTOR (read-only) password, so that the Strategy
+    # Tester can run; a read-only login cannot place any order. Its config/ and *.dat are never read by the agent.
+    # What must hold: every connection in the logs is to MetaQuotes-Demo and in investor mode, and the only broker
+    # history is MetaQuotes-Demo's.
+    bad_login = []
+    for log in sorted((MT5 / "logs").glob("*.log")) if MT5.is_dir() else []:
+        lines = log.read_text(encoding="utf-16", errors="replace").splitlines()
+        for i, ln in enumerate(lines):
+            if "authorized on" in ln:
+                window = " ".join(lines[i:i + 6])
+                if "MetaQuotes-Demo" not in ln or "investor" not in window:
+                    bad_login.append(ln.strip()[:120])
+    out.append(("connexions : seulement MetaQuotes-Demo, en lecture seule (investisseur)", not bad_login, "; ".join(bad_login[:3]) or "conforme"))
+    broker_history = []
+    for base in (MT5 / "bases").iterdir() if (MT5 / "bases").is_dir() else []:
+        if base.is_dir() and base.name not in ("Custom", "Default", "MetaQuotes-Demo"):
+            broker_history += [str(p.relative_to(MT5)) for sub in ("history", "ticks", "symbols") if (base / sub).is_dir() for p in (base / sub).iterdir()]
+    out.append(("aucun historique d'un autre serveur que MetaQuotes-Demo", not broker_history, ", ".join(broker_history[:5]) or "aucun"))
     demo_robot = [p.name for p in EXPERTS.glob("*") if "Pilot" in p.name or "Demo" in p.name] if EXPERTS.is_dir() else []
     out.append(("aucun fichier du robot ATO Gold Pilot dans l'environnement", not demo_robot, ", ".join(demo_robot) or "aucun"))
     ps = subprocess.run(["ps", "ax", "-o", "command"], capture_output=True, text=True, check=True).stdout

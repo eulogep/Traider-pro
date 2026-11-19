@@ -1,0 +1,15 @@
+{
+ "date": "2026-11-19",
+ "echelle": ["NON COMMENCÉ", "EN DÉVELOPPEMENT", "TESTÉ TECHNIQUEMENT", "VALIDÉ EN DÉMO", "ÉLIGIBLE AU RÉEL"],
+ "composants": {
+  "ATO Gold Pilot 0.3.1 Demo": {"etat": "TESTÉ TECHNIQUEMENT", "preuve": "binaire 0b034b77 inchangé, non modifié ; aucune session démo observée"},
+  "ATO Frontier EA 0.2.0": {"etat": "TESTÉ TECHNIQUEMENT", "preuve": "13 passages du Strategy Tester (environnement isolé, symbole XAUUSD.F) ; 142 trades identiques au centime à la spécification Python ; tous les contrôles de scénarios réussis (mt5/scenarios.json)"},
+  "Moteur de risque Python": {"etat": "TESTÉ TECHNIQUEMENT", "preuve": "quant/tests/test_frontier_robot.py, 29 tests"},
+  "Moteur de risque MQL5": {"etat": "TESTÉ TECHNIQUEMENT", "preuve": "scénarios drawdown, daily, lots_cap, orders_day, halt_file, bad_limits, bad_currency, bad_state ; 9 tests de verrous"},
+  "Environnement MT5 isolé": {"etat": "en service", "preuve": "compte MetaQuotes-Demo en lecture seule (investisseur), dérogation écrite du propriétaire du 2026-11-19 ; 0 fichier écrit dans l'environnement de la session démo"},
+  "Variante démo du robot Frontier": {"etat": "NON COMMENCÉ", "preuve": "aucune ; exige une autorisation écrite"},
+  "Stratégie candidate": {"etat": "AUCUNE", "preuve": "1 532 essais, 0 candidat"},
+  "Connexion Vantage": {"etat": "NON COMMENCÉ", "preuve": "mt5/BROKER_CHECKLIST.md vide"}
+ },
+ "eligibilite_au_reel": "AUCUNE"
+}

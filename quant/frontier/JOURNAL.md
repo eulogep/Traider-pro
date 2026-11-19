@@ -35,14 +35,17 @@ Ce journal dit où en est la mission, ce qui est décidé et ce qui bloque. Les 
 | 2026-11-12 | Second terminal MT5 autorisé par le propriétaire, **s'il est réellement isolé** | compilation, tests techniques et Strategy Tester seulement ; aucun ordre ; sinon ne pas ouvrir MT5 et documenter |
 | 2026-11-12 | Toute donnée dont la licence n'autorise pas explicitement l'usage commercial est réservée à la recherche personnelle | décision du propriétaire |
 | 2026-11-12 | Données crypto de l'archive publique Binance, hors git | conditions vérifiées : recherche personnelle hors production permise ; usage commercial exclu |
+| 2026-11-19 | **Dérogation écrite du propriétaire à la règle 2 (identifiants)** : le terminal isolé peut se connecter à un compte MetaQuotes-Demo fourni par lui | le testeur exige un compte connecté ; connexion avec le **mot de passe investisseur (lecture seule, aucun ordre possible)** ; identifiant hors du dépôt, dans un fichier supprimé 12 s après le démarrage ; jamais dans un journal ni un commit. Le propriétaire est invité à changer ce mot de passe, qui est passé par la conversation |
+| 2026-11-19 | Strategy Tester sur un symbole personnalisé `XAUUSD.F` fait des données DEV du laboratoire | le robot MQL5 et la spécification Python reçoivent exactement les mêmes cotations : tout écart est une erreur d'implémentation |
+| 2026-11-19 | Moteur de risque 0.2.0 : plafond de lots ouverts, ordres par jour, connexion, autorisation de trader, âge du signal | exigences du propriétaire (volumes, ordres en double, déconnexions) imposées par le code |
 
 ## Blocages et questions ouvertes
 1. **Données forex, indices, actions :** aucune source locale. Deux voies : exporter l'historique du serveur MT5 après le 20 novembre (ou avant, sur un terminal isolé autorisé), ou une source publique journalière pour les stratégies lentes.
 2. **Coûts réels des CFD crypto et de l'or chez un courtier cible :** les chiffres utilisés sont des ordres de grandeur. Il faut la fiche de conditions d'un courtier réel.
 3. **Revue de littérature interrompue** par la limite d'usage : les sources des fiches sont citées de mémoire, marquées « à vérifier ».
 4. **Écart n° 2 du protocole, proposé par l'audit indépendant, en attente de la décision du propriétaire** (Sharpe déflaté sur variance théorique gardé éliminatoire, plateau, placebo, portefeuille).
-5. **Strategy Tester dans l'environnement isolé :** impossible sans qu'un compte démo distinct y soit connecté par le propriétaire.
-6. **Simulation « 50 € → 3 000 € en deux jours » :** aucune trace dans les dossiers accessibles ; résultat non vérifié.
+5. ~~Strategy Tester dans l'environnement isolé~~ **levé le 2026-11-19** : voir `verification_2026-11-19/RAPPORT_VERIFICATION.md`, section 3.
+6. **Simulation « 50 € → 3 000 € en deux jours » :** n'a jamais existé, confirmé par le propriétaire le 2026-11-19.
 7. **Branche du robot démo :** modifications non commitées d'un autre agent (session Codex du 2026-11-11, 14 h 44) dans la copie principale ; `mt5/` et le binaire démo sont intacts ; à ranger par le propriétaire.
 8. **Statut commercial du projet :** si les robots sont vendus ou loués, les données Binance ne peuvent plus servir.
 

@@ -331,3 +331,34 @@ def test_a_restart_in_the_middle_of_a_session_changes_nothing(tmp_path):
     resumed, robot, _ = simulate(tmp_path, "cut", data, broker, start=300)                          # same state file, same account
     assert events(robot, "resume") and resumed["halted"] is None
     assert resumed["signals"] == whole["signals"] and resumed["equity"] == pytest.approx(whole["equity"])
+
+
+# ---------------------------------------------------------------- limits added on 2026-11-19
+def test_the_lot_cap_only_ever_cuts_the_size_and_refuses_below_the_minimum():
+    eng = RiskEngine(RiskLimits(max_total_lots=0.04), SPECS)
+    d = eng.check(prop(1, stop=1995.2), account(), quote(), T0)                 # the risk alone would give 0.10 lot
+    assert d.allowed and d.lots == pytest.approx(0.04) and d.risk_amount < 50.0
+    full = account()
+    full.positions = [Position("P1", "XAGUSD", 1, 0.04, 25.0, 24.0, "x")]       # the cap counts every instrument
+    d = RiskEngine(RiskLimits(max_total_lots=0.04, max_gross_exposure=99, max_group_exposure=99), SPECS).check(prop(2, stop=1995.2), full, quote(), T0)
+    assert not d.allowed and any("lot minimal" in r for r in d.reasons)
+
+
+def test_orders_per_day_are_counted_when_sent_reset_at_midnight_and_kept_across_a_restart(rig):
+    robot, broker = rig(RiskLimits(max_orders_per_day=1))
+    assert robot.submit(prop(1, stop=1995.2), T0) == "filled" and robot.acct.orders_today == 1
+    robot.flatten(T0, "essai")
+    assert robot.submit(prop(2, stop=1995.2), T0) == "refused"
+    assert "nombre maximal d'ordres du jour atteint" in events(robot, "signal")[-1]["reasons"]
+    again, _ = rig(RiskLimits(max_orders_per_day=1), broker=broker)            # a restart gives no new allowance
+    assert again.acct.orders_today == 1 and again.submit(prop(3, stop=1995.2), T0) == "refused"
+    tomorrow = T0 + timedelta(days=1)
+    broker.set_quote("XAUUSD", 2000.0, 2000.2, tomorrow)
+    again.on_tick(tomorrow)
+    assert again.acct.orders_today == 0 and again.submit(prop(4, stop=1995.2, t=tomorrow), tomorrow) == "filled"
+
+
+def test_a_lost_answer_still_counts_as_a_sent_order(rig):
+    robot, broker = rig(RiskLimits(max_orders_per_day=1))
+    broker.faults = ["disconnect_after"]
+    assert robot.submit(prop(1, stop=1995.2), T0) == "unknown" and robot.acct.orders_today == 1
