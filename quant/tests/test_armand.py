@@ -484,3 +484,21 @@ def test_a_wick_beyond_the_liquidation_price_hits_the_stop_first_and_never_liqui
     assert rep.summary["trades"] > 0
     assert rep.summary["liquidations"] == 0
 
+
+
+def test_a_stop_placed_beyond_the_liquidation_price_is_never_reached_the_position_is_liquidated():
+    n_bars = 10 * 24 * 12
+    rng = np.random.default_rng(9)
+    idx = pd.date_range("2026-01-01T00:00:00Z", periods=n_bars, freq="5min", tz="UTC")
+    closes = 0.005 * np.exp(np.cumsum(rng.normal(0.0, 0.003, n_bars)))
+    opens = np.concatenate(([0.005], closes[:-1]))
+    bars = pd.DataFrame({"open": opens, "high": np.maximum(opens, closes) * 1.03, "low": np.minimum(opens, closes) * 0.97,
+                         "close": closes, "volume": np.full(n_bars, 1e9), "quote_volume": np.full(n_bars, 1e9) * closes}, index=idx)
+    specs = default_instruments()
+    funding = pd.DataFrame({"funding_rate": [0.0] * 30}, index=pd.date_range("2026-01-01T00:00:00Z", periods=30, freq="8h", tz="UTC"))
+    datasets = {"PUMP": SymbolDataset("PUMP", specs["PUMP"].futures_symbol, bars, funding, {})}
+    # stop at -70 % ROI = 2.33 % at 30x, beyond PUMP's liquidation (about 1.83 %): every stopped trade must be a liquidation
+    cfg = replace(original_v52_config(), symbols=("PUMP",), sl_roi=0.70, min_net_rr=0.0)
+    rep = run_armand_backtest(datasets, cfg, start="2026-01-03T00:00:00Z", end="2026-01-10T23:55:00Z", initial_capital=10_000.0)
+    reasons = {t["reason"] for t in rep.trades}
+    assert rep.summary["liquidations"] > 0 and "stop_loss" not in reasons

@@ -62,3 +62,8 @@ Les mêmes que dans EXP-0014 : 8 perpétuels USD-M Binance Vision, barres de 5 m
 
 ## 8. Ce qui est exclu
 Aucune recherche de réglages, aucune combinaison de composants, aucune nouvelle variante choisie d'après ces résultats. Toute idée qui en sortirait exigerait un nouveau protocole.
+
+## 9. Amendement daté du 2026-11-25, avant tout calcul
+Un stop à −70 % de ROI (B7) se trouve à 2,33 % du prix d'entrée. C'est au-delà du prix de liquidation de PUMP (1,83 %), et cela le rejoint pour ZEC, INJ et HYPE (2,33 %). Le moteur 5.2.1 ne vérifiait, à l'intérieur d'une bougie, que le stop. Il retient désormais le niveau adverse le plus proche de l'entrée : la liquidation, si elle est plus proche que le stop. La version originale n'est pas concernée (stop à 1,17 %). B7 reste défini à −70 % : sur ces instruments, la liquidation borne de fait l'élargissement du stop à ×30, et c'est ce que B7 mesurera.
+
+**Second point du même amendement.** Notre hypothèse A8 (refus si le ratio rendement/risque net est sous 1,5) ne bloque **aucun** trade en B0 : le ratio va de 1,53 à 2,53 selon l'instrument et le type d'entrée. Avec un stop deux fois plus large, ce ratio tomberait entre 0,86 et 1,25, et B7 n'ouvrirait plus aucun trade. **En B7, ce seuil est donc mis à 0**, ce qui reproduit son effet nul en B0. Ainsi, seul l'élargissement du stop change.

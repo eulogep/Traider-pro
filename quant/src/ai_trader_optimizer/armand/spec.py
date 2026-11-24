@@ -11,7 +11,7 @@ import hashlib
 import json
 from dataclasses import asdict, dataclass
 
-ARMAND_ENGINE_VERSION = "armand-v5.2.1"   # 5.2.1 (2026-11-24): gap-aware stop/liquidation precedence
+ARMAND_ENGINE_VERSION = "armand-v5.2.2"   # 5.2.1 (2026-11-24): gap-aware stop/liquidation ; 5.2.2 (2026-11-25): liquidation nearer than the stop
 
 SOURCE_PDF_NAME = "Strategie_Armand_V5.2_Cash_Machine.pdf"
 SOURCE_PDF_SHA256 = "ed35271d9b615098099d71ee2d2e3fbd8abd481326e275d39d93aa19d24b7ea4"

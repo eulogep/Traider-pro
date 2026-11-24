@@ -332,8 +332,13 @@ def run_armand_backtest(
             best_px = h_px if pos.direction > 0 else lo_px
             fresh = s in filled_this_bar   # filled by a limit inside this bar: what came before the fill is unknown
 
-            # 3a. Gap beyond the liquidation price at the open: isolated liquidation
-            if cfg.enable_liquidation and not fresh and (o_px - pos.liquidation_price) * pos.direction <= 0:
+            # 3a. Isolated liquidation: on a gap at the open, or inside the bar when the liquidation price is NEARER
+            # to the entry than the stop (a stop placed beyond the liquidation can never be reached)
+            liq_first = (pos.liquidation_price - pos.sl_price) * pos.direction > 0
+            if cfg.enable_liquidation and (
+                (not fresh and (o_px - pos.liquidation_price) * pos.direction <= 0)
+                or (liq_first and (worst_px - pos.liquidation_price) * pos.direction <= 0)
+            ):
                 sm.close_position(s, pos.liquidation_price, bar_close_dt, "liquidation", is_maker=False, is_liquidation=True)
                 continue
 
