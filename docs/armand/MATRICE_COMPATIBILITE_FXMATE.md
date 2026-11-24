@@ -17,10 +17,10 @@
    - *« FX Mate apprend à lire ses signaux : entrée, sens, SL, TP. »*
 3. **Démo interactive publique (`/start`) :** le widget de démonstration envoie sur un compte MT5 de démo un signal composé uniquement de :
    - Sens : `BUY` / `SELL`
-   - Instrument : symbole court avec normalisation des suffixes courtier (`.s`, `+`)
+   - Instrument : un choix entre `XAUUSD (Or)`, `EURUSD`, `GBPUSD`. **La gestion des suffixes courtier n'est pas documentée.** (La version précédente parlait d'une « normalisation des suffixes `.s`, `+` », ce que les pages ne disent pas : corrigé le 2026-11-24.) **Les cryptos ne sont mentionnées sur aucune page.**
    - Entrée : **au prix du marché**
    - Un seul `Stop Loss` (`SL`) et un seul `Take Profit` (`TP`)
-   - Lot fixé côté moteur (`0.01`)
+   - Lot `0.01`, « Un trade à la fois », « Clôture auto après 45 s » : ce sont les réglages du widget de démonstration, pas des règles de FX Mate
 4. **Gestion du risque côté tableau de bord FX Mate :** `/start` et `/go` précisent *« tu règles ton niveau de risque et tes limites depuis ton propre dashboard »*. **Conséquence critique :** FX Mate calcule les lots selon le réglage du dashboard utilisateur, et **non** selon la formule Armand (`4 % du solde × levier 30 / prix`).
 
 ### 1.2 Points NON documentés publiquement sur `fxmate.io`

@@ -236,6 +236,7 @@ def run_armand_backtest(
     max_gross_leverage_seen = 0.0
     max_margin_used_pct_seen = 0.0
     partial_fill_events = 0
+    ambiguous_bars = 0          # bars touching both the active stop and the break-even / TP1 / TP2 level
     reprice_events = 0
     cancel_events = 0
     market_entries = 0
@@ -271,6 +272,7 @@ def run_armand_backtest(
                     sm.apply_funding(s, rate, open_prices[s])
 
         # --- 2. Intrabar limit order fill simulation (with partial fill volume participation) ---
+        filled_this_bar: set[str] = set()
         for s in list(sm.orders):
             if s not in open_prices:
                 continue
@@ -310,27 +312,44 @@ def run_armand_backtest(
                 slippage_cost=0.0,
             )
             limit_entries += 1
+            filled_this_bar.add(s)
 
-        # --- 3. Intrabar position management (CONSERVATIVE WORST-CASE PRECEDENCE: Liquidation -> SL -> BE -> TP1 -> TP2) ---
+        # --- 3. Intrabar position management (engine 5.2.1, gap-aware precedence) ---
+        # A price path is continuous inside a bar: a resting stop is always reached BEFORE a liquidation price that
+        # lies beyond it. A liquidation can therefore only come from a GAP, i.e. a bar that OPENS beyond the
+        # liquidation price; a bar that opens beyond the stop fills the stop at that open. (5.2.0 tested the
+        # liquidation first on the bar's low/high, which counted a liquidation whenever a wick passed both levels,
+        # and filled gapped stops at the stop price: corrected on 2026-11-24, results of 5.2.0 kept as published.)
         for s in list(sm.positions):
             if s not in open_prices:
                 continue
             pos = sm.positions[s]
             spec = specs[s]
+            o_px = arr[s]["open"][i]
             h_px = arr[s]["high"][i]
             lo_px = arr[s]["low"][i]
             worst_px = lo_px if pos.direction > 0 else h_px
             best_px = h_px if pos.direction > 0 else lo_px
+            fresh = s in filled_this_bar   # filled by a limit inside this bar: what came before the fill is unknown
 
-            # 3a. Isolated liquidation check (can occur on gap/wick beyond SL)
-            if cfg.enable_liquidation and (worst_px - pos.liquidation_price) * pos.direction <= 0:
+            # 3a. Gap beyond the liquidation price at the open: isolated liquidation
+            if cfg.enable_liquidation and not fresh and (o_px - pos.liquidation_price) * pos.direction <= 0:
                 sm.close_position(s, pos.liquidation_price, bar_close_dt, "liquidation", is_maker=False, is_liquidation=True)
                 continue
 
-            # 3b. Active SL check BEFORE intrabar BE/TP upgrades (conservative worst-case tie-break)
-            if (worst_px - pos.sl_price) * pos.direction <= 0:
-                exit_px, sp_bps, sl_bps = _apply_slippage_and_spread(pos.sl_price, pos.direction, False, spec, stress)
-                notional = pos.remaining_qty * pos.sl_price
+            # 3b. Stop: at the open if the bar gapped through it, else at the stop price; then spread and slippage
+            gapped = not fresh and (o_px - pos.sl_price) * pos.direction <= 0
+            stop_touched = (worst_px - pos.sl_price) * pos.direction <= 0
+            target_touched = (best_px - (pos.tp1_price if not pos.tp1_executed else pos.tp2_price)) * pos.direction >= 0 or (
+                not pos.be_activated and (best_px - pos.be_trigger_price) * pos.direction >= 0)
+            if stop_touched and target_touched and not gapped and not fresh:
+                ambiguous_bars += 1
+                if cfg.intrabar_policy == "optimistic":
+                    stop_touched = False   # bound only: the targets are taken first, the stop is then re-checked below
+            if gapped or stop_touched:
+                trigger_px = o_px if gapped else pos.sl_price
+                exit_px, sp_bps, sl_bps = _apply_slippage_and_spread(trigger_px, pos.direction, False, spec, stress)
+                notional = pos.remaining_qty * trigger_px
                 sm.close_position(
                     s,
                     exit_px,
@@ -341,6 +360,8 @@ def run_armand_backtest(
                     slippage_cost=notional * (sl_bps / 1e4),
                 )
                 continue
+            if fresh:
+                continue   # no break-even nor take-profit on the fill bar: its high/low may predate the fill
 
             # 3c. Break-even activation (+35 % ROI)
             if not pos.be_activated and (best_px - pos.be_trigger_price) * pos.direction >= 0:
@@ -353,6 +374,13 @@ def run_armand_backtest(
             # 3e. Final TP (+100 % / +150 % ROI -> close remainder)
             if s in sm.positions and (best_px - pos.tp2_price) * pos.direction >= 0:
                 sm.close_position(s, pos.tp2_price, bar_close_dt, "tp2", is_maker=cfg.tp_is_maker)
+            # optimistic bound: a stop also touched in this bar is executed after the targets (at the stop moved to BE)
+            elif s in sm.positions and cfg.intrabar_policy == "optimistic" and (worst_px - sm.positions[s].sl_price) * pos.direction <= 0:
+                p2 = sm.positions[s]
+                exit_px, sp_bps, sl_bps = _apply_slippage_and_spread(p2.sl_price, p2.direction, False, spec, stress)
+                notional = p2.remaining_qty * p2.sl_price
+                sm.close_position(s, exit_px, bar_close_dt, "be_stop" if p2.be_activated else "stop_loss", is_maker=False,
+                                  spread_cost=notional * (sp_bps / 1e4), slippage_cost=notional * (sl_bps / 1e4))
 
         # Update close marks for end-of-bar accounting
         for s, c_val in close_prices.items():
@@ -505,6 +533,8 @@ def run_armand_backtest(
             "reprice_events": reprice_events,
             "cancel_events": cancel_events,
             "partial_fill_events": partial_fill_events,
+            "ambiguous_stop_and_target_bars": ambiguous_bars,
+            "intrabar_policy": cfg.intrabar_policy,
             "max_concurrent_positions": max_concurrent_positions_seen,
             "max_gross_leverage": round(max_gross_leverage_seen, 2),
             "max_margin_used_pct": round(max_margin_used_pct_seen, 2),

@@ -39,6 +39,9 @@ Ce journal dit où en est la mission, ce qui est décidé et ce qui bloque. Les 
 | 2026-11-19 | Strategy Tester sur un symbole personnalisé `XAUUSD.F` fait des données DEV du laboratoire | le robot MQL5 et la spécification Python reçoivent exactement les mêmes cotations : tout écart est une erreur d'implémentation |
 | 2026-11-19 | Moteur de risque 0.2.0 : plafond de lots ouverts, ordres par jour, connexion, autorisation de trader, âge du signal | exigences du propriétaire (volumes, ordres en double, déconnexions) imposées par le code |
 
+## Contamination des périodes réservées (2026-11-25)
+- **EXP-0014 (Armand V5.2, branche `armand/v5.2`)** a mesuré des futures BTCUSDT et ETHUSDT du 2025-10-01 au 2026-10-31. **La période de validation crypto de Frontier (2024-08 → 2026-04) est donc consultée pour 2025-10 → 2026-04 sur BTC et ETH**, par d'autres règles et sur un autre instrument, mais sur le même marché. Toute candidate future de Frontier sur BTC ou ETH devra exclure cette sous-période de sa validation, ou la déclarer. Aucun résultat de Frontier n'est modifié.
+
 ## Blocages et questions ouvertes
 1. **Données forex, indices, actions :** aucune source locale. Deux voies : exporter l'historique du serveur MT5 après le 20 novembre (ou avant, sur un terminal isolé autorisé), ou une source publique journalière pour les stratégies lentes.
 2. **Coûts réels des CFD crypto et de l'or chez un courtier cible :** les chiffres utilisés sont des ordres de grandeur. Il faut la fiche de conditions d'un courtier réel.

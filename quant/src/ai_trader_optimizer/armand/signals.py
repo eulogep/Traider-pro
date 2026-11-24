@@ -7,6 +7,7 @@ Perturbing any bar after `now` must leave every output bit-for-bit identical.
 
 from __future__ import annotations
 
+import hashlib
 import math
 from dataclasses import dataclass
 from datetime import datetime
@@ -307,6 +308,20 @@ def evaluate_symbol_arrays(
     if direction == 0:
         return SignalDecision(symbol, now, OrderAction.SKIP, 0, current_price, None, None, None, None, None, None, h4, m15, None, None, None, ("direction indéterminée (H4 neutre et momentum M15 nul)",))
 
+    # ablation switches (defaults = original rules): the SAME moments are traded, only the side is changed
+    if cfg.direction_mode == "inverse":
+        direction = -direction
+    elif cfg.direction_mode == "random":
+        coin = hashlib.sha256(f"{symbol}|{now.isoformat()}".encode()).digest()[0]
+        direction = 1 if coin % 2 == 0 else -1
+    if cfg.entry_mode == "market_now":
+        if estimate_net_rr(symbol, True, cfg, spec) < cfg.min_net_rr:   # same A8 filter as the original
+            return SignalDecision(symbol, now, OrderAction.SKIP, direction, current_price, None, None, None, None, None, None, h4, m15, None, None, None, ("ratio R:R net dégradé",))
+        entry_price = round_to_tick(current_price, spec.tick_size)
+        sl, be_trig, tp1, tp2 = compute_exit_levels(symbol, direction, entry_price, cfg, spec)
+        return SignalDecision(symbol, now, OrderAction.OPEN_MARKET, direction, current_price, None, entry_price, sl, be_trig, tp1, tp2,
+                              h4, m15, None, None, None, ())
+
     poi, after_ext, poi_err = compute_poi_arrays(m15_arrays[1], m15_arrays[2], m15, direction, cfg)
     if poi is None or poi_err is not None:
         return SignalDecision(symbol, now, OrderAction.SKIP, direction, current_price, None, None, None, None, None, None, h4, m15, after_ext, None, None, (poi_err or "POI invalide",))
@@ -331,6 +346,8 @@ def evaluate_symbol_arrays(
             action = OrderAction.OPEN_MARKET
             entry_price = round_to_tick(current_price, spec.tick_size)
 
+    if action == OrderAction.PLACE_LIMIT and cfg.entry_mode == "market_only":
+        return SignalDecision(symbol, now, OrderAction.SKIP, direction, current_price, poi, entry_price, None, None, None, None, h4, m15, after_ext, None, None, ("ablation : ordres limites désactivés",))
     if action == OrderAction.PLACE_LIMIT and abs(current_price - entry_price) / current_price > cfg.max_limit_distance_pct:
         return SignalDecision(symbol, now, OrderAction.SKIP, direction, current_price, poi, entry_price, None, None, None, None, h4, m15, after_ext, None, None, ("prix trop loin du POI limite (seuil A7)",))
 

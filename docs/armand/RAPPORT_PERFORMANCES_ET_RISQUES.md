@@ -7,6 +7,21 @@
 **Données :** Archive publique Binance Vision USD-M Perpetual Futures (`klines 5m` + `fundingRate` réel 8 h / 4 h), sommes SHA-256 vérifiées, 114 048 bougies 5 min par actif (`2025-10-01` → `2026-10-31`, simulation du `2025-11-01` au `2026-10-31`, 365 jours synchrones sur les 8 actifs, capital initial **10 000,00 $**).  
 **Artefacts reproductibles :** `docs/armand/results/exp_0014_armand_results.json`, `docs/armand/results/V5.2-*_trades.csv`, `docs/armand/results/V5.2-*_equity_daily.csv`.
 
+> **ERRATUM du 2026-11-25 — moteur `armand-v5.2.1`.** Les chiffres ci-dessous ont été produits par `armand-v5.2.0`, qui contenait une erreur de priorité dans chaque bougie de 5 minutes.
+> - **L'erreur.** La liquidation était testée avant le stop, sur le plus bas (ou le plus haut) de la bougie. Toute mèche qui dépassait les deux niveaux comptait donc une liquidation, avec perte de toute la marge, alors qu'un prix continu touche le stop d'abord (1,17 % contre environ 2,3 à 2,8 %). De plus, un stop franchi par un écart d'ouverture était exécuté au prix du stop, et non au prix d'ouverture.
+> - **La correction.** Une liquidation ne vient plus que d'une bougie qui *ouvre* au-delà du prix de liquidation, et un stop franchi à l'ouverture est exécuté à ce prix. Le test `test_a_wick_beyond_the_liquidation_price_hits_the_stop_first_and_never_liquidates` le prouve : il échoue sur 5.2.0 (134 liquidations sur des données synthétiques) et réussit sur 5.2.1 (0).
+> - **Les résultats de 5.2.0 sont conservés tels quels** dans `docs/armand/results/`. Ceux de 5.2.1 sont dans `docs/armand/results/armand-v5.2.1/`. **Le verdict ne change pas : rejetée.**
+>
+> | Version (moteur 5.2.1) | Net | DD max | Trades | Réussite | PF | Liquidations |
+> |---|---|---|---|---|---|---|
+> | `V5.2-ORIG` | −9 995,86 $ (−99,96 %) | −99,97 % | 5 828 | 35,93 % | 0,896 | **0** (139 en 5.2.0) |
+> | `V5.2-R1-LEV10` | −98,18 % | −98,35 % | 9 840 | 35,97 % | 0,883 | 0 |
+> | `V5.2-R2-EXP` | −95,18 % | −95,86 % | 2 719 | 36,52 % | 0,891 | 0 |
+> | `V5.2-R3-PROT` | −13,30 % (arrêt) | −15,38 % | 64 | 32,81 % | 0,730 | 0 |
+> | `V5.2-R4-INST` | −10,31 % (arrêt) | −11,92 % | 438 | 38,13 % | 0,810 | 0 |
+>
+> Sensibilités (5.2.1) : coûts ×1,5 −99,96 % (PF 0,871) ; coûts ×2,5 −99,96 % (PF 0,797) ; A1 strict −99,96 % (PF 0,812) ; A2 clôtures −99,96 % (PF 0,901) ; BTC + ETH −71,64 % (PF 0,896) ; 4 symboles Vantage −95,19 % (PF 0,924). **Le diagnostic détaillé (pertes avant frais, ablations, horizons, instruments) est dans `DIAGNOSTIC_ARMAND_V521.md`.**
+
 > **Avertissement :** Tous les chiffres ci-dessous sont des **simulations historiques** soumises aux hypothèses déclarées dans `SPECIFICATION_ARMAND_V52.md`. Un résultat simulé ne constitue jamais une promesse de performance future.
 
 ---

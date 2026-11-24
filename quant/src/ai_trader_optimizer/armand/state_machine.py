@@ -332,7 +332,8 @@ class ArmandStateMachine:
         spec = self.instruments[symbol]
         if self.balance <= 0 or price <= 0:
             return 0.0, 0.0, "solde ou prix invalide"
-        target_margin = self.balance * self.cfg.margin_fraction
+        base = self.balance if self.cfg.sizing_capital is None else self.cfg.sizing_capital   # research unit: fixed size
+        target_margin = base * self.cfg.margin_fraction
         target_notional = target_margin * self.cfg.leverage
         qty = floor_to_step(target_notional / price, spec.step_size)
         if qty < spec.min_qty:

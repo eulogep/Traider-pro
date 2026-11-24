@@ -843,7 +843,7 @@
    "title": "Armand V5.2 Cash Machine : version originale et variantes pré-enregistrées sur 8 futures crypto",
    "fiche": "06_EXPERIMENTS/EXP-0014_armand_v52_original_et_variantes.md",
    "status": "rejeté",
-   "code_version": "paquet ai_trader_optimizer.armand (armand-v5.2.0), branche armand/v5.2 issue de Frontier 0.2.0 (20d6188)",
+   "code_version": "paquet ai_trader_optimizer.armand (armand-v5.2.0), branche armand/v5.2 issue de Frontier 0.2.0 (20d6188) ; corrigé en armand-v5.2.1 le 2026-11-25 (priorité liquidation / stop), résultats 5.2.0 conservés",
    "markets": [
     "crypto"
    ],
@@ -857,7 +857,28 @@
    "resources": [
     "RL-0012"
    ],
-   "result": "rejetée : V5.2-ORIG −9 995,91 $ (−99,96 %, DD −99,97 %, 4 893 trades, WR 35,83 %, PF 0,856, 139 liquidations, solde épuisé le 2026-04-18) ; variantes pré-enregistrées toutes négatives (R1 −97,80 % PF 0,888 ; R2 −97,17 % PF 0,887 ; R3 halt −13,09 % PF 0,597 ; R4 halt −10,67 %, 0 liq., PF 0,812) ; sensibilités A1/A2/coûts/sous-ensembles toutes négatives (BTC+ETH −72,39 %, Vantage-4 −95,67 %)"
+   "result": "rejetée : V5.2-ORIG −9 995,91 $ (−99,96 %, DD −99,97 %, 4 893 trades, WR 35,83 %, PF 0,856, 139 liquidations, solde épuisé le 2026-04-18) ; variantes pré-enregistrées toutes négatives (R1 −97,80 % PF 0,888 ; R2 −97,17 % PF 0,887 ; R3 halt −13,09 % PF 0,597 ; R4 halt −10,67 %, 0 liq., PF 0,812) ; sensibilités A1/A2/coûts/sous-ensembles toutes négatives (BTC+ETH −72,39 %, Vantage-4 −95,67 %) — moteur 5.2.1 (erratum 2026-11-25) : V5.2-ORIG −99,96 % (5 828 trades, WR 35,93 %, PF 0,896, 0 liquidation) ; R1 −98,18 % ; R2 −95,18 % ; R3 −13,30 % ; R4 −10,31 % ; verdict inchangé. Contamination : 2025-10 → 2026-04 de BTC et ETH à tenir pour consultés par Frontier."
+  },
+  {
+   "id": "EXP-0015",
+   "title": "Armand V5.2 : diagnostic des pertes et ablations pré-enregistrées (moteur 5.2.1)",
+   "fiche": "06_EXPERIMENTS/EXP-0015_armand_diagnostic_ablations.md",
+   "status": "protocole_figé",
+   "code_version": "paquet ai_trader_optimizer.armand (armand-v5.2.1), branche armand/v5.2",
+   "markets": [
+    "crypto"
+   ],
+   "periods": "2025-11-01 → 2026-10-31 (mêmes données qu'EXP-0014)",
+   "costs": "nominal (comme EXP-0014) et sans coûts (commissions, spread, glissement, frais de liquidation nuls, funding coupé)",
+   "metrics": "décomposition avant/après coûts, contrôle de double comptage, 14 passages d'ablation à taille fixe, horizons 1 j à 30 j, instruments, placebo de direction",
+   "concepts": [
+    "C-MTF-POI-PULLBACK",
+    "C-RISK-GATES"
+   ],
+   "resources": [
+    "RL-0012"
+   ],
+   "result": "pré-enregistrée et figée le 2026-11-25, non exécutée"
   }
  ]
 }

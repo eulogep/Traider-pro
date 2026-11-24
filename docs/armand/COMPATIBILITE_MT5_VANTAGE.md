@@ -3,7 +3,7 @@
 **Date :** 2026-11-24  
 **Module de calcul :** `quant/src/ai_trader_optimizer/armand/vantage.py`  
 **Référence de vérification courtier :** `mt5/BROKER_CHECKLIST.md`  
-**Principe d'honnêteté :** les spécifications CFD Vantage ci-dessous sont des **ordres de grandeur indicatifs/modélisés** issus des pages publiques Vantage Markets et des conventions MT5 standards ; elles doivent être confirmées dans la fenêtre *Spécification* du terminal MT5 réel de Thybor avant toute décision opérationnelle. Aucun contournement des restrictions du courtier n'est proposé.
+**Principe d'honnêteté — correction du 2026-11-24 :** les spécifications CFD Vantage ci-dessous sont des **hypothèses de modélisation, AUCUNE n'est vérifiée** : taille de contrat, volume minimal, spreads, swaps, leviers par entité, liste des symboles. Le site `vantagemarkets.com` **refuse les lectures automatiques** (HTTP 403 sur la page d'accueil et sur la page crypto, le 2026-11-24). La version précédente de ce document les disait « issues des pages publiques Vantage Markets » : c'était inexact. Ce sont des conventions MT5 courantes, à confirmer dans la fenêtre *Spécification* du terminal Vantage de Thybor (procédure : section 5) avant toute décision. Les conclusions de principe restent valables, car elles tiennent à la structure (lot minimal, absence de marge isolée, symboles absents des CFD courants) ; les chiffres exacts, non. Aucun contournement des restrictions du courtier n'est proposé.
 
 ---
 
@@ -67,3 +67,16 @@ Avec un capital de **50 €** (≈ **54,00 USD** au taux indicatif 1,08) :
   2. d'un levier crypto autorisé cohérent,
   3. d'une variante pré-enregistrée ayant démontré un avantage positif net après coûts CFD (spreads et swaps Vantage réels),
   alors un portage EA MQL5 (testeur uniquement d'abord, basé sur `ATO_Frontier_EA.mq5` et `AtoFrontierRisk.mqh`) pourra être développé pour le sous-ensemble d'actifs confirmés.
+
+## 5. Procédure de vérification à faire dans le terminal Vantage de Thybor (lecture seule, aucun ordre)
+1. Dans MT5, ouvrir la **Fenêtre de cotation**, clic droit, **Symboles** (Ctrl+U), puis rechercher `BTC`, `ETH`, `SOL`, `XRP`, `ZEC`, `INJ`, `PUMP`, `HYPE`. Noter le nom exact de chaque symbole trouvé, suffixe compris.
+2. Pour chacun, cliquer sur **Spécification**, puis relever :
+   - la taille du contrat ;
+   - les volumes minimal, maximal et le pas ;
+   - le niveau des stops ;
+   - le mode et le taux de marge ;
+   - les swaps acheteur et vendeur ;
+   - les sessions de cotation et de trading.
+3. Relever le **levier du compte**, dans l'onglet *Compte* ou l'espace client, et l'**entité Vantage** qui tient le compte.
+4. Reporter ces valeurs dans `mt5/BROKER_CHECKLIST.md`. Le module `vantage.py` peut alors remplacer ses hypothèses par ces valeurs, et le calcul de faisabilité est rejoué.
+

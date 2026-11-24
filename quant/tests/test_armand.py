@@ -461,3 +461,26 @@ def test_vantage_50_eur_incompatibility_and_no_broker_order_paths():
     forbidden = re.compile(r"order_send|import\s+MetaTrader5|from\s+MetaTrader5|mt5\.initialize|mt5\.login", re.IGNORECASE)
     for py_file in pkg_dir.rglob("*.py"):
         assert not forbidden.search(py_file.read_text(encoding="utf-8")), py_file
+
+
+# ---------- engine 5.2.1: gap-aware stop / liquidation precedence (2026-11-24) ----------
+def test_a_wick_beyond_the_liquidation_price_hits_the_stop_first_and_never_liquidates():
+    # continuous opens (each bar opens at the previous close) but very long wicks (about 4 %), far beyond the
+    # stop (1.17 %) and the isolated liquidation (about 2.8 %) at 30x: a continuous path reaches the stop first
+    n_bars = 10 * 24 * 12
+    rng = np.random.default_rng(5)
+    idx = pd.date_range("2026-01-01T00:00:00Z", periods=n_bars, freq="5min", tz="UTC")
+    closes = 100.0 * np.exp(np.cumsum(rng.normal(0.0, 0.003, n_bars)))
+    opens = np.concatenate(([100.0], closes[:-1]))
+    highs = np.maximum(opens, closes) * 1.04
+    lows = np.minimum(opens, closes) * 0.96
+    vols = np.full(n_bars, 1e6)
+    bars = pd.DataFrame({"open": opens, "high": highs, "low": lows, "close": closes, "volume": vols, "quote_volume": vols * closes}, index=idx)
+    specs = default_instruments()
+    funding = pd.DataFrame({"funding_rate": [0.0] * 30}, index=pd.date_range("2026-01-01T00:00:00Z", periods=30, freq="8h", tz="UTC"))
+    datasets = {"SOL": SymbolDataset("SOL", specs["SOL"].futures_symbol, bars, funding, {})}
+    cfg = replace(original_v52_config(), symbols=("SOL",))
+    rep = run_armand_backtest(datasets, cfg, start="2026-01-03T00:00:00Z", end="2026-01-10T23:55:00Z", initial_capital=10_000.0)
+    assert rep.summary["trades"] > 0
+    assert rep.summary["liquidations"] == 0
+

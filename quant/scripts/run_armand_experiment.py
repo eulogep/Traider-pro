@@ -16,15 +16,23 @@ import pandas as pd
 
 from ai_trader_optimizer.armand.data import load_armand_datasets
 from ai_trader_optimizer.armand.simulator import run_armand_backtest
-from ai_trader_optimizer.armand.spec import ARMAND_SYMBOLS, PRE_REGISTERED_VARIANTS, original_v52_config
+from ai_trader_optimizer.armand.spec import (
+    ARMAND_ENGINE_VERSION,
+    ARMAND_SYMBOLS,
+    PRE_REGISTERED_VARIANTS,
+    original_v52_config,
+)
 from ai_trader_optimizer.armand.vantage import analyze_vantage_compatibility
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
-RESULTS_DIR = REPO_ROOT / "docs" / "armand" / "results"
+# results of each engine version are kept side by side and never overwritten (5.2.0 stays in docs/armand/results/)
+RESULTS_DIR = REPO_ROOT / "docs" / "armand" / "results" / ARMAND_ENGINE_VERSION
 
 
 def main() -> None:
-    RESULTS_DIR.mkdir(parents=True, exist_ok=True)
+    if RESULTS_DIR.exists() and any(RESULTS_DIR.iterdir()):
+        raise SystemExit(f"{RESULTS_DIR} existe déjà : les résultats publiés ne sont jamais réécrits")
+    RESULTS_DIR.mkdir(parents=True)
     datasets = load_armand_datasets(ARMAND_SYMBOLS)
 
     start = "2025-11-01T00:00:00Z"

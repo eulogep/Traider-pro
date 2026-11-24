@@ -1,5 +1,11 @@
 # Changelog
 
+## Non publié — ATO Armand moteur 5.2.1 et diagnostic (2026-11-25)
+- **Correction du simulateur (`armand-v5.2.1`) :** la liquidation n'est plus testée avant le stop sur le plus bas de la bougie ; elle ne vient que d'un écart d'ouverture au-delà du prix de liquidation, et un stop franchi à l'ouverture est exécuté à ce prix. Sur la bougie d'exécution d'un ordre limite, seul le stop est vérifié. Les bougies où le stop et un objectif sont touchés ensemble sont comptées, et une borne optimiste peut être mesurée (`intrabar_policy`). Les résultats 5.2.0 sont conservés ; ceux de 5.2.1 sont dans `docs/armand/results/armand-v5.2.1/`. Le verdict ne change pas (version originale −99,96 %, 0 liquidation au lieu de 139).
+- **Corrections documentaires :** l'étude Vantage ne présente plus ses hypothèses comme tirées du site officiel (le site refuse les lectures automatiques) ; la matrice FX Mate n'attribue plus à FX Mate une normalisation des suffixes non documentée.
+- **Contamination consignée :** les mois 2025-10 → 2026-04 de BTC et d'ETH, qui recouvrent la période de validation réservée de Frontier, sont désormais tenus pour consultés.
+- **Réglages d'ablation** (`entry_mode`, `direction_mode`, `intrabar_policy`) : leurs valeurs par défaut sont les règles d'origine.
+
 ## Non publié — ATO Armand V5.2 & Intégration FX Mate (2026-11-24)
 Environnement indépendant `traider-pro-armand` (branche `armand/v5.2`, issu d'ATO Frontier 0.2.0 `20d6188`). ATO Gold Pilot 0.3.1 Demo et les résultats historiques de Frontier sont intégralement préservés. Aucun ordre réel ou démo ; aucun signal envoyé vers un canal connecté à l'exécution.
 - **Bibliothèque (`trading-research-library/`) :** import du PDF `Strategie_Armand_V5.2_Cash_Machine.pdf` (SHA-256 `ed35271d…`, copie locale immuable en lecture seule hors git) sous `RL-0012` (P1, utilité moyenne, statut final `rejeté`), fiche conceptuelle `C-MTF-POI-PULLBACK` et expérience `EXP-0014` (`rejeté`).

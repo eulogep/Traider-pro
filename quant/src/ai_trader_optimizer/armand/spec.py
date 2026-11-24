@@ -11,7 +11,7 @@ import hashlib
 import json
 from dataclasses import asdict, dataclass
 
-ARMAND_ENGINE_VERSION = "armand-v5.2.0"
+ARMAND_ENGINE_VERSION = "armand-v5.2.1"   # 5.2.1 (2026-11-24): gap-aware stop/liquidation precedence
 
 SOURCE_PDF_NAME = "Strategie_Armand_V5.2_Cash_Machine.pdf"
 SOURCE_PDF_SHA256 = "ed35271d9b615098099d71ee2d2e3fbd8abd481326e275d39d93aa19d24b7ea4"
@@ -118,6 +118,12 @@ class ArmandConfig:
     loss_cooldown_minutes: int = 0
     max_consecutive_losses_symbol: int | None = None
     symbol_cooldown_minutes: int = 0
+
+    # --- Ablation switches (EXP-0015, 2026-11-25); the defaults ARE the original rules ---
+    entry_mode: str = "poi"                # "poi" (original) | "market_only" (POI kept, limit orders dropped) | "market_now" (no POI: market at the run price)
+    direction_mode: str = "rule"           # "rule" (original) | "inverse" | "random" (deterministic coin per symbol and run)
+    sizing_capital: float | None = None    # None = original (4 % of the CURRENT balance); a number = research unit at fixed size (4 % of that capital, never compounded)
+    intrabar_policy: str = "conservative"  # bar touching both the stop and a target: "conservative" (stop first) | "optimistic" (targets first, bound only)
 
     # --- Simulation microstructure ---
     cost_stress_mult: float = 1.0          # 1.0 nominal, 1.5 stressed, 2.5 severe
