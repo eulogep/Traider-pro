@@ -1,5 +1,12 @@
 # Limites connues — v0.5.0
 
+## ATO Armand V5.2 & Intégration FX Mate (branche `armand/v5.2`)
+- **Ambiguïtés du PDF source non tranchées par Thybor :** `win_hi/lo`, `after_hi/lo` (`A1`), formule exacte H4 (`A2`), bug arithmétique du seuil 0,1 % sur ordres au repos (`A5`), invalidation de structure (`A6`), seuil « prix trop loin » (`A7`), et « R:R dégradé » (`A8`). Les sensibilités `A1` et `A2` confirment toutes la perte totale (`−99,96 %`).
+- **Approximation OHLC 5 min :** les exécutions intrabar utilisent une convention conservatrice (pire cas d'abord : liquidation → SL → BE → TP1 → TP2) sur barres 5 min Binance Vision USD-M (pas de carnet d'ordres L2 ni ticks exacts).
+- **Licence des données Binance Vision (CC BY-NC-SA 4.0) :** recherche historique personnelle hors production uniquement ; jamais embarquées dans un produit commercial ni commitées dans Git.
+- **FX Mate (`fxmate.io`) :** aucune documentation publique de grammaire d'ordres limites, break-even, clôture partielle ou API de réconciliation. `FXMateAdapter` refuse par construction d'inventer des syntaxes non vérifiées et `TELEGRAM_LIVE_BRIDGE_ENABLED = False` interdit toute publication vers un canal relié à un compte réel.
+- **Spécifications Vantage MT5 :** les paramètres CFD utilisés dans `vantage.py` sont indicatifs tant que `mt5/BROKER_CHECKLIST.md` n'a pas été relevé sur le terminal MT5 réel de Thybor.
+
 ## Test dans MetaTrader 5
 - **Serveur MetaQuotes-Demo** : ce n'est pas le courtier du trader. Spread, contrat et historique peuvent différer, et il
   n'y a ni commission ni glissement ; le résultat est donc plutôt favorable.

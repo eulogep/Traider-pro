@@ -450,6 +450,60 @@
    "utility": "faible",
    "utility_modules": [],
    "utility_reason": "révisée depuis élevée : rien d'intégrable, données et résultats TradingView exclus de notre chaîne ; restent deux idées de conception d'outils pour agent (sorties compactes, arbre de décision), à réécrire seulement si un accès d'agent en lecture seule à notre API est autorisé"
+  },
+  {
+   "id": "RL-0012",
+   "title": "Stratégie « Armand V5.2 Cash Machine » (PDF transmis par Thybor)",
+   "type": "article",
+   "source_url": "local : Strategie_Armand_V5.2_Cash_Machine.pdf",
+   "author": "inconnu (document sans auteur nommé)",
+   "shared_by": "Thybor (via propriétaire du projet)",
+   "added": "2026-11-24",
+   "category": "strategies",
+   "secondary": [
+    "risk_management",
+    "bots_platforms"
+   ],
+   "markets": [
+    "crypto"
+   ],
+   "topic": "biais H4 + M15 + repli POI sur 8 crypto futures ×30 isolé (SL -35 %, BE +35 %, TP1 +50 %, TP2 +100 %/+150 %)",
+   "concepts": [
+    "C-MTF-POI-PULLBACK",
+    "C-RISK-GATES",
+    "C-LLM-TRADING-AGENT"
+   ],
+   "priority": "P1",
+   "priority_reason": "règles opérationnelles précises et demande directe de Thybor ; données futures historiques disponibles immédiatement pour tester ; ne constitue aucune validation de rentabilité",
+   "utility": "moyenne",
+   "utility_modules": [
+    "moteur_backtest",
+    "risk_guardian",
+    "robots_mt5",
+    "donnees"
+   ],
+   "utility_reason": "apporte un simulateur multi-actifs de futures perpétuels (marge isolée, funding 8h, liquidation, ordres limites dynamiques), un module de signaux Telegram privés et un adaptateur FX Mate",
+   "status": "rejeté",
+   "fiche": "01_STRATEGIES/RL-0012.md",
+   "source": {
+    "path": "sources/RL-0012/source.txt",
+    "sha256": "9109b3ea85f4210c92461a82d821140d265e6ef0d37584c040f684f238c8ae3f",
+    "bytes": 5221,
+    "original_name": "Strategie_Armand_V5.2_Cash_Machine.txt"
+   },
+   "media": [
+    {
+     "original_name": "Strategie_Armand_V5.2_Cash_Machine.pdf",
+     "sha256": "ed35271d9b615098099d71ee2d2e3fbd8abd481326e275d39d93aa19d24b7ea4",
+     "bytes": 73081,
+     "stored": true,
+     "local_path": "sources/RL-0012/Strategie_Armand_V5.2_Cash_Machine.pdf"
+    }
+   ],
+   "claims_unverified": [],
+   "experiments": [
+    "EXP-0014"
+   ]
   }
  ],
  "concepts": [
@@ -495,7 +549,8 @@
     "RL-0005",
     "RL-0006",
     "RL-0007",
-    "RL-0011"
+    "RL-0011",
+    "RL-0012"
    ]
   },
   {
@@ -522,7 +577,16 @@
    "resources": [
     "RL-0003",
     "RL-0006",
-    "RL-0010"
+    "RL-0010",
+    "RL-0012"
+   ]
+  },
+  {
+   "id": "C-MTF-POI-PULLBACK",
+   "name": "Biais multi-unités et repli sur POI à gestion par ROI",
+   "fiche": "07_KNOWLEDGE_BASE/concepts/C-MTF-POI-PULLBACK.md",
+   "resources": [
+    "RL-0012"
    ]
   }
  ],
@@ -773,6 +837,27 @@
    "concepts": [],
    "resources": [],
    "result": "rejetée : 8 configurations, aucune significative ; règle publiée (12 mois de recul, révision mensuelle) : +22,4 % en 14 ans au coût stressé, t = 0,93, Sharpe 0,24, +0,9 % au coût sévère, drawdown 18 % ; reculs de 1 et 3 mois négatifs (−10 à −26 %) ; Reality Check p = 0,47"
+  },
+  {
+   "id": "EXP-0014",
+   "title": "Armand V5.2 Cash Machine : version originale et variantes pré-enregistrées sur 8 futures crypto",
+   "fiche": "06_EXPERIMENTS/EXP-0014_armand_v52_original_et_variantes.md",
+   "status": "rejeté",
+   "code_version": "paquet ai_trader_optimizer.armand (armand-v5.2.0), branche armand/v5.2 issue de Frontier 0.2.0 (20d6188)",
+   "markets": [
+    "crypto"
+   ],
+   "periods": "2025-11-01 → 2026-10-31 (1 an synchrone 8 actifs, échauffement 2025-10) ; horizons 1 j, 2 j, 1 sem, 2 sem, 1 mois, 3 mois, 6 mois, 1 an",
+   "costs": "Binance Vision USD-M Futures 5m + funding réel 8h ; maker 2 bps / taker 5 bps, spread 1-8 bps, slippage 1,5-8 bps, marge isolée ×30, liquidation + frais 50-75 bps ; stress ×1,0, ×1,5 et ×2,5",
+   "metrics": "net après coûts, gains/pertes bruts, décomposition des coûts (frais, spread, slippage, funding), taux de réussite, profit factor, espérance, fréquence, drawdowns, liquidations, exposition simultanée, corrélation",
+   "concepts": [
+    "C-MTF-POI-PULLBACK",
+    "C-RISK-GATES"
+   ],
+   "resources": [
+    "RL-0012"
+   ],
+   "result": "rejetée : V5.2-ORIG −9 995,91 $ (−99,96 %, DD −99,97 %, 4 893 trades, WR 35,83 %, PF 0,856, 139 liquidations, solde épuisé le 2026-04-18) ; variantes pré-enregistrées toutes négatives (R1 −97,80 % PF 0,888 ; R2 −97,17 % PF 0,887 ; R3 halt −13,09 % PF 0,597 ; R4 halt −10,67 %, 0 liq., PF 0,812) ; sensibilités A1/A2/coûts/sous-ensembles toutes négatives (BTC+ETH −72,39 %, Vantage-4 −95,67 %)"
   }
  ]
 }

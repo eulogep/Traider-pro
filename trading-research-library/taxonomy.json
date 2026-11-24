@@ -290,6 +290,23 @@
     "pass or block",
     "budget"
    ]
+  },
+  "C-MTF-POI-PULLBACK": {
+   "name": "Biais multi-unités et repli sur POI à gestion par ROI",
+   "fiche": "07_KNOWLEDGE_BASE/concepts/C-MTF-POI-PULLBACK.md",
+   "keywords": [
+    "poi",
+    "biais h4",
+    "fenêtre m15",
+    "after_hi",
+    "after_lo",
+    "win_hi",
+    "win_lo",
+    "roi sur marge",
+    "break-even",
+    "tp partiel",
+    "marge isolée"
+   ]
   }
  },
  "statuses": [

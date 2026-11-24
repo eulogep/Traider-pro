@@ -1,5 +1,13 @@
 # Changelog
 
+## Non publié — ATO Armand V5.2 & Intégration FX Mate (2026-11-24)
+Environnement indépendant `traider-pro-armand` (branche `armand/v5.2`, issu d'ATO Frontier 0.2.0 `20d6188`). ATO Gold Pilot 0.3.1 Demo et les résultats historiques de Frontier sont intégralement préservés. Aucun ordre réel ou démo ; aucun signal envoyé vers un canal connecté à l'exécution.
+- **Bibliothèque (`trading-research-library/`) :** import du PDF `Strategie_Armand_V5.2_Cash_Machine.pdf` (SHA-256 `ed35271d…`, copie locale immuable en lecture seule hors git) sous `RL-0012` (P1, utilité moyenne, statut final `rejeté`), fiche conceptuelle `C-MTF-POI-PULLBACK` et expérience `EXP-0014` (`rejeté`).
+- **Moteur déterministe (`quant/src/ai_trader_optimizer/armand/`) :** formalisation complète (`spec.py`, `signals.py` à causalité stricte), machine à états déterministe persistante et journal chaîné `AuditJournal` (`state_machine.py`), ingestion Binance Vision USD-M Futures 5m + funding réel (`data.py`), simulateur portefeuille multi-actifs 10 facteurs (`simulator.py`), module de signaux Telegram privés anti-doublon et dry-run (`telegram.py`), adaptateur `FXMateAdapter` sans syntaxe inventée + `VantageSymbolMapper` + `check_fxmate_risk_parity` + `FXMateReconciler` (`fxmate.py`), analyseur de compatibilité MT5/Vantage et faisabilité 50 € (`vantage.py`).
+- **Résultats mesurés `EXP-0014` (`2025-11-01 → 2026-10-31`, 8 perpétuels USD-M, 10 000 $) :** `V5.2-ORIG` −9 995,91 $ (−99,96 %, DD −99,97 %, 4 893 trades, WR 35,83 %, PF 0,856, 139 liquidations) ; variantes pré-enregistrées `R1..R4` toutes négatives (`R4` limite la perte à −10,67 %, 0 liquidation, PF 0,812) ; sensibilités A1/A2/coûts/sous-ensembles toutes négatives.
+- **Compatibilité Vantage MT5 / 50 € & FX Mate :** incompatibilité mathématique de 50 € démontrée sur Vantage CFD (aucun EA déployable livré) ; matrice FX Mate basée strictement sur les faits vérifiés sur `fxmate.io` (2026-11-24).
+- **Documentation & tests :** `docs/armand/` (spécification, rapport performances/risques, compatibilité Vantage, matrice FX Mate, guide d'installation Thybor) et `quant/tests/test_armand.py`.
+
 ## Non publié — Bibliothèque de recherche en trading (2026-11-11)
 Aucun changement du moteur ni du robot ATO Gold Pilot 0.3.1 Demo ; aucun backtest, aucun ordre, aucune installation.
 - **`trading-research-library/`** : structure en neuf dossiers, `catalog.json` source de vérité, `INDEX.md` généré, `taxonomy.json`, fiches conceptuelles, registre des expériences (EXP-0001 à EXP-0007 référencées sans changement, EXP-0008 proposée).
