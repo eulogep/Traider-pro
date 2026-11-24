@@ -1,6 +1,6 @@
 # EXP-0015 — Armand V5.2 : diagnostic des pertes et ablations pré-enregistrées (moteur 5.2.1)
 
-**Statut : pré-enregistrée le 2026-11-25, avant tout calcul.** Ce protocole est commité avant que son script ne soit exécuté ; l'horodatage du commit en fait foi. Diagnostic d'une stratégie **déjà rejetée** (EXP-0014) : le but est de comprendre pourquoi elle perd, pas de la rendre rentable. **Aucune règle ni aucun seuil ne sera choisi d'après ces résultats.**
+**Statut : terminée le 2026-11-25. Verdict : la stratégie reste rejetée et est archivée** (résultats : `docs/armand/DIAGNOSTIC_ARMAND_V521.md`). Pré-enregistrée le 2026-11-25, avant tout calcul. Ce protocole est commité avant que son script ne soit exécuté ; l'horodatage du commit en fait foi. Diagnostic d'une stratégie **déjà rejetée** (EXP-0014) : le but est de comprendre pourquoi elle perd, pas de la rendre rentable. **Aucune règle ni aucun seuil ne sera choisi d'après ces résultats.**
 
 ## 1. Questions
 1. La stratégie a-t-elle un avantage **avant** coûts de transaction, ou les coûts détruisent-ils un avantage initial ?
@@ -67,3 +67,10 @@ Aucune recherche de réglages, aucune combinaison de composants, aucune nouvelle
 Un stop à −70 % de ROI (B7) se trouve à 2,33 % du prix d'entrée. C'est au-delà du prix de liquidation de PUMP (1,83 %), et cela le rejoint pour ZEC, INJ et HYPE (2,33 %). Le moteur 5.2.1 ne vérifiait, à l'intérieur d'une bougie, que le stop. Il retient désormais le niveau adverse le plus proche de l'entrée : la liquidation, si elle est plus proche que le stop. La version originale n'est pas concernée (stop à 1,17 %). B7 reste défini à −70 % : sur ces instruments, la liquidation borne de fait l'élargissement du stop à ×30, et c'est ce que B7 mesurera.
 
 **Second point du même amendement.** Notre hypothèse A8 (refus si le ratio rendement/risque net est sous 1,5) ne bloque **aucun** trade en B0 : le ratio va de 1,53 à 2,53 selon l'instrument et le type d'entrée. Avec un stop deux fois plus large, ce ratio tomberait entre 0,86 et 1,25, et B7 n'ouvrirait plus aucun trade. **En B7, ce seuil est donc mis à 0**, ce qui reproduit son effet nul en B0. Ainsi, seul l'élargissement du stop change.
+
+**Correction technique du 2026-11-25, pendant le premier lancement (B0 à B7 calculés, aucun résultat lu au-delà de leur total).** Pour B8, le break-even avait été désactivé en repoussant son seuil à +99 % de ROI. Le contrôle de cohérence des niveaux, qui exige un break-even avant le TP partiel, a refusé ces niveaux et le script s'est arrêté. B8 est désormais réalisé par un interrupteur explicite (`break_even_enabled = False`) : même définition, sans autre changement. Le passage complet a été relancé de zéro, et ses résultats sont les seuls publiés.
+
+**Seconde correction technique du même lancement (B0 à B9 calculés).** B10 n'a ouvert aucun trade : avec un TP final ramené à +50 % de ROI, le ratio estimé par notre hypothèse A8 tombe sous 1,5 et bloque tout, alors que ce filtre ne bloque rien en B0. Comme pour B7, **le seuil A8 est mis à 0 en B10**. Le passage complet a été relancé de zéro, et ses résultats sont les seuls publiés.
+
+**Troisième correction technique (B0 à B9 calculés).** Après arrondi au pas de cotation, un TP final à +50,1 % tombe parfois au même prix que le TP partiel, et le contrôle de cohérence refuse alors ces niveaux. B10 est donc réalisé directement, selon sa définition (« tout se ferme au niveau du TP partiel ») : au premier contact du TP partiel, toute la position est fermée (`close_all_at_tp1 = True`). Les niveaux restent ceux de B0, et A8 reste à 0 comme annoncé, sans effet puisqu'il ne bloque rien en B0. Le passage complet a été relancé de zéro, et ses résultats sont les seuls publiés.
+

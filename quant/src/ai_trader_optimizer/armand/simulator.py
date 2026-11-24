@@ -346,7 +346,7 @@ def run_armand_backtest(
             gapped = not fresh and (o_px - pos.sl_price) * pos.direction <= 0
             stop_touched = (worst_px - pos.sl_price) * pos.direction <= 0
             target_touched = (best_px - (pos.tp1_price if not pos.tp1_executed else pos.tp2_price)) * pos.direction >= 0 or (
-                not pos.be_activated and (best_px - pos.be_trigger_price) * pos.direction >= 0)
+                cfg.break_even_enabled and not pos.be_activated and (best_px - pos.be_trigger_price) * pos.direction >= 0)
             if stop_touched and target_touched and not gapped and not fresh:
                 ambiguous_bars += 1
                 if cfg.intrabar_policy == "optimistic":
@@ -369,11 +369,14 @@ def run_armand_backtest(
                 continue   # no break-even nor take-profit on the fill bar: its high/low may predate the fill
 
             # 3c. Break-even activation (+35 % ROI)
-            if not pos.be_activated and (best_px - pos.be_trigger_price) * pos.direction >= 0:
+            if cfg.break_even_enabled and not pos.be_activated and (best_px - pos.be_trigger_price) * pos.direction >= 0:
                 sm.move_sl_to_break_even(s, bar_close_dt)
 
             # 3d. Partial TP (+50 % ROI -> close 50 %)
             if not pos.tp1_executed and (best_px - pos.tp1_price) * pos.direction >= 0:
+                if cfg.close_all_at_tp1:
+                    sm.close_position(s, pos.tp1_price, bar_close_dt, "tp2", is_maker=cfg.tp_is_maker)
+                    continue
                 sm.apply_partial_tp(s, pos.tp1_price, bar_close_dt)
 
             # 3e. Final TP (+100 % / +150 % ROI -> close remainder)

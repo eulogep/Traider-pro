@@ -122,6 +122,8 @@ class ArmandConfig:
     # --- Ablation switches (EXP-0015, 2026-11-25); the defaults ARE the original rules ---
     entry_mode: str = "poi"                # "poi" (original) | "market_only" (POI kept, limit orders dropped) | "market_now" (no POI: market at the run price)
     direction_mode: str = "rule"           # "rule" (original) | "inverse" | "random" (deterministic coin per symbol and run)
+    break_even_enabled: bool = True        # False only for the ablation of the break-even (EXP-0015 B8)
+    close_all_at_tp1: bool = False         # True only for the ablation of the final TP (EXP-0015 B10): everything closes at TP1
     sizing_capital: float | None = None    # None = original (4 % of the CURRENT balance); a number = research unit at fixed size (4 % of that capital, never compounded)
     intrabar_policy: str = "conservative"  # bar touching both the stop and a target: "conservative" (stop first) | "optimistic" (targets first, bound only)
 

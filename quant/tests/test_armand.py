@@ -502,3 +502,35 @@ def test_a_stop_placed_beyond_the_liquidation_price_is_never_reached_the_positio
     rep = run_armand_backtest(datasets, cfg, start="2026-01-03T00:00:00Z", end="2026-01-10T23:55:00Z", initial_capital=10_000.0)
     reasons = {t["reason"] for t in rep.trades}
     assert rep.summary["liquidations"] > 0 and "stop_loss" not in reasons
+
+
+# ---------- import of Thybor's original history (no credential, file only) ----------
+def test_thybor_history_import_normalises_rejects_and_matches_without_any_credential(tmp_path: Path):
+    from ai_trader_optimizer.armand.thybor_import import (
+        HistoryImportError,
+        compare_with_reproduction,
+        load_history,
+        summarise,
+    )
+
+    csv = tmp_path / "export.csv"
+    csv.write_text(
+        "Date ouverture;Clôture;Symbole;Sens;Prix entrée;Prix sortie;Quantité;Frais;PnL;Levier\n"
+        "2026-01-05 10:00:00;2026-01-05 12:00:00;BTCUSDT;Long;100;101;1;0.1;0.9;30\n"
+        "2026-01-05 11:00:00;2026-01-05 13:00:00;ETH-USDT-PERP;Short;50;51;2;0.1;-2.1;30\n"
+        "2026-01-06 09:00:00;2026-01-06 10:00:00;DOGEUSDT;Long;1;1;1;0;0;30\n",
+        encoding="utf-8")
+    hist = load_history(csv)
+    assert len(hist.trades) == 2 and hist.rejected_rows[0]["raison"] == "instrument hors des 8 d'Armand"
+    assert set(hist.trades["symbol"]) == {"BTC", "ETH"} and list(hist.trades["direction"]) == [1, -1]
+    assert summarise(hist.trades)["resultat_total"] == -1.2
+    ours = pd.DataFrame({"symbol": ["BTC", "SOL"], "direction": [1, 1], "opened_at": ["2026-01-05T10:05:00Z", "2026-01-05T10:00:00Z"],
+                         "closed_at": ["2026-01-05T12:00:00Z", "2026-01-05T12:00:00Z"], "entry_price": [100.1, 20.0],
+                         "exit_price": [101.0, 20.5], "net_pnl": [0.8, 3.0]})
+    rep = compare_with_reproduction(hist, ours)
+    assert rep["rapproches"] == 1 and rep["seulement_chez_thybor"] == 1 and rep["seulement_dans_la_reproduction"] == 1
+    assert rep["meme_signe_de_resultat_pct"] == 100.0
+    leak = tmp_path / "leak.csv"
+    leak.write_text("time,symbol,side,pnl,api_key\n2026-01-05,BTCUSDT,buy,1,abc\n", encoding="utf-8")
+    with pytest.raises(HistoryImportError):
+        load_history(leak)

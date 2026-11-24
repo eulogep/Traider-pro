@@ -863,8 +863,8 @@
    "id": "EXP-0015",
    "title": "Armand V5.2 : diagnostic des pertes et ablations pré-enregistrées (moteur 5.2.1)",
    "fiche": "06_EXPERIMENTS/EXP-0015_armand_diagnostic_ablations.md",
-   "status": "protocole_figé",
-   "code_version": "paquet ai_trader_optimizer.armand (armand-v5.2.1), branche armand/v5.2",
+   "status": "rejeté",
+   "code_version": "paquet ai_trader_optimizer.armand (armand-v5.2.2, reproduit 5.2.1 à l'identique), branche armand/v5.2",
    "markets": [
     "crypto"
    ],
@@ -878,7 +878,7 @@
    "resources": [
     "RL-0012"
    ],
-   "result": "pré-enregistrée et figée le 2026-11-25, non exécutée"
+   "result": "diagnostic terminé : avantage brut minime (+1,27 % de ROI par trade sans coûts, IC journalier [+0,011 ; +2,32]) détruit par des coûts 3,2 fois supérieurs (4,05 % de ROI par trade) ; utiles : entrée au POI (sans elle −5 257 % de l'unité au lieu de −1 013 %) et TP final ; effets de H4, du momentum M15, du break-even, des ordres limites, de la cadence, du stop et du TP partiel dans le bruit de chemin (B13 : ±0,7 point par jour) ; filtre de range M15 sans effet ; court terme indiscernable du placebo sur 1 et 2 jours ; altcoins 78 % des pertes nettes par la fréquence et les coûts ; stratégie archivée (rejetée), modules conservés"
   }
  ]
 }
