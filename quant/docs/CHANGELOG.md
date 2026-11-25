@@ -1,5 +1,20 @@
 # Changelog
 
+## Non publié — Consolidation et capitalisation (2026-11-25)
+Branche `consolidation/2026-11-25`, issue d'`armand/v5.2`. Aucune fusion, aucune modification des versions protégées de Pilot et de Frontier, aucun nouveau backtest.
+- **Plateforme (`quant/src/ai_trader_optimizer/platform/`) :**
+  - `intake` : d'une ressource (PDF, transcription, règles, configuration, historique, hypothèse) à une spécification, des ambiguïtés, des questions, un squelette de code et un brouillon de protocole, sans rien décider ;
+  - `signals` : signaux indépendants de la stratégie (`TradeSignal`, `SignalEvent`, `GenericSignalFormatter`), publiés par le publieur Telegram et l'adaptateur FX Mate existants, en canal simulé seulement.
+  - Commandes : `scripts/ato_intake.py`, `scripts/ato_signals_dryrun.py`.
+- **Import d'historique :** suppression à la lecture des colonnes d'identification (compte, utilisateur, ordre, e-mail, portefeuille, adresse, IP, téléphone, IBAN) ; comparaison des volumes, des frais, des heures de clôture et des résultats.
+- **Bibliothèque :** 12 enseignements vérifiables, chacun démontré ou exploratoire (`07_KNOWLEDGE_BASE/ENSEIGNEMENTS_2026-11-25.md`) ; 3 concepts (`C-COST-EDGE-RATIO`, `C-PLACEBO-CONTROL`, `C-INTRABAR-ORDERING`).
+- **Documents :**
+  - audit de l'architecture et doublons (`docs/architecture/CONSOLIDATION_2026-11-25.md`) ;
+  - mode d'emploi d'intégration (`docs/architecture/INTEGRER_UNE_STRATEGIE.md`) ;
+  - capacités FX Mate et tests hors réseau (`docs/signals/README.md`), exemples fictifs ;
+  - procédure d'historique anonymisé pour Thybor ;
+  - bilan du 25 novembre, version technique et version pour Thybor (`docs/bilan/`).
+
 ## Non publié — ATO Armand moteur 5.2.1 et diagnostic (2026-11-25)
 - **Correction du simulateur (`armand-v5.2.1`) :** la liquidation n'est plus testée avant le stop sur le plus bas de la bougie ; elle ne vient que d'un écart d'ouverture au-delà du prix de liquidation, et un stop franchi à l'ouverture est exécuté à ce prix. Sur la bougie d'exécution d'un ordre limite, seul le stop est vérifié. Les bougies où le stop et un objectif sont touchés ensemble sont comptées, et une borne optimiste peut être mesurée (`intrabar_policy`). Les résultats 5.2.0 sont conservés ; ceux de 5.2.1 sont dans `docs/armand/results/armand-v5.2.1/`. Le verdict ne change pas (version originale −99,96 %, 0 liquidation au lieu de 139).
 - **Corrections documentaires :** l'étude Vantage ne présente plus ses hypothèses comme tirées du site officiel (le site refuse les lectures automatiques) ; la matrice FX Mate n'attribue plus à FX Mate une normalisation des suffixes non documentée.

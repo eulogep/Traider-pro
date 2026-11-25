@@ -588,6 +588,30 @@
    "resources": [
     "RL-0012"
    ]
+  },
+  {
+   "id": "C-COST-EDGE-RATIO",
+   "name": "Rapport entre avantage brut et coût par trade",
+   "fiche": "07_KNOWLEDGE_BASE/concepts/C-COST-EDGE-RATIO.md",
+   "resources": [
+    "RL-0012"
+   ]
+  },
+  {
+   "id": "C-PLACEBO-CONTROL",
+   "name": "Contrôle par placebo : mêmes moments, sens au hasard",
+   "fiche": "07_KNOWLEDGE_BASE/concepts/C-PLACEBO-CONTROL.md",
+   "resources": [
+    "RL-0012"
+   ]
+  },
+  {
+   "id": "C-INTRABAR-ORDERING",
+   "name": "Ordre des événements à l'intérieur d'une bougie",
+   "fiche": "07_KNOWLEDGE_BASE/concepts/C-INTRABAR-ORDERING.md",
+   "resources": [
+    "RL-0012"
+   ]
   }
  ],
  "experiments": [

@@ -307,6 +307,48 @@
     "tp partiel",
     "marge isolée"
    ]
+  },
+  "C-COST-EDGE-RATIO": {
+   "name": "Rapport entre avantage brut et coût par trade",
+   "fiche": "07_KNOWLEDGE_BASE/concepts/C-COST-EDGE-RATIO.md",
+   "keywords": [
+    "frais",
+    "commission",
+    "spread",
+    "slippage",
+    "glissement",
+    "coût",
+    "cost",
+    "fees",
+    "scalping",
+    "haute fréquence"
+   ]
+  },
+  "C-PLACEBO-CONTROL": {
+   "name": "Contrôle par placebo : mêmes moments, sens au hasard",
+   "fiche": "07_KNOWLEDGE_BASE/concepts/C-PLACEBO-CONTROL.md",
+   "keywords": [
+    "placebo",
+    "hasard",
+    "random",
+    "monte carlo",
+    "coin flip",
+    "pile ou face"
+   ]
+  },
+  "C-INTRABAR-ORDERING": {
+   "name": "Ordre des événements à l'intérieur d'une bougie",
+   "fiche": "07_KNOWLEDGE_BASE/concepts/C-INTRABAR-ORDERING.md",
+   "keywords": [
+    "intrabar",
+    "intra-bougie",
+    "mèche",
+    "wick",
+    "gap",
+    "liquidation",
+    "ordre des événements",
+    "tick"
+   ]
   }
  },
  "statuses": [

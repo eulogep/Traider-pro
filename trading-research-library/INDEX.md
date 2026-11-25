@@ -37,6 +37,8 @@
 - **rejeté** : RL-0010, RL-0012
 
 ## Concepts communs
+- [C-COST-EDGE-RATIO](07_KNOWLEDGE_BASE/concepts/C-COST-EDGE-RATIO.md) — Rapport entre avantage brut et coût par trade : RL-0012
+- [C-INTRABAR-ORDERING](07_KNOWLEDGE_BASE/concepts/C-INTRABAR-ORDERING.md) — Ordre des événements à l'intérieur d'une bougie : RL-0012
 - [C-LIQUIDITY-SWEEP](07_KNOWLEDGE_BASE/concepts/C-LIQUIDITY-SWEEP.md) — Balayage de liquidité puis retournement : RL-0001, RL-0002
 - [C-LLM-TRADING-AGENT](07_KNOWLEDGE_BASE/concepts/C-LLM-TRADING-AGENT.md) — Agent IA relié à un compte ou à une plateforme de trading : RL-0004, RL-0005, RL-0006, RL-0007, RL-0011, RL-0012
 - [C-MARKET-STRUCTURE-SMC](07_KNOWLEDGE_BASE/concepts/C-MARKET-STRUCTURE-SMC.md) — Structure de marché « smart money » : BOS, CHoCH, FVG : RL-0001
@@ -44,6 +46,7 @@
 - [C-MTF-POI-PULLBACK](07_KNOWLEDGE_BASE/concepts/C-MTF-POI-PULLBACK.md) — Biais multi-unités et repli sur POI à gestion par ROI : RL-0012
 - [C-OPENING-RANGE-BREAKOUT](07_KNOWLEDGE_BASE/concepts/C-OPENING-RANGE-BREAKOUT.md) — Cassure d'un range d'ouverture ou de séance : RL-0006
 - [C-OUTCOME-REPLAY](07_KNOWLEDGE_BASE/concepts/C-OUTCOME-REPLAY.md) — Rejeu des issues possibles d'un trade (Monte-Carlo, historique de la règle) : RL-0005, RL-0006
+- [C-PLACEBO-CONTROL](07_KNOWLEDGE_BASE/concepts/C-PLACEBO-CONTROL.md) — Contrôle par placebo : mêmes moments, sens au hasard : RL-0012
 - [C-RISK-GATES](07_KNOWLEDGE_BASE/concepts/C-RISK-GATES.md) — Garde-fous de risque avant et pendant l'exécution : RL-0003, RL-0006, RL-0010, RL-0012
 - [C-SESSION-EFFECTS](07_KNOWLEDGE_BASE/concepts/C-SESSION-EFFECTS.md) — Comportements liés aux séances (Asie, Londres, New York) : RL-0002
 

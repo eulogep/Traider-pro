@@ -26,6 +26,7 @@ Stratégie directionnelle multi-unités (biais de tendance sur horizon supérieu
 - **EXP-0014** : mesure dédiée d'Armand V5.2 originale et de ses variantes pré-enregistrées sur les 8 contrats perpétuels crypto (Binance Vision USD-M futures + funding réel).
 
 ## Expériences
-- [EXP-0014](../../06_EXPERIMENTS/EXP-0014_armand_v52_original_et_variantes.md) (protocole pré-enregistré et backtest en cours).
+- [EXP-0014](../../06_EXPERIMENTS/EXP-0014_armand_v52_original_et_variantes.md) : rejetée (moteur corrigé 5.2.1 : version originale −99,96 %, 0 liquidation).
+- [EXP-0015](../../06_EXPERIMENTS/EXP-0015_armand_diagnostic_ablations.md) : diagnostic. L'avantage brut est minime (+1,27 % de ROI par trade) et des coûts 3,2 fois supérieurs le détruisent. Le repli au POI réduit fortement le nombre de trades (exploratoire). Stratégie archivée.
 
 Les ressources liées sont tenues à jour dans `catalog.json` et `INDEX.md`. Un résultat négatif n'est jamais effacé.

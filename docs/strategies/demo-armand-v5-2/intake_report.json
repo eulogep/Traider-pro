@@ -1,0 +1,639 @@
+{
+ "title": "Armand V5.2 (démonstration de l'intégration)",
+ "kind": "pdf",
+ "source_name": "Strategie_Armand_V5.2_Cash_Machine.pdf",
+ "sha256": "ed35271d9b615098099d71ee2d2e3fbd8abd481326e275d39d93aa19d24b7ea4",
+ "bytes": 73081,
+ "rules": [
+  {
+   "text": "Stratégie « Armand V5.2 Cash Machine",
+   "category": "autre"
+  },
+  {
+   "text": "L'agent effectue un contrôle toutes les 10 minutes, en forward-test autonome sur",
+   "category": "cadence / temps"
+  },
+  {
+   "text": "4 % du capital (solde du compte) par instrument, recalculée à chaque",
+   "category": "taille / marge"
+  },
+  {
+   "text": "×30, en mode isolé.",
+   "category": "autre"
+  },
+  {
+   "text": "(marge × levier) / prix, soit (4 % du capital × 30) / prix.",
+   "category": "taille / marge"
+  },
+  {
+   "text": "Si le solde est insuffisant, transférer depuis le spot ou le forex",
+   "category": "autre"
+  },
+  {
+   "text": "Les 8 instruments sont évalués à chaque run, sans",
+   "category": "cadence / temps"
+  },
+  {
+   "text": "Étape 1 — Lire l'état",
+   "category": "autre"
+  },
+  {
+   "text": "Étape 2 — Gérer les positions ouvertes (levier ×30, isolé)",
+   "category": "taille / marge"
+  },
+  {
+   "text": "pour un long, levier × (prix − entrée) / entrée ;",
+   "category": "taille / marge"
+  },
+  {
+   "text": "pour un short, levier × (entrée − prix) / entrée.",
+   "category": "taille / marge"
+  },
+  {
+   "text": "Armand V5.2 Cash Machine — page 1",
+   "category": "autre"
+  },
+  {
+   "text": "−35 % de ROI sur marge (stopLossLossPercent 35), posé dès",
+   "category": "stop / risque"
+  },
+  {
+   "text": "dès que le ROI atteint +35 %, le SL remonte au prix d'entrée.",
+   "category": "stop / risque"
+  },
+  {
+   "text": "à +50 % de ROI, clôture de 50 % de la position",
+   "category": "sortie / objectif"
+  },
+  {
+   "text": "(takeProfitCloseFraction 50).",
+   "category": "sortie / objectif"
+  },
+  {
+   "text": "à +100 % de ROI, clôture du reste, sauf pour INJ, HYPE et ZEC où le TP",
+   "category": "sortie / objectif"
+  },
+  {
+   "text": "final est fixé à +150 % de ROI.",
+   "category": "autre"
+  },
+  {
+   "text": "le TP partiel à +50 % clôture la moitié, le TP",
+   "category": "sortie / objectif"
+  },
+  {
+   "text": "Étape 3 — Détection",
+   "category": "autre"
+  },
+  {
+   "text": "Biais H4 :",
+   "category": "filtre / biais"
+  },
+  {
+   "text": "rapport net/range des 8 dernières clôtures 4h.",
+   "category": "sortie / objectif"
+  },
+  {
+   "text": "supérieur à +0,35, baissier s'il est inférieur à −0,35, neutre sinon.",
+   "category": "autre"
+  },
+  {
+   "text": "Fenêtre M15 :",
+   "category": "filtre / biais"
+  },
+  {
+   "text": "le range (haut − bas) / prix doit être d'au moins 0,4 % sur les 16",
+   "category": "filtre / biais"
+  },
+  {
+   "text": "dernières clôtures 15m.",
+   "category": "sortie / objectif"
+  },
+  {
+   "text": "celle du biais H4.",
+   "category": "filtre / biais"
+  },
+  {
+   "text": "Si le biais est neutre, on prend le signe du",
+   "category": "filtre / biais"
+  },
+  {
+   "text": "momentum M15 (net/range).",
+   "category": "filtre / biais"
+  },
+  {
+   "text": "pour un long, after_hi − 0,5 × (after_hi − win_lo) ;",
+   "category": "entrée"
+  },
+  {
+   "text": "+ 0,5 × (win_hi − after_lo).",
+   "category": "autre"
+  },
+  {
+   "text": "un long exige un POI inférieur au prix, un short exige un POI supérieur au",
+   "category": "entrée"
+  },
+  {
+   "text": "Sinon, on saute l'instrument, sans solution de repli.",
+   "category": "autre"
+  },
+  {
+   "text": "au marché si le prix traverse le POI (long :",
+   "category": "entrée"
+  },
+  {
+   "text": "prix ≤ POI × 1,0005 ;",
+   "category": "entrée"
+  },
+  {
+   "text": "prix ≥ POI × 0,9995).",
+   "category": "entrée"
+  },
+  {
+   "text": "Sinon, ordre limite au POI ajusté (long :",
+   "category": "entrée"
+  },
+  {
+   "text": "POI ×",
+   "category": "entrée"
+  },
+  {
+   "text": "0,999 ;",
+   "category": "autre"
+  },
+  {
+   "text": "POI × 1,001).",
+   "category": "entrée"
+  },
+  {
+   "text": "ils sont ajustés si le nouveau POI s'écarte de plus de 0,1 % du",
+   "category": "entrée"
+  },
+  {
+   "text": "Sinon, ils sont conservés.",
+   "category": "autre"
+  },
+  {
+   "text": "Pour chaque ordre au repos, l'agent revérifie le biais H4, la fenêtre M15, la",
+   "category": "entrée"
+  },
+  {
+   "text": "Si la thèse est cassée, si le POI s'est déplacé, si la direction",
+   "category": "entrée"
+  },
+  {
+   "text": "s'est inversée, si le prix est trop loin ou si le ratio risque/rendement s'est dégradé,",
+   "category": "stop / risque"
+  },
+  {
+   "text": "Étape 4 — Ouverture",
+   "category": "autre"
+  },
+  {
+   "text": "open_futures_limit_order (limite), avec une marge égale à 4 % du capital, un",
+   "category": "taille / marge"
+  },
+  {
+   "text": "levier de 30 et marginMode isolated.",
+   "category": "taille / marge"
+  },
+  {
+   "text": "Armand V5.2 Cash Machine — page 2",
+   "category": "autre"
+  },
+  {
+   "text": "Dès le fill, l'agent attache le SL à −35 % (stopLossLossPercent 35), puis gère via",
+   "category": "stop / risque"
+  },
+  {
+   "text": "set_futures_tp_sl le break-even à +35 %, le TP partiel à +50 % (50 % de la",
+   "category": "sortie / objectif"
+  },
+  {
+   "text": "position) et le TP final à +100 % (+150 % pour INJ, HYPE et ZEC).",
+   "category": "sortie / objectif"
+  },
+  {
+   "text": "pour un long, le TP est au-dessus de",
+   "category": "sortie / objectif"
+  },
+  {
+   "text": "l'entrée et le SL en dessous ;",
+   "category": "stop / risque"
+  },
+  {
+   "text": "pour un short, le TP est en dessous et le SL",
+   "category": "sortie / objectif"
+  },
+  {
+   "text": "au-dessus.",
+   "category": "autre"
+  },
+  {
+   "text": "Si une position a été",
+   "category": "autre"
+  },
+  {
+   "text": "requise, soit 4 % du capital par position.",
+   "category": "taille / marge"
+  },
+  {
+   "text": "les 8 instruments sont scannés à chaque run.",
+   "category": "cadence / temps"
+  },
+  {
+   "text": "Marge fixe de 4 % du capital par trade, sans renfort ni",
+   "category": "taille / marge"
+  },
+  {
+   "text": "Armand V5.2 Cash Machine — page 3",
+   "category": "autre"
+  }
+ ],
+ "parameters": [
+  {
+   "value": "5.2",
+   "unit": "",
+   "context": "Stratégie « Armand V5.2 Cash Machine"
+  },
+  {
+   "value": "10",
+   "unit": "minutes",
+   "context": "L'agent effectue un contrôle toutes les 10 minutes, en forward-test autonome sur"
+  },
+  {
+   "value": "4",
+   "unit": "%",
+   "context": "4 % du capital (solde du compte) par instrument, recalculée à chaque"
+  },
+  {
+   "value": "30",
+   "unit": "",
+   "context": "×30, en mode isolé."
+  },
+  {
+   "value": "4",
+   "unit": "%",
+   "context": "(marge × levier) / prix, soit (4 % du capital × 30) / prix."
+  },
+  {
+   "value": "30",
+   "unit": "",
+   "context": "(marge × levier) / prix, soit (4 % du capital × 30) / prix."
+  },
+  {
+   "value": "8",
+   "unit": "",
+   "context": "Les 8 instruments sont évalués à chaque run, sans"
+  },
+  {
+   "value": "1",
+   "unit": "",
+   "context": "Étape 1 — Lire l'état"
+  },
+  {
+   "value": "2",
+   "unit": "",
+   "context": "Étape 2 — Gérer les positions ouvertes (levier ×30, isolé)"
+  },
+  {
+   "value": "30",
+   "unit": "",
+   "context": "Étape 2 — Gérer les positions ouvertes (levier ×30, isolé)"
+  },
+  {
+   "value": "5.2",
+   "unit": "",
+   "context": "Armand V5.2 Cash Machine — page 1"
+  },
+  {
+   "value": "1",
+   "unit": "",
+   "context": "Armand V5.2 Cash Machine — page 1"
+  },
+  {
+   "value": "-35",
+   "unit": "%",
+   "context": "−35 % de ROI sur marge (stopLossLossPercent 35), posé dès"
+  },
+  {
+   "value": "35",
+   "unit": "",
+   "context": "−35 % de ROI sur marge (stopLossLossPercent 35), posé dès"
+  },
+  {
+   "value": "+35",
+   "unit": "%",
+   "context": "dès que le ROI atteint +35 %, le SL remonte au prix d'entrée."
+  },
+  {
+   "value": "+50",
+   "unit": "%",
+   "context": "à +50 % de ROI, clôture de 50 % de la position"
+  },
+  {
+   "value": "50",
+   "unit": "%",
+   "context": "à +50 % de ROI, clôture de 50 % de la position"
+  },
+  {
+   "value": "50",
+   "unit": "",
+   "context": "(takeProfitCloseFraction 50)."
+  },
+  {
+   "value": "+100",
+   "unit": "%",
+   "context": "à +100 % de ROI, clôture du reste, sauf pour INJ, HYPE et ZEC où le TP"
+  },
+  {
+   "value": "+150",
+   "unit": "%",
+   "context": "final est fixé à +150 % de ROI."
+  },
+  {
+   "value": "+50",
+   "unit": "%",
+   "context": "le TP partiel à +50 % clôture la moitié, le TP"
+  },
+  {
+   "value": "3",
+   "unit": "",
+   "context": "Étape 3 — Détection"
+  },
+  {
+   "value": "4",
+   "unit": "",
+   "context": "Biais H4 :"
+  },
+  {
+   "value": "8",
+   "unit": "",
+   "context": "rapport net/range des 8 dernières clôtures 4h."
+  },
+  {
+   "value": "4",
+   "unit": "h",
+   "context": "rapport net/range des 8 dernières clôtures 4h."
+  },
+  {
+   "value": "+0.35",
+   "unit": "",
+   "context": "supérieur à +0,35, baissier s'il est inférieur à −0,35, neutre sinon."
+  },
+  {
+   "value": "-0.35",
+   "unit": "",
+   "context": "supérieur à +0,35, baissier s'il est inférieur à −0,35, neutre sinon."
+  },
+  {
+   "value": "15",
+   "unit": "",
+   "context": "Fenêtre M15 :"
+  },
+  {
+   "value": "0.4",
+   "unit": "%",
+   "context": "le range (haut − bas) / prix doit être d'au moins 0,4 % sur les 16"
+  },
+  {
+   "value": "16",
+   "unit": "",
+   "context": "le range (haut − bas) / prix doit être d'au moins 0,4 % sur les 16"
+  },
+  {
+   "value": "15",
+   "unit": "",
+   "context": "dernières clôtures 15m."
+  },
+  {
+   "value": "4",
+   "unit": "",
+   "context": "celle du biais H4."
+  },
+  {
+   "value": "15",
+   "unit": "",
+   "context": "momentum M15 (net/range)."
+  },
+  {
+   "value": "-0.5",
+   "unit": "×",
+   "context": "pour un long, after_hi − 0,5 × (after_hi − win_lo) ;"
+  },
+  {
+   "value": "+0.5",
+   "unit": "×",
+   "context": "+ 0,5 × (win_hi − after_lo)."
+  },
+  {
+   "value": "1.0005",
+   "unit": "",
+   "context": "prix ≤ POI × 1,0005 ;"
+  },
+  {
+   "value": "0.9995",
+   "unit": "",
+   "context": "prix ≥ POI × 0,9995)."
+  },
+  {
+   "value": "0.999",
+   "unit": "",
+   "context": "0,999 ;"
+  },
+  {
+   "value": "1.001",
+   "unit": "",
+   "context": "POI × 1,001)."
+  },
+  {
+   "value": "0.1",
+   "unit": "%",
+   "context": "ils sont ajustés si le nouveau POI s'écarte de plus de 0,1 % du"
+  },
+  {
+   "value": "4",
+   "unit": "",
+   "context": "Pour chaque ordre au repos, l'agent revérifie le biais H4, la fenêtre M15, la"
+  },
+  {
+   "value": "15",
+   "unit": "",
+   "context": "Pour chaque ordre au repos, l'agent revérifie le biais H4, la fenêtre M15, la"
+  },
+  {
+   "value": "4",
+   "unit": "",
+   "context": "Étape 4 — Ouverture"
+  },
+  {
+   "value": "4",
+   "unit": "%",
+   "context": "open_futures_limit_order (limite), avec une marge égale à 4 % du capital, un"
+  },
+  {
+   "value": "30",
+   "unit": "",
+   "context": "levier de 30 et marginMode isolated."
+  },
+  {
+   "value": "5.2",
+   "unit": "",
+   "context": "Armand V5.2 Cash Machine — page 2"
+  },
+  {
+   "value": "2",
+   "unit": "",
+   "context": "Armand V5.2 Cash Machine — page 2"
+  },
+  {
+   "value": "-35",
+   "unit": "%",
+   "context": "Dès le fill, l'agent attache le SL à −35 % (stopLossLossPercent 35), puis gère via"
+  },
+  {
+   "value": "35",
+   "unit": "",
+   "context": "Dès le fill, l'agent attache le SL à −35 % (stopLossLossPercent 35), puis gère via"
+  },
+  {
+   "value": "+35",
+   "unit": "%",
+   "context": "set_futures_tp_sl le break-even à +35 %, le TP partiel à +50 % (50 % de la"
+  },
+  {
+   "value": "+50",
+   "unit": "%",
+   "context": "set_futures_tp_sl le break-even à +35 %, le TP partiel à +50 % (50 % de la"
+  },
+  {
+   "value": "50",
+   "unit": "%",
+   "context": "set_futures_tp_sl le break-even à +35 %, le TP partiel à +50 % (50 % de la"
+  },
+  {
+   "value": "+100",
+   "unit": "%",
+   "context": "position) et le TP final à +100 % (+150 % pour INJ, HYPE et ZEC)."
+  },
+  {
+   "value": "+150",
+   "unit": "%",
+   "context": "position) et le TP final à +100 % (+150 % pour INJ, HYPE et ZEC)."
+  },
+  {
+   "value": "4",
+   "unit": "%",
+   "context": "requise, soit 4 % du capital par position."
+  },
+  {
+   "value": "8",
+   "unit": "",
+   "context": "les 8 instruments sont scannés à chaque run."
+  },
+  {
+   "value": "4",
+   "unit": "%",
+   "context": "Marge fixe de 4 % du capital par trade, sans renfort ni"
+  },
+  {
+   "value": "5.2",
+   "unit": "",
+   "context": "Armand V5.2 Cash Machine — page 3"
+  },
+  {
+   "value": "3",
+   "unit": "",
+   "context": "Armand V5.2 Cash Machine — page 3"
+  }
+ ],
+ "ambiguities": [
+  {
+   "id": "A1",
+   "kind": "identifiant non défini",
+   "text": "after_hi",
+   "question": "Que désigne exactement « after_hi » (calcul, fenêtre, bougies prises en compte) ?"
+  },
+  {
+   "id": "A2",
+   "kind": "identifiant non défini",
+   "text": "after_lo",
+   "question": "Que désigne exactement « after_lo » (calcul, fenêtre, bougies prises en compte) ?"
+  },
+  {
+   "id": "A3",
+   "kind": "identifiant non défini",
+   "text": "win_hi",
+   "question": "Que désigne exactement « win_hi » (calcul, fenêtre, bougies prises en compte) ?"
+  },
+  {
+   "id": "A4",
+   "kind": "identifiant non défini",
+   "text": "win_lo",
+   "question": "Que désigne exactement « win_lo » (calcul, fenêtre, bougies prises en compte) ?"
+  },
+  {
+   "id": "A5",
+   "kind": "qualificatif sans seuil",
+   "text": "« trop loin » : s'est inversée, si le prix est trop loin ou si le ratio risque/rendement s'est dégradé,",
+   "question": "Quel seuil chiffré définit « trop loin » dans : « s'est inversée, si le prix est trop loin ou si le ratio risque/rendement s'est dégradé, » ?"
+  },
+  {
+   "id": "A6",
+   "kind": "qualificatif sans seuil",
+   "text": "« dégradé » : s'est inversée, si le prix est trop loin ou si le ratio risque/rendement s'est dégradé,",
+   "question": "Quel seuil chiffré définit « dégradé » dans : « s'est inversée, si le prix est trop loin ou si le ratio risque/rendement s'est dégradé, » ?"
+  },
+  {
+   "id": "A7",
+   "kind": "qualificatif sans seuil",
+   "text": "« cassée » : Si la thèse est cassée, si le POI s'est déplacé, si la direction",
+   "question": "Quel seuil chiffré définit « cassée » dans : « Si la thèse est cassée, si le POI s'est déplacé, si la direction » ?"
+  },
+  {
+   "id": "A8",
+   "kind": "qualificatif sans seuil",
+   "text": "« structure » : structure et le POI.",
+   "question": "Quel seuil chiffré définit « structure » dans : « structure et le POI. » ?"
+  },
+  {
+   "id": "A9",
+   "kind": "qualificatif sans seuil",
+   "text": "« qualité » : La qualité prime sur la quantité, mais l'agent doit rester",
+   "question": "Quel seuil chiffré définit « qualité » dans : « La qualité prime sur la quantité, mais l'agent doit rester » ?"
+  },
+  {
+   "id": "A10",
+   "kind": "qualificatif sans seuil",
+   "text": "« décisive » : Il agit de façon décisive et autonome, sans poser de",
+   "question": "Quel seuil chiffré définit « décisive » dans : « Il agit de façon décisive et autonome, sans poser de » ?"
+  },
+  {
+   "id": "A11",
+   "kind": "élément absent",
+   "text": "coûts (frais, spread, glissement)",
+   "question": "Le document ne précise pas : coûts (frais, spread, glissement). Que faut-il utiliser ?"
+  },
+  {
+   "id": "A12",
+   "kind": "élément absent",
+   "text": "fuseau horaire",
+   "question": "Le document ne précise pas : fuseau horaire. Que faut-il utiliser ?"
+  },
+  {
+   "id": "A13",
+   "kind": "contradiction possible",
+   "text": "ratio rendement/risque avec stop et objectifs fixes",
+   "question": "Comment le ratio rendement/risque peut-il varier si le stop et les objectifs sont fixés en pourcentage ?"
+  }
+ ],
+ "risk_flags": [
+  "levier élevé : un stop serré devient proche du prix de liquidation, et une suite de pertes vide le compte vite",
+  "seuls les gains seraient signalés : biais de sélection dans tout résultat rapporté",
+  "transferts automatiques entre portefeuilles : hors du périmètre d'une stratégie, à ne jamais automatiser",
+  "décision confiée à un agent : à remplacer par des règles déterministes et vérifiables",
+  "promesse de gain : aucune valeur de preuve"
+ ],
+ "history_summary": null,
+ "financial_validation": "NON COMMENCÉE : exige un protocole pré-enregistré, des données jamais consultées et des coûts réalistes"
+}

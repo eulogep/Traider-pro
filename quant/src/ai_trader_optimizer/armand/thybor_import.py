@@ -35,6 +35,19 @@ COLUMN_ALIASES: dict[str, tuple[str, ...]] = {
 }
 REQUIRED = ("closed_at", "symbol", "side", "pnl")
 FORBIDDEN_COLUMN_HINTS = ("password", "passwd", "mot_de_passe", "secret", "api_key", "apikey", "token", "private_key")
+# identifying columns: dropped on import, never kept (account, user, order and wallet identifiers, addresses, e-mail, IP)
+IDENTIFYING_COLUMN_HINTS = ("uid", "user", "userid", "account", "accountid", "compte", "client", "clientid", "orderid", "order_id",
+                            "tradeid", "trade_id", "positionid", "position_id", "ip")
+IDENTIFYING_SUBSTRINGS = ("email", "mail", "wallet", "address", "adresse", "phone", "telephone", "iban")
+
+
+def _identifying(column) -> bool:
+    n = _norm(column)
+    if any(n == _norm(a) for aliases in COLUMN_ALIASES.values() for a in aliases):
+        return False                       # a recognised trading column is never treated as an identifier
+    if any(h in n for h in IDENTIFYING_SUBSTRINGS):
+        return True
+    return any(n == h or n.startswith(h + "_") or n.endswith("_" + h) or f"_{h}_" in n for h in IDENTIFYING_COLUMN_HINTS)
 
 
 class HistoryImportError(ValueError):
@@ -76,6 +89,7 @@ class ImportedHistory:
     ignored_columns: list[str]
     rejected_rows: list[dict] = field(default_factory=list)
     warnings: list[str] = field(default_factory=list)
+    dropped_identifying_columns: list[str] = field(default_factory=list)
 
 
 def load_history(path: str | Path, *, column_map: dict[str, str] | None = None) -> ImportedHistory:
@@ -92,6 +106,8 @@ def normalise(raw: pd.DataFrame, *, column_map: dict[str, str] | None = None) ->
     leaks = [c for c in raw.columns if any(h in _norm(c) for h in FORBIDDEN_COLUMN_HINTS)]
     if leaks:
         raise HistoryImportError(f"le fichier contient des colonnes d'identifiants ({', '.join(map(str, leaks))}) : refusé, rien n'est lu ni conservé")
+    dropped = [c for c in raw.columns if _identifying(c)]
+    raw = raw.drop(columns=dropped)
     by_norm = {_norm(c): c for c in raw.columns}
     mapping: dict[str, str] = dict(column_map or {})
     for canon, aliases in COLUMN_ALIASES.items():
@@ -132,7 +148,9 @@ def normalise(raw: pd.DataFrame, *, column_map: dict[str, str] | None = None) ->
         warns.append("aucune date d'ouverture : le rapprochement se fera sur la clôture seulement")
     if "leverage" in trades and trades["leverage"].notna().any() and (trades["leverage"].dropna() != 30).any():
         warns.append("des trades n'ont pas un levier de 30 : les paramètres réellement utilisés diffèrent du PDF")
-    return ImportedHistory(trades, mapping, [c for c in raw.columns if c not in mapping.values()], rejected, warns)
+    if dropped:
+        warns.append(f"colonnes d'identification supprimées à l'import, jamais conservées : {', '.join(map(str, dropped))}")
+    return ImportedHistory(trades, mapping, [c for c in raw.columns if c not in mapping.values()], rejected, warns, dropped)
 
 
 def summarise(trades: pd.DataFrame) -> dict:
@@ -174,6 +192,13 @@ def compare_with_reproduction(hist: ImportedHistory, ours: pd.DataFrame, *, tole
             if theirs_col in t and pd.notna(t[theirs_col]) and t[theirs_col]:
                 row[f"ecart_{theirs_col}_pct"] = round(float((m[ours_col] / t[theirs_col] - 1) * 100), 4)
         row["meme_signe_de_resultat"] = bool((t["pnl"] > 0) == (m["net_pnl"] > 0))
+        row["resultat_thybor"], row["resultat_reproduction"] = float(t["pnl"]), float(m["net_pnl"])
+        if "qty" in t and pd.notna(t.get("qty")) and t["qty"] and "initial_qty" in m:
+            row["ecart_volume_pct"] = round(float((m["initial_qty"] / t["qty"] - 1) * 100), 2)
+        if "fees" in t and pd.notna(t.get("fees")) and "fees_paid" in m:
+            row["ecart_frais"] = round(float(m["fees_paid"] - abs(t["fees"])), 4)
+        if "closed_at" in t and pd.notna(t.get("closed_at")):
+            row["ecart_cloture_minutes"] = round((m["closed_at"] - t["closed_at"]).total_seconds() / 60, 1)
         matched.append(row)
     only_ours = o[~o.index.isin(used)]
     if len(theirs):
@@ -187,7 +212,14 @@ def compare_with_reproduction(hist: ImportedHistory, ours: pd.DataFrame, *, tole
         "seulement_chez_thybor": len(only_theirs), "seulement_dans_la_reproduction": int(len(only_ours)),
         "meme_signe_de_resultat_pct": round(float(m["meme_signe_de_resultat"].mean() * 100), 1) if len(m) else None,
         "ecart_median_prix_entree_pct": round(float(m["ecart_entry_price_pct"].abs().median()), 4) if "ecart_entry_price_pct" in m else None,
+        "ecart_median_prix_sortie_pct": round(float(m["ecart_exit_price_pct"].abs().median()), 4) if "ecart_exit_price_pct" in m else None,
+        "ecart_median_volume_pct": round(float(m["ecart_volume_pct"].abs().median()), 2) if "ecart_volume_pct" in m else None,
+        "ecart_median_cloture_minutes": round(float(m["ecart_cloture_minutes"].abs().median()), 1) if "ecart_cloture_minutes" in m else None,
+        "resultat_total_thybor_rapproches": round(float(m["resultat_thybor"].sum()), 2) if len(m) else None,
+        "resultat_total_reproduction_rapproches": round(float(m["resultat_reproduction"].sum()), 2) if len(m) else None,
+        "detail_rapproches": matched,
         "exemples_seulement_chez_thybor": only_theirs[:10],
+        "exemples_seulement_dans_la_reproduction": only_ours.head(10)[["symbol", "direction", "opened_at", "net_pnl"]].astype(str).to_dict("records") if len(only_ours) else [],
         "lecture": ("une reproduction fidèle rapproche la grande majorité des trades, avec des prix d'entrée proches ; "
                     "un faible taux signale une règle mal comprise (voir les questions A1 à A10)"),
     }
