@@ -1,0 +1,77 @@
+--- ATO_Gold_Pilot.mq5 (0.3.1, protégé, inchangé)
++++ ATO_Gold_Thybor_Backtest.mq5 (édition Thybor)
+@@ -1,4 +1,11 @@
+ //+------------------------------------------------------------------+
++//| ATO_Gold_Thybor_Backtest — ÉDITION DÉRIVÉE de ATO Gold Pilot      |
++//| 0.3.1 (commit 4dfba2b, source e2fcb1cf3884824f), autorisée par    |
++//| écrit le 2026-11-26 pour les backtests de Thybor chez Vantage.     |
++//| Seules différences : reconnaissance du symbole (nom déclaré +     |
++//| propriétés, AtoThyborSymbol.mqh), noms des fichiers communs et    |
++//| commentaire des ordres. Stratégie, taille et risque INCHANGÉS.    |
++//|                                                                   |
+ //| ATO Gold Pilot — the operating version of ATO Gold EA: same       |
+ //| strategy and trades as v0.1.1 (Donchian H1, EMA H4, ATR), plus    |
+ //| panel, status file, equity log, order journal, restart state.     |
+@@ -10,12 +17,13 @@
+ //+------------------------------------------------------------------+
+ #property copyright "AI Trader Optimizer — simulation only"
+ #property version   "0.310"
+-#property description "Techniquement fonctionnel, rentabilité NON démontrée. Strategy Tester uniquement."
++#property description "Edition Thybor de Pilot 0.3.1 : backtest uniquement (Strategy Tester). Rentabilite NON demontree."
+ #include <Trade\Trade.mqh>
+ #include "AtoGoldCore.mqh"
+ #include "AtoPilotCore.mqh"
+-
+-#define ATO_VERSION "0.3.1"
++#include "AtoThyborSymbol.mqh"
++
++#define ATO_VERSION "0.3.1-TB1"
+ #define ATO_STATUS  "Techniquement fonctionnel. Rentabilite NON demontree : perdant en simulation sur 2023 et 2024."
+ 
+ input group "Signal (fixé a priori, non optimisé)"
+@@ -50,16 +58,18 @@
+ input group "Arrêt d'urgence et journal"
+ input string InpEmergencyAt            = "";         // Arrêt d'urgence programmé (AAAA.MM.JJ HH:MM), pour le tester
+ input string InpEmergencyFile          = "ATO\\EMERGENCY_STOP"; // Présence de ce fichier commun = arrêt d'urgence
+-input string InpJournal                = "ATO\\gold_pilot_journal.csv"; // Journal des décisions et des ordres (fichiers communs)
+-input string InpStateFile              = "ATO\\gold_pilot_state.txt";   // État conservé au redémarrage
+-input string InpStatusFile             = "ATO\\gold_pilot_status.json"; // État courant lisible par le tableau de suivi
+-input string InpEquityFile             = "ATO\\gold_pilot_equity.csv";  // Courbe de capital
++input string InpJournal                = "ATO\\gold_thybor_journal.csv"; // Journal des décisions et des ordres (fichiers communs)
++input string InpStateFile              = "ATO\\gold_thybor_state.txt";   // État conservé au redémarrage
++input string InpStatusFile             = "ATO\\gold_thybor_status.json"; // État courant lisible par le tableau de suivi
++input string InpEquityFile             = "ATO\\gold_thybor_equity.csv";  // Courbe de capital
+ input int    InpTimerSeconds           = 5;          // Fréquence du minuteur : arrêt d'urgence et alerte, même sans cotation
+ input int    InpStatusSeconds          = 60;         // Fréquence du fichier d'état et du panneau
+ input int    InpEquityMinutes          = 60;         // Fréquence de la courbe de capital
+ input bool   InpResumeState            = true;       // Reprendre l'état sauvegardé au démarrage
+ input string InpScreenshot             = "";         // Capture du graphique en fin de test visuel (preuve du panneau)
+ input long   InpMagic                  = 20261110;   // Identifiant des positions du robot
++input group "Édition Thybor : instrument"
++input string InpSymbolName             = "XAUUSD";   // Nom EXACT du symbole de l'or chez le courtier (ex. XAUUSD+, XAUUSD.s)
+ input group "Injection de panne (preuve des protections dans le testeur, 0 = aucune)"
+ input int    InpDiagFault              = 0;          // 1 sans budget de risque, 2 stops invalides, 3 position sans stop, 4 liaison coupée le 15 du mois
+ 
+@@ -104,8 +114,9 @@
+       Print("ATO Gold Pilot : réservé au Strategy Tester dans cette version, démarrage refusé.");
+       return(INIT_FAILED);
+      }
+-   string contract = AtoContractBlock(_Symbol, SymbolInfoDouble(_Symbol, SYMBOL_TRADE_CONTRACT_SIZE), SymbolInfoString(_Symbol, SYMBOL_CURRENCY_PROFIT),
+-                                      AccountInfoString(ACCOUNT_CURRENCY), AccountInfoInteger(ACCOUNT_MARGIN_MODE) == ACCOUNT_MARGIN_MODE_RETAIL_HEDGING);
++   string contract = AtoThyborSymbolBlock(_Symbol, InpSymbolName, SymbolInfoString(_Symbol, SYMBOL_CURRENCY_BASE), SymbolInfoString(_Symbol, SYMBOL_CURRENCY_PROFIT),
++                                          SymbolInfoDouble(_Symbol, SYMBOL_TRADE_CONTRACT_SIZE), SymbolInfoInteger(_Symbol, SYMBOL_TRADE_CALC_MODE),
++                                          AccountInfoString(ACCOUNT_CURRENCY), AccountInfoInteger(ACCOUNT_MARGIN_MODE) == ACCOUNT_MARGIN_MODE_RETAIL_HEDGING);
+    if(contract != "")
+      {
+       Print("ATO Gold Pilot : contrat ou compte refusé : ", contract);
+@@ -431,8 +442,8 @@
+       if(InpDiagFault == 3)
+          sl = 0.0;                                    // injected fault: no stop, ManagePositions must close at once
+       Log("ORDER_INTENT", dir, "", lots, entry, sl, tp, (t.ask - t.bid) / _Point, risk, atr, trend, StringFormat("attempt=%d", attempt));
+-      bool sent = dir > 0 ? g_trade.Buy(lots, _Symbol, entry, sl, tp, "ATO-GOLD " + ATO_VERSION)
+-                  : g_trade.Sell(lots, _Symbol, entry, sl, tp, "ATO-GOLD " + ATO_VERSION);
++      bool sent = dir > 0 ? g_trade.Buy(lots, _Symbol, entry, sl, tp, "ATO-GOLD-TB " + ATO_VERSION)
++                  : g_trade.Sell(lots, _Symbol, entry, sl, tp, "ATO-GOLD-TB " + ATO_VERSION);
+       uint rc = g_trade.ResultRetcode();
+       if(sent && (rc == TRADE_RETCODE_DONE || rc == TRADE_RETCODE_DONE_PARTIAL))
+         {
