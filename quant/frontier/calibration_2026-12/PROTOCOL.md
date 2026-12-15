@@ -69,4 +69,7 @@ Tous exigent aussi t ≥ 2,5 (Newey-West, retards automatiques du laboratoire).
 - S5 : la corrélation de 0,6 dans la famille **comprend** le facteur commun de 0,2.
 - S6 : le krach porte 97 % de la variance.
 
-**Écarts :** aucun à ce jour.
+**Écart n° 1, 2026-12-15, décidé après avoir vu les résultats du passage v1, avant le passage v2.**
+- **Défaut.** Dans S4, un coût tiré au-delà de 12,9 de Sharpe annuel rendait négative la variance du bruit des jours actifs, et l'essai devenait NaN. 3 mondes sur 26 000 sont touchés (2 nuls, 1 à s = 1), tous comptés comme « rien d'accepté ».
+- **Conséquence.** Le passage v1 (programme `e742ea4`, empreinte `00abcd3931bbd630`) est **invalide** selon le § 6. Il est conservé dans `INVALID_results_v1/`.
+- **Correction.** La variance du bruit est bornée à zéro pour ces essais, qui restent fortement perdants. Le programme s'arrête désormais si une valeur n'est pas finie. Critères, seuils, graines et scénarios sont inchangés : les 25 997 autres mondes doivent redonner exactement les mêmes lignes, et ce point est vérifié.

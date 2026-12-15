@@ -100,3 +100,10 @@ def test_the_campaign_has_the_announced_size():
     todo = cal.jobs()
     assert len(todo) == len(set(todo)) == 26_000
     assert cal.M == 378 and len(cal.COMBOS) == 12_870
+
+
+@pytest.mark.parametrize("edge, k", [(0, 280), (0, 376), (1, 444)])
+def test_an_extreme_cost_never_produces_an_undefined_return(edge, k):
+    rng = np.random.default_rng(np.random.SeedSequence([cal.SEED, 3, edge, k]))  # worlds that were NaN in the invalid run v1
+    x, sr = cal.world("S4", cal.EDGES[edge], rng)
+    assert np.isfinite(x).all() and sr.min() < -12.9 and np.isfinite(cal.sharpes(x)).all()

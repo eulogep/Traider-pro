@@ -84,7 +84,7 @@ def world(scen: str, edge: float, rng: np.random.Generator) -> tuple[np.ndarray,
         hit = (rng.random((T, len(FAMILIES))) < q)[:, FAM]
         x = (_mix(student, base) - jump * (hit - q)) / math.sqrt(1 + extra)
         active = (rng.random((T, len(FAMILIES))) < p)[:, FAM]
-        scale = np.sqrt((1 - mu ** 2 * (1 / p - 1)) / p)
+        scale = np.sqrt(np.maximum(1 - mu ** 2 * (1 / p - 1), 0.0) / p)  # an extreme cost leaves no noise (deviation 1)
         return active * (scale * x + mu / p), sr
     if scen == "S5":
         phi_h, sd_h, phi = 0.97, 0.1, 0.1
@@ -174,6 +174,8 @@ def one(job: tuple[int, int, int]) -> dict:
     si, ei, k = job
     rng = np.random.default_rng(np.random.SeedSequence([SEED, si, ei, k]))
     x, true = world(SCENARIOS[si], EDGES[ei], rng)
+    if not np.isfinite(x).all():
+        raise ValueError(f"monde non fini : {job}")
     sr = sharpes(x) * math.sqrt(YEAR)
     row = {"scenario": SCENARIOS[si], "edge": EDGES[ei], "world": k, "max_sharpe": round(float(sr.max()), 4)}
     for g, ok in gates(x, rng).items():
