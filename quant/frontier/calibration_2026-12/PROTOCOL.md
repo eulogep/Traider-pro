@@ -63,4 +63,10 @@ Tous exigent aussi t ≥ 2,5 (Newey-West, retards automatiques du laboratoire).
 - Les conclusions valent pour 378 essais et 5 ans. Les mondes simulés ne sont pas le marché.
 
 ## 8. Écarts
-Aucun à ce jour.
+**Précisions de mise en œuvre, 2026-12-15, écrites avant le passage (aucun taux n'a été vu).** Elles ne changent ni les critères ni les seuils.
+- CSCV : 16 blocs de 78 jours, soit 1 248 jours ; les 12 derniers jours ne remplissent pas un bloc et sont laissés de côté pour G2 seulement.
+- S4 : la corrélation de 0,6 dans la famille **comprend** le choc commun.
+- S5 : la corrélation de 0,6 dans la famille **comprend** le facteur commun de 0,2.
+- S6 : le krach porte 97 % de la variance.
+
+**Écarts :** aucun à ce jour.
