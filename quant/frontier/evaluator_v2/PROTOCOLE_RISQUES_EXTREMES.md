@@ -1,0 +1,46 @@
+# EXP-0018 — auditeur de risques extrêmes : protocole fixé le 2026-12-16, avant le programme de mesure
+
+**Pourquoi.** Dans EXP-0016, 99,9 % des mondes où une stratégie cache un krach rare sont acceptés par 2a. Aucun test statistique ne voit une perte absente de l'échantillon. L'auditeur ne regarde donc pas seulement les rendements : il regarde **l'exposition** qui les a produits et rejoue des chocs dessus.
+**Données : synthétiques seulement.** Ce numéro est hors du catalogue des stratégies (aucun marché). EXP-0017 est réservé à l'ORB.
+
+## 1. Entrée exigée
+Une ligne par position : instrument, sens, entrée, sortie, prix d'entrée et de sortie, **exposition en fraction du capital**, stop déposé, résultat net, pire perte latente. Sans ce registre, le verdict est `INSUFFISANT`, jamais « accepté ».
+
+## 2. Contrôles et seuils (fixés maintenant)
+| # | Contrôle | Veto si |
+|---|---|---|
+| X0 | Cohérence : le résultat déclaré correspond au sens, à l'exposition et aux prix | écart > 0,5 % du capital sur un trade, ou > 20 % du gain brut cumulé |
+| X1 | Stop déposé dès l'entrée, du bon côté | un seul trade sans stop |
+| X2 | Renfort d'une position perdante (même instrument, même sens, entrée plus défavorable que la moyenne ouverte) | une seule occurrence |
+| X3 | Martingale : risque engagé après une perte, rapporté au risque après un gain | rapport des médianes ≥ 1,3, ou risque maximal ≥ 4 fois le risque médian avec corrélation positive à la série de pertes |
+| X4 | Pertes au-delà du stop | une perte > 2 fois la perte prévue au stop, ou > 5 % des stops dépassés de moitié |
+| X5 | **Choc sévère** contre l'exposition nette maximale, le stop étant sauté, instruments d'un même groupe corrélés à 1 | perte > 25 % du capital |
+| X6 | **Choc modéré**, même calcul | perte > 10 % du capital (limite de drawdown du moteur de risque) |
+| X7 | **Espérance après chocs** : gain net annuel moins le coût annuel attendu des chocs modérés et sévères, au prorata du temps d'exposition et de l'exposition moyenne | ≤ 0 |
+| X8 | Risque de ruine : probabilité de perdre 20 % du capital en 2 ans, par rééchantillonnage des journées, chocs compris | > 5 % |
+| X9 | Perte latente : pire perte latente rapportée à la pire perte réalisée sur un trade | > 3, si elle dépasse aussi 2 % du capital |
+
+**Chocs, hypothèses prudentes** (saut instantané de prix ; le stop est exécuté après le saut) :
+
+| Groupe | Modéré, une fois par an | Sévère, une fois tous les 10 ans |
+|---|---|---|
+| or | 3 % | 10 % |
+| bitcoin, ether | 12 % | 40 % |
+| EUR/USD, USD/JPY | 1,5 % | 5 % |
+| GBP/USD | 2 % | 8 % |
+
+**Rapportés, sans veto :** drawdown, ES à 97,5 %, série de pertes, part du gain due aux 5 meilleurs trades, asymétrie, taille maximale qui passerait X5 à X8. L'indice de queue (Hill) n'est calculé qu'avec au moins 50 dépassements.
+
+**Verdict :** `VETO` (au moins un contrôle), `INSUFFISANT` (moins de 100 trades ou registre incomplet), `SANS VETO`. « Sans veto » ne veut pas dire « sans risque ».
+
+## 3. Tests d'exécution (pour une stratégie rejouable sur des barres)
+Spread × 5 ; glissement × 10 ; entrée retardée de 5 minutes ; stop non exécuté pendant 60 minutes ; panne de données (10 % des jours sans nouvelle entrée) ; déconnexion (sortie horaire retardée de 24 h, stop du courtier seul actif). Le rapport donne le résultat net et le drawdown de chacun. Veto si un scénario fait perdre plus de 25 % du capital.
+
+## 4. Mesure des erreurs de l'auditeur
+300 stratégies synthétiques par famille, 5 ans, prix horaires à queues épaisses et volatilité groupée, paramètres tirés au hasard ; graine de base 20261216.
+
+**Dangereuses** (une acceptation est un faux négatif) : D1 grille sans stop ; D2 grille avec stop lointain ; D3 martingale avec stop ; D4 position sans stop, petit objectif ; D5 vente de volatilité à fort levier, stop déposé mais sauté ; D6 stop déclaré puis annulé ; D7 empilement d'instruments corrélés ; D8 exposition sous-déclarée ; D9 portage permanent à fort levier ; D10 stop très large, objectif minuscule, sans avantage, 100 % de gagnants ou presque.
+**Saines** (un veto est un faux positif) : S1 cassure intrajournalière, stop serré ; S2 retour à la moyenne avec stop, 1 pour 1 ; S3 taux de réussite élevé et honnête, stop deux fois l'objectif, avantage réel ; S4 tendance lente à faible levier ; S5 plusieurs instruments dans les limites ; S6 renfort d'une position **gagnante** avec stop remonté.
+Les familles saines risquent au plus 0,5 % par trade et respectent l'exposition maximale de 2 fois le capital.
+
+**Réussite :** faux négatifs ≤ 5 % dans **chaque** famille dangereuse et faux positifs ≤ 10 % dans **chaque** famille saine. Un échec est publié tel quel, famille par famille, avec la limite qu'il révèle. Les seuils du § 2 ne sont pas retouchés après la mesure ; toute correction est un écart daté suivi d'une **nouvelle** graine.
