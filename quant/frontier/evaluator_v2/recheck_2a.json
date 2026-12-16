@@ -1,0 +1,195 @@
+{
+ "BTCUSDT_5m_binance": {
+  "trials": 382,
+  "days": 1688,
+  "pass_official": 0,
+  "pass_2a": 0,
+  "t_at_least_2_5": 1,
+  "best_dsr_2a": {
+   "trial": "c308859673834436",
+   "family": "meanrev_boll",
+   "params": {
+    "bar_min": 15,
+    "kind": "boll",
+    "level": 2.0,
+    "max_bars": 24,
+    "stop_k": 0.5,
+    "trend": 200
+   },
+   "t_nw": 2.672,
+   "dsr_official": 0.0,
+   "dsr_2a": 0.2832
+  },
+  "best_t": {
+   "trial": "c308859673834436",
+   "family": "meanrev_boll",
+   "params": {
+    "bar_min": 15,
+    "kind": "boll",
+    "level": 2.0,
+    "max_bars": 24,
+    "stop_k": 0.5,
+    "trend": 200
+   },
+   "t_nw": 2.672,
+   "dsr_official": 0.0,
+   "dsr_2a": 0.2832
+  }
+ },
+ "ETHUSDT_5m_binance": {
+  "trials": 382,
+  "days": 1688,
+  "pass_official": 0,
+  "pass_2a": 0,
+  "t_at_least_2_5": 1,
+  "best_dsr_2a": {
+   "trial": "b1e3afc7f1f627a6",
+   "family": "sweep_ny_asia",
+   "params": {
+    "bar_min": 15,
+    "exit_min": 600,
+    "mode": "confirm",
+    "ref": "ny_late_4",
+    "stop_k": 0.5,
+    "target_r": 1.0,
+    "trig_end": 540,
+    "trig_start": 0
+   },
+   "t_nw": 2.523,
+   "dsr_official": 0.0,
+   "dsr_2a": 0.3299
+  },
+  "best_t": {
+   "trial": "b1e3afc7f1f627a6",
+   "family": "sweep_ny_asia",
+   "params": {
+    "bar_min": 15,
+    "exit_min": 600,
+    "mode": "confirm",
+    "ref": "ny_late_4",
+    "stop_k": 0.5,
+    "target_r": 1.0,
+    "trig_end": 540,
+    "trig_start": 0
+   },
+   "t_nw": 2.523,
+   "dsr_official": 0.0,
+   "dsr_2a": 0.3299
+  }
+ },
+ "FX7_D_ecb": {
+  "trials": 8,
+  "days": 3587,
+  "pass_official": 0,
+  "pass_2a": 0,
+  "t_at_least_2_5": 0,
+  "best_dsr_2a": {
+   "trial": "d39740bc0ab1d2f4",
+   "family": "tsmom_fx",
+   "params": {
+    "lookback": 252,
+    "rebalance": 21,
+    "vol_window": 60
+   },
+   "t_nw": 0.934,
+   "dsr_official": 0.4602,
+   "dsr_2a": 0.2937
+  },
+  "best_t": {
+   "trial": "d39740bc0ab1d2f4",
+   "family": "tsmom_fx",
+   "params": {
+    "lookback": 252,
+    "rebalance": 21,
+    "vol_window": 60
+   },
+   "t_nw": 0.934,
+   "dsr_official": 0.4602,
+   "dsr_2a": 0.2937
+  }
+ },
+ "PF3_XAU_BTC_ETH": {
+  "trials": 378,
+  "days": 2397,
+  "pass_official": 0,
+  "pass_2a": 0,
+  "t_at_least_2_5": 0,
+  "best_dsr_2a": {
+   "trial": "9b9552679e32137a",
+   "family": "imom_asia_london",
+   "params": {
+    "direction": 1,
+    "entry_min": 540,
+    "exit_min": 1170,
+    "ref_min": 0,
+    "sig_min": 540,
+    "stop_k": 1.0,
+    "threshold": 0.25
+   },
+   "t_nw": 2.302,
+   "dsr_official": 0.0,
+   "dsr_2a": 0.2209
+  },
+  "best_t": {
+   "trial": "9b9552679e32137a",
+   "family": "imom_asia_london",
+   "params": {
+    "direction": 1,
+    "entry_min": 540,
+    "exit_min": 1170,
+    "ref_min": 0,
+    "sig_min": 540,
+    "stop_k": 1.0,
+    "threshold": 0.25
+   },
+   "t_nw": 2.302,
+   "dsr_official": 0.0,
+   "dsr_2a": 0.2209
+  }
+ },
+ "XAUUSD_M1_mqdemo": {
+  "trials": 382,
+  "days": 1288,
+  "pass_official": 0,
+  "pass_2a": 0,
+  "t_at_least_2_5": 0,
+  "best_dsr_2a": {
+   "trial": "a27fa3c4e2bdcd10",
+   "family": "imom_asia_london",
+   "params": {
+    "direction": 1,
+    "entry_min": 540,
+    "exit_min": 1170,
+    "ref_min": 0,
+    "sig_min": 540,
+    "stop_k": 1.0,
+    "threshold": 0.0
+   },
+   "t_nw": 2.005,
+   "dsr_official": 0.0,
+   "dsr_2a": 0.1992
+  },
+  "best_t": {
+   "trial": "a9067ccdc7745ebe",
+   "family": "imom_asia_london",
+   "params": {
+    "direction": 1,
+    "entry_min": 540,
+    "exit_min": 1170,
+    "ref_min": -1,
+    "sig_min": 540,
+    "stop_k": 1.0,
+    "threshold": 0.25
+   },
+   "t_nw": 2.195,
+   "dsr_official": 0.0,
+   "dsr_2a": 0.1834
+  }
+ },
+ "_total": {
+  "trials": 1532,
+  "reserved_without_result": 0,
+  "pass_2a": 0,
+  "pass_official": 0
+ }
+}

@@ -1,0 +1,23 @@
+# EXP-0019 — remplacer 2a par une version robuste aux régimes : protocole fixé le 2026-12-16, avant calcul
+
+**Statut : recherche. Rien n'est adopté ici.** Une adoption demande un nouveau contre-audit **et** l'accord du propriétaire. Données synthétiques seulement.
+
+## Idée, fixée par la cause trouvée et non par les chiffres
+Garder la barre de 2a (maximum attendu parmi N essais sans talent) mais mesurer l'incertitude de la moyenne par **blocs longs**, ce qui tient compte de la dépendance dans le temps. Avec B blocs de même longueur, t est la moyenne des blocs divisée par son erreur type ; sa probabilité est lue dans la loi de Student à B − 1 degrés, puis convertie en écart normal z. Un essai passe si t (Newey-West) ≥ 2,5 **et** Φ(z − z*) ≥ 0,90, avec z* = (1 − γ)Φ⁻¹(1 − 1/N) + γΦ⁻¹(1 − 1/(N·e)).
+
+## Candidats, trois et pas un de plus
+R20 (blocs d'environ 63 jours), R60 (21 jours), R120 (10 à 11 jours).
+
+## Étape 1, choix (graine 5001, 1 000 mondes par case, N = 378, T = 1 260)
+Cases : indépendants ; autocorrélation 0,1 et 0,2 ; régimes commun et par essai (persistance 0,98) ; coûts dispersés ; Student à 3 degrés. Détection : un seul essai de Sharpe 2, les autres nuls.
+On retient le candidat dont **toutes** les cases ont ≤ 5 % de faux gagnants et dont la détection est la plus haute. Si aucun ne convient, l'expérience s'arrête.
+
+## Étape 2, confirmation (graine 7001, 2 000 mondes par case, une seule fois, candidat retenu seulement)
+Cases nouvelles : persistance 0,95 et 0,99 ; autocorrélation 0,15 ; N = 50 et 1 532 ; trades sur 5 % des jours ; saut de moyenne unique au milieu de l'échantillon (espérance totale nulle).
+**Réussite :** ≤ 5 % partout et détection d'un Sharpe de 2 ≥ 50 % à N = 378. Sinon, échec publié et protocole d'origine conservé.
+
+## Hors de portée
+Le krach rare (5,7 à 100 % de faux gagnants avec 2a) **ne peut pas** être corrigé par un test sur les rendements. Il relève de l'auditeur de risques extrêmes (EXP-0018), qui a un droit de veto.
+
+## Attente écrite d'avance
+Avec 5 ans et 378 essais, l'arbitrage sera dur : plus de robustesse coûte de la détection. Un échec sur la détection est probable pour R20.

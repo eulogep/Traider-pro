@@ -17,3 +17,26 @@ N ∈ {10 ; 50 ; 378 ; 1 532} ; trades sur au moins 5 % des jours ; autocorréla
 
 ## Vérification formelle des anciens essais
 Les 1 532 essais enregistrés sont rejugés avec 2a depuis leurs séries journalières, dont l'empreinte est contrôlée. **Le résultat ne change aucun verdict officiel** : il vérifie seulement l'affirmation « aucun ancien essai ne passerait ».
+
+---
+
+# Décision — 2026-12-16, après le contre-audit : **2a n'est PAS adoptée**
+
+Le protocole d'origine (D2 = t ≥ 2,5 et Sharpe déflaté ≥ 0,90 avec la variance observée) **reste en vigueur**. 2a reste une lecture exploratoire.
+
+| Case centrale | Faux gagnants avec 2a | Plafond | |
+|---|---|---|---|
+| Essais indépendants, N = 10 à 1 532 | 0,1 à 1,9 % | 5 % | tenu |
+| Trades sur 5 ou 10 % des jours | 0,5 % | 5 % | tenu |
+| Autocorrélation 0,1 | 2,4 % | 5 % | tenu |
+| Coûts dispersés ; asymétrie positive | 0 % | 5 % | tenu |
+| **Régimes à moyenne nulle** (commun ; par essai) | **9,3 % ; 20,0 %** | 5 % | **dépassé** |
+| **Krach visible, 1 par 250 jours** (la moitié ; presque toute la variance) | **5,7 % ; 91 %** | 5 % | **dépassé** |
+| Détection d'un Sharpe de 2 isolé, N = 378 | 62 % | ≥ 50 % | tenu |
+
+- **L'auditeur concluait « confirmé sous conditions ».** La règle écrite avant ses résultats est plus stricte : les régimes sont dans le domaine central. C'est la règle qui tranche.
+- **Contrôle croisé** (`contre_audit_2a/controle_croise.py`, code du projet, autres générateurs, autre graine) : 22,0 % en régimes, 8,0 % à autocorrélation 0,2, 0,2 % sur essais indépendants. Même conclusion.
+- **Cause.** La formule mesure l'incertitude du Sharpe comme si les journées étaient indépendantes. Quand la moyenne change par périodes, l'incertitude réelle est plus grande. La variance observée entre essais (version d'origine) absorbe une partie de cet effet ; 1/T l'ignore.
+- **Ce que l'audit corrige dans EXP-0016.** La détection de 72 % à un Sharpe de 2 supposait une famille de 30 bons essais. Pour **un seul** bon essai, elle est de 62 % à N = 378 et de 44 % à N = 1 532. Les scénarios n'avaient ni régime de moyenne ni autocorrélation au-dessus de 0,1.
+- **Vérification des anciens essais** (`recheck_2a.json`) : **0 sur 1 532** passerait avec 2a ; meilleur Sharpe déflaté 0,33 pour un seuil de 0,90. Ce refus ne prive donc aucune stratégie connue.
+- **Aucun ancien rapport, verdict ou fichier scellé n'est modifié.**
