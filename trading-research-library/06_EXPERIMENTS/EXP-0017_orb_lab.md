@@ -19,4 +19,4 @@
 
 ## Réserves
 - Le gain publié par Zarattini, Barbon et Aziz (2024) vient d'un choix quotidien de 20 actions parmi environ 7 000. **Ce test ne le réfute pas** : il dit que la cassure seule, sur un instrument unique, ne montre rien ici.
-- Le spread de BTC et d'ETH est modélisé. Le Forex n'a pas été testé.
+- Le spread de BTC et d'ETH est modélisé. Le Forex a été testé depuis, dans EXP-0020 (EUR/USD, USD/JPY) : rejeté également.

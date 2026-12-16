@@ -116,7 +116,7 @@ Le testeur utilisait les bougies d'une minute, pas les ticks réels. L'accord pr
 
 ## 7. Limites
 - Un seul fournisseur par marché ; la période s'arrête en 2024 pour l'or et en 2022 pour BTC et ETH.
-- Le Forex n'a pas été testé : le projet n'a pas de données intrajournalières vérifiées pour les paires.
+- Le Forex a depuis été testé sur deux paires : EUR/USD 2017 et USD/JPY 2019, 108 essais, **rejeté lui aussi** (`RAPPORT_ORB_FOREX_2026-12-16.md`, EXP-0020). GBP/USD reste non testé, faute d'export.
 - Le critère D2 est sévère : il peut manquer un avantage faible. Ici, le meilleur t vaut 0,95 : le refus ne tient pas à un seuil trop strict.
 
 ## 8. Reproduire

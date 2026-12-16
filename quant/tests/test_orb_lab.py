@@ -116,7 +116,8 @@ def test_design_is_a_star_within_budget_and_sessions_are_not_neighbours():
         total[hyp["dataset"]] = total.get(hyp["dataset"], 0) + len(configs)
         spec = lab.spec_of(hyp)
         assert all(configs[k]["session"] == configs[0]["session"] for k in lab.neighbours(configs[0], configs, spec))
-    assert total == {"XAUUSD_M1_mqdemo": 96, "BTCUSDT_5m_binance": 54, "ETHUSDT_5m_binance": 54}
+    assert total == {"XAUUSD_M1_mqdemo": 96, "BTCUSDT_5m_binance": 54, "ETHUSDT_5m_binance": 54,
+                     "EURUSD_M1_mqdemo": 54, "USDJPY_M1_mqdemo": 54}      # EXP-0020: three sessions, COMEX is gold only
     assert max(total.values()) <= lab.BUDGET
 
 

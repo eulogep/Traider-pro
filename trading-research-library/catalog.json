@@ -925,6 +925,27 @@
     "RL-0006"
    ],
    "result": "rejetée : 204 essais, aucun candidat ; meilleur t 0,95 (seuil 2,5) ; au coût stressé 29 positifs sur 204 ; taux de réussite à 2 pour 1 toujours sous 50 % (réglages d'au moins 150 trades) ; filtre d'annonces sans effet sur 12 comparaisons ; prototype MT5 : 504 entrées sur 504 identiques à Python"
+  },
+  {
+   "id": "EXP-0020",
+   "title": "Labo ORB étendu au Forex intrajournalier : EUR/USD et USD/JPY",
+   "fiche": "06_EXPERIMENTS/EXP-0020_orb_forex.md",
+   "status": "rejeté",
+   "code_version": "paquet ai_trader_optimizer.orb_lab inchangé, branche lab/evaluator-v2-orb, commit 625aa0d (hypothèses OL-05 et OL-06, avant mesure)",
+   "markets": [
+    "forex"
+   ],
+   "periods": "DEV seulement : EUR/USD 2017 (259 séances), USD/JPY 2019 (258 séances) ; une seule année par paire, aucune période hors échantillon définissable",
+   "costs": "nominal, stressé (décision) et sévère ; spread OBSERVÉ dans les barres (médiane 0,7 et 0,8 pip) ; aucune commission modélisée, inconnue pour ce serveur",
+   "metrics": "critères D1 à D8 d'origine, D9 et D10, aucun seuil assoupli ; filtre d'actualités non testable (calendrier 2020-2024 contre données 2017 et 2019)",
+   "concepts": [
+    "C-OPENING-RANGE-BREAKOUT",
+    "C-SESSION-EFFECTS"
+   ],
+   "resources": [
+    "RL-0006"
+   ],
+   "result": "rejetée : 108 essais, aucun candidat ; meilleur t 0,20 sur EUR/USD et 1,30 sur USD/JPY (seuil 2,5) ; au coût stressé 1 positif sur 54 par paire, 0 au coût sévère ; le meilleur Sharpe observé (0,18 et 1,50) est INFÉRIEUR au maximum attendu par chance (2,63 et 4,46) ; une seule configuration sur 108 atteint 50 % de réussite à 2 pour 1 (USD/JPY Tokyo, volume relatif ≥ 1,5 : 55 % sur 44 trades, t 1,30, −6,2 % au coût sévère) ; D10 non évalué faute d'hypothèse de choc pour le forex ; GBP/USD non testé, aucun export disponible"
   }
  ]
 }

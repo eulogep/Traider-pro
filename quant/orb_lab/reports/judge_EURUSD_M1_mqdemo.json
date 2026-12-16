@@ -1,0 +1,4243 @@
+{
+ "dataset": "EURUSD_M1_mqdemo",
+ "role": "dev",
+ "n_trials_counted": 54,
+ "orb_trials": 54,
+ "frontier_trials": 0,
+ "expected_max_sharpe_ann": 2.633,
+ "families": {
+  "orb_classic_EURUSD / london": {
+   "trials": 18,
+   "walk_forward": {
+    "net_pct": 0.0,
+    "t_nw": 0.0,
+    "years": []
+   },
+   "positive": 1
+  },
+  "orb_classic_EURUSD / tokyo": {
+   "trials": 18,
+   "walk_forward": {
+    "net_pct": 0.0,
+    "t_nw": 0.0,
+    "years": []
+   },
+   "positive": 0
+  },
+  "orb_classic_EURUSD / us": {
+   "trials": 18,
+   "walk_forward": {
+    "net_pct": 0.0,
+    "t_nw": 0.0,
+    "years": []
+   },
+   "positive": 0
+  }
+ },
+ "candidates": [],
+ "rows": [
+  {
+   "trial": "85016e3efc628d4a",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 60,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": true,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0063,
+   "dsr_2a_exploratory": 0.0166,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": 1.672
+    },
+    "days": 259,
+    "exits": {
+     "stop": 116,
+     "target": 47,
+     "time": 82
+    },
+    "first_half_pct": -7.3105,
+    "max_dd_pct": 8.6849,
+    "mean_r": 0.01365,
+    "net_pct": 1.6721,
+    "profit_factor": 1.0267,
+    "second_half_pct": 8.9825,
+    "sharpe_ann": 0.178,
+    "sortino_ann": 0.714,
+    "t_nw": 0.197,
+    "trades": 245,
+    "win_rate": 0.4286,
+    "worst_day_pct": -0.5242,
+    "years": 1,
+    "years_positive": 1
+   },
+   "nominal": {
+    "net_pct": 7.3463,
+    "t_nw": 0.861,
+    "trades": 245
+   },
+   "severe": {
+    "net_pct": -25.7335,
+    "t_nw": -2.894,
+    "trades": 245
+   },
+   "placebo_pct": 85.3,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.8959,
+    "avg_win_r": 1.2264
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "0805e06ebeb366cc",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 1.0,
+    "session": "london",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": true,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0007,
+   "dsr_2a_exploratory": 0.0023,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -5.039
+    },
+    "days": 259,
+    "exits": {
+     "stop": 107,
+     "target": 45,
+     "time": 14
+    },
+    "first_half_pct": -0.6074,
+    "max_dd_pct": 11.3105,
+    "mean_r": -0.06071,
+    "net_pct": -5.0387,
+    "profit_factor": 0.9087,
+    "second_half_pct": -4.4312,
+    "sharpe_ann": -0.57,
+    "sortino_ann": -10.669,
+    "t_nw": -0.547,
+    "trades": 166,
+    "win_rate": 0.3494,
+    "worst_day_pct": -0.5333,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": 2.9994,
+    "t_nw": 0.302,
+    "trades": 166
+   },
+   "severe": {
+    "net_pct": -31.0067,
+    "t_nw": -3.749,
+    "trades": 166
+   },
+   "placebo_pct": 60.7,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0224,
+    "avg_win_r": 1.73
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "ad26384a7b4a3e9a",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "0.25",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0004,
+   "dsr_2a_exploratory": 0.0013,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -6.907
+    },
+    "days": 259,
+    "exits": {
+     "stop": 124,
+     "target": 38,
+     "time": 86
+    },
+    "first_half_pct": -12.0564,
+    "max_dd_pct": 16.1167,
+    "mean_r": -0.0557,
+    "net_pct": -6.9071,
+    "profit_factor": 0.8979,
+    "second_half_pct": 5.1493,
+    "sharpe_ann": -0.748,
+    "sortino_ann": -2.919,
+    "t_nw": -0.678,
+    "trades": 248,
+    "win_rate": 0.3871,
+    "worst_day_pct": -0.5132,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": 1.8368,
+    "t_nw": 0.182,
+    "trades": 248
+   },
+   "severe": {
+    "net_pct": -34.2011,
+    "t_nw": -3.403,
+    "trades": 248
+   },
+   "placebo_pct": 91.1,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.89,
+    "avg_win_r": 1.2652
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "a47bef32b7b514cb",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 30,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0003,
+   "dsr_2a_exploratory": 0.0009,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -9.069
+    },
+    "days": 259,
+    "exits": {
+     "stop": 149,
+     "target": 58,
+     "time": 40
+    },
+    "first_half_pct": -5.1686,
+    "max_dd_pct": 12.9217,
+    "mean_r": -0.07344,
+    "net_pct": -9.0695,
+    "profit_factor": 0.883,
+    "second_half_pct": -3.9009,
+    "sharpe_ann": -0.883,
+    "sortino_ann": -5.623,
+    "t_nw": -0.995,
+    "trades": 247,
+    "win_rate": 0.3563,
+    "worst_day_pct": -0.5385,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": 6.3157,
+    "t_nw": 0.666,
+    "trades": 247
+   },
+   "severe": {
+    "net_pct": -46.027,
+    "t_nw": -5.122,
+    "trades": 247
+   },
+   "placebo_pct": 75.1,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.004,
+    "avg_loss_r": -0.9752,
+    "avg_win_r": 1.5558
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "cad5e7c5b5221499",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 1.0,
+    "session": "us",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0001,
+   "dsr_2a_exploratory": 0.0005,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -9.787
+    },
+    "days": 259,
+    "exits": {
+     "stop": 114,
+     "target": 43,
+     "time": 19
+    },
+    "first_half_pct": -8.3404,
+    "max_dd_pct": 13.1184,
+    "mean_r": -0.11122,
+    "net_pct": -9.787,
+    "profit_factor": 0.8357,
+    "second_half_pct": -1.4466,
+    "sharpe_ann": -1.092,
+    "sortino_ann": -6.051,
+    "t_nw": -1.081,
+    "trades": 176,
+    "win_rate": 0.3125,
+    "worst_day_pct": -0.5474,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": 6.6723,
+    "t_nw": 0.704,
+    "trades": 176
+   },
+   "severe": {
+    "net_pct": -51.3169,
+    "t_nw": -5.309,
+    "trades": 176
+   },
+   "placebo_pct": 93.5,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9848,
+    "avg_win_r": 1.8106
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "6a972571ce9a1d0d",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "candle",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 5,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "0.1",
+    "target_r": 0.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0004,
+   "dsr_2a_exploratory": 0.0011,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -20.806
+    },
+    "days": 259,
+    "exits": {
+     "stop": 189,
+     "time": 38
+    },
+    "first_half_pct": -21.812,
+    "max_dd_pct": 30.6664,
+    "mean_r": -0.18331,
+    "net_pct": -20.8059,
+    "profit_factor": 0.7898,
+    "second_half_pct": 1.0061,
+    "sharpe_ann": -1.148,
+    "sortino_ann": -53.883,
+    "t_nw": -1.126,
+    "trades": 227,
+    "win_rate": 0.163,
+    "worst_day_pct": -0.5329,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": 5.481,
+    "t_nw": 0.282,
+    "trades": 227
+   },
+   "severe": {
+    "net_pct": -82.2357,
+    "t_nw": -5.075,
+    "trades": 227
+   },
+   "placebo_pct": 83.0,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0419,
+    "avg_win_r": 4.2255
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "0ddf4d16983ec1ce",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "0.25",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0001,
+   "dsr_2a_exploratory": 0.0004,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -11.164
+    },
+    "days": 259,
+    "exits": {
+     "stop": 150,
+     "target": 55,
+     "time": 43
+    },
+    "first_half_pct": -3.5802,
+    "max_dd_pct": 16.6976,
+    "mean_r": -0.09003,
+    "net_pct": -11.1643,
+    "profit_factor": 0.8561,
+    "second_half_pct": -7.5841,
+    "sharpe_ann": -1.105,
+    "sortino_ann": -7.112,
+    "t_nw": -1.231,
+    "trades": 248,
+    "win_rate": 0.3548,
+    "worst_day_pct": -0.5132,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -1.3927,
+    "t_nw": -0.151,
+    "trades": 248
+   },
+   "severe": {
+    "net_pct": -36.7792,
+    "t_nw": -4.029,
+    "trades": 248
+   },
+   "placebo_pct": 18.5,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.97,
+    "avg_win_r": 1.5098
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "6f6effe2ff162c80",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 1.5,
+    "session": "us",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": false,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": true,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0001,
+   "dsr_2a_exploratory": 0.0005,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -4.554
+    },
+    "days": 259,
+    "exits": {
+     "stop": 27,
+     "target": 6,
+     "time": 8
+    },
+    "first_half_pct": -0.7647,
+    "max_dd_pct": 5.3836,
+    "mean_r": -0.22214,
+    "net_pct": -4.5539,
+    "profit_factor": 0.6724,
+    "second_half_pct": -3.7893,
+    "sharpe_ann": -1.144,
+    "sortino_ann": -2.34,
+    "t_nw": -1.282,
+    "trades": 41,
+    "win_rate": 0.2927,
+    "worst_day_pct": -0.5205,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -1.4104,
+    "t_nw": -0.366,
+    "trades": 41
+   },
+   "severe": {
+    "net_pct": -9.8348,
+    "t_nw": -2.736,
+    "trades": 41
+   },
+   "placebo_pct": 21.0,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9587,
+    "avg_win_r": 1.5579
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "00347844b481877f",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "range",
+    "target_r": 1.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0002,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -10.186
+    },
+    "days": 259,
+    "exits": {
+     "stop": 129,
+     "target": 114,
+     "time": 5
+    },
+    "first_half_pct": -11.1273,
+    "max_dd_pct": 18.7668,
+    "mean_r": -0.08215,
+    "net_pct": -10.1861,
+    "profit_factor": 0.8487,
+    "second_half_pct": 0.9411,
+    "sharpe_ann": -1.264,
+    "sortino_ann": -8.242,
+    "t_nw": -1.302,
+    "trades": 248,
+    "win_rate": 0.4637,
+    "worst_day_pct": -0.5655,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": 8.4771,
+    "t_nw": 1.12,
+    "trades": 248
+   },
+   "severe": {
+    "net_pct": -68.683,
+    "t_nw": -7.925,
+    "trades": 248
+   },
+   "placebo_pct": 93.4,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0126,
+    "avg_win_r": 0.9939
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "50d6aa3652f94e77",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 1.5,
+    "session": "tokyo",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": false,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": true,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0001,
+   "dsr_2a_exploratory": 0.0004,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -4.722
+    },
+    "days": 259,
+    "exits": {
+     "stop": 24,
+     "target": 7,
+     "time": 11
+    },
+    "first_half_pct": -4.4965,
+    "max_dd_pct": 7.7228,
+    "mean_r": -0.22485,
+    "net_pct": -4.7219,
+    "profit_factor": 0.6544,
+    "second_half_pct": -0.2254,
+    "sharpe_ann": -1.209,
+    "sortino_ann": -2.274,
+    "t_nw": -1.316,
+    "trades": 42,
+    "win_rate": 0.3095,
+    "worst_day_pct": -0.5294,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -1.4343,
+    "t_nw": -0.413,
+    "trades": 42
+   },
+   "severe": {
+    "net_pct": -14.9805,
+    "t_nw": -3.654,
+    "trades": 42
+   },
+   "placebo_pct": 54.3,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9423,
+    "avg_win_r": 1.3756
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "b4b0a82d3cd643b2",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "range",
+    "target_r": 0.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0003,
+   "dsr_2a_exploratory": 0.0009,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -20.285
+    },
+    "days": 259,
+    "exits": {
+     "stop": 189,
+     "time": 59
+    },
+    "first_half_pct": -12.7012,
+    "max_dd_pct": 23.0298,
+    "mean_r": -0.16359,
+    "net_pct": -20.285,
+    "profit_factor": 0.7927,
+    "second_half_pct": -7.5838,
+    "sharpe_ann": -1.241,
+    "sortino_ann": -19.325,
+    "t_nw": -1.321,
+    "trades": 248,
+    "win_rate": 0.2218,
+    "worst_day_pct": -0.5517,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -2.317,
+    "t_nw": -0.135,
+    "trades": 248
+   },
+   "severe": {
+    "net_pct": -59.6179,
+    "t_nw": -4.167,
+    "trades": 248
+   },
+   "placebo_pct": 44.7,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0142,
+    "avg_win_r": 2.8211
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "e2badf39a71b6a55",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 1.5,
+    "session": "london",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": false,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": true,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0002,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -6.093
+    },
+    "days": 259,
+    "exits": {
+     "stop": 30,
+     "target": 7,
+     "time": 7
+    },
+    "first_half_pct": -1.0104,
+    "max_dd_pct": 7.041,
+    "mean_r": -0.27697,
+    "net_pct": -6.0933,
+    "profit_factor": 0.608,
+    "second_half_pct": -5.0829,
+    "sharpe_ann": -1.504,
+    "sortino_ann": -7.111,
+    "t_nw": -1.41,
+    "trades": 44,
+    "win_rate": 0.2955,
+    "worst_day_pct": -0.5231,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -3.9762,
+    "t_nw": -0.854,
+    "trades": 44
+   },
+   "severe": {
+    "net_pct": -10.9379,
+    "t_nw": -2.317,
+    "trades": 44
+   },
+   "placebo_pct": 49.1,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0028,
+    "avg_win_r": 1.4538
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "477e39050bc5f726",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "range",
+    "target_r": 0.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0001,
+   "dsr_2a_exploratory": 0.0005,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -22.835
+    },
+    "days": 259,
+    "exits": {
+     "stop": 184,
+     "time": 64
+    },
+    "first_half_pct": -17.5956,
+    "max_dd_pct": 25.6275,
+    "mean_r": -0.18415,
+    "net_pct": -22.8352,
+    "profit_factor": 0.7637,
+    "second_half_pct": -5.2396,
+    "sharpe_ann": -1.522,
+    "sortino_ann": -17.003,
+    "t_nw": -1.478,
+    "trades": 248,
+    "win_rate": 0.2258,
+    "worst_day_pct": -0.5655,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -0.9234,
+    "t_nw": -0.055,
+    "trades": 248
+   },
+   "severe": {
+    "net_pct": -82.9992,
+    "t_nw": -6.812,
+    "trades": 248
+   },
+   "placebo_pct": 86.3,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0067,
+    "avg_win_r": 2.6361
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "46eef0bcffe50901",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "tokyo",
+    "stop": "0.25",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0001,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -9.448
+    },
+    "days": 259,
+    "exits": {
+     "stop": 52,
+     "target": 9,
+     "time": 186
+    },
+    "first_half_pct": -9.1026,
+    "max_dd_pct": 15.3227,
+    "mean_r": -0.0765,
+    "net_pct": -9.4478,
+    "profit_factor": 0.7739,
+    "second_half_pct": -0.3453,
+    "sharpe_ann": -1.575,
+    "sortino_ann": -3.109,
+    "t_nw": -1.573,
+    "trades": 247,
+    "win_rate": 0.4453,
+    "worst_day_pct": -0.5132,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": 1.7103,
+    "t_nw": 0.299,
+    "trades": 247
+   },
+   "severe": {
+    "net_pct": -37.0343,
+    "t_nw": -5.878,
+    "trades": 247
+   },
+   "placebo_pct": 79.9,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.6145,
+    "avg_win_r": 0.588
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "75a0283cb202e245",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 1,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": false,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0001,
+   "dsr_2a_exploratory": 0.0002,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -8.889
+    },
+    "days": 259,
+    "exits": {
+     "stop": 61,
+     "target": 22,
+     "time": 2
+    },
+    "first_half_pct": -0.7744,
+    "max_dd_pct": 12.3274,
+    "mean_r": -0.20915,
+    "net_pct": -8.8889,
+    "profit_factor": 0.717,
+    "second_half_pct": -8.1145,
+    "sharpe_ann": -1.419,
+    "sortino_ann": -91.951,
+    "t_nw": -1.575,
+    "trades": 85,
+    "win_rate": 0.2824,
+    "worst_day_pct": -0.5366,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": 0.3263,
+    "t_nw": 0.055,
+    "trades": 85
+   },
+   "severe": {
+    "net_pct": -20.7142,
+    "t_nw": -3.48,
+    "trades": 85
+   },
+   "placebo_pct": 28.8,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0298,
+    "avg_win_r": 1.8766
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "ea82df5d98d0a8e4",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "range",
+    "target_r": 3.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0001,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -19.617
+    },
+    "days": 259,
+    "exits": {
+     "stop": 175,
+     "target": 34,
+     "time": 39
+    },
+    "first_half_pct": -17.1853,
+    "max_dd_pct": 22.5236,
+    "mean_r": -0.1582,
+    "net_pct": -19.6171,
+    "profit_factor": 0.7866,
+    "second_half_pct": -2.4318,
+    "sharpe_ann": -1.632,
+    "sortino_ann": -14.285,
+    "t_nw": -1.643,
+    "trades": 248,
+    "win_rate": 0.2621,
+    "worst_day_pct": -0.5655,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": 4.8468,
+    "t_nw": 0.374,
+    "trades": 248
+   },
+   "severe": {
+    "net_pct": -85.3708,
+    "t_nw": -8.569,
+    "trades": 248
+   },
+   "placebo_pct": 91.7,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0046,
+    "avg_win_r": 2.2247
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "bbbd64dd26d91e68",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 1
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0001,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -17.057
+    },
+    "days": 259,
+    "exits": {
+     "stop": 164,
+     "target": 62,
+     "time": 19
+    },
+    "first_half_pct": -14.9169,
+    "max_dd_pct": 20.314,
+    "mean_r": -0.13924,
+    "net_pct": -17.057,
+    "profit_factor": 0.8013,
+    "second_half_pct": -2.1401,
+    "sharpe_ann": -1.602,
+    "sortino_ann": -12.331,
+    "t_nw": -1.661,
+    "trades": 245,
+    "win_rate": 0.302,
+    "worst_day_pct": -0.5655,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": 8.6829,
+    "t_nw": 0.776,
+    "trades": 245
+   },
+   "severe": {
+    "net_pct": -79.3753,
+    "t_nw": -7.937,
+    "trades": 245
+   },
+   "placebo_pct": 92.9,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0041,
+    "avg_win_r": 1.8592
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "f548f68bbc7ee7d1",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "candle",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 5,
+    "rvol": 1.0,
+    "session": "london",
+    "stop": "0.1",
+    "target_r": 0.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0001,
+   "dsr_2a_exploratory": 0.0003,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -27.242
+    },
+    "days": 259,
+    "exits": {
+     "stop": 145,
+     "time": 19
+    },
+    "first_half_pct": -3.1568,
+    "max_dd_pct": 32.7164,
+    "mean_r": -0.33222,
+    "net_pct": -27.2417,
+    "profit_factor": 0.6409,
+    "second_half_pct": -24.0849,
+    "sharpe_ann": -1.866,
+    "sortino_ann": -45.389,
+    "t_nw": -1.789,
+    "trades": 164,
+    "win_rate": 0.1098,
+    "worst_day_pct": -0.5323,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -12.6825,
+    "t_nw": -0.796,
+    "trades": 164
+   },
+   "severe": {
+    "net_pct": -78.9159,
+    "t_nw": -7.631,
+    "trades": 164
+   },
+   "placebo_pct": 21.4,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0391,
+    "avg_win_r": 5.4012
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "71268a5fdd4e3ada",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "candle",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 5,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "0.1",
+    "target_r": 0.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0001,
+   "dsr_2a_exploratory": 0.0002,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -35.288
+    },
+    "days": 259,
+    "exits": {
+     "stop": 209,
+     "time": 29
+    },
+    "first_half_pct": -7.2738,
+    "max_dd_pct": 40.8945,
+    "mean_r": -0.29654,
+    "net_pct": -35.288,
+    "profit_factor": 0.6772,
+    "second_half_pct": -28.0142,
+    "sharpe_ann": -1.962,
+    "sortino_ann": -70.31,
+    "t_nw": -1.805,
+    "trades": 238,
+    "win_rate": 0.1176,
+    "worst_day_pct": -0.5441,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -14.9214,
+    "t_nw": -0.735,
+    "trades": 238
+   },
+   "severe": {
+    "net_pct": -105.2343,
+    "t_nw": -7.92,
+    "trades": 238
+   },
+   "placebo_pct": 24.0,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0411,
+    "avg_win_r": 5.2877
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "76052d2c75fbf48f",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0001,
+   "plateau": "0/12",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -18.694
+    },
+    "days": 259,
+    "exits": {
+     "stop": 167,
+     "target": 62,
+     "time": 19
+    },
+    "first_half_pct": -15.4643,
+    "max_dd_pct": 20.8614,
+    "mean_r": -0.15076,
+    "net_pct": -18.6942,
+    "profit_factor": 0.7863,
+    "second_half_pct": -3.2299,
+    "sharpe_ann": -1.75,
+    "sortino_ann": -13.602,
+    "t_nw": -1.812,
+    "trades": 248,
+    "win_rate": 0.2984,
+    "worst_day_pct": -0.5655,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": 7.1829,
+    "t_nw": 0.637,
+    "trades": 248
+   },
+   "severe": {
+    "net_pct": -81.926,
+    "t_nw": -8.101,
+    "trades": 248
+   },
+   "placebo_pct": 87.8,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0056,
+    "avg_win_r": 1.8592
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "6dd3cf332e7197eb",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "close5",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -19.064
+    },
+    "days": 259,
+    "exits": {
+     "stop": 164,
+     "target": 59,
+     "time": 25
+    },
+    "first_half_pct": -6.5319,
+    "max_dd_pct": 21.8131,
+    "mean_r": -0.15374,
+    "net_pct": -19.0642,
+    "profit_factor": 0.7771,
+    "second_half_pct": -12.5324,
+    "sharpe_ann": -1.829,
+    "sortino_ann": -16.795,
+    "t_nw": -1.965,
+    "trades": 248,
+    "win_rate": 0.3105,
+    "worst_day_pct": -0.5385,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -2.3589,
+    "t_nw": -0.237,
+    "trades": 248
+   },
+   "severe": {
+    "net_pct": -57.2909,
+    "t_nw": -6.072,
+    "trades": 248
+   },
+   "placebo_pct": 48.1,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0005,
+    "avg_win_r": 1.7268
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "d6f12626cf86d5b9",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 1,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": false,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -16.282
+    },
+    "days": 259,
+    "exits": {
+     "stop": 89,
+     "target": 27,
+     "time": 8
+    },
+    "first_half_pct": -11.6538,
+    "max_dd_pct": 16.7526,
+    "mean_r": -0.26261,
+    "net_pct": -16.2816,
+    "profit_factor": 0.6491,
+    "second_half_pct": -4.6278,
+    "sharpe_ann": -2.221,
+    "sortino_ann": -12.409,
+    "t_nw": -2.052,
+    "trades": 124,
+    "win_rate": 0.2581,
+    "worst_day_pct": -0.5485,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -7.0989,
+    "t_nw": -0.914,
+    "trades": 124
+   },
+   "severe": {
+    "net_pct": -41.7852,
+    "t_nw": -5.213,
+    "trades": 124
+   },
+   "placebo_pct": 37.9,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0086,
+    "avg_win_r": 1.8821
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "0f29f3f69cbcdbaa",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "range",
+    "target_r": 3.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -25.609
+    },
+    "days": 259,
+    "exits": {
+     "stop": 182,
+     "target": 36,
+     "time": 30
+    },
+    "first_half_pct": -12.5064,
+    "max_dd_pct": 27.1095,
+    "mean_r": -0.20653,
+    "net_pct": -25.6095,
+    "profit_factor": 0.7283,
+    "second_half_pct": -13.1031,
+    "sharpe_ann": -2.144,
+    "sortino_ann": -23.964,
+    "t_nw": -2.076,
+    "trades": 248,
+    "win_rate": 0.25,
+    "worst_day_pct": -0.5517,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -9.815,
+    "t_nw": -0.741,
+    "trades": 248
+   },
+   "severe": {
+    "net_pct": -61.691,
+    "t_nw": -5.422,
+    "trades": 248
+   },
+   "placebo_pct": 42.7,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.004,
+    "avg_loss_r": -1.0133,
+    "avg_win_r": 2.2139
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "8cf32258e0ac0fbd",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 1,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": false,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -12.734
+    },
+    "days": 259,
+    "exits": {
+     "stop": 60,
+     "target": 16,
+     "time": 9
+    },
+    "first_half_pct": -6.1654,
+    "max_dd_pct": 13.4037,
+    "mean_r": -0.29963,
+    "net_pct": -12.7341,
+    "profit_factor": 0.5957,
+    "second_half_pct": -6.5687,
+    "sharpe_ann": -2.167,
+    "sortino_ann": -7.305,
+    "t_nw": -2.08,
+    "trades": 85,
+    "win_rate": 0.2471,
+    "worst_day_pct": -0.5655,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -6.2974,
+    "t_nw": -0.923,
+    "trades": 85
+   },
+   "severe": {
+    "net_pct": -31.318,
+    "t_nw": -4.645,
+    "trades": 85
+   },
+   "placebo_pct": 60.1,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9842,
+    "avg_win_r": 1.7868
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "f6afc5c2f1b6e9bd",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "candle",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 5,
+    "rvol": 0.0,
+    "session": "tokyo",
+    "stop": "0.1",
+    "target_r": 0.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -25.192
+    },
+    "days": 259,
+    "exits": {
+     "stop": 152,
+     "time": 77
+    },
+    "first_half_pct": -25.0846,
+    "max_dd_pct": 29.931,
+    "mean_r": -0.22002,
+    "net_pct": -25.1918,
+    "profit_factor": 0.6934,
+    "second_half_pct": -0.1072,
+    "sharpe_ann": -2.238,
+    "sortino_ann": -16.002,
+    "t_nw": -2.119,
+    "trades": 229,
+    "win_rate": 0.2795,
+    "worst_day_pct": -0.7471,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -2.8723,
+    "t_nw": -0.223,
+    "trades": 229
+   },
+   "severe": {
+    "net_pct": -90.5843,
+    "t_nw": -8.881,
+    "trades": 229
+   },
+   "placebo_pct": 98.1,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9958,
+    "avg_win_r": 1.7801
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "d0918cc6131e5753",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "candle",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 5,
+    "rvol": 1.0,
+    "session": "tokyo",
+    "stop": "0.1",
+    "target_r": 0.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": false,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -17.506
+    },
+    "days": 259,
+    "exits": {
+     "stop": 90,
+     "time": 47
+    },
+    "first_half_pct": -11.7543,
+    "max_dd_pct": 17.506,
+    "mean_r": -0.25556,
+    "net_pct": -17.506,
+    "profit_factor": 0.6389,
+    "second_half_pct": -5.7517,
+    "sharpe_ann": -2.171,
+    "sortino_ann": -12.399,
+    "t_nw": -2.167,
+    "trades": 137,
+    "win_rate": 0.292,
+    "worst_day_pct": -0.5329,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -1.9201,
+    "t_nw": -0.204,
+    "trades": 137
+   },
+   "severe": {
+    "net_pct": -53.8064,
+    "t_nw": -6.896,
+    "trades": 137
+   },
+   "placebo_pct": 94.9,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9995,
+    "avg_win_r": 1.5484
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "0e5508bf60e7e58b",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 5,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -26.358
+    },
+    "days": 259,
+    "exits": {
+     "stop": 179,
+     "target": 67,
+     "time": 2
+    },
+    "first_half_pct": -8.5998,
+    "max_dd_pct": 34.5213,
+    "mean_r": -0.21257,
+    "net_pct": -26.3581,
+    "profit_factor": 0.7195,
+    "second_half_pct": -17.7584,
+    "sharpe_ann": -2.431,
+    "sortino_ann": -148.894,
+    "t_nw": -2.273,
+    "trades": 248,
+    "win_rate": 0.2782,
+    "worst_day_pct": -0.5659,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": 0.6858,
+    "t_nw": 0.05,
+    "trades": 248
+   },
+   "severe": {
+    "net_pct": -97.3415,
+    "t_nw": -8.534,
+    "trades": 248
+   },
+   "placebo_pct": 28.7,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0498,
+    "avg_win_r": 1.9593
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "7971b2a6f074a1ca",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/12",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -24.132
+    },
+    "days": 259,
+    "exits": {
+     "stop": 173,
+     "target": 60,
+     "time": 15
+    },
+    "first_half_pct": -12.0791,
+    "max_dd_pct": 27.0088,
+    "mean_r": -0.19462,
+    "net_pct": -24.1324,
+    "profit_factor": 0.7304,
+    "second_half_pct": -12.0533,
+    "sharpe_ann": -2.302,
+    "sortino_ann": -62.148,
+    "t_nw": -2.292,
+    "trades": 248,
+    "win_rate": 0.2984,
+    "worst_day_pct": -0.5517,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -3.5811,
+    "t_nw": -0.32,
+    "trades": 248
+   },
+   "severe": {
+    "net_pct": -62.0279,
+    "t_nw": -6.211,
+    "trades": 248
+   },
+   "placebo_pct": 30.4,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0287,
+    "avg_win_r": 1.7666
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "cbd7859d70b94186",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 1
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -24.132
+    },
+    "days": 259,
+    "exits": {
+     "stop": 173,
+     "target": 60,
+     "time": 15
+    },
+    "first_half_pct": -12.0791,
+    "max_dd_pct": 27.0088,
+    "mean_r": -0.19462,
+    "net_pct": -24.1324,
+    "profit_factor": 0.7304,
+    "second_half_pct": -12.0533,
+    "sharpe_ann": -2.302,
+    "sortino_ann": -62.148,
+    "t_nw": -2.292,
+    "trades": 248,
+    "win_rate": 0.2984,
+    "worst_day_pct": -0.5517,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -3.5811,
+    "t_nw": -0.32,
+    "trades": 248
+   },
+   "severe": {
+    "net_pct": -62.0279,
+    "t_nw": -6.211,
+    "trades": 248
+   },
+   "placebo_pct": 32.4,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0287,
+    "avg_win_r": 1.7666
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "ef95ab90271a4dba",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 1.0,
+    "session": "tokyo",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -19.243
+    },
+    "days": 259,
+    "exits": {
+     "stop": 97,
+     "target": 29,
+     "time": 30
+    },
+    "first_half_pct": -15.6536,
+    "max_dd_pct": 26.1813,
+    "mean_r": -0.24671,
+    "net_pct": -19.2432,
+    "profit_factor": 0.6423,
+    "second_half_pct": -3.5896,
+    "sharpe_ann": -2.489,
+    "sortino_ann": -11.743,
+    "t_nw": -2.34,
+    "trades": 156,
+    "win_rate": 0.3013,
+    "worst_day_pct": -0.556,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -3.1001,
+    "t_nw": -0.376,
+    "trades": 156
+   },
+   "severe": {
+    "net_pct": -68.4437,
+    "t_nw": -8.84,
+    "trades": 156
+   },
+   "placebo_pct": 88.3,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9872,
+    "avg_win_r": 1.4705
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "0b96b023f7939f1c",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "candle",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 5,
+    "rvol": 1.0,
+    "session": "us",
+    "stop": "0.1",
+    "target_r": 0.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0001,
+   "dsr_2a_exploratory": 0.0004,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -28.676
+    },
+    "days": 259,
+    "exits": {
+     "stop": 133,
+     "time": 21
+    },
+    "first_half_pct": -17.9535,
+    "max_dd_pct": 34.9607,
+    "mean_r": -0.37242,
+    "net_pct": -28.6763,
+    "profit_factor": 0.5885,
+    "second_half_pct": -10.7228,
+    "sharpe_ann": -2.205,
+    "sortino_ann": -62.546,
+    "t_nw": -2.35,
+    "trades": 154,
+    "win_rate": 0.1299,
+    "worst_day_pct": -0.5323,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -11.5677,
+    "t_nw": -0.859,
+    "trades": 154
+   },
+   "severe": {
+    "net_pct": -64.0152,
+    "t_nw": -5.79,
+    "trades": 154
+   },
+   "placebo_pct": 40.3,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0402,
+    "avg_win_r": 4.1018
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "a8ff0dda1b2555b1",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "candle",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -23.48
+    },
+    "days": 259,
+    "exits": {
+     "stop": 152,
+     "target": 50,
+     "time": 23
+    },
+    "first_half_pct": -20.7213,
+    "max_dd_pct": 26.8542,
+    "mean_r": -0.20871,
+    "net_pct": -23.4804,
+    "profit_factor": 0.7072,
+    "second_half_pct": -2.759,
+    "sharpe_ann": -2.388,
+    "sortino_ann": -14.849,
+    "t_nw": -2.487,
+    "trades": 225,
+    "win_rate": 0.2844,
+    "worst_day_pct": -0.6778,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": 0.066,
+    "t_nw": 0.007,
+    "trades": 225
+   },
+   "severe": {
+    "net_pct": -81.5751,
+    "t_nw": -8.64,
+    "trades": 225
+   },
+   "placebo_pct": 82.0,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9963,
+    "avg_win_r": 1.7724
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "c05ca4212a945db9",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "range",
+    "target_r": 1.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -21.394
+    },
+    "days": 259,
+    "exits": {
+     "stop": 142,
+     "target": 104,
+     "time": 2
+    },
+    "first_half_pct": -8.8537,
+    "max_dd_pct": 24.0501,
+    "mean_r": -0.17253,
+    "net_pct": -21.394,
+    "profit_factor": 0.709,
+    "second_half_pct": -12.5403,
+    "sharpe_ann": -2.672,
+    "sortino_ann": -50.145,
+    "t_nw": -2.51,
+    "trades": 248,
+    "win_rate": 0.4234,
+    "worst_day_pct": -0.5517,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -1.6993,
+    "t_nw": -0.196,
+    "trades": 248
+   },
+   "severe": {
+    "net_pct": -57.0344,
+    "t_nw": -7.189,
+    "trades": 248
+   },
+   "placebo_pct": 54.4,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0282,
+    "avg_win_r": 0.9929
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "0d03d5dd8d827560",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "tokyo",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 1,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": false,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -14.261
+    },
+    "days": 259,
+    "exits": {
+     "stop": 57,
+     "target": 15,
+     "time": 13
+    },
+    "first_half_pct": -5.5161,
+    "max_dd_pct": 16.7182,
+    "mean_r": -0.33555,
+    "net_pct": -14.2611,
+    "profit_factor": 0.545,
+    "second_half_pct": -8.7449,
+    "sharpe_ann": -2.504,
+    "sortino_ann": -7.754,
+    "t_nw": -2.551,
+    "trades": 85,
+    "win_rate": 0.2471,
+    "worst_day_pct": -0.5709,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -1.0232,
+    "t_nw": -0.189,
+    "trades": 85
+   },
+   "severe": {
+    "net_pct": -48.1026,
+    "t_nw": -5.27,
+    "trades": 85
+   },
+   "placebo_pct": 52.0,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9795,
+    "avg_win_r": 1.627
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "d4bdb66741c387d7",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "retest",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -20.429
+    },
+    "days": 259,
+    "exits": {
+     "stop": 114,
+     "target": 37,
+     "time": 14
+    },
+    "first_half_pct": -8.498,
+    "max_dd_pct": 22.918,
+    "mean_r": -0.24763,
+    "net_pct": -20.4292,
+    "profit_factor": 0.6597,
+    "second_half_pct": -11.9312,
+    "sharpe_ann": -2.456,
+    "sortino_ann": -18.875,
+    "t_nw": -2.633,
+    "trades": 165,
+    "win_rate": 0.2727,
+    "worst_day_pct": -0.5506,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -5.7936,
+    "t_nw": -0.69,
+    "trades": 165
+   },
+   "severe": {
+    "net_pct": -39.4026,
+    "t_nw": -5.096,
+    "trades": 165
+   },
+   "placebo_pct": 22.4,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0061,
+    "avg_loss_r": -1.0007,
+    "avg_win_r": 1.7605
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "86db9eb7f348806d",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "tokyo",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 1,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": false,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -19.354
+    },
+    "days": 259,
+    "exits": {
+     "stop": 83,
+     "target": 22,
+     "time": 19
+    },
+    "first_half_pct": -17.4435,
+    "max_dd_pct": 24.7504,
+    "mean_r": -0.31216,
+    "net_pct": -19.3542,
+    "profit_factor": 0.5754,
+    "second_half_pct": -1.9107,
+    "sharpe_ann": -2.79,
+    "sortino_ann": -12.013,
+    "t_nw": -2.698,
+    "trades": 124,
+    "win_rate": 0.2661,
+    "worst_day_pct": -0.5705,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -3.4481,
+    "t_nw": -0.47,
+    "trades": 124
+   },
+   "severe": {
+    "net_pct": -63.1645,
+    "t_nw": -8.686,
+    "trades": 124
+   },
+   "placebo_pct": 90.8,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0018,
+    "avg_win_r": 1.5895
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "f33d908cf879e6ce",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "tokyo",
+    "stop": "range",
+    "target_r": 0.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -35.782
+    },
+    "days": 259,
+    "exits": {
+     "stop": 170,
+     "time": 77
+    },
+    "first_half_pct": -28.9975,
+    "max_dd_pct": 46.2161,
+    "mean_r": -0.28973,
+    "net_pct": -35.7819,
+    "profit_factor": 0.6174,
+    "second_half_pct": -6.7845,
+    "sharpe_ann": -2.972,
+    "sortino_ann": -25.298,
+    "t_nw": -2.836,
+    "trades": 247,
+    "win_rate": 0.251,
+    "worst_day_pct": -0.5709,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -3.5965,
+    "t_nw": -0.27,
+    "trades": 247
+   },
+   "severe": {
+    "net_pct": -118.7051,
+    "t_nw": -10.702,
+    "trades": 247
+   },
+   "placebo_pct": 87.5,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0112,
+    "avg_win_r": 1.863
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "c2dc8af515d8104a",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 5,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -32.476
+    },
+    "days": 259,
+    "exits": {
+     "stop": 181,
+     "target": 63,
+     "time": 2
+    },
+    "first_half_pct": -19.7918,
+    "max_dd_pct": 41.8556,
+    "mean_r": -0.26403,
+    "net_pct": -32.4763,
+    "profit_factor": 0.6612,
+    "second_half_pct": -12.6845,
+    "sharpe_ann": -3.051,
+    "sortino_ann": -51.111,
+    "t_nw": -3.065,
+    "trades": 246,
+    "win_rate": 0.2602,
+    "worst_day_pct": -0.5548,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -3.0692,
+    "t_nw": -0.255,
+    "trades": 246
+   },
+   "severe": {
+    "net_pct": -126.1259,
+    "t_nw": -10.779,
+    "trades": 246
+   },
+   "placebo_pct": 76.1,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0532,
+    "avg_win_r": 1.9803
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "66094955fc49b821",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 1,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": false,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -23.623
+    },
+    "days": 259,
+    "exits": {
+     "stop": 101,
+     "target": 27,
+     "time": 5
+    },
+    "first_half_pct": -11.0745,
+    "max_dd_pct": 26.4811,
+    "mean_r": -0.35523,
+    "net_pct": -23.6226,
+    "profit_factor": 0.5489,
+    "second_half_pct": -12.5481,
+    "sharpe_ann": -3.199,
+    "sortino_ann": -47.437,
+    "t_nw": -3.073,
+    "trades": 133,
+    "win_rate": 0.2331,
+    "worst_day_pct": -0.5517,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -12.1336,
+    "t_nw": -1.544,
+    "trades": 133
+   },
+   "severe": {
+    "net_pct": -42.8106,
+    "t_nw": -5.765,
+    "trades": 133
+   },
+   "placebo_pct": 4.1,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0269,
+    "avg_win_r": 1.8547
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "ca82b5555cba596a",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "close5",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -30.097
+    },
+    "days": 259,
+    "exits": {
+     "stop": 166,
+     "target": 44,
+     "time": 38
+    },
+    "first_half_pct": -19.068,
+    "max_dd_pct": 30.0967,
+    "mean_r": -0.24272,
+    "net_pct": -30.0967,
+    "profit_factor": 0.6535,
+    "second_half_pct": -11.0286,
+    "sharpe_ann": -3.077,
+    "sortino_ann": -20.382,
+    "t_nw": -3.29,
+    "trades": 248,
+    "win_rate": 0.2944,
+    "worst_day_pct": -0.669,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -16.7403,
+    "t_nw": -1.633,
+    "trades": 248
+   },
+   "severe": {
+    "net_pct": -71.7448,
+    "t_nw": -7.851,
+    "trades": 248
+   },
+   "placebo_pct": 43.4,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9927,
+    "avg_win_r": 1.5552
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "42358a4bc9a56d00",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 60,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -23.162
+    },
+    "days": 259,
+    "exits": {
+     "stop": 96,
+     "target": 18,
+     "time": 128
+    },
+    "first_half_pct": -17.6261,
+    "max_dd_pct": 24.1616,
+    "mean_r": -0.19142,
+    "net_pct": -23.1616,
+    "profit_factor": 0.6065,
+    "second_half_pct": -5.5355,
+    "sharpe_ann": -3.212,
+    "sortino_ann": -7.815,
+    "t_nw": -3.294,
+    "trades": 242,
+    "win_rate": 0.3595,
+    "worst_day_pct": -0.5174,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -12.5612,
+    "t_nw": -1.84,
+    "trades": 242
+   },
+   "severe": {
+    "net_pct": -45.8385,
+    "t_nw": -6.167,
+    "trades": 242
+   },
+   "placebo_pct": 13.5,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.7596,
+    "avg_win_r": 0.8208
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "81bd68f79d1dcbfd",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "tokyo",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 1
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -35.731
+    },
+    "days": 259,
+    "exits": {
+     "stop": 161,
+     "target": 45,
+     "time": 39
+    },
+    "first_half_pct": -31.4516,
+    "max_dd_pct": 44.1539,
+    "mean_r": -0.29168,
+    "net_pct": -35.731,
+    "profit_factor": 0.596,
+    "second_half_pct": -4.2794,
+    "sharpe_ann": -3.714,
+    "sortino_ann": -25.405,
+    "t_nw": -3.391,
+    "trades": 245,
+    "win_rate": 0.2857,
+    "worst_day_pct": -0.5709,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -7.7506,
+    "t_nw": -0.787,
+    "trades": 245
+   },
+   "severe": {
+    "net_pct": -121.1329,
+    "t_nw": -13.872,
+    "trades": 245
+   },
+   "placebo_pct": 91.9,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0108,
+    "avg_win_r": 1.506
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "f773b9a81532d4a6",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 60,
+    "rvol": 0.0,
+    "session": "tokyo",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -28.787
+    },
+    "days": 259,
+    "exits": {
+     "stop": 107,
+     "target": 20,
+     "time": 111
+    },
+    "first_half_pct": -19.0279,
+    "max_dd_pct": 30.6291,
+    "mean_r": -0.2419,
+    "net_pct": -28.7866,
+    "profit_factor": 0.5545,
+    "second_half_pct": -9.7587,
+    "sharpe_ann": -3.846,
+    "sortino_ann": -10.331,
+    "t_nw": -3.399,
+    "trades": 238,
+    "win_rate": 0.3361,
+    "worst_day_pct": -0.5357,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -12.5657,
+    "t_nw": -1.493,
+    "trades": 238
+   },
+   "severe": {
+    "net_pct": -75.1631,
+    "t_nw": -9.266,
+    "trades": 238
+   },
+   "placebo_pct": 34.6,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.8179,
+    "avg_win_r": 0.8956
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "596419d2af3687bc",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "tokyo",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/12",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -36.828
+    },
+    "days": 259,
+    "exits": {
+     "stop": 163,
+     "target": 45,
+     "time": 39
+    },
+    "first_half_pct": -32.005,
+    "max_dd_pct": 45.2508,
+    "mean_r": -0.2982,
+    "net_pct": -36.828,
+    "profit_factor": 0.5887,
+    "second_half_pct": -4.823,
+    "sharpe_ann": -3.822,
+    "sortino_ann": -26.297,
+    "t_nw": -3.488,
+    "trades": 247,
+    "win_rate": 0.2834,
+    "worst_day_pct": -0.5709,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -7.7112,
+    "t_nw": -0.769,
+    "trades": 247
+   },
+   "severe": {
+    "net_pct": -123.2464,
+    "t_nw": -13.99,
+    "trades": 247
+   },
+   "placebo_pct": 92.3,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0117,
+    "avg_win_r": 1.506
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "82427d13bdcb5f50",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "tokyo",
+    "stop": "range",
+    "target_r": 3.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -38.511
+    },
+    "days": 259,
+    "exits": {
+     "stop": 169,
+     "target": 26,
+     "time": 52
+    },
+    "first_half_pct": -30.4376,
+    "max_dd_pct": 46.5544,
+    "mean_r": -0.31183,
+    "net_pct": -38.511,
+    "profit_factor": 0.5858,
+    "second_half_pct": -8.0734,
+    "sharpe_ann": -3.603,
+    "sortino_ann": -27.177,
+    "t_nw": -3.592,
+    "trades": 247,
+    "win_rate": 0.2551,
+    "worst_day_pct": -0.5709,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -6.9634,
+    "t_nw": -0.655,
+    "trades": 247
+   },
+   "severe": {
+    "net_pct": -119.1763,
+    "t_nw": -12.009,
+    "trades": 247
+   },
+   "placebo_pct": 91.6,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0107,
+    "avg_win_r": 1.7292
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "6378ad0f2740bedc",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "retest",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -28.586
+    },
+    "days": 259,
+    "exits": {
+     "stop": 130,
+     "target": 34,
+     "time": 26
+    },
+    "first_half_pct": -16.2404,
+    "max_dd_pct": 29.7138,
+    "mean_r": -0.30091,
+    "net_pct": -28.5864,
+    "profit_factor": 0.5817,
+    "second_half_pct": -12.346,
+    "sharpe_ann": -3.392,
+    "sortino_ann": -16.962,
+    "t_nw": -3.653,
+    "trades": 190,
+    "win_rate": 0.2632,
+    "worst_day_pct": -0.5447,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -20.0279,
+    "t_nw": -2.453,
+    "trades": 190
+   },
+   "severe": {
+    "net_pct": -52.211,
+    "t_nw": -6.249,
+    "trades": 190
+   },
+   "placebo_pct": 31.2,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9762,
+    "avg_win_r": 1.59
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "91fabaa3be630716",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 30,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -33.238
+    },
+    "days": 259,
+    "exits": {
+     "stop": 152,
+     "target": 31,
+     "time": 63
+    },
+    "first_half_pct": -22.0047,
+    "max_dd_pct": 33.5316,
+    "mean_r": -0.27023,
+    "net_pct": -33.2378,
+    "profit_factor": 0.5903,
+    "second_half_pct": -11.2331,
+    "sharpe_ann": -3.744,
+    "sortino_ann": -17.186,
+    "t_nw": -3.67,
+    "trades": 246,
+    "win_rate": 0.3049,
+    "worst_day_pct": -0.5447,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -18.3587,
+    "t_nw": -1.944,
+    "trades": 246
+   },
+   "severe": {
+    "net_pct": -68.3751,
+    "t_nw": -7.96,
+    "trades": 246
+   },
+   "placebo_pct": 15.9,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9489,
+    "avg_win_r": 1.2771
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "dcd1c4576bb8c790",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "candle",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "tokyo",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -33.544
+    },
+    "days": 259,
+    "exits": {
+     "stop": 139,
+     "target": 36,
+     "time": 38
+    },
+    "first_half_pct": -26.3964,
+    "max_dd_pct": 38.9704,
+    "mean_r": -0.31497,
+    "net_pct": -33.5438,
+    "profit_factor": 0.5626,
+    "second_half_pct": -7.1474,
+    "sharpe_ann": -3.817,
+    "sortino_ann": -21.301,
+    "t_nw": -3.676,
+    "trades": 213,
+    "win_rate": 0.2817,
+    "worst_day_pct": -0.5705,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -9.4212,
+    "t_nw": -0.956,
+    "trades": 213
+   },
+   "severe": {
+    "net_pct": -104.0607,
+    "t_nw": -13.581,
+    "trades": 213
+   },
+   "placebo_pct": 92.6,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0024,
+    "avg_win_r": 1.4379
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "6e60fc894b1e0202",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 30,
+    "rvol": 0.0,
+    "session": "tokyo",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -34.133
+    },
+    "days": 259,
+    "exits": {
+     "stop": 144,
+     "target": 38,
+     "time": 64
+    },
+    "first_half_pct": -23.4019,
+    "max_dd_pct": 40.6967,
+    "mean_r": -0.2775,
+    "net_pct": -34.1329,
+    "profit_factor": 0.5746,
+    "second_half_pct": -10.731,
+    "sharpe_ann": -3.826,
+    "sortino_ann": -14.895,
+    "t_nw": -3.711,
+    "trades": 246,
+    "win_rate": 0.2967,
+    "worst_day_pct": -0.55,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -18.0488,
+    "t_nw": -2.039,
+    "trades": 246
+   },
+   "severe": {
+    "net_pct": -107.6833,
+    "t_nw": -13.823,
+    "trades": 246
+   },
+   "placebo_pct": 45.5,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9275,
+    "avg_win_r": 1.2629
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "c5574beab7d1eb37",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "tokyo",
+    "stop": "range",
+    "target_r": 1.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -34.931
+    },
+    "days": 259,
+    "exits": {
+     "stop": 146,
+     "target": 86,
+     "time": 15
+    },
+    "first_half_pct": -31.9646,
+    "max_dd_pct": 40.4326,
+    "mean_r": -0.28284,
+    "net_pct": -34.9312,
+    "profit_factor": 0.5577,
+    "second_half_pct": -2.9666,
+    "sharpe_ann": -4.502,
+    "sortino_ann": -29.132,
+    "t_nw": -3.925,
+    "trades": 247,
+    "win_rate": 0.3765,
+    "worst_day_pct": -0.5709,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -3.3907,
+    "t_nw": -0.427,
+    "trades": 247
+   },
+   "severe": {
+    "net_pct": -117.3156,
+    "t_nw": -13.117,
+    "trades": 247
+   },
+   "placebo_pct": 75.0,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0257,
+    "avg_win_r": 0.9473
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "e7d854cd3e538c23",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "close5",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "tokyo",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -39.918
+    },
+    "days": 259,
+    "exits": {
+     "stop": 155,
+     "target": 38,
+     "time": 52
+    },
+    "first_half_pct": -30.6844,
+    "max_dd_pct": 46.2823,
+    "mean_r": -0.32586,
+    "net_pct": -39.9181,
+    "profit_factor": 0.5353,
+    "second_half_pct": -9.2337,
+    "sharpe_ann": -4.418,
+    "sortino_ann": -20.837,
+    "t_nw": -4.041,
+    "trades": 245,
+    "win_rate": 0.2735,
+    "worst_day_pct": -0.5543,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -16.3456,
+    "t_nw": -1.666,
+    "trades": 245
+   },
+   "severe": {
+    "net_pct": -111.863,
+    "t_nw": -13.259,
+    "trades": 245
+   },
+   "placebo_pct": 68.1,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9651,
+    "avg_win_r": 1.3724
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "825a3cf2215c08e5",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 5,
+    "rvol": 0.0,
+    "session": "tokyo",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -45.517
+    },
+    "days": 259,
+    "exits": {
+     "stop": 185,
+     "target": 53,
+     "time": 9
+    },
+    "first_half_pct": -35.1888,
+    "max_dd_pct": 51.6328,
+    "mean_r": -0.36856,
+    "net_pct": -45.5173,
+    "profit_factor": 0.5441,
+    "second_half_pct": -10.3286,
+    "sharpe_ann": -4.504,
+    "sortino_ann": -55.751,
+    "t_nw": -4.049,
+    "trades": 247,
+    "win_rate": 0.2389,
+    "worst_day_pct": -0.581,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -11.669,
+    "t_nw": -1.03,
+    "trades": 247
+   },
+   "severe": {
+    "net_pct": -155.098,
+    "t_nw": -14.126,
+    "trades": 247
+   },
+   "placebo_pct": 93.1,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0621,
+    "avg_win_r": 1.8412
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "457a9402c79fc22b",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "both",
+    "entry": "retest",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "tokyo",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -32.119
+    },
+    "days": 259,
+    "exits": {
+     "stop": 115,
+     "target": 23,
+     "time": 46
+    },
+    "first_half_pct": -21.0737,
+    "max_dd_pct": 36.1958,
+    "mean_r": -0.34911,
+    "net_pct": -32.1186,
+    "profit_factor": 0.4965,
+    "second_half_pct": -11.0449,
+    "sharpe_ann": -4.242,
+    "sortino_ann": -18.708,
+    "t_nw": -4.539,
+    "trades": 184,
+    "win_rate": 0.2935,
+    "worst_day_pct": -0.5548,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -12.9686,
+    "t_nw": -1.816,
+    "trades": 184
+   },
+   "severe": {
+    "net_pct": -88.3439,
+    "t_nw": -10.808,
+    "trades": 184
+   },
+   "placebo_pct": 46.0,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9813,
+    "avg_win_r": 1.1728
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "ff6de2c82bbfa7e7",
+   "family": "orb_classic_EURUSD",
+   "params": {
+    "direction": "candle",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -40.801
+    },
+    "days": 259,
+    "exits": {
+     "stop": 165,
+     "target": 40,
+     "time": 16
+    },
+    "first_half_pct": -17.6285,
+    "max_dd_pct": 41.8006,
+    "mean_r": -0.36924,
+    "net_pct": -40.8006,
+    "profit_factor": 0.5233,
+    "second_half_pct": -23.1721,
+    "sharpe_ann": -4.493,
+    "sortino_ann": -39.587,
+    "t_nw": -4.635,
+    "trades": 221,
+    "win_rate": 0.2353,
+    "worst_day_pct": -0.5375,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -23.5066,
+    "t_nw": -2.365,
+    "trades": 221
+   },
+   "severe": {
+    "net_pct": -72.6602,
+    "t_nw": -8.739,
+    "trades": 221
+   },
+   "placebo_pct": 1.1,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.013,
+    "avg_win_r": 1.723
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  }
+ ]
+}

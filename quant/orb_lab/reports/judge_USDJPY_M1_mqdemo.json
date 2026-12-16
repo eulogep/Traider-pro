@@ -1,0 +1,4243 @@
+{
+ "dataset": "USDJPY_M1_mqdemo",
+ "role": "dev",
+ "n_trials_counted": 54,
+ "orb_trials": 54,
+ "frontier_trials": 0,
+ "expected_max_sharpe_ann": 4.464,
+ "families": {
+  "orb_classic_USDJPY / london": {
+   "trials": 18,
+   "walk_forward": {
+    "net_pct": 0.0,
+    "t_nw": 0.0,
+    "years": []
+   },
+   "positive": 0
+  },
+  "orb_classic_USDJPY / tokyo": {
+   "trials": 18,
+   "walk_forward": {
+    "net_pct": 0.0,
+    "t_nw": 0.0,
+    "years": []
+   },
+   "positive": 1
+  },
+  "orb_classic_USDJPY / us": {
+   "trials": 18,
+   "walk_forward": {
+    "net_pct": 0.0,
+    "t_nw": 0.0,
+    "years": []
+   },
+   "positive": 0
+  }
+ },
+ "candidates": [],
+ "rows": [
+  {
+   "trial": "693a80529aa425d0",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 1.5,
+    "session": "tokyo",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": false,
+    "D2": false,
+    "D3": true,
+    "D4": true,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": true,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0006,
+   "dsr_2a_exploratory": 0.1989,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2019": 6.155
+    },
+    "days": 258,
+    "exits": {
+     "stop": 16,
+     "target": 9,
+     "time": 19
+    },
+    "first_half_pct": 0.0631,
+    "max_dd_pct": 3.5263,
+    "mean_r": 0.27976,
+    "net_pct": 6.1546,
+    "profit_factor": 1.686,
+    "second_half_pct": 6.0916,
+    "sharpe_ann": 1.505,
+    "sortino_ann": 2.581,
+    "t_nw": 1.299,
+    "trades": 44,
+    "win_rate": 0.5455,
+    "worst_day_pct": -0.5306,
+    "years": 1,
+    "years_positive": 1
+   },
+   "nominal": {
+    "net_pct": 8.8299,
+    "t_nw": 1.746,
+    "trades": 44
+   },
+   "severe": {
+    "net_pct": -6.248,
+    "t_nw": -1.402,
+    "trades": 44
+   },
+   "placebo_pct": 99.1,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.8971,
+    "avg_win_r": 1.2605
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "2ed691ee04d6d78b",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 1.0,
+    "session": "tokyo",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": false,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": true,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0083,
+   "plateau": "1/2",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -0.756
+    },
+    "days": 258,
+    "exits": {
+     "stop": 73,
+     "target": 29,
+     "time": 44
+    },
+    "first_half_pct": -4.8701,
+    "max_dd_pct": 7.1212,
+    "mean_r": -0.01036,
+    "net_pct": -0.7562,
+    "profit_factor": 0.9813,
+    "second_half_pct": 4.114,
+    "sharpe_ann": -0.101,
+    "sortino_ann": -0.339,
+    "t_nw": -0.093,
+    "trades": 146,
+    "win_rate": 0.4041,
+    "worst_day_pct": -0.5455,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": 9.5319,
+    "t_nw": 1.153,
+    "trades": 146
+   },
+   "severe": {
+    "net_pct": -46.8829,
+    "t_nw": -5.677,
+    "trades": 146
+   },
+   "placebo_pct": 99.1,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9307,
+    "avg_win_r": 1.3467
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "5691db3fa67be392",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "tokyo",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 1,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": false,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": true,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0068,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -0.945
+    },
+    "days": 258,
+    "exits": {
+     "stop": 37,
+     "target": 13,
+     "time": 18
+    },
+    "first_half_pct": -1.6482,
+    "max_dd_pct": 6.7854,
+    "mean_r": -0.02779,
+    "net_pct": -0.9447,
+    "profit_factor": 0.9525,
+    "second_half_pct": 0.7035,
+    "sharpe_ann": -0.181,
+    "sortino_ann": -0.494,
+    "t_nw": -0.178,
+    "trades": 68,
+    "win_rate": 0.3971,
+    "worst_day_pct": -0.5405,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": 8.0477,
+    "t_nw": 1.467,
+    "trades": 68
+   },
+   "severe": {
+    "net_pct": -20.3883,
+    "t_nw": -2.818,
+    "trades": 68
+   },
+   "placebo_pct": 98.8,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9695,
+    "avg_win_r": 1.4022
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "64d4a15664e6742f",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 1.5,
+    "session": "us",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": false,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": true,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0028,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -2.44
+    },
+    "days": 258,
+    "exits": {
+     "stop": 27,
+     "target": 11,
+     "time": 11
+    },
+    "first_half_pct": -3.6534,
+    "max_dd_pct": 4.4188,
+    "mean_r": -0.09958,
+    "net_pct": -2.4396,
+    "profit_factor": 0.8368,
+    "second_half_pct": 1.2138,
+    "sharpe_ann": -0.548,
+    "sortino_ann": -1.603,
+    "t_nw": -0.599,
+    "trades": 49,
+    "win_rate": 0.3673,
+    "worst_day_pct": -0.5484,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": 1.5625,
+    "t_nw": 0.373,
+    "trades": 49
+   },
+   "severe": {
+    "net_pct": -14.8813,
+    "t_nw": -3.341,
+    "trades": 49
+   },
+   "placebo_pct": 80.9,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9644,
+    "avg_win_r": 1.3899
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "2285e7bf128bff43",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "candle",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 5,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "0.1",
+    "target_r": 0.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0034,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -14.737
+    },
+    "days": 258,
+    "exits": {
+     "stop": 188,
+     "time": 35
+    },
+    "first_half_pct": -31.4118,
+    "max_dd_pct": 33.3081,
+    "mean_r": -0.13217,
+    "net_pct": -14.7369,
+    "profit_factor": 0.8526,
+    "second_half_pct": 16.6749,
+    "sharpe_ann": -0.662,
+    "sortino_ann": -23.316,
+    "t_nw": -0.662,
+    "trades": 223,
+    "win_rate": 0.1525,
+    "worst_day_pct": -0.5583,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": 23.4689,
+    "t_nw": 1.041,
+    "trades": 223
+   },
+   "severe": {
+    "net_pct": -120.7012,
+    "t_nw": -7.483,
+    "trades": 223
+   },
+   "placebo_pct": 87.4,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0581,
+    "avg_win_r": 5.0148
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "ec88cbf127274148",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "candle",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 5,
+    "rvol": 1.0,
+    "session": "us",
+    "stop": "0.1",
+    "target_r": 0.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": false,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0028,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -13.032
+    },
+    "days": 258,
+    "exits": {
+     "stop": 104,
+     "time": 18
+    },
+    "first_half_pct": -15.6232,
+    "max_dd_pct": 17.326,
+    "mean_r": -0.21363,
+    "net_pct": -13.0316,
+    "profit_factor": 0.764,
+    "second_half_pct": 2.5915,
+    "sharpe_ann": -0.899,
+    "sortino_ann": -121.677,
+    "t_nw": -0.895,
+    "trades": 122,
+    "win_rate": 0.1475,
+    "worst_day_pct": -0.5493,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": 13.2495,
+    "t_nw": 0.843,
+    "trades": 122
+   },
+   "severe": {
+    "net_pct": -75.3826,
+    "t_nw": -7.371,
+    "trades": 122
+   },
+   "placebo_pct": 48.2,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0619,
+    "avg_win_r": 4.6872
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "4113696df5781bad",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "tokyo",
+    "stop": "0.25",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0001,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -11.763
+    },
+    "days": 258,
+    "exits": {
+     "stop": 94,
+     "target": 27,
+     "time": 123
+    },
+    "first_half_pct": -9.157,
+    "max_dd_pct": 13.5557,
+    "mean_r": -0.09642,
+    "net_pct": -11.7628,
+    "profit_factor": 0.792,
+    "second_half_pct": -2.6059,
+    "sharpe_ann": -1.493,
+    "sortino_ann": -3.765,
+    "t_nw": -1.304,
+    "trades": 244,
+    "win_rate": 0.373,
+    "worst_day_pct": -0.52,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": 1.0775,
+    "t_nw": 0.119,
+    "trades": 244
+   },
+   "severe": {
+    "net_pct": -49.091,
+    "t_nw": -5.814,
+    "trades": 244
+   },
+   "placebo_pct": 92.9,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.7442,
+    "avg_win_r": 0.9845
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "9ccc6d5a66051248",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "candle",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "tokyo",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0001,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -13.152
+    },
+    "days": 258,
+    "exits": {
+     "stop": 114,
+     "target": 36,
+     "time": 61
+    },
+    "first_half_pct": -10.7352,
+    "max_dd_pct": 16.4533,
+    "mean_r": -0.12467,
+    "net_pct": -13.1522,
+    "profit_factor": 0.7937,
+    "second_half_pct": -2.417,
+    "sharpe_ann": -1.495,
+    "sortino_ann": -6.221,
+    "t_nw": -1.421,
+    "trades": 211,
+    "win_rate": 0.3697,
+    "worst_day_pct": -0.75,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": 8.9803,
+    "t_nw": 0.918,
+    "trades": 211
+   },
+   "severe": {
+    "net_pct": -88.907,
+    "t_nw": -8.664,
+    "trades": 211
+   },
+   "placebo_pct": 99.6,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9585,
+    "avg_win_r": 1.2971
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "2d05b3db81fb8009",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "tokyo",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 1
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0001,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -16.59
+    },
+    "days": 258,
+    "exits": {
+     "stop": 138,
+     "target": 45,
+     "time": 59
+    },
+    "first_half_pct": -13.0499,
+    "max_dd_pct": 18.4349,
+    "mean_r": -0.13711,
+    "net_pct": -16.5904,
+    "profit_factor": 0.7833,
+    "second_half_pct": -3.5405,
+    "sharpe_ann": -1.716,
+    "sortino_ann": -8.447,
+    "t_nw": -1.691,
+    "trades": 242,
+    "win_rate": 0.3471,
+    "worst_day_pct": -0.6477,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": 10.6958,
+    "t_nw": 1.024,
+    "trades": 242
+   },
+   "severe": {
+    "net_pct": -104.3818,
+    "t_nw": -10.3,
+    "trades": 242
+   },
+   "placebo_pct": 99.5,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9692,
+    "avg_win_r": 1.4281
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "386595a7ce80a434",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "range",
+    "target_r": 0.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0005,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -26.59
+    },
+    "days": 258,
+    "exits": {
+     "stop": 174,
+     "time": 72
+    },
+    "first_half_pct": -22.8232,
+    "max_dd_pct": 27.0569,
+    "mean_r": -0.21618,
+    "net_pct": -26.5899,
+    "profit_factor": 0.7185,
+    "second_half_pct": -3.7667,
+    "sharpe_ann": -1.723,
+    "sortino_ann": -17.135,
+    "t_nw": -1.771,
+    "trades": 246,
+    "win_rate": 0.2398,
+    "worst_day_pct": -0.8138,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": 0.7952,
+    "t_nw": 0.053,
+    "trades": 246
+   },
+   "severe": {
+    "net_pct": -109.1715,
+    "t_nw": -8.422,
+    "trades": 246
+   },
+   "placebo_pct": 80.2,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0101,
+    "avg_win_r": 2.3002
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "b25fb34ff5641823",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "tokyo",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/12",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -17.884
+    },
+    "days": 258,
+    "exits": {
+     "stop": 140,
+     "target": 45,
+     "time": 59
+    },
+    "first_half_pct": -14.344,
+    "max_dd_pct": 19.729,
+    "mean_r": -0.14659,
+    "net_pct": -17.8845,
+    "profit_factor": 0.7703,
+    "second_half_pct": -3.5405,
+    "sharpe_ann": -1.843,
+    "sortino_ann": -9.021,
+    "t_nw": -1.792,
+    "trades": 244,
+    "win_rate": 0.3443,
+    "worst_day_pct": -0.75,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": 10.6958,
+    "t_nw": 1.011,
+    "trades": 244
+   },
+   "severe": {
+    "net_pct": -107.2765,
+    "t_nw": -10.072,
+    "trades": 244
+   },
+   "placebo_pct": 98.9,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9733,
+    "avg_win_r": 1.4281
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "144ebff923451c21",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 1.0,
+    "session": "us",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": false,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -13.968
+    },
+    "days": 258,
+    "exits": {
+     "stop": 89,
+     "target": 29,
+     "time": 24
+    },
+    "first_half_pct": -11.6215,
+    "max_dd_pct": 15.486,
+    "mean_r": -0.19673,
+    "net_pct": -13.968,
+    "profit_factor": 0.71,
+    "second_half_pct": -2.3465,
+    "sharpe_ann": -1.843,
+    "sortino_ann": -8.267,
+    "t_nw": -1.91,
+    "trades": 142,
+    "win_rate": 0.3028,
+    "worst_day_pct": -0.55,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -1.8353,
+    "t_nw": -0.228,
+    "trades": 142
+   },
+   "severe": {
+    "net_pct": -46.7102,
+    "t_nw": -6.481,
+    "trades": 142
+   },
+   "placebo_pct": 75.4,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9731,
+    "avg_win_r": 1.5907
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "23d5b271bb8b7085",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 1,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": false,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -11.31
+    },
+    "days": 258,
+    "exits": {
+     "stop": 48,
+     "target": 14,
+     "time": 6
+    },
+    "first_half_pct": -4.8324,
+    "max_dd_pct": 12.7205,
+    "mean_r": -0.33266,
+    "net_pct": -11.3105,
+    "profit_factor": 0.5572,
+    "second_half_pct": -6.4781,
+    "sharpe_ann": -2.16,
+    "sortino_ann": -8.326,
+    "t_nw": -2.05,
+    "trades": 68,
+    "win_rate": 0.25,
+    "worst_day_pct": -0.5568,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -5.0492,
+    "t_nw": -0.86,
+    "trades": 68
+   },
+   "severe": {
+    "net_pct": -27.0552,
+    "t_nw": -3.861,
+    "trades": 68
+   },
+   "placebo_pct": 30.1,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0017,
+    "avg_win_r": 1.6744
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "6c66545aa48f34ad",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "tokyo",
+    "stop": "range",
+    "target_r": 0.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0001,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -28.29
+    },
+    "days": 258,
+    "exits": {
+     "stop": 150,
+     "time": 94
+    },
+    "first_half_pct": -21.7349,
+    "max_dd_pct": 30.2894,
+    "mean_r": -0.23189,
+    "net_pct": -28.2903,
+    "profit_factor": 0.6627,
+    "second_half_pct": -6.5554,
+    "sharpe_ann": -2.379,
+    "sortino_ann": -13.569,
+    "t_nw": -2.189,
+    "trades": 244,
+    "win_rate": 0.2869,
+    "worst_day_pct": -0.75,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": 3.9634,
+    "t_nw": 0.291,
+    "trades": 244
+   },
+   "severe": {
+    "net_pct": -108.2591,
+    "t_nw": -9.369,
+    "trades": 244
+   },
+   "placebo_pct": 98.1,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.964,
+    "avg_win_r": 1.5879
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "f6afd018d844f225",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 60,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -15.928
+    },
+    "days": 258,
+    "exits": {
+     "stop": 87,
+     "target": 19,
+     "time": 129
+    },
+    "first_half_pct": -13.9729,
+    "max_dd_pct": 15.982,
+    "mean_r": -0.13556,
+    "net_pct": -15.9282,
+    "profit_factor": 0.7044,
+    "second_half_pct": -1.9553,
+    "sharpe_ann": -2.192,
+    "sortino_ann": -5.357,
+    "t_nw": -2.257,
+    "trades": 235,
+    "win_rate": 0.434,
+    "worst_day_pct": -1.0279,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -4.4477,
+    "t_nw": -0.628,
+    "trades": 235
+   },
+   "severe": {
+    "net_pct": -48.114,
+    "t_nw": -5.551,
+    "trades": 235
+   },
+   "placebo_pct": 54.5,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.8103,
+    "avg_win_r": 0.7443
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "c8a65aaf6215ba20",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "tokyo",
+    "stop": "range",
+    "target_r": 1.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -20.24
+    },
+    "days": 258,
+    "exits": {
+     "stop": 125,
+     "target": 95,
+     "time": 24
+    },
+    "first_half_pct": -15.4951,
+    "max_dd_pct": 21.2244,
+    "mean_r": -0.1659,
+    "net_pct": -20.24,
+    "profit_factor": 0.7075,
+    "second_half_pct": -4.7449,
+    "sharpe_ann": -2.612,
+    "sortino_ann": -11.248,
+    "t_nw": -2.634,
+    "trades": 244,
+    "win_rate": 0.4262,
+    "worst_day_pct": -0.75,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": 8.5109,
+    "t_nw": 1.097,
+    "trades": 244
+   },
+   "severe": {
+    "net_pct": -100.9542,
+    "t_nw": -10.281,
+    "trades": 244
+   },
+   "placebo_pct": 98.5,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9885,
+    "avg_win_r": 0.9415
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "43fd39de23325c1a",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "tokyo",
+    "stop": "range",
+    "target_r": 3.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -28.836
+    },
+    "days": 258,
+    "exits": {
+     "stop": 150,
+     "target": 19,
+     "time": 75
+    },
+    "first_half_pct": -21.3181,
+    "max_dd_pct": 31.0481,
+    "mean_r": -0.23636,
+    "net_pct": -28.8357,
+    "profit_factor": 0.655,
+    "second_half_pct": -7.5176,
+    "sharpe_ann": -2.832,
+    "sortino_ann": -14.419,
+    "t_nw": -2.644,
+    "trades": 244,
+    "win_rate": 0.2951,
+    "worst_day_pct": -0.75,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": 6.0291,
+    "t_nw": 0.518,
+    "trades": 244
+   },
+   "severe": {
+    "net_pct": -107.0403,
+    "t_nw": -9.48,
+    "trades": 244
+   },
+   "placebo_pct": 96.4,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9718,
+    "avg_win_r": 1.5206
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "26f99e15fabd4df4",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 60,
+    "rvol": 0.0,
+    "session": "tokyo",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -16.415
+    },
+    "days": 258,
+    "exits": {
+     "stop": 56,
+     "target": 11,
+     "time": 149
+    },
+    "first_half_pct": -10.0115,
+    "max_dd_pct": 17.5342,
+    "mean_r": -0.15199,
+    "net_pct": -16.4148,
+    "profit_factor": 0.6196,
+    "second_half_pct": -6.4034,
+    "sharpe_ann": -2.745,
+    "sortino_ann": -5.316,
+    "t_nw": -2.682,
+    "trades": 216,
+    "win_rate": 0.3843,
+    "worst_day_pct": -0.55,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -3.3956,
+    "t_nw": -0.538,
+    "trades": 216
+   },
+   "severe": {
+    "net_pct": -54.0338,
+    "t_nw": -7.852,
+    "trades": 216
+   },
+   "placebo_pct": 47.8,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.6488,
+    "avg_win_r": 0.6442
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "64387e13a8af598a",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "retest",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "tokyo",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -17.878
+    },
+    "days": 258,
+    "exits": {
+     "stop": 86,
+     "target": 20,
+     "time": 56
+    },
+    "first_half_pct": -9.2506,
+    "max_dd_pct": 18.0714,
+    "mean_r": -0.22071,
+    "net_pct": -17.8777,
+    "profit_factor": 0.6416,
+    "second_half_pct": -8.627,
+    "sharpe_ann": -2.497,
+    "sortino_ann": -7.535,
+    "t_nw": -2.69,
+    "trades": 162,
+    "win_rate": 0.321,
+    "worst_day_pct": -0.7125,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -0.4308,
+    "t_nw": -0.064,
+    "trades": 162
+   },
+   "severe": {
+    "net_pct": -69.6453,
+    "t_nw": -9.185,
+    "trades": 162
+   },
+   "placebo_pct": 72.5,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9068,
+    "avg_win_r": 1.2307
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "53265f4acc2b248d",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 1,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": false,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -18.22
+    },
+    "days": 258,
+    "exits": {
+     "stop": 81,
+     "target": 22,
+     "time": 14
+    },
+    "first_half_pct": -10.1138,
+    "max_dd_pct": 18.2198,
+    "mean_r": -0.31145,
+    "net_pct": -18.2198,
+    "profit_factor": 0.5813,
+    "second_half_pct": -8.106,
+    "sharpe_ann": -2.673,
+    "sortino_ann": -14.076,
+    "t_nw": -2.713,
+    "trades": 117,
+    "win_rate": 0.2735,
+    "worst_day_pct": -0.75,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -5.2563,
+    "t_nw": -0.712,
+    "trades": 117
+   },
+   "severe": {
+    "net_pct": -51.7545,
+    "t_nw": -6.457,
+    "trades": 117
+   },
+   "placebo_pct": 80.4,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0239,
+    "avg_win_r": 1.581
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "54c0e31e50ddedbf",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "0.25",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -22.062
+    },
+    "days": 258,
+    "exits": {
+     "stop": 128,
+     "target": 37,
+     "time": 81
+    },
+    "first_half_pct": -11.6767,
+    "max_dd_pct": 23.3279,
+    "mean_r": -0.17937,
+    "net_pct": -22.062,
+    "profit_factor": 0.6958,
+    "second_half_pct": -10.3853,
+    "sharpe_ann": -2.482,
+    "sortino_ann": -9.166,
+    "t_nw": -2.731,
+    "trades": 246,
+    "win_rate": 0.3293,
+    "worst_day_pct": -0.5614,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -10.0459,
+    "t_nw": -1.233,
+    "trades": 246
+   },
+   "severe": {
+    "net_pct": -60.4602,
+    "t_nw": -7.125,
+    "trades": 246
+   },
+   "placebo_pct": 56.5,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.8792,
+    "avg_win_r": 1.2461
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "9c324048ecc7de39",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "tokyo",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 1,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": false,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -17.298
+    },
+    "days": 258,
+    "exits": {
+     "stop": 81,
+     "target": 22,
+     "time": 26
+    },
+    "first_half_pct": -10.5556,
+    "max_dd_pct": 17.6437,
+    "mean_r": -0.26819,
+    "net_pct": -17.2983,
+    "profit_factor": 0.6105,
+    "second_half_pct": -6.7427,
+    "sharpe_ann": -2.522,
+    "sortino_ann": -9.475,
+    "t_nw": -2.82,
+    "trades": 129,
+    "win_rate": 0.2946,
+    "worst_day_pct": -0.5484,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -6.9134,
+    "t_nw": -1.208,
+    "trades": 129
+   },
+   "severe": {
+    "net_pct": -59.8172,
+    "t_nw": -9.134,
+    "trades": 129
+   },
+   "placebo_pct": 70.6,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9761,
+    "avg_win_r": 1.427
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "186e7c84bb99d94a",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 1,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": false,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -14.478
+    },
+    "days": 258,
+    "exits": {
+     "stop": 53,
+     "target": 13,
+     "time": 2
+    },
+    "first_half_pct": -4.6087,
+    "max_dd_pct": 15.4776,
+    "mean_r": -0.42581,
+    "net_pct": -14.4776,
+    "profit_factor": 0.4823,
+    "second_half_pct": -9.8688,
+    "sharpe_ann": -2.744,
+    "sortino_ann": -15.71,
+    "t_nw": -2.831,
+    "trades": 68,
+    "win_rate": 0.2059,
+    "worst_day_pct": -0.5601,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -3.4634,
+    "t_nw": -0.701,
+    "trades": 68
+   },
+   "severe": {
+    "net_pct": -37.555,
+    "t_nw": -4.733,
+    "trades": 68
+   },
+   "placebo_pct": 38.1,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0357,
+    "avg_win_r": 1.9268
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "fbcb80cdb3cc165b",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "range",
+    "target_r": 0.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.001,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -52.494
+    },
+    "days": 258,
+    "exits": {
+     "stop": 213,
+     "time": 33
+    },
+    "first_half_pct": -36.033,
+    "max_dd_pct": 52.4936,
+    "mean_r": -0.42678,
+    "net_pct": -52.4936,
+    "profit_factor": 0.5388,
+    "second_half_pct": -16.4606,
+    "sharpe_ann": -2.683,
+    "sortino_ann": -57.688,
+    "t_nw": -2.838,
+    "trades": 246,
+    "win_rate": 0.126,
+    "worst_day_pct": -0.9566,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -29.1089,
+    "t_nw": -1.359,
+    "trades": 246
+   },
+   "severe": {
+    "net_pct": -149.152,
+    "t_nw": -14.271,
+    "trades": 246
+   },
+   "placebo_pct": 10.2,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0588,
+    "avg_win_r": 3.9567
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "edfd405c5234b1e2",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "close5",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "tokyo",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -26.232
+    },
+    "days": 258,
+    "exits": {
+     "stop": 130,
+     "target": 30,
+     "time": 81
+    },
+    "first_half_pct": -21.6513,
+    "max_dd_pct": 27.8009,
+    "mean_r": -0.21769,
+    "net_pct": -26.232,
+    "profit_factor": 0.6463,
+    "second_half_pct": -4.5807,
+    "sharpe_ann": -3.005,
+    "sortino_ann": -11.102,
+    "t_nw": -2.938,
+    "trades": 241,
+    "win_rate": 0.3278,
+    "worst_day_pct": -0.7917,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": 1.2771,
+    "t_nw": 0.133,
+    "trades": 241
+   },
+   "severe": {
+    "net_pct": -82.8536,
+    "t_nw": -9.176,
+    "trades": 241
+   },
+   "placebo_pct": 92.7,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9156,
+    "avg_win_r": 1.2134
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "b1d67a0dec53d2dc",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 60,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -28.314
+    },
+    "days": 258,
+    "exits": {
+     "stop": 155,
+     "target": 40,
+     "time": 49
+    },
+    "first_half_pct": -17.4445,
+    "max_dd_pct": 28.3137,
+    "mean_r": -0.23208,
+    "net_pct": -28.3137,
+    "profit_factor": 0.6533,
+    "second_half_pct": -10.8692,
+    "sharpe_ann": -3.021,
+    "sortino_ann": -19.238,
+    "t_nw": -2.965,
+    "trades": 244,
+    "win_rate": 0.3279,
+    "worst_day_pct": -0.6739,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -3.9122,
+    "t_nw": -0.426,
+    "trades": 244
+   },
+   "severe": {
+    "net_pct": -69.3377,
+    "t_nw": -6.724,
+    "trades": 244
+   },
+   "placebo_pct": 49.9,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9959,
+    "avg_win_r": 1.3337
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "2fb4617a346795f5",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "candle",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 5,
+    "rvol": 1.0,
+    "session": "tokyo",
+    "stop": "0.1",
+    "target_r": 0.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": false,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0001,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -31.443
+    },
+    "days": 258,
+    "exits": {
+     "stop": 107,
+     "time": 28
+    },
+    "first_half_pct": -22.8273,
+    "max_dd_pct": 31.5002,
+    "mean_r": -0.46582,
+    "net_pct": -31.4432,
+    "profit_factor": 0.4583,
+    "second_half_pct": -8.6159,
+    "sharpe_ann": -3.283,
+    "sortino_ann": -21.827,
+    "t_nw": -3.147,
+    "trades": 135,
+    "win_rate": 0.163,
+    "worst_day_pct": -0.5711,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": 0.9318,
+    "t_nw": 0.085,
+    "trades": 135
+   },
+   "severe": {
+    "net_pct": -83.0081,
+    "t_nw": -9.4,
+    "trades": 135
+   },
+   "placebo_pct": 70.1,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0273,
+    "avg_win_r": 2.4179
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "0feac985d24dcc46",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 30,
+    "rvol": 0.0,
+    "session": "tokyo",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -28.357
+    },
+    "days": 258,
+    "exits": {
+     "stop": 123,
+     "target": 26,
+     "time": 93
+    },
+    "first_half_pct": -20.2381,
+    "max_dd_pct": 29.8041,
+    "mean_r": -0.23436,
+    "net_pct": -28.3573,
+    "profit_factor": 0.6032,
+    "second_half_pct": -8.1193,
+    "sharpe_ann": -3.438,
+    "sortino_ann": -10.819,
+    "t_nw": -3.341,
+    "trades": 242,
+    "win_rate": 0.3223,
+    "worst_day_pct": -0.5714,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -5.803,
+    "t_nw": -0.637,
+    "trades": 242
+   },
+   "severe": {
+    "net_pct": -90.789,
+    "t_nw": -11.274,
+    "trades": 242
+   },
+   "placebo_pct": 69.4,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.8715,
+    "avg_win_r": 1.1054
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "a27fbc77bbcb15d5",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "candle",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 5,
+    "rvol": 1.0,
+    "session": "london",
+    "stop": "0.1",
+    "target_r": 0.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": false,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0001,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -39.687
+    },
+    "days": 258,
+    "exits": {
+     "stop": 126,
+     "time": 12
+    },
+    "first_half_pct": -24.5389,
+    "max_dd_pct": 39.6874,
+    "mean_r": -0.57518,
+    "net_pct": -39.6874,
+    "profit_factor": 0.4091,
+    "second_half_pct": -15.1484,
+    "sharpe_ann": -3.54,
+    "sortino_ann": -133.039,
+    "t_nw": -3.383,
+    "trades": 138,
+    "win_rate": 0.087,
+    "worst_day_pct": -0.722,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -19.5832,
+    "t_nw": -1.536,
+    "trades": 138
+   },
+   "severe": {
+    "net_pct": -83.9035,
+    "t_nw": -9.062,
+    "trades": 138
+   },
+   "placebo_pct": 29.5,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.066,
+    "avg_win_r": 4.5787
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "3448217a9f1b68d6",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 5,
+    "rvol": 0.0,
+    "session": "tokyo",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -36.34
+    },
+    "days": 258,
+    "exits": {
+     "stop": 172,
+     "target": 52,
+     "time": 20
+    },
+    "first_half_pct": -26.6872,
+    "max_dd_pct": 37.3403,
+    "mean_r": -0.29787,
+    "net_pct": -36.3403,
+    "profit_factor": 0.6116,
+    "second_half_pct": -9.6531,
+    "sharpe_ann": -3.592,
+    "sortino_ann": -29.757,
+    "t_nw": -3.561,
+    "trades": 244,
+    "win_rate": 0.2746,
+    "worst_day_pct": -0.9325,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": 0.2895,
+    "t_nw": 0.028,
+    "trades": 244
+   },
+   "severe": {
+    "net_pct": -150.6365,
+    "t_nw": -13.072,
+    "trades": 244
+   },
+   "placebo_pct": 89.7,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0571,
+    "avg_win_r": 1.7078
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "4284e93b12848279",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "range",
+    "target_r": 3.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -37.428
+    },
+    "days": 258,
+    "exits": {
+     "stop": 173,
+     "target": 25,
+     "time": 48
+    },
+    "first_half_pct": -23.1411,
+    "max_dd_pct": 37.7241,
+    "mean_r": -0.30429,
+    "net_pct": -37.4282,
+    "profit_factor": 0.6014,
+    "second_half_pct": -14.2871,
+    "sharpe_ann": -3.447,
+    "sortino_ann": -24.066,
+    "t_nw": -3.594,
+    "trades": 246,
+    "win_rate": 0.2439,
+    "worst_day_pct": -0.8138,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -4.7226,
+    "t_nw": -0.419,
+    "trades": 246
+   },
+   "severe": {
+    "net_pct": -111.1588,
+    "t_nw": -10.258,
+    "trades": 246
+   },
+   "placebo_pct": 62.5,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0097,
+    "avg_win_r": 1.8825
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "33e777a3f88ec44a",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 1.5,
+    "session": "london",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": false,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -13.545
+    },
+    "days": 258,
+    "exits": {
+     "stop": 38,
+     "target": 6,
+     "time": 3
+    },
+    "first_half_pct": -7.4642,
+    "max_dd_pct": 14.9905,
+    "mean_r": -0.57639,
+    "net_pct": -13.5453,
+    "profit_factor": 0.3238,
+    "second_half_pct": -6.0811,
+    "sharpe_ann": -3.353,
+    "sortino_ann": -9.215,
+    "t_nw": -3.651,
+    "trades": 47,
+    "win_rate": 0.1489,
+    "worst_day_pct": -0.5517,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -11.9361,
+    "t_nw": -3.456,
+    "trades": 47
+   },
+   "severe": {
+    "net_pct": -27.0952,
+    "t_nw": -5.534,
+    "trades": 47
+   },
+   "placebo_pct": 3.3,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0016,
+    "avg_win_r": 1.8535
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "d22a028d463a913e",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "close5",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -36.16
+    },
+    "days": 258,
+    "exits": {
+     "stop": 152,
+     "target": 36,
+     "time": 58
+    },
+    "first_half_pct": -21.73,
+    "max_dd_pct": 38.4844,
+    "mean_r": -0.29398,
+    "net_pct": -36.1596,
+    "profit_factor": 0.5709,
+    "second_half_pct": -14.4297,
+    "sharpe_ann": -3.975,
+    "sortino_ann": -16.846,
+    "t_nw": -3.857,
+    "trades": 246,
+    "win_rate": 0.2805,
+    "worst_day_pct": -0.9566,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -19.736,
+    "t_nw": -2.18,
+    "trades": 246
+   },
+   "severe": {
+    "net_pct": -93.3424,
+    "t_nw": -9.27,
+    "trades": 246
+   },
+   "placebo_pct": 6.0,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9521,
+    "avg_win_r": 1.3943
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "fb352de3a78d4458",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/12",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -39.991
+    },
+    "days": 258,
+    "exits": {
+     "stop": 169,
+     "target": 45,
+     "time": 32
+    },
+    "first_half_pct": -24.415,
+    "max_dd_pct": 40.1592,
+    "mean_r": -0.32513,
+    "net_pct": -39.9909,
+    "profit_factor": 0.5643,
+    "second_half_pct": -15.5759,
+    "sharpe_ann": -4.145,
+    "sortino_ann": -25.463,
+    "t_nw": -4.045,
+    "trades": 246,
+    "win_rate": 0.2602,
+    "worst_day_pct": -0.8138,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -9.3916,
+    "t_nw": -0.908,
+    "trades": 246
+   },
+   "severe": {
+    "net_pct": -107.8037,
+    "t_nw": -9.99,
+    "trades": 246
+   },
+   "placebo_pct": 50.8,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0085,
+    "avg_win_r": 1.6183
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "de09ee9cbab73d9f",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 1
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -39.991
+    },
+    "days": 258,
+    "exits": {
+     "stop": 169,
+     "target": 45,
+     "time": 32
+    },
+    "first_half_pct": -24.415,
+    "max_dd_pct": 40.1592,
+    "mean_r": -0.32513,
+    "net_pct": -39.9909,
+    "profit_factor": 0.5643,
+    "second_half_pct": -15.5759,
+    "sharpe_ann": -4.145,
+    "sortino_ann": -25.463,
+    "t_nw": -4.045,
+    "trades": 246,
+    "win_rate": 0.2602,
+    "worst_day_pct": -0.8138,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -9.3916,
+    "t_nw": -0.908,
+    "trades": 246
+   },
+   "severe": {
+    "net_pct": -107.8037,
+    "t_nw": -9.99,
+    "trades": 246
+   },
+   "placebo_pct": 51.8,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0085,
+    "avg_win_r": 1.6183
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "e784a4fe481d80c3",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "candle",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 5,
+    "rvol": 0.0,
+    "session": "tokyo",
+    "stop": "0.1",
+    "target_r": 0.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -49.309
+    },
+    "days": 258,
+    "exits": {
+     "stop": 171,
+     "time": 49
+    },
+    "first_half_pct": -30.4498,
+    "max_dd_pct": 51.0954,
+    "mean_r": -0.44826,
+    "net_pct": -49.3088,
+    "profit_factor": 0.4692,
+    "second_half_pct": -18.859,
+    "sharpe_ann": -4.262,
+    "sortino_ann": -35.367,
+    "t_nw": -4.046,
+    "trades": 220,
+    "win_rate": 0.1773,
+    "worst_day_pct": -0.5711,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -4.3251,
+    "t_nw": -0.314,
+    "trades": 220
+   },
+   "severe": {
+    "net_pct": -137.1036,
+    "t_nw": -13.004,
+    "trades": 220
+   },
+   "placebo_pct": 88.4,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0265,
+    "avg_win_r": 2.2355
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "33c59bbb803816d2",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 30,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -39.632
+    },
+    "days": 258,
+    "exits": {
+     "stop": 172,
+     "target": 44,
+     "time": 29
+    },
+    "first_half_pct": -20.1996,
+    "max_dd_pct": 40.8976,
+    "mean_r": -0.32353,
+    "net_pct": -39.6318,
+    "profit_factor": 0.5661,
+    "second_half_pct": -19.4323,
+    "sharpe_ann": -4.128,
+    "sortino_ann": -32.692,
+    "t_nw": -4.179,
+    "trades": 245,
+    "win_rate": 0.2776,
+    "worst_day_pct": -0.9306,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -16.3007,
+    "t_nw": -1.776,
+    "trades": 245
+   },
+   "severe": {
+    "net_pct": -101.1677,
+    "t_nw": -10.261,
+    "trades": 245
+   },
+   "placebo_pct": 39.9,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0322,
+    "avg_win_r": 1.521
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "0b9a06be19de75bf",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "retest",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -34.439
+    },
+    "days": 258,
+    "exits": {
+     "stop": 132,
+     "target": 32,
+     "time": 9
+    },
+    "first_half_pct": -18.6218,
+    "max_dd_pct": 34.4386,
+    "mean_r": -0.39813,
+    "net_pct": -34.4386,
+    "profit_factor": 0.5056,
+    "second_half_pct": -15.8168,
+    "sharpe_ann": -4.194,
+    "sortino_ann": -52.641,
+    "t_nw": -4.188,
+    "trades": 173,
+    "win_rate": 0.2312,
+    "worst_day_pct": -0.775,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -5.8694,
+    "t_nw": -0.615,
+    "trades": 173
+   },
+   "severe": {
+    "net_pct": -80.344,
+    "t_nw": -8.701,
+    "trades": 173
+   },
+   "placebo_pct": 14.0,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0058,
+    "avg_loss_r": -1.0474,
+    "avg_win_r": 1.7608
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "5417bf2ff778ae58",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 1.0,
+    "session": "london",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -33.628
+    },
+    "days": 258,
+    "exits": {
+     "stop": 119,
+     "target": 27,
+     "time": 6
+    },
+    "first_half_pct": -14.7767,
+    "max_dd_pct": 34.1141,
+    "mean_r": -0.44247,
+    "net_pct": -33.6277,
+    "profit_factor": 0.4658,
+    "second_half_pct": -18.851,
+    "sharpe_ann": -4.384,
+    "sortino_ann": -37.59,
+    "t_nw": -4.476,
+    "trades": 152,
+    "win_rate": 0.2039,
+    "worst_day_pct": -0.619,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -19.7688,
+    "t_nw": -2.373,
+    "trades": 152
+   },
+   "severe": {
+    "net_pct": -79.3898,
+    "t_nw": -9.468,
+    "trades": 152
+   },
+   "placebo_pct": 14.0,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0405,
+    "avg_win_r": 1.8918
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "0c22193e8dbe33e4",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "0.25",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -41.621
+    },
+    "days": 258,
+    "exits": {
+     "stop": 163,
+     "target": 34,
+     "time": 49
+    },
+    "first_half_pct": -21.1859,
+    "max_dd_pct": 42.6653,
+    "mean_r": -0.33839,
+    "net_pct": -41.6214,
+    "profit_factor": 0.5139,
+    "second_half_pct": -20.4355,
+    "sharpe_ann": -4.744,
+    "sortino_ann": -25.04,
+    "t_nw": -4.568,
+    "trades": 246,
+    "win_rate": 0.2805,
+    "worst_day_pct": -0.52,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -26.465,
+    "t_nw": -2.632,
+    "trades": 246
+   },
+   "severe": {
+    "net_pct": -79.3,
+    "t_nw": -9.224,
+    "trades": 246
+   },
+   "placebo_pct": 0.8,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9675,
+    "avg_win_r": 1.2755
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "5ab957eb6fc99205",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "candle",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -38.984
+    },
+    "days": 258,
+    "exits": {
+     "stop": 152,
+     "target": 38,
+     "time": 27
+    },
+    "first_half_pct": -20.9427,
+    "max_dd_pct": 39.5265,
+    "mean_r": -0.3593,
+    "net_pct": -38.9838,
+    "profit_factor": 0.5289,
+    "second_half_pct": -18.0412,
+    "sharpe_ann": -4.338,
+    "sortino_ann": -23.497,
+    "t_nw": -4.59,
+    "trades": 217,
+    "win_rate": 0.2396,
+    "worst_day_pct": -0.8138,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -14.3199,
+    "t_nw": -1.53,
+    "trades": 217
+   },
+   "severe": {
+    "net_pct": -99.6102,
+    "t_nw": -10.064,
+    "trades": 217
+   },
+   "placebo_pct": 66.0,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0031,
+    "avg_win_r": 1.6835
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "8ff557ac552ef434",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "retest",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -34.43
+    },
+    "days": 258,
+    "exits": {
+     "stop": 116,
+     "target": 20,
+     "time": 41
+    },
+    "first_half_pct": -21.1026,
+    "max_dd_pct": 34.4297,
+    "mean_r": -0.38904,
+    "net_pct": -34.4297,
+    "profit_factor": 0.4622,
+    "second_half_pct": -13.3271,
+    "sharpe_ann": -4.636,
+    "sortino_ann": -18.18,
+    "t_nw": -4.69,
+    "trades": 177,
+    "win_rate": 0.2542,
+    "worst_day_pct": -0.9566,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -17.7404,
+    "t_nw": -2.369,
+    "trades": 177
+   },
+   "severe": {
+    "net_pct": -75.6454,
+    "t_nw": -8.989,
+    "trades": 177
+   },
+   "placebo_pct": 1.8,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9775,
+    "avg_win_r": 1.3153
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "266ccd56178f7317",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 1,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": false,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -34.734
+    },
+    "days": 258,
+    "exits": {
+     "stop": 105,
+     "target": 21,
+     "time": 3
+    },
+    "first_half_pct": -17.845,
+    "max_dd_pct": 34.7342,
+    "mean_r": -0.53852,
+    "net_pct": -34.7342,
+    "profit_factor": 0.3802,
+    "second_half_pct": -16.8892,
+    "sharpe_ann": -5.039,
+    "sortino_ann": -32.664,
+    "t_nw": -4.711,
+    "trades": 129,
+    "win_rate": 0.1705,
+    "worst_day_pct": -0.8382,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -15.5761,
+    "t_nw": -2.03,
+    "trades": 129
+   },
+   "severe": {
+    "net_pct": -76.8447,
+    "t_nw": -9.384,
+    "trades": 129
+   },
+   "placebo_pct": 11.5,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0078,
+    "avg_loss_r": -1.0475,
+    "avg_win_r": 1.937
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "403bda94e402f54f",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "range",
+    "target_r": 1.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -39.524
+    },
+    "days": 258,
+    "exits": {
+     "stop": 150,
+     "target": 81,
+     "time": 15
+    },
+    "first_half_pct": -23.9785,
+    "max_dd_pct": 39.6925,
+    "mean_r": -0.32133,
+    "net_pct": -39.5241,
+    "profit_factor": 0.5112,
+    "second_half_pct": -15.5457,
+    "sharpe_ann": -5.17,
+    "sortino_ann": -29.109,
+    "t_nw": -4.96,
+    "trades": 246,
+    "win_rate": 0.3577,
+    "worst_day_pct": -0.8138,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -15.8144,
+    "t_nw": -2.108,
+    "trades": 246
+   },
+   "severe": {
+    "net_pct": -110.5249,
+    "t_nw": -11.793,
+    "trades": 246
+   },
+   "placebo_pct": 47.6,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0235,
+    "avg_win_r": 0.9394
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "9a4fd3a74bfd8165",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "candle",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 5,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "0.1",
+    "target_r": 0.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -74.178
+    },
+    "days": 258,
+    "exits": {
+     "stop": 218,
+     "time": 20
+    },
+    "first_half_pct": -50.6414,
+    "max_dd_pct": 75.5652,
+    "mean_r": -0.62335,
+    "net_pct": -74.1783,
+    "profit_factor": 0.3613,
+    "second_half_pct": -23.5369,
+    "sharpe_ann": -5.539,
+    "sortino_ann": -311.099,
+    "t_nw": -5.139,
+    "trades": 238,
+    "win_rate": 0.084,
+    "worst_day_pct": -0.722,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -25.8569,
+    "t_nw": -1.467,
+    "trades": 238
+   },
+   "severe": {
+    "net_pct": -151.54,
+    "t_nw": -14.865,
+    "trades": 238
+   },
+   "placebo_pct": 6.1,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0656,
+    "avg_win_r": 4.1968
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "3999280954a1ec5c",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 30,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -43.408
+    },
+    "days": 258,
+    "exits": {
+     "stop": 144,
+     "target": 24,
+     "time": 76
+    },
+    "first_half_pct": -25.8391,
+    "max_dd_pct": 43.5594,
+    "mean_r": -0.3558,
+    "net_pct": -43.408,
+    "profit_factor": 0.4687,
+    "second_half_pct": -17.5688,
+    "sharpe_ann": -5.319,
+    "sortino_ann": -19.108,
+    "t_nw": -5.169,
+    "trades": 244,
+    "win_rate": 0.2828,
+    "worst_day_pct": -1.0279,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -23.4449,
+    "t_nw": -2.894,
+    "trades": 244
+   },
+   "severe": {
+    "net_pct": -86.543,
+    "t_nw": -9.121,
+    "trades": 244
+   },
+   "placebo_pct": 2.3,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0041,
+    "avg_loss_r": -0.9338,
+    "avg_win_r": 1.1101
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "345a1553e32fbb3b",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "close5",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -51.733
+    },
+    "days": 258,
+    "exits": {
+     "stop": 187,
+     "target": 43,
+     "time": 16
+    },
+    "first_half_pct": -28.9447,
+    "max_dd_pct": 51.7332,
+    "mean_r": -0.4206,
+    "net_pct": -51.7332,
+    "profit_factor": 0.4784,
+    "second_half_pct": -22.7885,
+    "sharpe_ann": -5.464,
+    "sortino_ann": -48.802,
+    "t_nw": -5.236,
+    "trades": 246,
+    "win_rate": 0.2276,
+    "worst_day_pct": -0.9687,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -16.798,
+    "t_nw": -1.512,
+    "trades": 246
+   },
+   "severe": {
+    "net_pct": -112.9321,
+    "t_nw": -10.607,
+    "trades": 246
+   },
+   "placebo_pct": 12.5,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0441,
+    "avg_win_r": 1.6949
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "a53411defc1fc6f1",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "range",
+    "target_r": 3.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -61.262
+    },
+    "days": 258,
+    "exits": {
+     "stop": 204,
+     "target": 27,
+     "time": 15
+    },
+    "first_half_pct": -29.8677,
+    "max_dd_pct": 61.2619,
+    "mean_r": -0.49806,
+    "net_pct": -61.2619,
+    "profit_factor": 0.4382,
+    "second_half_pct": -31.3942,
+    "sharpe_ann": -5.772,
+    "sortino_ann": -65.912,
+    "t_nw": -5.631,
+    "trades": 246,
+    "win_rate": 0.1626,
+    "worst_day_pct": -0.9566,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -33.1757,
+    "t_nw": -2.84,
+    "trades": 246
+   },
+   "severe": {
+    "net_pct": -147.9735,
+    "t_nw": -14.219,
+    "trades": 246
+   },
+   "placebo_pct": 5.4,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0041,
+    "avg_loss_r": -1.0587,
+    "avg_win_r": 2.3892
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "dfac2f3b33b53347",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "range",
+    "target_r": 1.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -51.5
+    },
+    "days": 258,
+    "exits": {
+     "stop": 168,
+     "target": 77,
+     "time": 1
+    },
+    "first_half_pct": -27.7265,
+    "max_dd_pct": 51.9996,
+    "mean_r": -0.4187,
+    "net_pct": -51.4996,
+    "profit_factor": 0.4278,
+    "second_half_pct": -23.7731,
+    "sharpe_ann": -6.705,
+    "sortino_ann": -58.261,
+    "t_nw": -5.829,
+    "trades": 246,
+    "win_rate": 0.313,
+    "worst_day_pct": -0.9566,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -20.5792,
+    "t_nw": -2.561,
+    "trades": 246
+   },
+   "severe": {
+    "net_pct": -140.466,
+    "t_nw": -13.013,
+    "trades": 246
+   },
+   "placebo_pct": 8.2,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0651,
+    "avg_win_r": 1.0
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "d0cf519c44ef09e8",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 5,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -57.585
+    },
+    "days": 258,
+    "exits": {
+     "stop": 193,
+     "target": 47,
+     "time": 3
+    },
+    "first_half_pct": -31.4395,
+    "max_dd_pct": 58.5854,
+    "mean_r": -0.47395,
+    "net_pct": -57.5854,
+    "profit_factor": 0.4552,
+    "second_half_pct": -26.1458,
+    "sharpe_ann": -5.884,
+    "sortino_ann": -57.508,
+    "t_nw": -6.054,
+    "trades": 243,
+    "win_rate": 0.2058,
+    "worst_day_pct": -1.0673,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -9.5086,
+    "t_nw": -0.895,
+    "trades": 243
+   },
+   "severe": {
+    "net_pct": -164.6834,
+    "t_nw": -14.2,
+    "trades": 243
+   },
+   "placebo_pct": 69.2,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.0952,
+    "avg_win_r": 1.9242
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "1eb8ca2adc87f73c",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "candle",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -55.7
+    },
+    "days": 258,
+    "exits": {
+     "stop": 177,
+     "target": 36,
+     "time": 11
+    },
+    "first_half_pct": -29.3174,
+    "max_dd_pct": 55.7,
+    "mean_r": -0.49732,
+    "net_pct": -55.7,
+    "profit_factor": 0.4117,
+    "second_half_pct": -26.3827,
+    "sharpe_ann": -6.288,
+    "sortino_ann": -50.474,
+    "t_nw": -6.423,
+    "trades": 224,
+    "win_rate": 0.1964,
+    "worst_day_pct": -0.9566,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -29.9409,
+    "t_nw": -3.467,
+    "trades": 224
+   },
+   "severe": {
+    "net_pct": -130.8602,
+    "t_nw": -13.126,
+    "trades": 224
+   },
+   "placebo_pct": 5.5,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0045,
+    "avg_loss_r": -1.052,
+    "avg_win_r": 1.7717
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "73c9d79549bcb798",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 1
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -61.737
+    },
+    "days": 258,
+    "exits": {
+     "stop": 195,
+     "target": 39,
+     "time": 9
+    },
+    "first_half_pct": -29.3229,
+    "max_dd_pct": 61.7372,
+    "mean_r": -0.50813,
+    "net_pct": -61.7372,
+    "profit_factor": 0.4077,
+    "second_half_pct": -32.4143,
+    "sharpe_ann": -6.714,
+    "sortino_ann": -65.169,
+    "t_nw": -6.841,
+    "trades": 243,
+    "win_rate": 0.1893,
+    "worst_day_pct": -0.9566,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -33.7084,
+    "t_nw": -3.36,
+    "trades": 243
+   },
+   "severe": {
+    "net_pct": -140.3731,
+    "t_nw": -13.635,
+    "trades": 243
+   },
+   "placebo_pct": 1.8,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0041,
+    "avg_loss_r": -1.0582,
+    "avg_win_r": 1.8475
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "1ffd8f770649ce68",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/12",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -63.43
+    },
+    "days": 258,
+    "exits": {
+     "stop": 198,
+     "target": 39,
+     "time": 9
+    },
+    "first_half_pct": -30.4529,
+    "max_dd_pct": 63.4297,
+    "mean_r": -0.51569,
+    "net_pct": -63.4297,
+    "profit_factor": 0.4012,
+    "second_half_pct": -32.9768,
+    "sharpe_ann": -6.893,
+    "sortino_ann": -67.282,
+    "t_nw": -6.989,
+    "trades": 246,
+    "win_rate": 0.187,
+    "worst_day_pct": -0.9566,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -33.7084,
+    "t_nw": -3.315,
+    "trades": 246
+   },
+   "severe": {
+    "net_pct": -144.2206,
+    "t_nw": -13.983,
+    "trades": 246
+   },
+   "placebo_pct": 2.8,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0041,
+    "avg_loss_r": -1.0592,
+    "avg_win_r": 1.8475
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  },
+  {
+   "trial": "c1bb3db81e33434d",
+   "family": "orb_classic_USDJPY",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 5,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": false,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2019": -74.397
+    },
+    "days": 258,
+    "exits": {
+     "stop": 206,
+     "target": 38,
+     "time": 2
+    },
+    "first_half_pct": -46.832,
+    "max_dd_pct": 74.3966,
+    "mean_r": -0.60485,
+    "net_pct": -74.3966,
+    "profit_factor": 0.3438,
+    "second_half_pct": -27.5646,
+    "sharpe_ann": -8.187,
+    "sortino_ann": -76.584,
+    "t_nw": -7.252,
+    "trades": 246,
+    "win_rate": 0.1626,
+    "worst_day_pct": -1.0993,
+    "years": 1,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -27.765,
+    "t_nw": -2.522,
+    "trades": 246
+   },
+   "severe": {
+    "net_pct": -200.2426,
+    "t_nw": -16.928,
+    "trades": 246
+   },
+   "placebo_pct": 7.1,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -1.1008,
+    "avg_win_r": 1.9491
+   },
+   "extreme_risk": {
+    "verdict": "INSUFFISANT",
+    "vetoes": []
+   }
+  }
+ ]
+}
