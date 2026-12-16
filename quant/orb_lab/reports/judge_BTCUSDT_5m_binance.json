@@ -1,0 +1,4791 @@
+{
+ "dataset": "BTCUSDT_5m_binance",
+ "role": "dev",
+ "n_trials_counted": 436,
+ "orb_trials": 54,
+ "frontier_trials": 382,
+ "expected_max_sharpe_ann": 3.079,
+ "families": {
+  "orb_classic_BTC / london": {
+   "trials": 18,
+   "walk_forward": {
+    "net_pct": -17.9396,
+    "t_nw": -0.613,
+    "years": [
+     2018,
+     2019,
+     2020,
+     2021,
+     2022
+    ]
+   },
+   "positive": 1
+  },
+  "orb_classic_BTC / us": {
+   "trials": 18,
+   "walk_forward": {
+    "net_pct": -29.611,
+    "t_nw": -0.963,
+    "years": [
+     2018,
+     2019,
+     2020,
+     2021,
+     2022
+    ]
+   },
+   "positive": 4
+  },
+  "orb_classic_BTC / utc": {
+   "trials": 18,
+   "walk_forward": {
+    "net_pct": -74.5147,
+    "t_nw": -1.914,
+    "years": [
+     2018,
+     2019,
+     2020,
+     2021,
+     2022
+    ]
+   },
+   "positive": 3
+  }
+ },
+ "candidates": [],
+ "rows": [
+  {
+   "trial": "8531bda334415bc5",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 1.5,
+    "session": "us",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0087,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -3.526,
+     "2018": -5.038,
+     "2019": -1.24,
+     "2020": 7.425,
+     "2021": 7.273,
+     "2022": 2.136
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 140,
+     "target": 71,
+     "time": 65
+    },
+    "first_half_pct": -10.4234,
+    "max_dd_pct": 15.2265,
+    "mean_r": 0.05094,
+    "net_pct": 7.0299,
+    "profit_factor": 1.0947,
+    "second_half_pct": 17.4533,
+    "sharpe_ann": 0.258,
+    "sortino_ann": 0.517,
+    "t_nw": 0.651,
+    "trades": 276,
+    "win_rate": 0.4022,
+    "worst_day_pct": -0.5203,
+    "years": 6,
+    "years_positive": 3
+   },
+   "nominal": {
+    "net_pct": 9.0012,
+    "t_nw": 0.843,
+    "trades": 276
+   },
+   "severe": {
+    "net_pct": -5.1211,
+    "t_nw": -0.497,
+    "trades": 276
+   },
+   "placebo_pct": 83.6,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.8994,
+    "avg_win_r": 1.4637
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6"
+    ]
+   }
+  },
+  {
+   "trial": "e5ab1d174f62fbc6",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "range",
+    "target_r": 0.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": true,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0052,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -8.288,
+     "2018": -20.163,
+     "2019": 53.903,
+     "2020": 14.145,
+     "2021": -20.169,
+     "2022": 9.034
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 1160,
+     "time": 482
+    },
+    "first_half_pct": 12.6183,
+    "max_dd_pct": 49.0054,
+    "mean_r": 0.03467,
+    "net_pct": 28.4618,
+    "profit_factor": 1.0483,
+    "second_half_pct": 15.8436,
+    "sharpe_ann": 0.206,
+    "sortino_ann": 3.351,
+    "t_nw": 0.581,
+    "trades": 1642,
+    "win_rate": 0.2564,
+    "worst_day_pct": -0.5203,
+    "years": 6,
+    "years_positive": 3
+   },
+   "nominal": {
+    "net_pct": 47.7831,
+    "t_nw": 0.969,
+    "trades": 1642
+   },
+   "severe": {
+    "net_pct": -126.2518,
+    "t_nw": -2.819,
+    "trades": 1642
+   },
+   "placebo_pct": 99.9,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9648,
+    "avg_win_r": 2.9334
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "169df15094f574b4",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "candle",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 5,
+    "rvol": 1.0,
+    "session": "us",
+    "stop": "0.1",
+    "target_r": 0.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0035,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -9.619,
+     "2018": -19.477,
+     "2019": 15.996,
+     "2020": 12.901,
+     "2021": 14.773,
+     "2022": 2.92
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 431,
+     "time": 142
+    },
+    "first_half_pct": -11.0552,
+    "max_dd_pct": 48.1871,
+    "mean_r": 0.06106,
+    "net_pct": 17.4938,
+    "profit_factor": 1.0808,
+    "second_half_pct": 28.549,
+    "sharpe_ann": 0.196,
+    "sortino_ann": 2.827,
+    "t_nw": 0.505,
+    "trades": 573,
+    "win_rate": 0.2321,
+    "worst_day_pct": -0.5,
+    "years": 6,
+    "years_positive": 4
+   },
+   "nominal": {
+    "net_pct": 22.4334,
+    "t_nw": 0.644,
+    "trades": 573
+   },
+   "severe": {
+    "net_pct": -21.3443,
+    "t_nw": -0.629,
+    "trades": 573
+   },
+   "placebo_pct": 50.6,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9841,
+    "avg_win_r": 3.5186
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "e43b5ae99082654f",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "utc",
+    "stop": "range",
+    "target_r": 0.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0042,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": 9.338,
+     "2018": -1.042,
+     "2019": 9.644,
+     "2020": 43.252,
+     "2021": -29.58,
+     "2022": -1.309
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 1327,
+     "time": 335
+    },
+    "first_half_pct": 25.4313,
+    "max_dd_pct": 60.8065,
+    "mean_r": 0.03646,
+    "net_pct": 30.3018,
+    "profit_factor": 1.0454,
+    "second_half_pct": 4.8705,
+    "sharpe_ann": 0.18,
+    "sortino_ann": 5.035,
+    "t_nw": 0.499,
+    "trades": 1662,
+    "win_rate": 0.1823,
+    "worst_day_pct": -0.5485,
+    "years": 6,
+    "years_positive": 3
+   },
+   "nominal": {
+    "net_pct": 56.8686,
+    "t_nw": 0.936,
+    "trades": 1662
+   },
+   "severe": {
+    "net_pct": -74.71,
+    "t_nw": -1.318,
+    "trades": 1662
+   },
+   "placebo_pct": 33.4,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9833,
+    "avg_win_r": 4.6103
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "efad908357ef3ca5",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 60,
+    "rvol": 0.0,
+    "session": "utc",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.004,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -7.27,
+     "2018": -5.749,
+     "2019": 3.802,
+     "2020": 30.624,
+     "2021": -6.916,
+     "2022": -4.521
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 978,
+     "target": 466,
+     "time": 220
+    },
+    "first_half_pct": -2.0142,
+    "max_dd_pct": 27.7544,
+    "mean_r": 0.01198,
+    "net_pct": 9.9696,
+    "profit_factor": 1.0199,
+    "second_half_pct": 11.9838,
+    "sharpe_ann": 0.142,
+    "sortino_ann": 0.966,
+    "t_nw": 0.361,
+    "trades": 1664,
+    "win_rate": 0.3642,
+    "worst_day_pct": -0.5394,
+    "years": 6,
+    "years_positive": 2
+   },
+   "nominal": {
+    "net_pct": 27.0238,
+    "t_nw": 0.99,
+    "trades": 1664
+   },
+   "severe": {
+    "net_pct": -49.3334,
+    "t_nw": -1.889,
+    "trades": 1664
+   },
+   "placebo_pct": 90.0,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0006,
+    "avg_loss_r": -0.9469,
+    "avg_win_r": 1.6861
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "99853ba071986554",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "candle",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 5,
+    "rvol": 1.0,
+    "session": "london",
+    "stop": "0.1",
+    "target_r": 0.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.002,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": 4.416,
+     "2018": 15.313,
+     "2019": 13.681,
+     "2020": -0.098,
+     "2021": -16.93,
+     "2022": -11.15
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 505,
+     "time": 132
+    },
+    "first_half_pct": 36.4106,
+    "max_dd_pct": 36.5223,
+    "mean_r": 0.01643,
+    "net_pct": 5.2326,
+    "profit_factor": 1.0207,
+    "second_half_pct": -31.178,
+    "sharpe_ann": 0.064,
+    "sortino_ann": 1.092,
+    "t_nw": 0.161,
+    "trades": 637,
+    "win_rate": 0.1978,
+    "worst_day_pct": -0.6017,
+    "years": 6,
+    "years_positive": 3
+   },
+   "nominal": {
+    "net_pct": 13.0953,
+    "t_nw": 0.403,
+    "trades": 637
+   },
+   "severe": {
+    "net_pct": -43.4389,
+    "t_nw": -1.431,
+    "trades": 637
+   },
+   "placebo_pct": 91.4,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9907,
+    "avg_win_r": 4.101
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "df05938a44e3ede0",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 1.0,
+    "session": "us",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0021,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -6.74,
+     "2018": -10.087,
+     "2019": 2.001,
+     "2020": 15.685,
+     "2021": 0.827,
+     "2022": 0.914
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 366,
+     "target": 178,
+     "time": 101
+    },
+    "first_half_pct": -17.9457,
+    "max_dd_pct": 31.4282,
+    "mean_r": 0.00806,
+    "net_pct": 2.6009,
+    "profit_factor": 1.0137,
+    "second_half_pct": 20.5466,
+    "sharpe_ann": 0.06,
+    "sortino_ann": 0.228,
+    "t_nw": 0.141,
+    "trades": 645,
+    "win_rate": 0.369,
+    "worst_day_pct": -0.5203,
+    "years": 6,
+    "years_positive": 4
+   },
+   "nominal": {
+    "net_pct": 7.3921,
+    "t_nw": 0.402,
+    "trades": 645
+   },
+   "severe": {
+    "net_pct": -24.7119,
+    "t_nw": -1.38,
+    "trades": 645
+   },
+   "placebo_pct": 82.3,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9315,
+    "avg_win_r": 1.6149
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6"
+    ]
+   }
+  },
+  {
+   "trial": "b3012f70d784d14f",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 30,
+    "rvol": 0.0,
+    "session": "utc",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": true,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0019,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2017": 1.824,
+     "2018": 1.677,
+     "2019": -7.815,
+     "2020": 13.826,
+     "2021": -6.056,
+     "2022": 0.021
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 1042,
+     "target": 505,
+     "time": 119
+    },
+    "first_half_pct": 0.0655,
+    "max_dd_pct": 25.869,
+    "mean_r": 0.00417,
+    "net_pct": 3.4763,
+    "profit_factor": 1.0066,
+    "second_half_pct": 3.4108,
+    "sharpe_ann": 0.048,
+    "sortino_ann": 0.451,
+    "t_nw": 0.125,
+    "trades": 1666,
+    "win_rate": 0.3487,
+    "worst_day_pct": -0.5394,
+    "years": 6,
+    "years_positive": 4
+   },
+   "nominal": {
+    "net_pct": 26.2162,
+    "t_nw": 0.949,
+    "trades": 1666
+   },
+   "severe": {
+    "net_pct": -91.2562,
+    "t_nw": -3.326,
+    "trades": 1666
+   },
+   "placebo_pct": 90.0,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0006,
+    "avg_loss_r": -0.9718,
+    "avg_win_r": 1.8268
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "d7dfe9b1cd78b927",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 1.5,
+    "session": "utc",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": true,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0005,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -1.006,
+     "2018": 6.198,
+     "2019": -5.028,
+     "2020": 0.952,
+     "2021": -2.706,
+     "2022": -1.5
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 142,
+     "target": 66,
+     "time": 36
+    },
+    "first_half_pct": -0.2767,
+    "max_dd_pct": 11.2818,
+    "mean_r": -0.02533,
+    "net_pct": -3.0898,
+    "profit_factor": 0.9581,
+    "second_half_pct": -2.813,
+    "sharpe_ann": -0.117,
+    "sortino_ann": -0.268,
+    "t_nw": -0.291,
+    "trades": 244,
+    "win_rate": 0.3484,
+    "worst_day_pct": -0.506,
+    "years": 6,
+    "years_positive": 2
+   },
+   "nominal": {
+    "net_pct": -1.1881,
+    "t_nw": -0.111,
+    "trades": 244
+   },
+   "severe": {
+    "net_pct": -9.24,
+    "t_nw": -0.883,
+    "trades": 244
+   },
+   "placebo_pct": 81.5,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9279,
+    "avg_win_r": 1.663
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7"
+    ]
+   }
+  },
+  {
+   "trial": "c08c43e1e62d68ac",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "utc",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 1,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0005,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": 0.458,
+     "2018": 9.431,
+     "2019": -0.487,
+     "2020": 5.103,
+     "2021": -20.226,
+     "2022": -0.5
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 551,
+     "target": 265,
+     "time": 21
+    },
+    "first_half_pct": 9.9614,
+    "max_dd_pct": 29.6226,
+    "mean_r": -0.01486,
+    "net_pct": -6.2204,
+    "profit_factor": 0.9775,
+    "second_half_pct": -16.1818,
+    "sharpe_ann": -0.119,
+    "sortino_ann": -1.238,
+    "t_nw": -0.307,
+    "trades": 837,
+    "win_rate": 0.3309,
+    "worst_day_pct": -0.5417,
+    "years": 6,
+    "years_positive": 3
+   },
+   "nominal": {
+    "net_pct": 10.4483,
+    "t_nw": 0.513,
+    "trades": 837
+   },
+   "severe": {
+    "net_pct": -48.8172,
+    "t_nw": -2.428,
+    "trades": 837
+   },
+   "placebo_pct": 79.5,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0012,
+    "avg_loss_r": -0.9883,
+    "avg_win_r": 1.9531
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "ca7f47f3e00f17be",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "0.25",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0004,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": 1.484,
+     "2018": -13.287,
+     "2019": 4.574,
+     "2020": 11.364,
+     "2021": -17.241,
+     "2022": 5.294
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 576,
+     "target": 211,
+     "time": 855
+    },
+    "first_half_pct": -9.7403,
+    "max_dd_pct": 31.1051,
+    "mean_r": -0.00952,
+    "net_pct": -7.8121,
+    "profit_factor": 0.9772,
+    "second_half_pct": 1.9283,
+    "sharpe_ann": -0.147,
+    "sortino_ann": -0.401,
+    "t_nw": -0.369,
+    "trades": 1642,
+    "win_rate": 0.4239,
+    "worst_day_pct": -0.5462,
+    "years": 6,
+    "years_positive": 4
+   },
+   "nominal": {
+    "net_pct": 1.1364,
+    "t_nw": 0.054,
+    "trades": 1642
+   },
+   "severe": {
+    "net_pct": -45.7909,
+    "t_nw": -2.198,
+    "trades": 1642
+   },
+   "placebo_pct": 81.4,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.7257,
+    "avg_win_r": 0.964
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "3a6907851f436a33",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 1,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0001,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -6.043,
+     "2018": -4.456,
+     "2019": -5.064,
+     "2020": 6.518,
+     "2021": -9.828,
+     "2022": 2.587
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 486,
+     "target": 216,
+     "time": 84
+    },
+    "first_half_pct": -16.5629,
+    "max_dd_pct": 24.5926,
+    "mean_r": -0.04144,
+    "net_pct": -16.2859,
+    "profit_factor": 0.934,
+    "second_half_pct": 0.2769,
+    "sharpe_ann": -0.339,
+    "sortino_ann": -1.912,
+    "t_nw": -0.814,
+    "trades": 786,
+    "win_rate": 0.3486,
+    "worst_day_pct": -0.5,
+    "years": 6,
+    "years_positive": 2
+   },
+   "nominal": {
+    "net_pct": -8.8192,
+    "t_nw": -0.436,
+    "trades": 786
+   },
+   "severe": {
+    "net_pct": -74.4514,
+    "t_nw": -3.69,
+    "trades": 786
+   },
+   "placebo_pct": 75.0,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9644,
+    "avg_win_r": 1.6832
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "bd6e2880296f712b",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "candle",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 5,
+    "rvol": 0.0,
+    "session": "utc",
+    "stop": "0.1",
+    "target_r": 0.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0001,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": 6.185,
+     "2018": 35.61,
+     "2019": -47.485,
+     "2020": -1.466,
+     "2021": -41.409,
+     "2022": -26.385
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 1348,
+     "time": 224
+    },
+    "first_half_pct": 1.5513,
+    "max_dd_pct": 117.3784,
+    "mean_r": -0.09536,
+    "net_pct": -74.9506,
+    "profit_factor": 0.8889,
+    "second_half_pct": -76.502,
+    "sharpe_ann": -0.472,
+    "sortino_ann": -25.007,
+    "t_nw": -1.248,
+    "trades": 1572,
+    "win_rate": 0.1393,
+    "worst_day_pct": -0.6212,
+    "years": 6,
+    "years_positive": 2
+   },
+   "nominal": {
+    "net_pct": -49.0143,
+    "t_nw": -0.814,
+    "trades": 1572
+   },
+   "severe": {
+    "net_pct": -144.8981,
+    "t_nw": -2.473,
+    "trades": 1572
+   },
+   "placebo_pct": 11.6,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9968,
+    "avg_win_r": 5.4738
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "aad99a1dc41cb505",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 60,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -4.979,
+     "2018": -13.625,
+     "2019": -12.694,
+     "2020": 4.708,
+     "2021": -3.699,
+     "2022": 3.256
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 644,
+     "target": 251,
+     "time": 715
+    },
+    "first_half_pct": -36.6855,
+    "max_dd_pct": 41.3712,
+    "mean_r": -0.03358,
+    "net_pct": -27.0339,
+    "profit_factor": 0.9286,
+    "second_half_pct": 9.6516,
+    "sharpe_ann": -0.482,
+    "sortino_ann": -1.466,
+    "t_nw": -1.256,
+    "trades": 1610,
+    "win_rate": 0.382,
+    "worst_day_pct": -0.5448,
+    "years": 6,
+    "years_positive": 2
+   },
+   "nominal": {
+    "net_pct": -5.896,
+    "t_nw": -0.276,
+    "trades": 1610
+   },
+   "severe": {
+    "net_pct": -103.2378,
+    "t_nw": -4.792,
+    "trades": 1610
+   },
+   "placebo_pct": 85.5,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0006,
+    "avg_loss_r": -0.761,
+    "avg_win_r": 1.1433
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "cbd8270475f154ef",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "range",
+    "target_r": 3.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -9.339,
+     "2018": -36.992,
+     "2019": -22.104,
+     "2020": 31.741,
+     "2021": -16.568,
+     "2022": 9.259
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 1111,
+     "target": 296,
+     "time": 235
+    },
+    "first_half_pct": -73.9282,
+    "max_dd_pct": 78.3904,
+    "mean_r": -0.0536,
+    "net_pct": -44.0028,
+    "profit_factor": 0.9219,
+    "second_half_pct": 29.9254,
+    "sharpe_ann": -0.538,
+    "sortino_ann": -5.497,
+    "t_nw": -1.319,
+    "trades": 1642,
+    "win_rate": 0.2911,
+    "worst_day_pct": -0.5203,
+    "years": 6,
+    "years_positive": 2
+   },
+   "nominal": {
+    "net_pct": -13.2482,
+    "t_nw": -0.389,
+    "trades": 1642
+   },
+   "severe": {
+    "net_pct": -178.3549,
+    "t_nw": -5.656,
+    "trades": 1642
+   },
+   "placebo_pct": 87.5,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0012,
+    "avg_loss_r": -0.9685,
+    "avg_win_r": 2.1744
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "2d7c41a63a78be3e",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "candle",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "utc",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": 1.32,
+     "2018": -0.57,
+     "2019": -17.908,
+     "2020": 0.724,
+     "2021": -16.55,
+     "2022": -4.645
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 1034,
+     "target": 473,
+     "time": 53
+    },
+    "first_half_pct": -13.1575,
+    "max_dd_pct": 52.0884,
+    "mean_r": -0.04824,
+    "net_pct": -37.6279,
+    "profit_factor": 0.9276,
+    "second_half_pct": -24.4704,
+    "sharpe_ann": -0.536,
+    "sortino_ann": -6.539,
+    "t_nw": -1.359,
+    "trades": 1560,
+    "win_rate": 0.3231,
+    "worst_day_pct": -0.5929,
+    "years": 6,
+    "years_positive": 2
+   },
+   "nominal": {
+    "net_pct": -7.7731,
+    "t_nw": -0.275,
+    "trades": 1560
+   },
+   "severe": {
+    "net_pct": -128.2469,
+    "t_nw": -4.809,
+    "trades": 1560
+   },
+   "placebo_pct": 79.2,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0013,
+    "avg_loss_r": -0.985,
+    "avg_win_r": 1.9145
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "77462782de94ef7b",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "utc",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 1
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": 5.824,
+     "2018": 5.022,
+     "2019": -15.535,
+     "2020": 4.018,
+     "2021": -35.236,
+     "2022": -1.0
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 1061,
+     "target": 486,
+     "time": 55
+    },
+    "first_half_pct": -4.1298,
+    "max_dd_pct": 58.173,
+    "mean_r": -0.04608,
+    "net_pct": -36.9076,
+    "profit_factor": 0.9309,
+    "second_half_pct": -32.7779,
+    "sharpe_ann": -0.518,
+    "sortino_ann": -6.717,
+    "t_nw": -1.371,
+    "trades": 1602,
+    "win_rate": 0.324,
+    "worst_day_pct": -0.5485,
+    "years": 6,
+    "years_positive": 3
+   },
+   "nominal": {
+    "net_pct": -6.2566,
+    "t_nw": -0.233,
+    "trades": 1602
+   },
+   "severe": {
+    "net_pct": -121.4665,
+    "t_nw": -4.514,
+    "trades": 1602
+   },
+   "placebo_pct": 59.4,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0006,
+    "avg_loss_r": -0.986,
+    "avg_win_r": 1.9152
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "062392bc9ea2a9ff",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "utc",
+    "stop": "range",
+    "target_r": 3.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": 13.449,
+     "2018": -1.244,
+     "2019": -19.758,
+     "2020": -3.202,
+     "2021": -36.364,
+     "2022": -0.535
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 1215,
+     "target": 354,
+     "time": 93
+    },
+    "first_half_pct": -0.3267,
+    "max_dd_pct": 80.7923,
+    "mean_r": -0.05735,
+    "net_pct": -47.6545,
+    "profit_factor": 0.922,
+    "second_half_pct": -47.3279,
+    "sharpe_ann": -0.549,
+    "sortino_ann": -8.286,
+    "t_nw": -1.44,
+    "trades": 1662,
+    "win_rate": 0.2533,
+    "worst_day_pct": -0.5485,
+    "years": 6,
+    "years_positive": 1
+   },
+   "nominal": {
+    "net_pct": -18.2767,
+    "t_nw": -0.554,
+    "trades": 1662
+   },
+   "severe": {
+    "net_pct": -138.7766,
+    "t_nw": -4.296,
+    "trades": 1662
+   },
+   "placebo_pct": 41.5,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0012,
+    "avg_loss_r": -0.985,
+    "avg_win_r": 2.6771
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "847b03dc4b441c2c",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 1.5,
+    "session": "london",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -0.466,
+     "2018": 5.96,
+     "2019": -6.72,
+     "2020": -3.178,
+     "2021": -9.16,
+     "2022": -2.656
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 157,
+     "target": 60,
+     "time": 32
+    },
+    "first_half_pct": 0.2733,
+    "max_dd_pct": 26.732,
+    "mean_r": -0.13029,
+    "net_pct": -16.2208,
+    "profit_factor": 0.7987,
+    "second_half_pct": -16.4941,
+    "sharpe_ann": -0.623,
+    "sortino_ann": -1.856,
+    "t_nw": -1.49,
+    "trades": 249,
+    "win_rate": 0.3253,
+    "worst_day_pct": -0.5,
+    "years": 6,
+    "years_positive": 1
+   },
+   "nominal": {
+    "net_pct": -15.996,
+    "t_nw": -1.469,
+    "trades": 249
+   },
+   "severe": {
+    "net_pct": -19.895,
+    "t_nw": -1.845,
+    "trades": 249
+   },
+   "placebo_pct": 41.8,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9594,
+    "avg_win_r": 1.5894
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7"
+    ]
+   }
+  },
+  {
+   "trial": "d8753edea545c178",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "candle",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 5,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "0.1",
+    "target_r": 0.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": 0.453,
+     "2018": 7.085,
+     "2019": 19.368,
+     "2020": -15.966,
+     "2021": -52.417,
+     "2022": -20.823
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 1220,
+     "time": 359
+    },
+    "first_half_pct": 27.0406,
+    "max_dd_pct": 93.3433,
+    "mean_r": -0.07891,
+    "net_pct": -62.2999,
+    "profit_factor": 0.8981,
+    "second_half_pct": -89.3405,
+    "sharpe_ann": -0.557,
+    "sortino_ann": -11.29,
+    "t_nw": -1.501,
+    "trades": 1579,
+    "win_rate": 0.216,
+    "worst_day_pct": -0.6017,
+    "years": 6,
+    "years_positive": 3
+   },
+   "nominal": {
+    "net_pct": -38.5332,
+    "t_nw": -0.923,
+    "trades": 1579
+   },
+   "severe": {
+    "net_pct": -164.7497,
+    "t_nw": -4.071,
+    "trades": 1579
+   },
+   "placebo_pct": 93.2,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9877,
+    "avg_win_r": 3.2206
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "6445ab971857c7d8",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 1.0,
+    "session": "utc",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2017": 1.994,
+     "2018": -4.349,
+     "2019": 3.002,
+     "2020": -3.123,
+     "2021": -23.432,
+     "2022": -0.5
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 429,
+     "target": 183,
+     "time": 44
+    },
+    "first_half_pct": 0.7058,
+    "max_dd_pct": 36.7535,
+    "mean_r": -0.08051,
+    "net_pct": -26.4081,
+    "profit_factor": 0.8785,
+    "second_half_pct": -27.1139,
+    "sharpe_ann": -0.595,
+    "sortino_ann": -3.536,
+    "t_nw": -1.516,
+    "trades": 656,
+    "win_rate": 0.3186,
+    "worst_day_pct": -0.506,
+    "years": 6,
+    "years_positive": 2
+   },
+   "nominal": {
+    "net_pct": -18.4381,
+    "t_nw": -1.04,
+    "trades": 656
+   },
+   "severe": {
+    "net_pct": -53.3201,
+    "t_nw": -3.072,
+    "trades": 656
+   },
+   "placebo_pct": 43.5,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0015,
+    "avg_loss_r": -0.9723,
+    "avg_win_r": 1.8267
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "69913367bcf58bf2",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "candle",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 5,
+    "rvol": 1.0,
+    "session": "utc",
+    "stop": "0.1",
+    "target_r": 0.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0003,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -8.635,
+     "2018": 15.151,
+     "2019": -25.819,
+     "2020": -6.126,
+     "2021": -26.178,
+     "2022": -11.309
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 514,
+     "time": 67
+    },
+    "first_half_pct": -18.9864,
+    "max_dd_pct": 79.4321,
+    "mean_r": -0.21658,
+    "net_pct": -62.9164,
+    "profit_factor": 0.7554,
+    "second_half_pct": -43.93,
+    "sharpe_ann": -0.591,
+    "sortino_ann": -29.199,
+    "t_nw": -1.57,
+    "trades": 581,
+    "win_rate": 0.1136,
+    "worst_day_pct": -0.6212,
+    "years": 6,
+    "years_positive": 1
+   },
+   "nominal": {
+    "net_pct": -45.0808,
+    "t_nw": -1.112,
+    "trades": 581
+   },
+   "severe": {
+    "net_pct": -93.1408,
+    "t_nw": -2.464,
+    "trades": 581
+   },
+   "placebo_pct": 10.2,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9987,
+    "avg_win_r": 5.8867
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "650156336a47147c",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "candle",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 5,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "0.1",
+    "target_r": 0.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -16.015,
+     "2018": -29.533,
+     "2019": -6.648,
+     "2020": 3.841,
+     "2021": -23.279,
+     "2022": -4.292
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 1155,
+     "time": 396
+    },
+    "first_half_pct": -59.639,
+    "max_dd_pct": 93.7486,
+    "mean_r": -0.09791,
+    "net_pct": -75.9262,
+    "profit_factor": 0.8699,
+    "second_half_pct": -16.2872,
+    "sharpe_ann": -0.605,
+    "sortino_ann": -10.473,
+    "t_nw": -1.593,
+    "trades": 1551,
+    "win_rate": 0.2289,
+    "worst_day_pct": -0.517,
+    "years": 6,
+    "years_positive": 1
+   },
+   "nominal": {
+    "net_pct": -56.3988,
+    "t_nw": -1.176,
+    "trades": 1551
+   },
+   "severe": {
+    "net_pct": -154.7361,
+    "t_nw": -3.347,
+    "trades": 1551
+   },
+   "placebo_pct": 12.5,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9759,
+    "avg_win_r": 2.8602
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "7ab3f5a107ab7a58",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 30,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2017": 2.031,
+     "2018": -30.296,
+     "2019": -15.38,
+     "2020": 10.436,
+     "2021": -13.485,
+     "2022": 7.395
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 908,
+     "target": 375,
+     "time": 364
+    },
+    "first_half_pct": -49.1749,
+    "max_dd_pct": 61.1578,
+    "mean_r": -0.04772,
+    "net_pct": -39.2995,
+    "profit_factor": 0.9175,
+    "second_half_pct": 9.8754,
+    "sharpe_ann": -0.603,
+    "sortino_ann": -3.001,
+    "t_nw": -1.657,
+    "trades": 1647,
+    "win_rate": 0.3619,
+    "worst_day_pct": -0.5,
+    "years": 6,
+    "years_positive": 3
+   },
+   "nominal": {
+    "net_pct": -8.8148,
+    "t_nw": -0.378,
+    "trades": 1647
+   },
+   "severe": {
+    "net_pct": -131.7999,
+    "t_nw": -5.514,
+    "trades": 1647
+   },
+   "placebo_pct": 95.3,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0018,
+    "avg_loss_r": -0.9068,
+    "avg_win_r": 1.4672
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "ed6eb20c94fb71f7",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "close5",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "utc",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2017": 1.31,
+     "2018": 1.749,
+     "2019": -8.884,
+     "2020": 1.472,
+     "2021": -39.492,
+     "2022": -1.5
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 1103,
+     "target": 496,
+     "time": 73
+    },
+    "first_half_pct": -3.7665,
+    "max_dd_pct": 63.4432,
+    "mean_r": -0.05424,
+    "net_pct": -45.3463,
+    "profit_factor": 0.9184,
+    "second_half_pct": -41.5797,
+    "sharpe_ann": -0.628,
+    "sortino_ann": -7.633,
+    "t_nw": -1.662,
+    "trades": 1672,
+    "win_rate": 0.3242,
+    "worst_day_pct": -0.5485,
+    "years": 6,
+    "years_positive": 3
+   },
+   "nominal": {
+    "net_pct": -19.9286,
+    "t_nw": -0.719,
+    "trades": 1672
+   },
+   "severe": {
+    "net_pct": -120.1648,
+    "t_nw": -4.502,
+    "trades": 1672
+   },
+   "placebo_pct": 56.0,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0006,
+    "avg_loss_r": -0.9833,
+    "avg_win_r": 1.8828
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "4ec424258f0a76ba",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "retest",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -6.196,
+     "2018": -21.551,
+     "2019": -9.446,
+     "2020": 9.999,
+     "2021": -14.806,
+     "2022": 3.614
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 702,
+     "target": 282,
+     "time": 207
+    },
+    "first_half_pct": -42.4249,
+    "max_dd_pct": 50.9831,
+    "mean_r": -0.06446,
+    "net_pct": -38.3848,
+    "profit_factor": 0.8938,
+    "second_half_pct": 4.0401,
+    "sharpe_ann": -0.678,
+    "sortino_ann": -3.496,
+    "t_nw": -1.761,
+    "trades": 1191,
+    "win_rate": 0.3535,
+    "worst_day_pct": -0.5,
+    "years": 6,
+    "years_positive": 2
+   },
+   "nominal": {
+    "net_pct": -20.6816,
+    "t_nw": -0.941,
+    "trades": 1191
+   },
+   "severe": {
+    "net_pct": -122.6462,
+    "t_nw": -5.894,
+    "trades": 1191
+   },
+   "placebo_pct": 95.7,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0008,
+    "avg_loss_r": -0.939,
+    "avg_win_r": 1.5351
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "e3da533287d9fa23",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "utc",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/12",
+   "metrics": {
+    "by_year_pct": {
+     "2017": 2.324,
+     "2018": -0.478,
+     "2019": -17.035,
+     "2020": 2.518,
+     "2021": -34.736,
+     "2022": -3.0
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 1110,
+     "target": 497,
+     "time": 55
+    },
+    "first_half_pct": -14.6298,
+    "max_dd_pct": 62.4209,
+    "mean_r": -0.06066,
+    "net_pct": -50.4076,
+    "profit_factor": 0.9097,
+    "second_half_pct": -35.7779,
+    "sharpe_ann": -0.697,
+    "sortino_ann": -9.375,
+    "t_nw": -1.86,
+    "trades": 1662,
+    "win_rate": 0.3189,
+    "worst_day_pct": -0.5485,
+    "years": 6,
+    "years_positive": 2
+   },
+   "nominal": {
+    "net_pct": -19.7566,
+    "t_nw": -0.729,
+    "trades": 1662
+   },
+   "severe": {
+    "net_pct": -137.9665,
+    "t_nw": -5.069,
+    "trades": 1662
+   },
+   "placebo_pct": 50.0,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0012,
+    "avg_loss_r": -0.9866,
+    "avg_win_r": 1.917
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "81db54cbb043e296",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 1,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -6.143,
+     "2018": -16.742,
+     "2019": -7.024,
+     "2020": 3.535,
+     "2021": -10.301,
+     "2022": -1.476
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 555,
+     "target": 227,
+     "time": 71
+    },
+    "first_half_pct": -32.4096,
+    "max_dd_pct": 43.4278,
+    "mean_r": -0.08945,
+    "net_pct": -38.1515,
+    "profit_factor": 0.8636,
+    "second_half_pct": -5.7419,
+    "sharpe_ann": -0.765,
+    "sortino_ann": -5.583,
+    "t_nw": -1.935,
+    "trades": 853,
+    "win_rate": 0.3294,
+    "worst_day_pct": -0.5203,
+    "years": 6,
+    "years_positive": 1
+   },
+   "nominal": {
+    "net_pct": -24.4128,
+    "t_nw": -1.235,
+    "trades": 853
+   },
+   "severe": {
+    "net_pct": -98.8086,
+    "t_nw": -5.183,
+    "trades": 853
+   },
+   "placebo_pct": 72.3,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0012,
+    "avg_loss_r": -0.9782,
+    "avg_win_r": 1.7196
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "3b04e00eb803870a",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "range",
+    "target_r": 0.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": 2.135,
+     "2018": -3.922,
+     "2019": -23.762,
+     "2020": -18.114,
+     "2021": -45.885,
+     "2022": -10.225
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 1315,
+     "time": 334
+    },
+    "first_half_pct": -24.9565,
+    "max_dd_pct": 119.7117,
+    "mean_r": -0.12101,
+    "net_pct": -99.7716,
+    "profit_factor": 0.8496,
+    "second_half_pct": -74.8152,
+    "sharpe_ann": -0.728,
+    "sortino_ann": -17.584,
+    "t_nw": -1.973,
+    "trades": 1649,
+    "win_rate": 0.1825,
+    "worst_day_pct": -0.5115,
+    "years": 6,
+    "years_positive": 1
+   },
+   "nominal": {
+    "net_pct": -51.715,
+    "t_nw": -0.995,
+    "trades": 1649
+   },
+   "severe": {
+    "net_pct": -202.2144,
+    "t_nw": -4.267,
+    "trades": 1649
+   },
+   "placebo_pct": 31.1,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9839,
+    "avg_win_r": 3.7435
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "f8a736af5adf43f5",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "retest",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "utc",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2017": 4.693,
+     "2018": -17.077,
+     "2019": -13.5,
+     "2020": -1.237,
+     "2021": -27.313,
+     "2022": 1.5
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 793,
+     "target": 337,
+     "time": 48
+    },
+    "first_half_pct": -23.5908,
+    "max_dd_pct": 64.1729,
+    "mean_r": -0.08987,
+    "net_pct": -52.9342,
+    "profit_factor": 0.8672,
+    "second_half_pct": -29.3434,
+    "sharpe_ann": -0.882,
+    "sortino_ann": -8.568,
+    "t_nw": -2.183,
+    "trades": 1178,
+    "win_rate": 0.3115,
+    "worst_day_pct": -0.5608,
+    "years": 6,
+    "years_positive": 2
+   },
+   "nominal": {
+    "net_pct": -34.537,
+    "t_nw": -1.423,
+    "trades": 1178
+   },
+   "severe": {
+    "net_pct": -115.7834,
+    "t_nw": -4.99,
+    "trades": 1178
+   },
+   "placebo_pct": 24.9,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0008,
+    "avg_loss_r": -0.983,
+    "avg_win_r": 1.8839
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "3b9244fd185a3900",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "utc",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 1,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": 1.458,
+     "2018": -0.364,
+     "2019": -23.456,
+     "2020": 3.14,
+     "2021": -19.698,
+     "2022": -2.0
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 547,
+     "target": 228,
+     "time": 23
+    },
+    "first_half_pct": -21.8612,
+    "max_dd_pct": 47.5147,
+    "mean_r": -0.10256,
+    "net_pct": -40.92,
+    "profit_factor": 0.851,
+    "second_half_pct": -19.0588,
+    "sharpe_ann": -0.825,
+    "sortino_ann": -9.333,
+    "t_nw": -2.187,
+    "trades": 798,
+    "win_rate": 0.3058,
+    "worst_day_pct": -0.5417,
+    "years": 6,
+    "years_positive": 2
+   },
+   "nominal": {
+    "net_pct": -27.2713,
+    "t_nw": -1.489,
+    "trades": 798
+   },
+   "severe": {
+    "net_pct": -57.921,
+    "t_nw": -3.084,
+    "trades": 798
+   },
+   "placebo_pct": 8.6,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0013,
+    "avg_loss_r": -0.9913,
+    "avg_win_r": 1.9153
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "2ae7e7331e584f6c",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "close5",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -12.056,
+     "2018": -33.286,
+     "2019": -20.546,
+     "2020": 13.574,
+     "2021": -14.651,
+     "2022": 5.431
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 1002,
+     "target": 410,
+     "time": 248
+    },
+    "first_half_pct": -71.9853,
+    "max_dd_pct": 76.2783,
+    "mean_r": -0.07414,
+    "net_pct": -61.5328,
+    "profit_factor": 0.8808,
+    "second_half_pct": 10.4525,
+    "sharpe_ann": -0.911,
+    "sortino_ann": -6.198,
+    "t_nw": -2.252,
+    "trades": 1660,
+    "win_rate": 0.344,
+    "worst_day_pct": -0.5036,
+    "years": 6,
+    "years_positive": 2
+   },
+   "nominal": {
+    "net_pct": -44.8465,
+    "t_nw": -1.642,
+    "trades": 1660
+   },
+   "severe": {
+    "net_pct": -179.1208,
+    "t_nw": -6.969,
+    "trades": 1660
+   },
+   "placebo_pct": 84.5,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0006,
+    "avg_loss_r": -0.9478,
+    "avg_win_r": 1.5921
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "8f3ff624988405ff",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 1
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -13.888,
+     "2018": -26.726,
+     "2019": -10.951,
+     "2020": 4.968,
+     "2021": -20.437,
+     "2022": 4.836
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 969,
+     "target": 406,
+     "time": 152
+    },
+    "first_half_pct": -55.9428,
+    "max_dd_pct": 73.3963,
+    "mean_r": -0.08146,
+    "net_pct": -62.198,
+    "profit_factor": 0.8737,
+    "second_half_pct": -6.2552,
+    "sharpe_ann": -0.937,
+    "sortino_ann": -7.397,
+    "t_nw": -2.278,
+    "trades": 1527,
+    "win_rate": 0.3314,
+    "worst_day_pct": -0.5203,
+    "years": 6,
+    "years_positive": 2
+   },
+   "nominal": {
+    "net_pct": -43.5033,
+    "t_nw": -1.579,
+    "trades": 1527
+   },
+   "severe": {
+    "net_pct": -172.4535,
+    "t_nw": -6.568,
+    "trades": 1527
+   },
+   "placebo_pct": 90.4,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9649,
+    "avg_win_r": 1.7012
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "bf3092833978d315",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "0.25",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": 5.529,
+     "2018": -13.854,
+     "2019": -10.702,
+     "2020": -16.674,
+     "2021": -10.122,
+     "2022": -7.278
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 763,
+     "target": 240,
+     "time": 646
+    },
+    "first_half_pct": -18.7564,
+    "max_dd_pct": 65.8028,
+    "mean_r": -0.0644,
+    "net_pct": -53.1007,
+    "profit_factor": 0.8723,
+    "second_half_pct": -34.3443,
+    "sharpe_ann": -0.923,
+    "sortino_ann": -3.107,
+    "t_nw": -2.391,
+    "trades": 1649,
+    "win_rate": 0.393,
+    "worst_day_pct": -0.5047,
+    "years": 6,
+    "years_positive": 1
+   },
+   "nominal": {
+    "net_pct": -45.0354,
+    "t_nw": -2.016,
+    "trades": 1649
+   },
+   "severe": {
+    "net_pct": -88.6089,
+    "t_nw": -4.042,
+    "trades": 1649
+   },
+   "placebo_pct": 33.9,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.8305,
+    "avg_win_r": 1.1191
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "b7eb7de5aaa4b99c",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/12",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -10.888,
+     "2018": -33.226,
+     "2019": -13.951,
+     "2020": 3.968,
+     "2021": -21.937,
+     "2022": 5.836
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 1051,
+     "target": 439,
+     "time": 152
+    },
+    "first_half_pct": -61.9428,
+    "max_dd_pct": 83.4479,
+    "mean_r": -0.0855,
+    "net_pct": -70.198,
+    "profit_factor": 0.8684,
+    "second_half_pct": -8.2552,
+    "sharpe_ann": -1.018,
+    "sortino_ann": -8.662,
+    "t_nw": -2.461,
+    "trades": 1642,
+    "win_rate": 0.3283,
+    "worst_day_pct": -0.5203,
+    "years": 6,
+    "years_positive": 2
+   },
+   "nominal": {
+    "net_pct": -50.0033,
+    "t_nw": -1.74,
+    "trades": 1642
+   },
+   "severe": {
+    "net_pct": -198.8852,
+    "t_nw": -7.187,
+    "trades": 1642
+   },
+   "placebo_pct": 83.6,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0006,
+    "avg_loss_r": -0.9676,
+    "avg_win_r": 1.7195
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "fda3ed8d39ada5d2",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 1,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": 3.504,
+     "2018": -0.252,
+     "2019": -21.672,
+     "2020": -19.178,
+     "2021": -8.972,
+     "2022": -1.653
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 534,
+     "target": 216,
+     "time": 39
+    },
+    "first_half_pct": -19.4203,
+    "max_dd_pct": 56.434,
+    "mean_r": -0.12224,
+    "net_pct": -48.2245,
+    "profit_factor": 0.8214,
+    "second_half_pct": -28.8042,
+    "sharpe_ann": -0.994,
+    "sortino_ann": -7.618,
+    "t_nw": -2.494,
+    "trades": 789,
+    "win_rate": 0.3016,
+    "worst_day_pct": -0.5115,
+    "years": 6,
+    "years_positive": 1
+   },
+   "nominal": {
+    "net_pct": -30.7434,
+    "t_nw": -1.567,
+    "trades": 789
+   },
+   "severe": {
+    "net_pct": -88.2259,
+    "t_nw": -4.585,
+    "trades": 789
+   },
+   "placebo_pct": 58.1,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9802,
+    "avg_win_r": 1.864
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "70d1aedf2bfd1b29",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 1.0,
+    "session": "london",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2017": 4.638,
+     "2018": 5.808,
+     "2019": -16.515,
+     "2020": -9.409,
+     "2021": -21.789,
+     "2022": -5.557
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 433,
+     "target": 168,
+     "time": 56
+    },
+    "first_half_pct": -4.9922,
+    "max_dd_pct": 59.0645,
+    "mean_r": -0.13036,
+    "net_pct": -42.8235,
+    "profit_factor": 0.8054,
+    "second_half_pct": -37.8313,
+    "sharpe_ann": -0.989,
+    "sortino_ann": -5.909,
+    "t_nw": -2.52,
+    "trades": 657,
+    "win_rate": 0.312,
+    "worst_day_pct": -0.5,
+    "years": 6,
+    "years_positive": 2
+   },
+   "nominal": {
+    "net_pct": -34.801,
+    "t_nw": -2.015,
+    "trades": 657
+   },
+   "severe": {
+    "net_pct": -68.4609,
+    "t_nw": -4.096,
+    "trades": 657
+   },
+   "placebo_pct": 60.6,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9735,
+    "avg_win_r": 1.7287
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "3a203c87139e9fb1",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "utc",
+    "stop": "range",
+    "target_r": 1.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -0.66,
+     "2018": -2.55,
+     "2019": -19.021,
+     "2020": -10.198,
+     "2021": -28.395,
+     "2022": 5.0
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 873,
+     "target": 764,
+     "time": 25
+    },
+    "first_half_pct": -23.7311,
+    "max_dd_pct": 68.7522,
+    "mean_r": -0.06718,
+    "net_pct": -55.824,
+    "profit_factor": 0.8729,
+    "second_half_pct": -32.0929,
+    "sharpe_ann": -1.067,
+    "sortino_ann": -12.326,
+    "t_nw": -2.749,
+    "trades": 1662,
+    "win_rate": 0.4657,
+    "worst_day_pct": -0.5485,
+    "years": 6,
+    "years_positive": 1
+   },
+   "nominal": {
+    "net_pct": -27.5921,
+    "t_nw": -1.372,
+    "trades": 1662
+   },
+   "severe": {
+    "net_pct": -163.9075,
+    "t_nw": -8.017,
+    "trades": 1662
+   },
+   "placebo_pct": 94.5,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.003,
+    "avg_loss_r": -0.9896,
+    "avg_win_r": 0.9911
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "636ce80798e15697",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "retest",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2017": 9.454,
+     "2018": -3.443,
+     "2019": -21.171,
+     "2020": -32.641,
+     "2021": -15.307,
+     "2022": -3.052
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 810,
+     "target": 328,
+     "time": 83
+    },
+    "first_half_pct": -12.2356,
+    "max_dd_pct": 86.2693,
+    "mean_r": -0.10837,
+    "net_pct": -66.159,
+    "profit_factor": 0.8385,
+    "second_half_pct": -53.9233,
+    "sharpe_ann": -1.104,
+    "sortino_ann": -9.661,
+    "t_nw": -2.835,
+    "trades": 1221,
+    "win_rate": 0.3137,
+    "worst_day_pct": -0.5166,
+    "years": 6,
+    "years_positive": 1
+   },
+   "nominal": {
+    "net_pct": -38.607,
+    "t_nw": -1.661,
+    "trades": 1221
+   },
+   "severe": {
+    "net_pct": -137.4687,
+    "t_nw": -5.931,
+    "trades": 1221
+   },
+   "placebo_pct": 73.1,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9774,
+    "avg_win_r": 1.7932
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "dd967723ebc3a398",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 5,
+    "rvol": 0.0,
+    "session": "utc",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": 8.89,
+     "2018": -4.279,
+     "2019": -17.973,
+     "2020": -33.909,
+     "2021": -40.706,
+     "2022": -5.5
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 1103,
+     "target": 456,
+     "time": 20
+    },
+    "first_half_pct": -14.3028,
+    "max_dd_pct": 112.4487,
+    "mean_r": -0.1184,
+    "net_pct": -93.4772,
+    "profit_factor": 0.8309,
+    "second_half_pct": -79.1744,
+    "sharpe_ann": -1.338,
+    "sortino_ann": -24.883,
+    "t_nw": -3.47,
+    "trades": 1579,
+    "win_rate": 0.2958,
+    "worst_day_pct": -0.5564,
+    "years": 6,
+    "years_positive": 1
+   },
+   "nominal": {
+    "net_pct": -50.0717,
+    "t_nw": -1.83,
+    "trades": 1579
+   },
+   "severe": {
+    "net_pct": -209.4698,
+    "t_nw": -8.158,
+    "trades": 1579
+   },
+   "placebo_pct": 30.4,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0019,
+    "avg_loss_r": -0.9939,
+    "avg_win_r": 1.9664
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "7f2622f8bf98540c",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "range",
+    "target_r": 1.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -9.527,
+     "2018": -26.856,
+     "2019": -21.317,
+     "2020": -9.255,
+     "2021": -15.626,
+     "2022": 4.173
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 864,
+     "target": 708,
+     "time": 70
+    },
+    "first_half_pct": -58.2003,
+    "max_dd_pct": 89.1658,
+    "mean_r": -0.0955,
+    "net_pct": -78.4087,
+    "profit_factor": 0.821,
+    "second_half_pct": -20.2084,
+    "sharpe_ann": -1.53,
+    "sortino_ann": -10.496,
+    "t_nw": -3.631,
+    "trades": 1642,
+    "win_rate": 0.4513,
+    "worst_day_pct": -0.5203,
+    "years": 6,
+    "years_positive": 1
+   },
+   "nominal": {
+    "net_pct": -50.9631,
+    "t_nw": -2.397,
+    "trades": 1642
+   },
+   "severe": {
+    "net_pct": -202.137,
+    "t_nw": -9.253,
+    "trades": 1642
+   },
+   "placebo_pct": 93.7,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0024,
+    "avg_loss_r": -0.9722,
+    "avg_win_r": 0.9705
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "4f942b9a3cb4d810",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "close5",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2017": 4.119,
+     "2018": -12.074,
+     "2019": -29.777,
+     "2020": -36.977,
+     "2021": -21.707,
+     "2022": -7.989
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 1111,
+     "target": 435,
+     "time": 115
+    },
+    "first_half_pct": -36.1549,
+    "max_dd_pct": 119.8224,
+    "mean_r": -0.12571,
+    "net_pct": -104.4039,
+    "profit_factor": 0.8142,
+    "second_half_pct": -68.249,
+    "sharpe_ann": -1.505,
+    "sortino_ann": -15.544,
+    "t_nw": -3.848,
+    "trades": 1661,
+    "win_rate": 0.3082,
+    "worst_day_pct": -0.6207,
+    "years": 6,
+    "years_positive": 1
+   },
+   "nominal": {
+    "net_pct": -65.1799,
+    "t_nw": -2.351,
+    "trades": 1661
+   },
+   "severe": {
+    "net_pct": -196.7052,
+    "t_nw": -7.15,
+    "trades": 1661
+   },
+   "placebo_pct": 58.7,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0006,
+    "avg_loss_r": -0.9782,
+    "avg_win_r": 1.7875
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "c6be6137483338b1",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "utc",
+    "stop": "0.25",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": 3.226,
+     "2018": -22.062,
+     "2019": -13.831,
+     "2020": -12.639,
+     "2021": -37.244,
+     "2022": -9.24
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 1026,
+     "target": 369,
+     "time": 267
+    },
+    "first_half_pct": -30.3773,
+    "max_dd_pct": 97.496,
+    "mean_r": -0.11046,
+    "net_pct": -91.7887,
+    "profit_factor": 0.8243,
+    "second_half_pct": -61.4114,
+    "sharpe_ann": -1.389,
+    "sortino_ann": -9.17,
+    "t_nw": -3.986,
+    "trades": 1662,
+    "win_rate": 0.34,
+    "worst_day_pct": -0.5606,
+    "years": 6,
+    "years_positive": 1
+   },
+   "nominal": {
+    "net_pct": -79.6837,
+    "t_nw": -3.465,
+    "trades": 1662
+   },
+   "severe": {
+    "net_pct": -128.0348,
+    "t_nw": -5.573,
+    "trades": 1662
+   },
+   "placebo_pct": 0.5,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9526,
+    "avg_win_r": 1.5247
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "a68577ff258316d5",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 1
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": 7.12,
+     "2018": -6.496,
+     "2019": -40.099,
+     "2020": -34.242,
+     "2021": -30.1,
+     "2022": -5.636
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 1050,
+     "target": 407,
+     "time": 77
+    },
+    "first_half_pct": -37.3989,
+    "max_dd_pct": 124.7157,
+    "mean_r": -0.1427,
+    "net_pct": -109.4531,
+    "profit_factor": 0.7933,
+    "second_half_pct": -72.0542,
+    "sharpe_ann": -1.635,
+    "sortino_ann": -19.575,
+    "t_nw": -4.037,
+    "trades": 1534,
+    "win_rate": 0.2986,
+    "worst_day_pct": -0.5,
+    "years": 6,
+    "years_positive": 1
+   },
+   "nominal": {
+    "net_pct": -73.4996,
+    "t_nw": -2.667,
+    "trades": 1534
+   },
+   "severe": {
+    "net_pct": -200.5956,
+    "t_nw": -7.47,
+    "trades": 1534
+   },
+   "placebo_pct": 32.2,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9844,
+    "avg_win_r": 1.8347
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "5480c10e8a6e4c7d",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "range",
+    "target_r": 3.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": 6.114,
+     "2018": -16.761,
+     "2019": -46.072,
+     "2020": -40.229,
+     "2021": -38.445,
+     "2022": -2.636
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 1235,
+     "target": 295,
+     "time": 119
+    },
+    "first_half_pct": -55.1422,
+    "max_dd_pct": 156.385,
+    "mean_r": -0.16741,
+    "net_pct": -138.0281,
+    "profit_factor": 0.7782,
+    "second_half_pct": -82.8859,
+    "sharpe_ann": -1.693,
+    "sortino_ann": -25.876,
+    "t_nw": -4.13,
+    "trades": 1649,
+    "win_rate": 0.2347,
+    "worst_day_pct": -0.5115,
+    "years": 6,
+    "years_positive": 1
+   },
+   "nominal": {
+    "net_pct": -103.5398,
+    "t_nw": -3.083,
+    "trades": 1649
+   },
+   "severe": {
+    "net_pct": -232.0361,
+    "t_nw": -7.406,
+    "trades": 1649
+   },
+   "placebo_pct": 24.5,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.986,
+    "avg_win_r": 2.5021
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "dc7382b6c356f141",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "candle",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -16.868,
+     "2018": -44.237,
+     "2019": -28.1,
+     "2020": -8.333,
+     "2021": -16.861,
+     "2022": 4.501
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 978,
+     "target": 361,
+     "time": 147
+    },
+    "first_half_pct": -92.0826,
+    "max_dd_pct": 119.6248,
+    "mean_r": -0.14791,
+    "net_pct": -109.899,
+    "profit_factor": 0.7789,
+    "second_half_pct": -17.8164,
+    "sharpe_ann": -1.718,
+    "sortino_ann": -13.868,
+    "t_nw": -4.31,
+    "trades": 1486,
+    "win_rate": 0.3096,
+    "worst_day_pct": -0.5438,
+    "years": 6,
+    "years_positive": 1
+   },
+   "nominal": {
+    "net_pct": -84.203,
+    "t_nw": -3.268,
+    "trades": 1486
+   },
+   "severe": {
+    "net_pct": -226.245,
+    "t_nw": -9.209,
+    "trades": 1486
+   },
+   "placebo_pct": 18.8,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.002,
+    "avg_loss_r": -0.9688,
+    "avg_win_r": 1.683
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "61e09b81f9ab02b7",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 30,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2017": 8.0,
+     "2018": 1.274,
+     "2019": -32.398,
+     "2020": -51.641,
+     "2021": -30.884,
+     "2022": -10.993
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 1081,
+     "target": 407,
+     "time": 162
+    },
+    "first_half_pct": -20.8285,
+    "max_dd_pct": 143.367,
+    "mean_r": -0.14139,
+    "net_pct": -116.643,
+    "profit_factor": 0.7883,
+    "second_half_pct": -95.8145,
+    "sharpe_ann": -1.723,
+    "sortino_ann": -12.902,
+    "t_nw": -4.328,
+    "trades": 1650,
+    "win_rate": 0.3042,
+    "worst_day_pct": -0.5676,
+    "years": 6,
+    "years_positive": 2
+   },
+   "nominal": {
+    "net_pct": -89.5025,
+    "t_nw": -3.304,
+    "trades": 1650
+   },
+   "severe": {
+    "net_pct": -193.7795,
+    "t_nw": -7.197,
+    "trades": 1650
+   },
+   "placebo_pct": 11.9,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.96,
+    "avg_win_r": 1.7308
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "e22270f9c4105dcb",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 1,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": 6.222,
+     "2018": -5.703,
+     "2019": -27.042,
+     "2020": -31.531,
+     "2021": -23.659,
+     "2022": -2.778
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 598,
+     "target": 209,
+     "time": 38
+    },
+    "first_half_pct": -26.9473,
+    "max_dd_pct": 96.1923,
+    "mean_r": -0.19998,
+    "net_pct": -84.4915,
+    "profit_factor": 0.7194,
+    "second_half_pct": -57.5442,
+    "sharpe_ann": -1.724,
+    "sortino_ann": -16.659,
+    "t_nw": -4.479,
+    "trades": 845,
+    "win_rate": 0.2781,
+    "worst_day_pct": -0.5,
+    "years": 6,
+    "years_positive": 1
+   },
+   "nominal": {
+    "net_pct": -69.0031,
+    "t_nw": -3.632,
+    "trades": 845
+   },
+   "severe": {
+    "net_pct": -138.0625,
+    "t_nw": -7.604,
+    "trades": 845
+   },
+   "placebo_pct": 3.4,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9874,
+    "avg_win_r": 1.844
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "1a12b9cfac07733f",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 60,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": 2.437,
+     "2018": -12.58,
+     "2019": -27.183,
+     "2020": -27.829,
+     "2021": -32.72,
+     "2022": -6.831
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 955,
+     "target": 342,
+     "time": 351
+    },
+    "first_half_pct": -37.9781,
+    "max_dd_pct": 113.3861,
+    "mean_r": -0.12707,
+    "net_pct": -104.706,
+    "profit_factor": 0.7926,
+    "second_half_pct": -66.7279,
+    "sharpe_ann": -1.64,
+    "sortino_ann": -8.027,
+    "t_nw": -4.681,
+    "trades": 1648,
+    "win_rate": 0.324,
+    "worst_day_pct": -0.5706,
+    "years": 6,
+    "years_positive": 1
+   },
+   "nominal": {
+    "net_pct": -82.1136,
+    "t_nw": -3.701,
+    "trades": 1648
+   },
+   "severe": {
+    "net_pct": -159.2237,
+    "t_nw": -7.102,
+    "trades": 1648
+   },
+   "placebo_pct": 3.3,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9065,
+    "avg_win_r": 1.499
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "2092d4b6af5bea34",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/12",
+   "metrics": {
+    "by_year_pct": {
+     "2017": 4.109,
+     "2018": -14.996,
+     "2019": -46.099,
+     "2020": -36.242,
+     "2021": -34.6,
+     "2022": -6.136
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 1143,
+     "target": 429,
+     "time": 77
+    },
+    "first_half_pct": -54.9104,
+    "max_dd_pct": 145.7877,
+    "mean_r": -0.16248,
+    "net_pct": -133.9646,
+    "profit_factor": 0.7675,
+    "second_half_pct": -79.0542,
+    "sharpe_ann": -1.941,
+    "sortino_ann": -24.951,
+    "t_nw": -4.74,
+    "trades": 1649,
+    "win_rate": 0.2911,
+    "worst_day_pct": -0.5115,
+    "years": 6,
+    "years_positive": 1
+   },
+   "nominal": {
+    "net_pct": -91.9996,
+    "t_nw": -3.205,
+    "trades": 1649
+   },
+   "severe": {
+    "net_pct": -229.7817,
+    "t_nw": -8.241,
+    "trades": 1649
+   },
+   "placebo_pct": 22.7,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9857,
+    "avg_win_r": 1.8423
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "c8e83462b334f2a1",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "candle",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": 3.518,
+     "2018": -16.49,
+     "2019": -37.262,
+     "2020": -37.66,
+     "2021": -30.397,
+     "2022": -9.572
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 1074,
+     "target": 403,
+     "time": 75
+    },
+    "first_half_pct": -47.6011,
+    "max_dd_pct": 134.1415,
+    "mean_r": -0.16477,
+    "net_pct": -127.8639,
+    "profit_factor": 0.7643,
+    "second_half_pct": -80.2627,
+    "sharpe_ann": -1.911,
+    "sortino_ann": -24.325,
+    "t_nw": -4.812,
+    "trades": 1552,
+    "win_rate": 0.2906,
+    "worst_day_pct": -0.6207,
+    "years": 6,
+    "years_positive": 1
+   },
+   "nominal": {
+    "net_pct": -92.0246,
+    "t_nw": -3.415,
+    "trades": 1552
+   },
+   "severe": {
+    "net_pct": -224.2442,
+    "t_nw": -8.641,
+    "trades": 1552
+   },
+   "placebo_pct": 27.8,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0013,
+    "avg_loss_r": -0.9855,
+    "avg_win_r": 1.8389
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "ee8ca59f0b5ea4a5",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 5,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -7.382,
+     "2018": -16.622,
+     "2019": -35.665,
+     "2020": -46.349,
+     "2021": -29.258,
+     "2022": -1.0
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 1130,
+     "target": 429,
+     "time": 14
+    },
+    "first_half_pct": -56.6694,
+    "max_dd_pct": 145.8939,
+    "mean_r": -0.17327,
+    "net_pct": -136.276,
+    "profit_factor": 0.7596,
+    "second_half_pct": -79.6067,
+    "sharpe_ann": -1.987,
+    "sortino_ann": -47.787,
+    "t_nw": -4.817,
+    "trades": 1573,
+    "win_rate": 0.2772,
+    "worst_day_pct": -0.7109,
+    "years": 6,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -78.6289,
+    "t_nw": -2.769,
+    "trades": 1573
+   },
+   "severe": {
+    "net_pct": -290.0714,
+    "t_nw": -11.049,
+    "trades": 1573
+   },
+   "placebo_pct": 49.2,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0,
+    "avg_loss_r": -0.9969,
+    "avg_win_r": 1.9747
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "28247f2ddc33af3e",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 5,
+    "rvol": 0.0,
+    "session": "us",
+    "stop": "range",
+    "target_r": 2.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/1",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -8.803,
+     "2018": -41.378,
+     "2019": -58.199,
+     "2020": -9.539,
+     "2021": -21.704,
+     "2022": -4.186
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 1116,
+     "target": 407,
+     "time": 43
+    },
+    "first_half_pct": -108.3804,
+    "max_dd_pct": 152.3494,
+    "mean_r": -0.18366,
+    "net_pct": -143.8093,
+    "profit_factor": 0.7434,
+    "second_half_pct": -35.4289,
+    "sharpe_ann": -2.132,
+    "sortino_ann": -34.378,
+    "t_nw": -5.124,
+    "trades": 1566,
+    "win_rate": 0.2778,
+    "worst_day_pct": -0.5153,
+    "years": 6,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -107.0812,
+    "t_nw": -3.707,
+    "trades": 1566
+   },
+   "severe": {
+    "net_pct": -288.7087,
+    "t_nw": -10.813,
+    "trades": 1566
+   },
+   "placebo_pct": 12.1,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0032,
+    "avg_loss_r": -0.9912,
+    "avg_win_r": 1.916
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  },
+  {
+   "trial": "197ed7901eae619f",
+   "family": "orb_classic_BTC",
+   "params": {
+    "direction": "both",
+    "entry": "touch",
+    "news": "off",
+    "range_min": 15,
+    "rvol": 0.0,
+    "session": "london",
+    "stop": "range",
+    "target_r": 1.0,
+    "trend": 0,
+    "vol": 0,
+    "vwap": 0
+   },
+   "checks": {
+    "D1": true,
+    "D2": false,
+    "D3": false,
+    "D4": false,
+    "D5": false,
+    "D6": false,
+    "D7": false,
+    "D8": false,
+    "D9": true,
+    "D10": false
+   },
+   "candidate": false,
+   "dsr": 0.0,
+   "dsr_2a_exploratory": 0.0,
+   "plateau": "0/2",
+   "metrics": {
+    "by_year_pct": {
+     "2017": -1.613,
+     "2018": -29.515,
+     "2019": -36.943,
+     "2020": -31.929,
+     "2021": -42.343,
+     "2022": -6.5
+    },
+    "days": 1688,
+    "exits": {
+     "stop": 956,
+     "target": 659,
+     "time": 34
+    },
+    "first_half_pct": -66.6284,
+    "max_dd_pct": 151.3943,
+    "mean_r": -0.18053,
+    "net_pct": -148.8437,
+    "profit_factor": 0.6905,
+    "second_half_pct": -82.2153,
+    "sharpe_ann": -2.904,
+    "sortino_ann": -32.109,
+    "t_nw": -7.047,
+    "trades": 1649,
+    "win_rate": 0.4106,
+    "worst_day_pct": -0.5115,
+    "years": 6,
+    "years_positive": 0
+   },
+   "nominal": {
+    "net_pct": -103.6779,
+    "t_nw": -4.918,
+    "trades": 1649
+   },
+   "severe": {
+    "net_pct": -267.0846,
+    "t_nw": -12.738,
+    "trades": 1649
+   },
+   "placebo_pct": 9.5,
+   "trade_stats": {
+    "ambiguous_exit_share": 0.0006,
+    "avg_loss_r": -0.9896,
+    "avg_win_r": 0.9811
+   },
+   "extreme_risk": {
+    "verdict": "VETO",
+    "vetoes": [
+     "X5",
+     "X6",
+     "X7",
+     "X8"
+    ]
+   }
+  }
+ ]
+}

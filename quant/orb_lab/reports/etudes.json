@@ -1,0 +1,2587 @@
+{
+ "news": [
+  {
+   "session": "london",
+   "règle": "référence",
+   "r_par_trade": {
+    "off": -0.1838,
+    "exclude": -0.1726,
+    "only": -0.2968,
+    "placebo_exclude": -0.1745,
+    "placebo_only": -0.282
+   },
+   "trades": {
+    "off": 1274,
+    "exclude": 1159,
+    "only": 115,
+    "placebo_exclude": 1164,
+    "placebo_only": 110
+   },
+   "exclude_moins_placebo_pct_par_an": [
+    0.3,
+    -3.23,
+    3.96
+   ],
+   "only_moins_placebo_pct_par_an": [
+    -0.3,
+    -3.96,
+    3.23
+   ],
+   "only_utile": false,
+   "exclude_utile": false
+  },
+  {
+   "session": "london",
+   "règle": "réplique de l'article",
+   "r_par_trade": {
+    "off": -0.2563,
+    "exclude": -0.2542,
+    "only": -0.2776,
+    "placebo_exclude": -0.297,
+    "placebo_only": 0.1813
+   },
+   "trades": {
+    "off": 1221,
+    "exclude": 1112,
+    "only": 109,
+    "placebo_exclude": 1117,
+    "placebo_only": 104
+   },
+   "exclude_moins_placebo_pct_par_an": [
+    4.8,
+    -3.63,
+    12.92
+   ],
+   "only_moins_placebo_pct_par_an": [
+    -4.8,
+    -12.92,
+    3.63
+   ],
+   "only_utile": false,
+   "exclude_utile": false
+  },
+  {
+   "session": "comex",
+   "règle": "référence",
+   "r_par_trade": {
+    "off": -0.0705,
+    "exclude": -0.0771,
+    "only": 0.0039,
+    "placebo_exclude": -0.0626,
+    "placebo_only": -0.1568
+   },
+   "trades": {
+    "off": 1272,
+    "exclude": 1168,
+    "only": 104,
+    "placebo_exclude": 1166,
+    "placebo_only": 106
+   },
+   "exclude_moins_placebo_pct_par_an": [
+    -1.67,
+    -4.67,
+    1.55
+   ],
+   "only_moins_placebo_pct_par_an": [
+    1.67,
+    -1.55,
+    4.67
+   ],
+   "only_utile": false,
+   "exclude_utile": false
+  },
+  {
+   "session": "comex",
+   "règle": "réplique de l'article",
+   "r_par_trade": {
+    "off": -0.0229,
+    "exclude": -0.0448,
+    "only": 0.2028,
+    "placebo_exclude": -0.0467,
+    "placebo_only": 0.2463
+   },
+   "trades": {
+    "off": 1197,
+    "exclude": 1091,
+    "only": 106,
+    "placebo_exclude": 1100,
+    "placebo_only": 97
+   },
+   "exclude_moins_placebo_pct_par_an": [
+    0.23,
+    -8.46,
+    8.94
+   ],
+   "only_moins_placebo_pct_par_an": [
+    -0.23,
+    -8.94,
+    8.46
+   ],
+   "only_utile": false,
+   "exclude_utile": false
+  },
+  {
+   "session": "us",
+   "règle": "référence",
+   "r_par_trade": {
+    "off": -0.0212,
+    "exclude": -0.0227,
+    "only": 0.0259,
+    "placebo_exclude": -0.0221,
+    "placebo_only": 0.011
+   },
+   "trades": {
+    "off": 1269,
+    "exclude": 1230,
+    "only": 39,
+    "placebo_exclude": 1235,
+    "placebo_only": 34
+   },
+   "exclude_moins_placebo_pct_par_an": [
+    -0.06,
+    -2.3,
+    2.36
+   ],
+   "only_moins_placebo_pct_par_an": [
+    0.06,
+    -2.36,
+    2.3
+   ],
+   "only_utile": false,
+   "exclude_utile": false
+  },
+  {
+   "session": "us",
+   "règle": "réplique de l'article",
+   "r_par_trade": {
+    "off": -0.0197,
+    "exclude": -0.0316,
+    "only": 0.3305,
+    "placebo_exclude": -0.0119,
+    "placebo_only": -0.3133
+   },
+   "trades": {
+    "off": 1191,
+    "exclude": 1152,
+    "only": 39,
+    "placebo_exclude": 1160,
+    "placebo_only": 31
+   },
+   "exclude_moins_placebo_pct_par_an": [
+    -2.21,
+    -7.08,
+    2.13
+   ],
+   "only_moins_placebo_pct_par_an": [
+    2.21,
+    -2.13,
+    7.08
+   ],
+   "only_utile": false,
+   "exclude_utile": false
+  }
+ ],
+ "fenetres": {
+  "BTCUSDT_5m_binance / utc / référence": {
+   "1 jour": {
+    "trades": 1,
+    "net_pct": -0.5,
+    "max_dd_pct": 0.5,
+    "taux_gain": 0.0
+   },
+   "2 jours": {
+    "trades": 2,
+    "net_pct": 0.5,
+    "max_dd_pct": 0.5,
+    "taux_gain": 0.5
+   },
+   "1 semaine": {
+    "trades": 5,
+    "net_pct": 2.0,
+    "max_dd_pct": 0.5,
+    "taux_gain": 0.6
+   },
+   "2 semaines": {
+    "trades": 10,
+    "net_pct": -0.5,
+    "max_dd_pct": 2.5,
+    "taux_gain": 0.3
+   },
+   "1 mois": {
+    "trades": 21,
+    "net_pct": 3.0,
+    "max_dd_pct": 3.0,
+    "taux_gain": 0.429
+   },
+   "3 mois": {
+    "trades": 63,
+    "net_pct": -0.0,
+    "max_dd_pct": 5.5,
+    "taux_gain": 0.333
+   },
+   "6 mois": {
+    "trades": 126,
+    "net_pct": -9.62,
+    "max_dd_pct": 16.5,
+    "taux_gain": 0.286
+   },
+   "1 an": {
+    "trades": 251,
+    "net_pct": -19.75,
+    "max_dd_pct": 26.93,
+    "taux_gain": 0.287
+   },
+   "5 ans": {
+    "trades": 1662,
+    "net_pct": -50.41,
+    "max_dd_pct": 62.42,
+    "taux_gain": 0.319
+   }
+  },
+  "BTCUSDT_5m_binance / utc / réplique de l'article": {
+   "1 jour": {
+    "trades": 1,
+    "net_pct": -0.5,
+    "max_dd_pct": 0.5,
+    "taux_gain": 0.0
+   },
+   "2 jours": {
+    "trades": 2,
+    "net_pct": -1.0,
+    "max_dd_pct": 1.0,
+    "taux_gain": 0.0
+   },
+   "1 semaine": {
+    "trades": 5,
+    "net_pct": -1.16,
+    "max_dd_pct": 2.0,
+    "taux_gain": 0.2
+   },
+   "2 semaines": {
+    "trades": 10,
+    "net_pct": -3.66,
+    "max_dd_pct": 3.66,
+    "taux_gain": 0.1
+   },
+   "1 mois": {
+    "trades": 20,
+    "net_pct": -5.36,
+    "max_dd_pct": 6.66,
+    "taux_gain": 0.15
+   },
+   "3 mois": {
+    "trades": 60,
+    "net_pct": -24.51,
+    "max_dd_pct": 24.51,
+    "taux_gain": 0.067
+   },
+   "6 mois": {
+    "trades": 122,
+    "net_pct": -25.84,
+    "max_dd_pct": 29.35,
+    "taux_gain": 0.107
+   },
+   "1 an": {
+    "trades": 244,
+    "net_pct": -57.73,
+    "max_dd_pct": 57.73,
+    "taux_gain": 0.09
+   },
+   "5 ans": {
+    "trades": 1572,
+    "net_pct": -74.95,
+    "max_dd_pct": 117.38,
+    "taux_gain": 0.139
+   }
+  },
+  "BTCUSDT_5m_binance / london / référence": {
+   "1 jour": {
+    "trades": 1,
+    "net_pct": -0.5,
+    "max_dd_pct": 0.5,
+    "taux_gain": 0.0
+   },
+   "2 jours": {
+    "trades": 2,
+    "net_pct": -1.0,
+    "max_dd_pct": 1.0,
+    "taux_gain": 0.0
+   },
+   "1 semaine": {
+    "trades": 5,
+    "net_pct": -2.5,
+    "max_dd_pct": 2.5,
+    "taux_gain": 0.0
+   },
+   "2 semaines": {
+    "trades": 10,
+    "net_pct": -2.0,
+    "max_dd_pct": 3.0,
+    "taux_gain": 0.2
+   },
+   "1 mois": {
+    "trades": 21,
+    "net_pct": -2.64,
+    "max_dd_pct": 3.14,
+    "taux_gain": 0.238
+   },
+   "3 mois": {
+    "trades": 62,
+    "net_pct": -2.57,
+    "max_dd_pct": 6.64,
+    "taux_gain": 0.323
+   },
+   "6 mois": {
+    "trades": 125,
+    "net_pct": -6.64,
+    "max_dd_pct": 9.64,
+    "taux_gain": 0.312
+   },
+   "1 an": {
+    "trades": 249,
+    "net_pct": -23.24,
+    "max_dd_pct": 23.24,
+    "taux_gain": 0.281
+   },
+   "5 ans": {
+    "trades": 1649,
+    "net_pct": -133.96,
+    "max_dd_pct": 145.79,
+    "taux_gain": 0.291
+   }
+  },
+  "BTCUSDT_5m_binance / london / réplique de l'article": {
+   "1 jour": {
+    "trades": 1,
+    "net_pct": -0.5,
+    "max_dd_pct": 0.5,
+    "taux_gain": 0.0
+   },
+   "2 jours": {
+    "trades": 2,
+    "net_pct": -1.0,
+    "max_dd_pct": 1.0,
+    "taux_gain": 0.0
+   },
+   "1 semaine": {
+    "trades": 5,
+    "net_pct": -2.5,
+    "max_dd_pct": 2.5,
+    "taux_gain": 0.0
+   },
+   "2 semaines": {
+    "trades": 9,
+    "net_pct": -3.39,
+    "max_dd_pct": 3.39,
+    "taux_gain": 0.111
+   },
+   "1 mois": {
+    "trades": 19,
+    "net_pct": -4.46,
+    "max_dd_pct": 4.46,
+    "taux_gain": 0.211
+   },
+   "3 mois": {
+    "trades": 61,
+    "net_pct": -15.12,
+    "max_dd_pct": 15.12,
+    "taux_gain": 0.148
+   },
+   "6 mois": {
+    "trades": 122,
+    "net_pct": -24.61,
+    "max_dd_pct": 29.21,
+    "taux_gain": 0.18
+   },
+   "1 an": {
+    "trades": 242,
+    "net_pct": -44.24,
+    "max_dd_pct": 46.59,
+    "taux_gain": 0.169
+   },
+   "5 ans": {
+    "trades": 1579,
+    "net_pct": -62.3,
+    "max_dd_pct": 93.34,
+    "taux_gain": 0.216
+   }
+  },
+  "BTCUSDT_5m_binance / us / référence": {
+   "1 jour": {
+    "trades": 1,
+    "net_pct": 1.0,
+    "max_dd_pct": 0.0,
+    "taux_gain": 1.0
+   },
+   "2 jours": {
+    "trades": 2,
+    "net_pct": 0.5,
+    "max_dd_pct": 0.5,
+    "taux_gain": 0.5
+   },
+   "1 semaine": {
+    "trades": 5,
+    "net_pct": -1.0,
+    "max_dd_pct": 2.0,
+    "taux_gain": 0.2
+   },
+   "2 semaines": {
+    "trades": 10,
+    "net_pct": -0.5,
+    "max_dd_pct": 2.5,
+    "taux_gain": 0.3
+   },
+   "1 mois": {
+    "trades": 21,
+    "net_pct": 0.64,
+    "max_dd_pct": 2.59,
+    "taux_gain": 0.381
+   },
+   "3 mois": {
+    "trades": 63,
+    "net_pct": 4.11,
+    "max_dd_pct": 2.59,
+    "taux_gain": 0.413
+   },
+   "6 mois": {
+    "trades": 125,
+    "net_pct": 9.17,
+    "max_dd_pct": 3.41,
+    "taux_gain": 0.416
+   },
+   "1 an": {
+    "trades": 248,
+    "net_pct": 0.98,
+    "max_dd_pct": 13.58,
+    "taux_gain": 0.367
+   },
+   "5 ans": {
+    "trades": 1642,
+    "net_pct": -70.2,
+    "max_dd_pct": 83.45,
+    "taux_gain": 0.328
+   }
+  },
+  "BTCUSDT_5m_binance / us / réplique de l'article": {
+   "1 jour": {
+    "trades": 1,
+    "net_pct": 4.8,
+    "max_dd_pct": 0.0,
+    "taux_gain": 1.0
+   },
+   "2 jours": {
+    "trades": 2,
+    "net_pct": 4.3,
+    "max_dd_pct": 0.5,
+    "taux_gain": 0.5
+   },
+   "1 semaine": {
+    "trades": 4,
+    "net_pct": 3.3,
+    "max_dd_pct": 1.5,
+    "taux_gain": 0.25
+   },
+   "2 semaines": {
+    "trades": 9,
+    "net_pct": 4.06,
+    "max_dd_pct": 2.5,
+    "taux_gain": 0.222
+   },
+   "1 mois": {
+    "trades": 18,
+    "net_pct": -0.22,
+    "max_dd_pct": 5.29,
+    "taux_gain": 0.111
+   },
+   "3 mois": {
+    "trades": 57,
+    "net_pct": 2.07,
+    "max_dd_pct": 8.81,
+    "taux_gain": 0.193
+   },
+   "6 mois": {
+    "trades": 114,
+    "net_pct": -9.86,
+    "max_dd_pct": 20.97,
+    "taux_gain": 0.184
+   },
+   "1 an": {
+    "trades": 228,
+    "net_pct": -6.66,
+    "max_dd_pct": 35.05,
+    "taux_gain": 0.189
+   },
+   "5 ans": {
+    "trades": 1551,
+    "net_pct": -75.93,
+    "max_dd_pct": 93.75,
+    "taux_gain": 0.229
+   }
+  },
+  "ETHUSDT_5m_binance / utc / référence": {
+   "1 jour": {
+    "trades": 1,
+    "net_pct": 1.0,
+    "max_dd_pct": 0.0,
+    "taux_gain": 1.0
+   },
+   "2 jours": {
+    "trades": 2,
+    "net_pct": 2.0,
+    "max_dd_pct": 0.0,
+    "taux_gain": 1.0
+   },
+   "1 semaine": {
+    "trades": 5,
+    "net_pct": 2.0,
+    "max_dd_pct": 1.0,
+    "taux_gain": 0.6
+   },
+   "2 semaines": {
+    "trades": 10,
+    "net_pct": -0.5,
+    "max_dd_pct": 3.5,
+    "taux_gain": 0.3
+   },
+   "1 mois": {
+    "trades": 20,
+    "net_pct": -1.0,
+    "max_dd_pct": 5.5,
+    "taux_gain": 0.3
+   },
+   "3 mois": {
+    "trades": 62,
+    "net_pct": -4.0,
+    "max_dd_pct": 7.5,
+    "taux_gain": 0.29
+   },
+   "6 mois": {
+    "trades": 124,
+    "net_pct": -13.39,
+    "max_dd_pct": 17.0,
+    "taux_gain": 0.266
+   },
+   "1 an": {
+    "trades": 249,
+    "net_pct": -25.78,
+    "max_dd_pct": 30.28,
+    "taux_gain": 0.273
+   },
+   "5 ans": {
+    "trades": 1661,
+    "net_pct": -51.84,
+    "max_dd_pct": 80.53,
+    "taux_gain": 0.319
+   }
+  },
+  "ETHUSDT_5m_binance / utc / réplique de l'article": {
+   "1 jour": {
+    "trades": 1,
+    "net_pct": -0.5,
+    "max_dd_pct": 0.5,
+    "taux_gain": 0.0
+   },
+   "2 jours": {
+    "trades": 2,
+    "net_pct": -1.0,
+    "max_dd_pct": 1.0,
+    "taux_gain": 0.0
+   },
+   "1 semaine": {
+    "trades": 5,
+    "net_pct": 0.78,
+    "max_dd_pct": 1.0,
+    "taux_gain": 0.2
+   },
+   "2 semaines": {
+    "trades": 9,
+    "net_pct": -1.22,
+    "max_dd_pct": 3.0,
+    "taux_gain": 0.111
+   },
+   "1 mois": {
+    "trades": 20,
+    "net_pct": -5.85,
+    "max_dd_pct": 7.64,
+    "taux_gain": 0.1
+   },
+   "3 mois": {
+    "trades": 60,
+    "net_pct": -20.19,
+    "max_dd_pct": 21.98,
+    "taux_gain": 0.067
+   },
+   "6 mois": {
+    "trades": 121,
+    "net_pct": -29.61,
+    "max_dd_pct": 31.4,
+    "taux_gain": 0.083
+   },
+   "1 an": {
+    "trades": 240,
+    "net_pct": -45.47,
+    "max_dd_pct": 49.0,
+    "taux_gain": 0.096
+   },
+   "5 ans": {
+    "trades": 1545,
+    "net_pct": 20.69,
+    "max_dd_pct": 53.5,
+    "taux_gain": 0.159
+   }
+  },
+  "ETHUSDT_5m_binance / london / référence": {
+   "1 jour": {
+    "trades": 1,
+    "net_pct": -0.5,
+    "max_dd_pct": 0.5,
+    "taux_gain": 0.0
+   },
+   "2 jours": {
+    "trades": 2,
+    "net_pct": -1.0,
+    "max_dd_pct": 1.0,
+    "taux_gain": 0.0
+   },
+   "1 semaine": {
+    "trades": 5,
+    "net_pct": -2.5,
+    "max_dd_pct": 2.5,
+    "taux_gain": 0.0
+   },
+   "2 semaines": {
+    "trades": 10,
+    "net_pct": -3.15,
+    "max_dd_pct": 3.15,
+    "taux_gain": 0.1
+   },
+   "1 mois": {
+    "trades": 21,
+    "net_pct": -6.56,
+    "max_dd_pct": 6.56,
+    "taux_gain": 0.143
+   },
+   "3 mois": {
+    "trades": 62,
+    "net_pct": -6.61,
+    "max_dd_pct": 11.06,
+    "taux_gain": 0.274
+   },
+   "6 mois": {
+    "trades": 124,
+    "net_pct": -17.21,
+    "max_dd_pct": 18.21,
+    "taux_gain": 0.25
+   },
+   "1 an": {
+    "trades": 248,
+    "net_pct": -28.21,
+    "max_dd_pct": 29.21,
+    "taux_gain": 0.262
+   },
+   "5 ans": {
+    "trades": 1644,
+    "net_pct": -84.9,
+    "max_dd_pct": 91.22,
+    "taux_gain": 0.309
+   }
+  },
+  "ETHUSDT_5m_binance / london / réplique de l'article": {
+   "1 jour": {
+    "trades": 1,
+    "net_pct": -0.5,
+    "max_dd_pct": 0.5,
+    "taux_gain": 0.0
+   },
+   "2 jours": {
+    "trades": 2,
+    "net_pct": -1.0,
+    "max_dd_pct": 1.0,
+    "taux_gain": 0.0
+   },
+   "1 semaine": {
+    "trades": 5,
+    "net_pct": -2.5,
+    "max_dd_pct": 2.5,
+    "taux_gain": 0.0
+   },
+   "2 semaines": {
+    "trades": 9,
+    "net_pct": -4.5,
+    "max_dd_pct": 4.5,
+    "taux_gain": 0.0
+   },
+   "1 mois": {
+    "trades": 20,
+    "net_pct": -4.67,
+    "max_dd_pct": 5.5,
+    "taux_gain": 0.15
+   },
+   "3 mois": {
+    "trades": 62,
+    "net_pct": -18.6,
+    "max_dd_pct": 18.6,
+    "taux_gain": 0.097
+   },
+   "6 mois": {
+    "trades": 123,
+    "net_pct": -16.59,
+    "max_dd_pct": 22.59,
+    "taux_gain": 0.163
+   },
+   "1 an": {
+    "trades": 238,
+    "net_pct": 3.93,
+    "max_dd_pct": 22.59,
+    "taux_gain": 0.197
+   },
+   "5 ans": {
+    "trades": 1549,
+    "net_pct": 25.51,
+    "max_dd_pct": 38.83,
+    "taux_gain": 0.234
+   }
+  },
+  "ETHUSDT_5m_binance / us / référence": {
+   "1 jour": {
+    "trades": 1,
+    "net_pct": 1.0,
+    "max_dd_pct": 0.0,
+    "taux_gain": 1.0
+   },
+   "2 jours": {
+    "trades": 2,
+    "net_pct": 0.5,
+    "max_dd_pct": 0.5,
+    "taux_gain": 0.5
+   },
+   "1 semaine": {
+    "trades": 5,
+    "net_pct": 0.91,
+    "max_dd_pct": 1.09,
+    "taux_gain": 0.4
+   },
+   "2 semaines": {
+    "trades": 10,
+    "net_pct": -0.09,
+    "max_dd_pct": 1.09,
+    "taux_gain": 0.3
+   },
+   "1 mois": {
+    "trades": 21,
+    "net_pct": 2.2,
+    "max_dd_pct": 2.59,
+    "taux_gain": 0.429
+   },
+   "3 mois": {
+    "trades": 63,
+    "net_pct": 0.21,
+    "max_dd_pct": 2.74,
+    "taux_gain": 0.349
+   },
+   "6 mois": {
+    "trades": 126,
+    "net_pct": 5.39,
+    "max_dd_pct": 3.97,
+    "taux_gain": 0.389
+   },
+   "1 an": {
+    "trades": 250,
+    "net_pct": 11.77,
+    "max_dd_pct": 8.67,
+    "taux_gain": 0.388
+   },
+   "5 ans": {
+    "trades": 1652,
+    "net_pct": -62.67,
+    "max_dd_pct": 83.53,
+    "taux_gain": 0.328
+   }
+  },
+  "ETHUSDT_5m_binance / us / réplique de l'article": {
+   "1 jour": {
+    "trades": 1,
+    "net_pct": 4.01,
+    "max_dd_pct": 0.0,
+    "taux_gain": 1.0
+   },
+   "2 jours": {
+    "trades": 2,
+    "net_pct": 3.51,
+    "max_dd_pct": 0.5,
+    "taux_gain": 0.5
+   },
+   "1 semaine": {
+    "trades": 3,
+    "net_pct": 3.01,
+    "max_dd_pct": 1.0,
+    "taux_gain": 0.333
+   },
+   "2 semaines": {
+    "trades": 7,
+    "net_pct": 4.53,
+    "max_dd_pct": 1.5,
+    "taux_gain": 0.286
+   },
+   "1 mois": {
+    "trades": 16,
+    "net_pct": 0.37,
+    "max_dd_pct": 5.16,
+    "taux_gain": 0.125
+   },
+   "3 mois": {
+    "trades": 54,
+    "net_pct": -5.37,
+    "max_dd_pct": 11.74,
+    "taux_gain": 0.111
+   },
+   "6 mois": {
+    "trades": 113,
+    "net_pct": -19.58,
+    "max_dd_pct": 25.48,
+    "taux_gain": 0.115
+   },
+   "1 an": {
+    "trades": 224,
+    "net_pct": -13.69,
+    "max_dd_pct": 30.98,
+    "taux_gain": 0.179
+   },
+   "5 ans": {
+    "trades": 1536,
+    "net_pct": -58.34,
+    "max_dd_pct": 87.09,
+    "taux_gain": 0.238
+   }
+  },
+  "XAUUSD_M1_mqdemo / tokyo / référence": {
+   "1 jour": {
+    "trades": 1,
+    "net_pct": -0.51,
+    "max_dd_pct": 0.51,
+    "taux_gain": 0.0
+   },
+   "2 jours": {
+    "trades": 2,
+    "net_pct": -1.03,
+    "max_dd_pct": 1.03,
+    "taux_gain": 0.0
+   },
+   "1 semaine": {
+    "trades": 5,
+    "net_pct": 0.46,
+    "max_dd_pct": 1.03,
+    "taux_gain": 0.4
+   },
+   "2 semaines": {
+    "trades": 10,
+    "net_pct": -0.59,
+    "max_dd_pct": 1.53,
+    "taux_gain": 0.3
+   },
+   "1 mois": {
+    "trades": 21,
+    "net_pct": 2.82,
+    "max_dd_pct": 1.53,
+    "taux_gain": 0.429
+   },
+   "3 mois": {
+    "trades": 63,
+    "net_pct": 2.08,
+    "max_dd_pct": 7.68,
+    "taux_gain": 0.365
+   },
+   "6 mois": {
+    "trades": 126,
+    "net_pct": -9.02,
+    "max_dd_pct": 19.28,
+    "taux_gain": 0.302
+   },
+   "1 an": {
+    "trades": 252,
+    "net_pct": -29.27,
+    "max_dd_pct": 38.99,
+    "taux_gain": 0.27
+   },
+   "5 ans": {
+    "trades": 1273,
+    "net_pct": -97.71,
+    "max_dd_pct": 106.97,
+    "taux_gain": 0.306
+   }
+  },
+  "XAUUSD_M1_mqdemo / tokyo / réplique de l'article": {
+   "1 jour": {
+    "trades": 1,
+    "net_pct": -0.51,
+    "max_dd_pct": 0.51,
+    "taux_gain": 0.0
+   },
+   "2 jours": {
+    "trades": 2,
+    "net_pct": -1.01,
+    "max_dd_pct": 1.01,
+    "taux_gain": 0.0
+   },
+   "1 semaine": {
+    "trades": 5,
+    "net_pct": -1.32,
+    "max_dd_pct": 1.32,
+    "taux_gain": 0.2
+   },
+   "2 semaines": {
+    "trades": 10,
+    "net_pct": -0.72,
+    "max_dd_pct": 1.83,
+    "taux_gain": 0.2
+   },
+   "1 mois": {
+    "trades": 20,
+    "net_pct": -4.73,
+    "max_dd_pct": 5.17,
+    "taux_gain": 0.15
+   },
+   "3 mois": {
+    "trades": 62,
+    "net_pct": 9.84,
+    "max_dd_pct": 5.17,
+    "taux_gain": 0.355
+   },
+   "6 mois": {
+    "trades": 121,
+    "net_pct": -1.23,
+    "max_dd_pct": 12.08,
+    "taux_gain": 0.289
+   },
+   "1 an": {
+    "trades": 239,
+    "net_pct": -25.63,
+    "max_dd_pct": 36.99,
+    "taux_gain": 0.251
+   },
+   "5 ans": {
+    "trades": 1189,
+    "net_pct": -57.34,
+    "max_dd_pct": 69.77,
+    "taux_gain": 0.299
+   }
+  },
+  "XAUUSD_M1_mqdemo / london / référence": {
+   "1 jour": {
+    "trades": 1,
+    "net_pct": 1.0,
+    "max_dd_pct": 0.0,
+    "taux_gain": 1.0
+   },
+   "2 jours": {
+    "trades": 2,
+    "net_pct": 2.0,
+    "max_dd_pct": 0.0,
+    "taux_gain": 1.0
+   },
+   "1 semaine": {
+    "trades": 5,
+    "net_pct": 0.47,
+    "max_dd_pct": 1.53,
+    "taux_gain": 0.4
+   },
+   "2 semaines": {
+    "trades": 10,
+    "net_pct": 0.94,
+    "max_dd_pct": 3.06,
+    "taux_gain": 0.4
+   },
+   "1 mois": {
+    "trades": 21,
+    "net_pct": -4.64,
+    "max_dd_pct": 6.64,
+    "taux_gain": 0.19
+   },
+   "3 mois": {
+    "trades": 63,
+    "net_pct": -1.83,
+    "max_dd_pct": 7.8,
+    "taux_gain": 0.317
+   },
+   "6 mois": {
+    "trades": 126,
+    "net_pct": -8.26,
+    "max_dd_pct": 11.2,
+    "taux_gain": 0.294
+   },
+   "1 an": {
+    "trades": 252,
+    "net_pct": -27.29,
+    "max_dd_pct": 29.29,
+    "taux_gain": 0.266
+   },
+   "5 ans": {
+    "trades": 1274,
+    "net_pct": -117.09,
+    "max_dd_pct": 119.09,
+    "taux_gain": 0.283
+   }
+  },
+  "XAUUSD_M1_mqdemo / london / réplique de l'article": {
+   "1 jour": {
+    "trades": 1,
+    "net_pct": -0.51,
+    "max_dd_pct": 0.51,
+    "taux_gain": 0.0
+   },
+   "2 jours": {
+    "trades": 2,
+    "net_pct": 0.79,
+    "max_dd_pct": 0.51,
+    "taux_gain": 0.5
+   },
+   "1 semaine": {
+    "trades": 5,
+    "net_pct": -0.06,
+    "max_dd_pct": 0.85,
+    "taux_gain": 0.4
+   },
+   "2 semaines": {
+    "trades": 10,
+    "net_pct": 3.16,
+    "max_dd_pct": 1.36,
+    "taux_gain": 0.4
+   },
+   "1 mois": {
+    "trades": 21,
+    "net_pct": 0.68,
+    "max_dd_pct": 5.06,
+    "taux_gain": 0.238
+   },
+   "3 mois": {
+    "trades": 61,
+    "net_pct": -1.65,
+    "max_dd_pct": 7.39,
+    "taux_gain": 0.197
+   },
+   "6 mois": {
+    "trades": 123,
+    "net_pct": -23.28,
+    "max_dd_pct": 29.02,
+    "taux_gain": 0.154
+   },
+   "1 an": {
+    "trades": 244,
+    "net_pct": -31.64,
+    "max_dd_pct": 38.54,
+    "taux_gain": 0.148
+   },
+   "5 ans": {
+    "trades": 1221,
+    "net_pct": -156.44,
+    "max_dd_pct": 172.44,
+    "taux_gain": 0.137
+   }
+  },
+  "XAUUSD_M1_mqdemo / comex / référence": {
+   "1 jour": {
+    "trades": 1,
+    "net_pct": 1.0,
+    "max_dd_pct": 0.0,
+    "taux_gain": 1.0
+   },
+   "2 jours": {
+    "trades": 2,
+    "net_pct": 1.27,
+    "max_dd_pct": 0.0,
+    "taux_gain": 1.0
+   },
+   "1 semaine": {
+    "trades": 5,
+    "net_pct": -0.25,
+    "max_dd_pct": 1.52,
+    "taux_gain": 0.4
+   },
+   "2 semaines": {
+    "trades": 10,
+    "net_pct": 1.06,
+    "max_dd_pct": 1.52,
+    "taux_gain": 0.5
+   },
+   "1 mois": {
+    "trades": 21,
+    "net_pct": 5.35,
+    "max_dd_pct": 1.52,
+    "taux_gain": 0.619
+   },
+   "3 mois": {
+    "trades": 63,
+    "net_pct": 1.47,
+    "max_dd_pct": 5.19,
+    "taux_gain": 0.397
+   },
+   "6 mois": {
+    "trades": 126,
+    "net_pct": -8.56,
+    "max_dd_pct": 15.08,
+    "taux_gain": 0.333
+   },
+   "1 an": {
+    "trades": 252,
+    "net_pct": -7.35,
+    "max_dd_pct": 17.18,
+    "taux_gain": 0.365
+   },
+   "5 ans": {
+    "trades": 1272,
+    "net_pct": -44.81,
+    "max_dd_pct": 52.15,
+    "taux_gain": 0.359
+   }
+  },
+  "XAUUSD_M1_mqdemo / comex / réplique de l'article": {
+   "1 jour": {
+    "trades": 1,
+    "net_pct": -0.51,
+    "max_dd_pct": 0.51,
+    "taux_gain": 0.0
+   },
+   "2 jours": {
+    "trades": 2,
+    "net_pct": -0.05,
+    "max_dd_pct": 0.51,
+    "taux_gain": 0.5
+   },
+   "1 semaine": {
+    "trades": 5,
+    "net_pct": -1.57,
+    "max_dd_pct": 1.57,
+    "taux_gain": 0.2
+   },
+   "2 semaines": {
+    "trades": 9,
+    "net_pct": -3.59,
+    "max_dd_pct": 3.59,
+    "taux_gain": 0.111
+   },
+   "1 mois": {
+    "trades": 18,
+    "net_pct": -2.13,
+    "max_dd_pct": 4.1,
+    "taux_gain": 0.167
+   },
+   "3 mois": {
+    "trades": 57,
+    "net_pct": 0.63,
+    "max_dd_pct": 7.12,
+    "taux_gain": 0.175
+   },
+   "6 mois": {
+    "trades": 117,
+    "net_pct": -9.55,
+    "max_dd_pct": 12.84,
+    "taux_gain": 0.171
+   },
+   "1 an": {
+    "trades": 236,
+    "net_pct": -15.39,
+    "max_dd_pct": 20.74,
+    "taux_gain": 0.169
+   },
+   "5 ans": {
+    "trades": 1197,
+    "net_pct": -13.71,
+    "max_dd_pct": 51.44,
+    "taux_gain": 0.18
+   }
+  },
+  "XAUUSD_M1_mqdemo / us / référence": {
+   "1 jour": {
+    "trades": 1,
+    "net_pct": -0.2,
+    "max_dd_pct": 0.2,
+    "taux_gain": 0.0
+   },
+   "2 jours": {
+    "trades": 2,
+    "net_pct": -0.38,
+    "max_dd_pct": 0.38,
+    "taux_gain": 0.0
+   },
+   "1 semaine": {
+    "trades": 5,
+    "net_pct": 1.11,
+    "max_dd_pct": 0.51,
+    "taux_gain": 0.4
+   },
+   "2 semaines": {
+    "trades": 10,
+    "net_pct": 0.08,
+    "max_dd_pct": 2.03,
+    "taux_gain": 0.3
+   },
+   "1 mois": {
+    "trades": 22,
+    "net_pct": 0.27,
+    "max_dd_pct": 2.07,
+    "taux_gain": 0.318
+   },
+   "3 mois": {
+    "trades": 63,
+    "net_pct": 2.97,
+    "max_dd_pct": 2.45,
+    "taux_gain": 0.444
+   },
+   "6 mois": {
+    "trades": 126,
+    "net_pct": -9.41,
+    "max_dd_pct": 14.78,
+    "taux_gain": 0.349
+   },
+   "1 an": {
+    "trades": 250,
+    "net_pct": -16.52,
+    "max_dd_pct": 24.25,
+    "taux_gain": 0.348
+   },
+   "5 ans": {
+    "trades": 1269,
+    "net_pct": -13.43,
+    "max_dd_pct": 40.2,
+    "taux_gain": 0.385
+   }
+  },
+  "XAUUSD_M1_mqdemo / us / réplique de l'article": {
+   "1 jour": {
+    "trades": 1,
+    "net_pct": -0.51,
+    "max_dd_pct": 0.51,
+    "taux_gain": 0.0
+   },
+   "2 jours": {
+    "trades": 1,
+    "net_pct": -0.51,
+    "max_dd_pct": 0.51,
+    "taux_gain": 0.0
+   },
+   "1 semaine": {
+    "trades": 3,
+    "net_pct": -0.16,
+    "max_dd_pct": 1.01,
+    "taux_gain": 0.333
+   },
+   "2 semaines": {
+    "trades": 8,
+    "net_pct": 5.49,
+    "max_dd_pct": 1.01,
+    "taux_gain": 0.375
+   },
+   "1 mois": {
+    "trades": 19,
+    "net_pct": 4.07,
+    "max_dd_pct": 3.07,
+    "taux_gain": 0.316
+   },
+   "3 mois": {
+    "trades": 60,
+    "net_pct": 11.89,
+    "max_dd_pct": 3.44,
+    "taux_gain": 0.333
+   },
+   "6 mois": {
+    "trades": 120,
+    "net_pct": -7.88,
+    "max_dd_pct": 22.91,
+    "taux_gain": 0.225
+   },
+   "1 an": {
+    "trades": 241,
+    "net_pct": -21.14,
+    "max_dd_pct": 41.48,
+    "taux_gain": 0.199
+   },
+   "5 ans": {
+    "trades": 1191,
+    "net_pct": -11.76,
+    "max_dd_pct": 66.9,
+    "taux_gain": 0.209
+   }
+  }
+ },
+ "execution_degradee": {
+  "BTCUSDT_5m_binance / utc / référence": {
+   "référence stressée": {
+    "net_pct": -50.41,
+    "max_dd_pct": 62.42,
+    "veto": true
+   },
+   "spread × 5": {
+    "net_pct": -446.26,
+    "max_dd_pct": 449.14,
+    "veto": true
+   },
+   "glissement × 10": {
+    "net_pct": -121.56,
+    "max_dd_pct": 132.78,
+    "veto": true
+   },
+   "entrée retardée de 5 min": {
+    "net_pct": -80.75,
+    "max_dd_pct": 90.75,
+    "veto": true
+   },
+   "panne de données, 10 % des jours": {
+    "net_pct": -49.81,
+    "max_dd_pct": 61.09,
+    "veto": true
+   },
+   "déconnexion : sortie 24 h plus tard": {
+    "net_pct": -48.82,
+    "max_dd_pct": 60.75,
+    "veto": true
+   },
+   "stop exécuté 60 min trop tard": {
+    "net_pct": -120.4,
+    "max_dd_pct": 132.67,
+    "veto": true
+   }
+  },
+  "BTCUSDT_5m_binance / utc / réplique de l'article": {
+   "référence stressée": {
+    "net_pct": -74.95,
+    "max_dd_pct": 117.38,
+    "veto": true
+   },
+   "spread × 5": {
+    "net_pct": -491.16,
+    "max_dd_pct": 493.25,
+    "veto": true
+   },
+   "glissement × 10": {
+    "net_pct": -129.03,
+    "max_dd_pct": 154.97,
+    "veto": true
+   },
+   "entrée retardée de 5 min": {
+    "net_pct": -53.74,
+    "max_dd_pct": 69.51,
+    "veto": true
+   },
+   "panne de données, 10 % des jours": {
+    "net_pct": -104.01,
+    "max_dd_pct": 138.7,
+    "veto": true
+   },
+   "déconnexion : sortie 24 h plus tard": {
+    "net_pct": -1.28,
+    "max_dd_pct": 87.78,
+    "veto": true
+   },
+   "stop exécuté 60 min trop tard": {
+    "net_pct": -67.59,
+    "max_dd_pct": 96.02,
+    "veto": true
+   }
+  },
+  "BTCUSDT_5m_binance / london / référence": {
+   "référence stressée": {
+    "net_pct": -133.96,
+    "max_dd_pct": 145.79,
+    "veto": true
+   },
+   "spread × 5": {
+    "net_pct": -621.79,
+    "max_dd_pct": 624.56,
+    "veto": true
+   },
+   "glissement × 10": {
+    "net_pct": -204.05,
+    "max_dd_pct": 208.34,
+    "veto": true
+   },
+   "entrée retardée de 5 min": {
+    "net_pct": -144.5,
+    "max_dd_pct": 150.63,
+    "veto": true
+   },
+   "panne de données, 10 % des jours": {
+    "net_pct": -124.77,
+    "max_dd_pct": 136.3,
+    "veto": true
+   },
+   "déconnexion : sortie 24 h plus tard": {
+    "net_pct": -125.07,
+    "max_dd_pct": 141.69,
+    "veto": true
+   },
+   "stop exécuté 60 min trop tard": {
+    "net_pct": -120.97,
+    "max_dd_pct": 124.55,
+    "veto": true
+   }
+  },
+  "BTCUSDT_5m_binance / london / réplique de l'article": {
+   "référence stressée": {
+    "net_pct": -62.3,
+    "max_dd_pct": 93.34,
+    "veto": true
+   },
+   "spread × 5": {
+    "net_pct": -434.82,
+    "max_dd_pct": 434.82,
+    "veto": true
+   },
+   "glissement × 10": {
+    "net_pct": -135.16,
+    "max_dd_pct": 140.21,
+    "veto": true
+   },
+   "entrée retardée de 5 min": {
+    "net_pct": -67.3,
+    "max_dd_pct": 84.19,
+    "veto": true
+   },
+   "panne de données, 10 % des jours": {
+    "net_pct": -49.15,
+    "max_dd_pct": 80.37,
+    "veto": true
+   },
+   "déconnexion : sortie 24 h plus tard": {
+    "net_pct": -57.55,
+    "max_dd_pct": 103.94,
+    "veto": true
+   },
+   "stop exécuté 60 min trop tard": {
+    "net_pct": -2.56,
+    "max_dd_pct": 68.38,
+    "veto": true
+   }
+  },
+  "BTCUSDT_5m_binance / us / référence": {
+   "référence stressée": {
+    "net_pct": -70.2,
+    "max_dd_pct": 83.45,
+    "veto": true
+   },
+   "spread × 5": {
+    "net_pct": -537.79,
+    "max_dd_pct": 538.79,
+    "veto": true
+   },
+   "glissement × 10": {
+    "net_pct": -151.0,
+    "max_dd_pct": 162.86,
+    "veto": true
+   },
+   "entrée retardée de 5 min": {
+    "net_pct": -102.24,
+    "max_dd_pct": 109.01,
+    "veto": true
+   },
+   "panne de données, 10 % des jours": {
+    "net_pct": -75.65,
+    "max_dd_pct": 88.04,
+    "veto": true
+   },
+   "déconnexion : sortie 24 h plus tard": {
+    "net_pct": -69.79,
+    "max_dd_pct": 79.53,
+    "veto": true
+   },
+   "stop exécuté 60 min trop tard": {
+    "net_pct": -90.01,
+    "max_dd_pct": 109.54,
+    "veto": true
+   }
+  },
+  "BTCUSDT_5m_binance / us / réplique de l'article": {
+   "référence stressée": {
+    "net_pct": -75.93,
+    "max_dd_pct": 93.75,
+    "veto": true
+   },
+   "spread × 5": {
+    "net_pct": -484.02,
+    "max_dd_pct": 484.02,
+    "veto": true
+   },
+   "glissement × 10": {
+    "net_pct": -134.52,
+    "max_dd_pct": 147.17,
+    "veto": true
+   },
+   "entrée retardée de 5 min": {
+    "net_pct": -118.17,
+    "max_dd_pct": 136.73,
+    "veto": true
+   },
+   "panne de données, 10 % des jours": {
+    "net_pct": -62.46,
+    "max_dd_pct": 89.0,
+    "veto": true
+   },
+   "déconnexion : sortie 24 h plus tard": {
+    "net_pct": -5.95,
+    "max_dd_pct": 92.04,
+    "veto": true
+   },
+   "stop exécuté 60 min trop tard": {
+    "net_pct": -134.49,
+    "max_dd_pct": 148.74,
+    "veto": true
+   }
+  },
+  "ETHUSDT_5m_binance / utc / référence": {
+   "référence stressée": {
+    "net_pct": -51.84,
+    "max_dd_pct": 80.53,
+    "veto": true
+   },
+   "spread × 5": {
+    "net_pct": -478.9,
+    "max_dd_pct": 478.9,
+    "veto": true
+   },
+   "glissement × 10": {
+    "net_pct": -100.4,
+    "max_dd_pct": 123.65,
+    "veto": true
+   },
+   "entrée retardée de 5 min": {
+    "net_pct": -83.39,
+    "max_dd_pct": 100.17,
+    "veto": true
+   },
+   "panne de données, 10 % des jours": {
+    "net_pct": -49.44,
+    "max_dd_pct": 79.61,
+    "veto": true
+   },
+   "déconnexion : sortie 24 h plus tard": {
+    "net_pct": -59.76,
+    "max_dd_pct": 88.68,
+    "veto": true
+   },
+   "stop exécuté 60 min trop tard": {
+    "net_pct": -135.98,
+    "max_dd_pct": 171.26,
+    "veto": true
+   }
+  },
+  "ETHUSDT_5m_binance / utc / réplique de l'article": {
+   "référence stressée": {
+    "net_pct": 20.69,
+    "max_dd_pct": 53.5,
+    "veto": true
+   },
+   "spread × 5": {
+    "net_pct": -414.79,
+    "max_dd_pct": 414.79,
+    "veto": true
+   },
+   "glissement × 10": {
+    "net_pct": -32.13,
+    "max_dd_pct": 57.19,
+    "veto": true
+   },
+   "entrée retardée de 5 min": {
+    "net_pct": 49.72,
+    "max_dd_pct": 39.34,
+    "veto": true
+   },
+   "panne de données, 10 % des jours": {
+    "net_pct": 11.81,
+    "max_dd_pct": 46.0,
+    "veto": true
+   },
+   "déconnexion : sortie 24 h plus tard": {
+    "net_pct": 51.61,
+    "max_dd_pct": 52.86,
+    "veto": true
+   },
+   "stop exécuté 60 min trop tard": {
+    "net_pct": -113.28,
+    "max_dd_pct": 119.62,
+    "veto": true
+   }
+  },
+  "ETHUSDT_5m_binance / london / référence": {
+   "référence stressée": {
+    "net_pct": -84.9,
+    "max_dd_pct": 91.22,
+    "veto": true
+   },
+   "spread × 5": {
+    "net_pct": -663.5,
+    "max_dd_pct": 663.5,
+    "veto": true
+   },
+   "glissement × 10": {
+    "net_pct": -144.47,
+    "max_dd_pct": 147.75,
+    "veto": true
+   },
+   "entrée retardée de 5 min": {
+    "net_pct": -122.46,
+    "max_dd_pct": 122.98,
+    "veto": true
+   },
+   "panne de données, 10 % des jours": {
+    "net_pct": -82.92,
+    "max_dd_pct": 90.45,
+    "veto": true
+   },
+   "déconnexion : sortie 24 h plus tard": {
+    "net_pct": -79.78,
+    "max_dd_pct": 89.78,
+    "veto": true
+   },
+   "stop exécuté 60 min trop tard": {
+    "net_pct": -118.94,
+    "max_dd_pct": 120.34,
+    "veto": true
+   }
+  },
+  "ETHUSDT_5m_binance / london / réplique de l'article": {
+   "référence stressée": {
+    "net_pct": 25.51,
+    "max_dd_pct": 38.83,
+    "veto": true
+   },
+   "spread × 5": {
+    "net_pct": -450.76,
+    "max_dd_pct": 454.78,
+    "veto": true
+   },
+   "glissement × 10": {
+    "net_pct": -27.94,
+    "max_dd_pct": 67.21,
+    "veto": true
+   },
+   "entrée retardée de 5 min": {
+    "net_pct": -24.58,
+    "max_dd_pct": 53.74,
+    "veto": true
+   },
+   "panne de données, 10 % des jours": {
+    "net_pct": 29.15,
+    "max_dd_pct": 41.86,
+    "veto": true
+   },
+   "déconnexion : sortie 24 h plus tard": {
+    "net_pct": -4.31,
+    "max_dd_pct": 51.03,
+    "veto": true
+   },
+   "stop exécuté 60 min trop tard": {
+    "net_pct": 0.94,
+    "max_dd_pct": 46.94,
+    "veto": true
+   }
+  },
+  "ETHUSDT_5m_binance / us / référence": {
+   "référence stressée": {
+    "net_pct": -62.67,
+    "max_dd_pct": 83.53,
+    "veto": true
+   },
+   "spread × 5": {
+    "net_pct": -640.46,
+    "max_dd_pct": 641.68,
+    "veto": true
+   },
+   "glissement × 10": {
+    "net_pct": -139.06,
+    "max_dd_pct": 159.23,
+    "veto": true
+   },
+   "entrée retardée de 5 min": {
+    "net_pct": -119.3,
+    "max_dd_pct": 131.93,
+    "veto": true
+   },
+   "panne de données, 10 % des jours": {
+    "net_pct": -61.99,
+    "max_dd_pct": 78.21,
+    "veto": true
+   },
+   "déconnexion : sortie 24 h plus tard": {
+    "net_pct": -56.32,
+    "max_dd_pct": 79.85,
+    "veto": true
+   },
+   "stop exécuté 60 min trop tard": {
+    "net_pct": -51.13,
+    "max_dd_pct": 82.08,
+    "veto": true
+   }
+  },
+  "ETHUSDT_5m_binance / us / réplique de l'article": {
+   "référence stressée": {
+    "net_pct": -58.34,
+    "max_dd_pct": 87.09,
+    "veto": true
+   },
+   "spread × 5": {
+    "net_pct": -531.96,
+    "max_dd_pct": 532.32,
+    "veto": true
+   },
+   "glissement × 10": {
+    "net_pct": -113.4,
+    "max_dd_pct": 123.2,
+    "veto": true
+   },
+   "entrée retardée de 5 min": {
+    "net_pct": -46.83,
+    "max_dd_pct": 65.0,
+    "veto": true
+   },
+   "panne de données, 10 % des jours": {
+    "net_pct": -43.77,
+    "max_dd_pct": 77.47,
+    "veto": true
+   },
+   "déconnexion : sortie 24 h plus tard": {
+    "net_pct": 18.03,
+    "max_dd_pct": 67.09,
+    "veto": true
+   },
+   "stop exécuté 60 min trop tard": {
+    "net_pct": -89.98,
+    "max_dd_pct": 105.48,
+    "veto": true
+   }
+  },
+  "XAUUSD_M1_mqdemo / tokyo / référence": {
+   "référence stressée": {
+    "net_pct": -97.71,
+    "max_dd_pct": 106.97,
+    "veto": true
+   },
+   "spread × 5": {
+    "net_pct": -655.95,
+    "max_dd_pct": 655.95,
+    "veto": true
+   },
+   "glissement × 10": {
+    "net_pct": -415.55,
+    "max_dd_pct": 415.55,
+    "veto": true
+   },
+   "entrée retardée de 5 min": {
+    "net_pct": -109.58,
+    "max_dd_pct": 115.54,
+    "veto": true
+   },
+   "panne de données, 10 % des jours": {
+    "net_pct": -85.75,
+    "max_dd_pct": 95.03,
+    "veto": true
+   },
+   "déconnexion : sortie 24 h plus tard": {
+    "net_pct": -91.03,
+    "max_dd_pct": 100.29,
+    "veto": true
+   },
+   "stop exécuté 60 min trop tard": {
+    "net_pct": -47.92,
+    "max_dd_pct": 71.79,
+    "veto": true
+   }
+  },
+  "XAUUSD_M1_mqdemo / tokyo / réplique de l'article": {
+   "référence stressée": {
+    "net_pct": -57.34,
+    "max_dd_pct": 69.77,
+    "veto": true
+   },
+   "spread × 5": {
+    "net_pct": -424.79,
+    "max_dd_pct": 424.79,
+    "veto": true
+   },
+   "glissement × 10": {
+    "net_pct": -285.26,
+    "max_dd_pct": 290.39,
+    "veto": true
+   },
+   "entrée retardée de 5 min": {
+    "net_pct": -56.44,
+    "max_dd_pct": 67.49,
+    "veto": true
+   },
+   "panne de données, 10 % des jours": {
+    "net_pct": -50.07,
+    "max_dd_pct": 61.45,
+    "veto": true
+   },
+   "déconnexion : sortie 24 h plus tard": {
+    "net_pct": 2.34,
+    "max_dd_pct": 68.7,
+    "veto": true
+   },
+   "stop exécuté 60 min trop tard": {
+    "net_pct": -30.63,
+    "max_dd_pct": 48.13,
+    "veto": true
+   }
+  },
+  "XAUUSD_M1_mqdemo / london / référence": {
+   "référence stressée": {
+    "net_pct": -117.09,
+    "max_dd_pct": 119.09,
+    "veto": true
+   },
+   "spread × 5": {
+    "net_pct": -397.88,
+    "max_dd_pct": 398.37,
+    "veto": true
+   },
+   "glissement × 10": {
+    "net_pct": -328.41,
+    "max_dd_pct": 330.41,
+    "veto": true
+   },
+   "entrée retardée de 5 min": {
+    "net_pct": -114.36,
+    "max_dd_pct": 116.36,
+    "veto": true
+   },
+   "panne de données, 10 % des jours": {
+    "net_pct": -101.56,
+    "max_dd_pct": 103.56,
+    "veto": true
+   },
+   "déconnexion : sortie 24 h plus tard": {
+    "net_pct": -116.79,
+    "max_dd_pct": 118.79,
+    "veto": true
+   },
+   "stop exécuté 60 min trop tard": {
+    "net_pct": -127.41,
+    "max_dd_pct": 129.48,
+    "veto": true
+   }
+  },
+  "XAUUSD_M1_mqdemo / london / réplique de l'article": {
+   "référence stressée": {
+    "net_pct": -156.44,
+    "max_dd_pct": 172.44,
+    "veto": true
+   },
+   "spread × 5": {
+    "net_pct": -356.33,
+    "max_dd_pct": 359.52,
+    "veto": true
+   },
+   "glissement × 10": {
+    "net_pct": -353.22,
+    "max_dd_pct": 358.0,
+    "veto": true
+   },
+   "entrée retardée de 5 min": {
+    "net_pct": -112.52,
+    "max_dd_pct": 124.74,
+    "veto": true
+   },
+   "panne de données, 10 % des jours": {
+    "net_pct": -121.38,
+    "max_dd_pct": 139.43,
+    "veto": true
+   },
+   "déconnexion : sortie 24 h plus tard": {
+    "net_pct": -166.43,
+    "max_dd_pct": 185.78,
+    "veto": true
+   },
+   "stop exécuté 60 min trop tard": {
+    "net_pct": -114.34,
+    "max_dd_pct": 138.16,
+    "veto": true
+   }
+  },
+  "XAUUSD_M1_mqdemo / comex / référence": {
+   "référence stressée": {
+    "net_pct": -44.81,
+    "max_dd_pct": 52.15,
+    "veto": true
+   },
+   "spread × 5": {
+    "net_pct": -202.39,
+    "max_dd_pct": 205.09,
+    "veto": true
+   },
+   "glissement × 10": {
+    "net_pct": -155.45,
+    "max_dd_pct": 160.84,
+    "veto": true
+   },
+   "entrée retardée de 5 min": {
+    "net_pct": -56.64,
+    "max_dd_pct": 67.24,
+    "veto": true
+   },
+   "panne de données, 10 % des jours": {
+    "net_pct": -52.08,
+    "max_dd_pct": 60.48,
+    "veto": true
+   },
+   "déconnexion : sortie 24 h plus tard": {
+    "net_pct": -53.88,
+    "max_dd_pct": 58.82,
+    "veto": true
+   },
+   "stop exécuté 60 min trop tard": {
+    "net_pct": -71.17,
+    "max_dd_pct": 81.27,
+    "veto": true
+   }
+  },
+  "XAUUSD_M1_mqdemo / comex / réplique de l'article": {
+   "référence stressée": {
+    "net_pct": -13.71,
+    "max_dd_pct": 51.44,
+    "veto": true
+   },
+   "spread × 5": {
+    "net_pct": -290.16,
+    "max_dd_pct": 290.16,
+    "veto": true
+   },
+   "glissement × 10": {
+    "net_pct": -237.47,
+    "max_dd_pct": 238.17,
+    "veto": true
+   },
+   "entrée retardée de 5 min": {
+    "net_pct": -18.66,
+    "max_dd_pct": 42.31,
+    "veto": true
+   },
+   "panne de données, 10 % des jours": {
+    "net_pct": -15.18,
+    "max_dd_pct": 49.44,
+    "veto": true
+   },
+   "déconnexion : sortie 24 h plus tard": {
+    "net_pct": -3.63,
+    "max_dd_pct": 63.03,
+    "veto": true
+   },
+   "stop exécuté 60 min trop tard": {
+    "net_pct": -0.12,
+    "max_dd_pct": 50.47,
+    "veto": true
+   }
+  },
+  "XAUUSD_M1_mqdemo / us / référence": {
+   "référence stressée": {
+    "net_pct": -13.43,
+    "max_dd_pct": 40.2,
+    "veto": true
+   },
+   "spread × 5": {
+    "net_pct": -165.79,
+    "max_dd_pct": 166.24,
+    "veto": true
+   },
+   "glissement × 10": {
+    "net_pct": -133.19,
+    "max_dd_pct": 136.67,
+    "veto": true
+   },
+   "entrée retardée de 5 min": {
+    "net_pct": -21.48,
+    "max_dd_pct": 41.68,
+    "veto": true
+   },
+   "panne de données, 10 % des jours": {
+    "net_pct": -13.56,
+    "max_dd_pct": 38.91,
+    "veto": true
+   },
+   "déconnexion : sortie 24 h plus tard": {
+    "net_pct": -3.93,
+    "max_dd_pct": 35.49,
+    "veto": true
+   },
+   "stop exécuté 60 min trop tard": {
+    "net_pct": -16.38,
+    "max_dd_pct": 49.32,
+    "veto": true
+   }
+  },
+  "XAUUSD_M1_mqdemo / us / réplique de l'article": {
+   "référence stressée": {
+    "net_pct": -11.76,
+    "max_dd_pct": 66.9,
+    "veto": true
+   },
+   "spread × 5": {
+    "net_pct": -269.22,
+    "max_dd_pct": 269.34,
+    "veto": true
+   },
+   "glissement × 10": {
+    "net_pct": -240.67,
+    "max_dd_pct": 245.41,
+    "veto": true
+   },
+   "entrée retardée de 5 min": {
+    "net_pct": 8.58,
+    "max_dd_pct": 56.14,
+    "veto": true
+   },
+   "panne de données, 10 % des jours": {
+    "net_pct": -15.49,
+    "max_dd_pct": 62.08,
+    "veto": true
+   },
+   "déconnexion : sortie 24 h plus tard": {
+    "net_pct": 5.11,
+    "max_dd_pct": 69.27,
+    "veto": true
+   },
+   "stop exécuté 60 min trop tard": {
+    "net_pct": -13.22,
+    "max_dd_pct": 82.06,
+    "veto": true
+   }
+  }
+ },
+ "petit_capital": {
+  "XAUUSD_M1_mqdemo / tokyo / référence": [
+   {
+    "capital_eur": 20,
+    "trades_respectant_0_5_pct": 0.0,
+    "trades_respectant_1_pct": 0.0,
+    "risque_median_au_lot_minimal_pct": 8.86,
+    "marge_mediane_pct_du_capital": 540.8
+   },
+   {
+    "capital_eur": 50,
+    "trades_respectant_0_5_pct": 0.0,
+    "trades_respectant_1_pct": 0.0,
+    "risque_median_au_lot_minimal_pct": 3.54,
+    "marge_mediane_pct_du_capital": 216.3
+   },
+   {
+    "capital_eur": 100,
+    "trades_respectant_0_5_pct": 0.0,
+    "trades_respectant_1_pct": 0.0,
+    "risque_median_au_lot_minimal_pct": 1.77,
+    "marge_mediane_pct_du_capital": 108.2
+   },
+   {
+    "capital_eur": 250,
+    "trades_respectant_0_5_pct": 0.12,
+    "trades_respectant_1_pct": 0.822,
+    "risque_median_au_lot_minimal_pct": 0.71,
+    "marge_mediane_pct_du_capital": 43.3
+   },
+   {
+    "capital_eur": 500,
+    "trades_respectant_0_5_pct": 0.826,
+    "trades_respectant_1_pct": 0.973,
+    "risque_median_au_lot_minimal_pct": 0.35,
+    "marge_mediane_pct_du_capital": 21.6
+   },
+   {
+    "capital_eur": 1000,
+    "trades_respectant_0_5_pct": 0.973,
+    "trades_respectant_1_pct": 0.996,
+    "risque_median_au_lot_minimal_pct": 0.18,
+    "marge_mediane_pct_du_capital": 10.8
+   },
+   {
+    "capital_eur": 2500,
+    "trades_respectant_0_5_pct": 1.0,
+    "trades_respectant_1_pct": 1.0,
+    "risque_median_au_lot_minimal_pct": 0.07,
+    "marge_mediane_pct_du_capital": 4.3
+   },
+   {
+    "capital_eur": 5000,
+    "trades_respectant_0_5_pct": 1.0,
+    "trades_respectant_1_pct": 1.0,
+    "risque_median_au_lot_minimal_pct": 0.04,
+    "marge_mediane_pct_du_capital": 2.2
+   },
+   {
+    "capital_eur": 10000,
+    "trades_respectant_0_5_pct": 1.0,
+    "trades_respectant_1_pct": 1.0,
+    "risque_median_au_lot_minimal_pct": 0.02,
+    "marge_mediane_pct_du_capital": 1.1
+   }
+  ],
+  "XAUUSD_M1_mqdemo / tokyo / réplique de l'article": [
+   {
+    "capital_eur": 20,
+    "trades_respectant_0_5_pct": 0.0,
+    "trades_respectant_1_pct": 0.0,
+    "risque_median_au_lot_minimal_pct": 15.25,
+    "marge_mediane_pct_du_capital": 541.6
+   },
+   {
+    "capital_eur": 50,
+    "trades_respectant_0_5_pct": 0.0,
+    "trades_respectant_1_pct": 0.0,
+    "risque_median_au_lot_minimal_pct": 6.1,
+    "marge_mediane_pct_du_capital": 216.7
+   },
+   {
+    "capital_eur": 100,
+    "trades_respectant_0_5_pct": 0.0,
+    "trades_respectant_1_pct": 0.0,
+    "risque_median_au_lot_minimal_pct": 3.05,
+    "marge_mediane_pct_du_capital": 108.3
+   },
+   {
+    "capital_eur": 250,
+    "trades_respectant_0_5_pct": 0.0,
+    "trades_respectant_1_pct": 0.233,
+    "risque_median_au_lot_minimal_pct": 1.22,
+    "marge_mediane_pct_du_capital": 43.3
+   },
+   {
+    "capital_eur": 500,
+    "trades_respectant_0_5_pct": 0.233,
+    "trades_respectant_1_pct": 1.0,
+    "risque_median_au_lot_minimal_pct": 0.61,
+    "marge_mediane_pct_du_capital": 21.7
+   },
+   {
+    "capital_eur": 1000,
+    "trades_respectant_0_5_pct": 1.0,
+    "trades_respectant_1_pct": 1.0,
+    "risque_median_au_lot_minimal_pct": 0.31,
+    "marge_mediane_pct_du_capital": 10.8
+   },
+   {
+    "capital_eur": 2500,
+    "trades_respectant_0_5_pct": 1.0,
+    "trades_respectant_1_pct": 1.0,
+    "risque_median_au_lot_minimal_pct": 0.12,
+    "marge_mediane_pct_du_capital": 4.3
+   },
+   {
+    "capital_eur": 5000,
+    "trades_respectant_0_5_pct": 1.0,
+    "trades_respectant_1_pct": 1.0,
+    "risque_median_au_lot_minimal_pct": 0.06,
+    "marge_mediane_pct_du_capital": 2.2
+   },
+   {
+    "capital_eur": 10000,
+    "trades_respectant_0_5_pct": 1.0,
+    "trades_respectant_1_pct": 1.0,
+    "risque_median_au_lot_minimal_pct": 0.03,
+    "marge_mediane_pct_du_capital": 1.1
+   }
+  ],
+  "XAUUSD_M1_mqdemo / london / référence": [
+   {
+    "capital_eur": 20,
+    "trades_respectant_0_5_pct": 0.0,
+    "trades_respectant_1_pct": 0.0,
+    "risque_median_au_lot_minimal_pct": 12.77,
+    "marge_mediane_pct_du_capital": 540.7
+   },
+   {
+    "capital_eur": 50,
+    "trades_respectant_0_5_pct": 0.0,
+    "trades_respectant_1_pct": 0.0,
+    "risque_median_au_lot_minimal_pct": 5.11,
+    "marge_mediane_pct_du_capital": 216.3
+   },
+   {
+    "capital_eur": 100,
+    "trades_respectant_0_5_pct": 0.0,
+    "trades_respectant_1_pct": 0.0,
+    "risque_median_au_lot_minimal_pct": 2.55,
+    "marge_mediane_pct_du_capital": 108.1
+   },
+   {
+    "capital_eur": 250,
+    "trades_respectant_0_5_pct": 0.043,
+    "trades_respectant_1_pct": 0.465,
+    "risque_median_au_lot_minimal_pct": 1.02,
+    "marge_mediane_pct_du_capital": 43.3
+   },
+   {
+    "capital_eur": 500,
+    "trades_respectant_0_5_pct": 0.473,
+    "trades_respectant_1_pct": 0.942,
+    "risque_median_au_lot_minimal_pct": 0.51,
+    "marge_mediane_pct_du_capital": 21.6
+   },
+   {
+    "capital_eur": 1000,
+    "trades_respectant_0_5_pct": 0.942,
+    "trades_respectant_1_pct": 1.0,
+    "risque_median_au_lot_minimal_pct": 0.26,
+    "marge_mediane_pct_du_capital": 10.8
+   },
+   {
+    "capital_eur": 2500,
+    "trades_respectant_0_5_pct": 1.0,
+    "trades_respectant_1_pct": 1.0,
+    "risque_median_au_lot_minimal_pct": 0.1,
+    "marge_mediane_pct_du_capital": 4.3
+   },
+   {
+    "capital_eur": 5000,
+    "trades_respectant_0_5_pct": 1.0,
+    "trades_respectant_1_pct": 1.0,
+    "risque_median_au_lot_minimal_pct": 0.05,
+    "marge_mediane_pct_du_capital": 2.2
+   },
+   {
+    "capital_eur": 10000,
+    "trades_respectant_0_5_pct": 1.0,
+    "trades_respectant_1_pct": 1.0,
+    "risque_median_au_lot_minimal_pct": 0.03,
+    "marge_mediane_pct_du_capital": 1.1
+   }
+  ],
+  "XAUUSD_M1_mqdemo / london / réplique de l'article": [
+   {
+    "capital_eur": 20,
+    "trades_respectant_0_5_pct": 0.0,
+    "trades_respectant_1_pct": 0.0,
+    "risque_median_au_lot_minimal_pct": 15.03,
+    "marge_mediane_pct_du_capital": 540.7
+   },
+   {
+    "capital_eur": 50,
+    "trades_respectant_0_5_pct": 0.0,
+    "trades_respectant_1_pct": 0.0,
+    "risque_median_au_lot_minimal_pct": 6.01,
+    "marge_mediane_pct_du_capital": 216.3
+   },
+   {
+    "capital_eur": 100,
+    "trades_respectant_0_5_pct": 0.0,
+    "trades_respectant_1_pct": 0.0,
+    "risque_median_au_lot_minimal_pct": 3.01,
+    "marge_mediane_pct_du_capital": 108.1
+   },
+   {
+    "capital_eur": 250,
+    "trades_respectant_0_5_pct": 0.0,
+    "trades_respectant_1_pct": 0.248,
+    "risque_median_au_lot_minimal_pct": 1.2,
+    "marge_mediane_pct_du_capital": 43.3
+   },
+   {
+    "capital_eur": 500,
+    "trades_respectant_0_5_pct": 0.248,
+    "trades_respectant_1_pct": 1.0,
+    "risque_median_au_lot_minimal_pct": 0.6,
+    "marge_mediane_pct_du_capital": 21.6
+   },
+   {
+    "capital_eur": 1000,
+    "trades_respectant_0_5_pct": 1.0,
+    "trades_respectant_1_pct": 1.0,
+    "risque_median_au_lot_minimal_pct": 0.3,
+    "marge_mediane_pct_du_capital": 10.8
+   },
+   {
+    "capital_eur": 2500,
+    "trades_respectant_0_5_pct": 1.0,
+    "trades_respectant_1_pct": 1.0,
+    "risque_median_au_lot_minimal_pct": 0.12,
+    "marge_mediane_pct_du_capital": 4.3
+   },
+   {
+    "capital_eur": 5000,
+    "trades_respectant_0_5_pct": 1.0,
+    "trades_respectant_1_pct": 1.0,
+    "risque_median_au_lot_minimal_pct": 0.06,
+    "marge_mediane_pct_du_capital": 2.2
+   },
+   {
+    "capital_eur": 10000,
+    "trades_respectant_0_5_pct": 1.0,
+    "trades_respectant_1_pct": 1.0,
+    "risque_median_au_lot_minimal_pct": 0.03,
+    "marge_mediane_pct_du_capital": 1.1
+   }
+  ],
+  "XAUUSD_M1_mqdemo / comex / référence": [
+   {
+    "capital_eur": 20,
+    "trades_respectant_0_5_pct": 0.0,
+    "trades_respectant_1_pct": 0.0,
+    "risque_median_au_lot_minimal_pct": 24.27,
+    "marge_mediane_pct_du_capital": 541.2
+   },
+   {
+    "capital_eur": 50,
+    "trades_respectant_0_5_pct": 0.0,
+    "trades_respectant_1_pct": 0.0,
+    "risque_median_au_lot_minimal_pct": 9.71,
+    "marge_mediane_pct_du_capital": 216.5
+   },
+   {
+    "capital_eur": 100,
+    "trades_respectant_0_5_pct": 0.0,
+    "trades_respectant_1_pct": 0.0,
+    "risque_median_au_lot_minimal_pct": 4.85,
+    "marge_mediane_pct_du_capital": 108.2
+   },
+   {
+    "capital_eur": 250,
+    "trades_respectant_0_5_pct": 0.004,
+    "trades_respectant_1_pct": 0.074,
+    "risque_median_au_lot_minimal_pct": 1.94,
+    "marge_mediane_pct_du_capital": 43.3
+   },
+   {
+    "capital_eur": 500,
+    "trades_respectant_0_5_pct": 0.074,
+    "trades_respectant_1_pct": 0.535,
+    "risque_median_au_lot_minimal_pct": 0.97,
+    "marge_mediane_pct_du_capital": 21.6
+   },
+   {
+    "capital_eur": 1000,
+    "trades_respectant_0_5_pct": 0.535,
+    "trades_respectant_1_pct": 0.86,
+    "risque_median_au_lot_minimal_pct": 0.49,
+    "marge_mediane_pct_du_capital": 10.8
+   },
+   {
+    "capital_eur": 2500,
+    "trades_respectant_0_5_pct": 0.915,
+    "trades_respectant_1_pct": 0.996,
+    "risque_median_au_lot_minimal_pct": 0.19,
+    "marge_mediane_pct_du_capital": 4.3
+   },
+   {
+    "capital_eur": 5000,
+    "trades_respectant_0_5_pct": 0.996,
+    "trades_respectant_1_pct": 1.0,
+    "risque_median_au_lot_minimal_pct": 0.1,
+    "marge_mediane_pct_du_capital": 2.2
+   },
+   {
+    "capital_eur": 10000,
+    "trades_respectant_0_5_pct": 1.0,
+    "trades_respectant_1_pct": 1.0,
+    "risque_median_au_lot_minimal_pct": 0.05,
+    "marge_mediane_pct_du_capital": 1.1
+   }
+  ],
+  "XAUUSD_M1_mqdemo / comex / réplique de l'article": [
+   {
+    "capital_eur": 20,
+    "trades_respectant_0_5_pct": 0.0,
+    "trades_respectant_1_pct": 0.0,
+    "risque_median_au_lot_minimal_pct": 15.24,
+    "marge_mediane_pct_du_capital": 540.6
+   },
+   {
+    "capital_eur": 50,
+    "trades_respectant_0_5_pct": 0.0,
+    "trades_respectant_1_pct": 0.0,
+    "risque_median_au_lot_minimal_pct": 6.09,
+    "marge_mediane_pct_du_capital": 216.2
+   },
+   {
+    "capital_eur": 100,
+    "trades_respectant_0_5_pct": 0.0,
+    "trades_respectant_1_pct": 0.0,
+    "risque_median_au_lot_minimal_pct": 3.05,
+    "marge_mediane_pct_du_capital": 108.1
+   },
+   {
+    "capital_eur": 250,
+    "trades_respectant_0_5_pct": 0.0,
+    "trades_respectant_1_pct": 0.244,
+    "risque_median_au_lot_minimal_pct": 1.22,
+    "marge_mediane_pct_du_capital": 43.2
+   },
+   {
+    "capital_eur": 500,
+    "trades_respectant_0_5_pct": 0.244,
+    "trades_respectant_1_pct": 1.0,
+    "risque_median_au_lot_minimal_pct": 0.61,
+    "marge_mediane_pct_du_capital": 21.6
+   },
+   {
+    "capital_eur": 1000,
+    "trades_respectant_0_5_pct": 1.0,
+    "trades_respectant_1_pct": 1.0,
+    "risque_median_au_lot_minimal_pct": 0.3,
+    "marge_mediane_pct_du_capital": 10.8
+   },
+   {
+    "capital_eur": 2500,
+    "trades_respectant_0_5_pct": 1.0,
+    "trades_respectant_1_pct": 1.0,
+    "risque_median_au_lot_minimal_pct": 0.12,
+    "marge_mediane_pct_du_capital": 4.3
+   },
+   {
+    "capital_eur": 5000,
+    "trades_respectant_0_5_pct": 1.0,
+    "trades_respectant_1_pct": 1.0,
+    "risque_median_au_lot_minimal_pct": 0.06,
+    "marge_mediane_pct_du_capital": 2.2
+   },
+   {
+    "capital_eur": 10000,
+    "trades_respectant_0_5_pct": 1.0,
+    "trades_respectant_1_pct": 1.0,
+    "risque_median_au_lot_minimal_pct": 0.03,
+    "marge_mediane_pct_du_capital": 1.1
+   }
+  ],
+  "XAUUSD_M1_mqdemo / us / référence": [
+   {
+    "capital_eur": 20,
+    "trades_respectant_0_5_pct": 0.0,
+    "trades_respectant_1_pct": 0.0,
+    "risque_median_au_lot_minimal_pct": 28.09,
+    "marge_mediane_pct_du_capital": 541.5
+   },
+   {
+    "capital_eur": 50,
+    "trades_respectant_0_5_pct": 0.0,
+    "trades_respectant_1_pct": 0.0,
+    "risque_median_au_lot_minimal_pct": 11.24,
+    "marge_mediane_pct_du_capital": 216.6
+   },
+   {
+    "capital_eur": 100,
+    "trades_respectant_0_5_pct": 0.0,
+    "trades_respectant_1_pct": 0.0,
+    "risque_median_au_lot_minimal_pct": 5.62,
+    "marge_mediane_pct_du_capital": 108.3
+   },
+   {
+    "capital_eur": 250,
+    "trades_respectant_0_5_pct": 0.012,
+    "trades_respectant_1_pct": 0.055,
+    "risque_median_au_lot_minimal_pct": 2.25,
+    "marge_mediane_pct_du_capital": 43.3
+   },
+   {
+    "capital_eur": 500,
+    "trades_respectant_0_5_pct": 0.055,
+    "trades_respectant_1_pct": 0.398,
+    "risque_median_au_lot_minimal_pct": 1.12,
+    "marge_mediane_pct_du_capital": 21.7
+   },
+   {
+    "capital_eur": 1000,
+    "trades_respectant_0_5_pct": 0.398,
+    "trades_respectant_1_pct": 0.922,
+    "risque_median_au_lot_minimal_pct": 0.56,
+    "marge_mediane_pct_du_capital": 10.8
+   },
+   {
+    "capital_eur": 2500,
+    "trades_respectant_0_5_pct": 0.969,
+    "trades_respectant_1_pct": 1.0,
+    "risque_median_au_lot_minimal_pct": 0.22,
+    "marge_mediane_pct_du_capital": 4.3
+   },
+   {
+    "capital_eur": 5000,
+    "trades_respectant_0_5_pct": 1.0,
+    "trades_respectant_1_pct": 1.0,
+    "risque_median_au_lot_minimal_pct": 0.11,
+    "marge_mediane_pct_du_capital": 2.2
+   },
+   {
+    "capital_eur": 10000,
+    "trades_respectant_0_5_pct": 1.0,
+    "trades_respectant_1_pct": 1.0,
+    "risque_median_au_lot_minimal_pct": 0.06,
+    "marge_mediane_pct_du_capital": 1.1
+   }
+  ],
+  "XAUUSD_M1_mqdemo / us / réplique de l'article": [
+   {
+    "capital_eur": 20,
+    "trades_respectant_0_5_pct": 0.0,
+    "trades_respectant_1_pct": 0.0,
+    "risque_median_au_lot_minimal_pct": 15.09,
+    "marge_mediane_pct_du_capital": 540.7
+   },
+   {
+    "capital_eur": 50,
+    "trades_respectant_0_5_pct": 0.0,
+    "trades_respectant_1_pct": 0.0,
+    "risque_median_au_lot_minimal_pct": 6.04,
+    "marge_mediane_pct_du_capital": 216.3
+   },
+   {
+    "capital_eur": 100,
+    "trades_respectant_0_5_pct": 0.0,
+    "trades_respectant_1_pct": 0.0,
+    "risque_median_au_lot_minimal_pct": 3.02,
+    "marge_mediane_pct_du_capital": 108.1
+   },
+   {
+    "capital_eur": 250,
+    "trades_respectant_0_5_pct": 0.0,
+    "trades_respectant_1_pct": 0.247,
+    "risque_median_au_lot_minimal_pct": 1.21,
+    "marge_mediane_pct_du_capital": 43.3
+   },
+   {
+    "capital_eur": 500,
+    "trades_respectant_0_5_pct": 0.247,
+    "trades_respectant_1_pct": 1.0,
+    "risque_median_au_lot_minimal_pct": 0.6,
+    "marge_mediane_pct_du_capital": 21.6
+   },
+   {
+    "capital_eur": 1000,
+    "trades_respectant_0_5_pct": 1.0,
+    "trades_respectant_1_pct": 1.0,
+    "risque_median_au_lot_minimal_pct": 0.3,
+    "marge_mediane_pct_du_capital": 10.8
+   },
+   {
+    "capital_eur": 2500,
+    "trades_respectant_0_5_pct": 1.0,
+    "trades_respectant_1_pct": 1.0,
+    "risque_median_au_lot_minimal_pct": 0.12,
+    "marge_mediane_pct_du_capital": 4.3
+   },
+   {
+    "capital_eur": 5000,
+    "trades_respectant_0_5_pct": 1.0,
+    "trades_respectant_1_pct": 1.0,
+    "risque_median_au_lot_minimal_pct": 0.06,
+    "marge_mediane_pct_du_capital": 2.2
+   },
+   {
+    "capital_eur": 10000,
+    "trades_respectant_0_5_pct": 1.0,
+    "trades_respectant_1_pct": 1.0,
+    "risque_median_au_lot_minimal_pct": 0.03,
+    "marge_mediane_pct_du_capital": 1.1
+   }
+  ]
+ },
+ "taux_de_reussite": {
+  "BTCUSDT_5m_binance": {
+   "configurations_a_2_pour_1": 39,
+   "median": 0.324,
+   "max": 0.4239
+  },
+  "ETHUSDT_5m_binance": {
+   "configurations_a_2_pour_1": 39,
+   "median": 0.327,
+   "max": 0.4358
+  },
+  "XAUUSD_M1_mqdemo": {
+   "configurations_a_2_pour_1": 54,
+   "median": 0.353,
+   "max": 0.4542
+  }
+ }
+}
