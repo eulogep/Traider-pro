@@ -903,6 +903,28 @@
     "RL-0012"
    ],
    "result": "diagnostic terminé : avantage brut minime (+1,27 % de ROI par trade sans coûts, IC journalier [+0,011 ; +2,32]) détruit par des coûts 3,2 fois supérieurs (4,05 % de ROI par trade) ; utiles : entrée au POI (sans elle −5 257 % de l'unité au lieu de −1 013 %) et TP final ; effets de H4, du momentum M15, du break-even, des ordres limites, de la cadence, du stop et du TP partiel dans le bruit de chemin (B13 : ±0,7 point par jour) ; filtre de range M15 sans effet ; court terme indiscernable du placebo sur 1 et 2 jours ; altcoins 78 % des pertes nettes par la fréquence et les coûts ; stratégie archivée (rejetée), modules conservés"
+  },
+  {
+   "id": "EXP-0017",
+   "title": "Labo ORB : cassure d'ouverture sur l'or, BTC et ETH, avec et sans annonces économiques",
+   "fiche": "06_EXPERIMENTS/EXP-0017_orb_lab.md",
+   "status": "rejeté",
+   "code_version": "paquet ai_trader_optimizer.orb_lab, branche lab/evaluator-v2-orb, commits fef252a (hypothèses), 9b01993 (résultats), 2a6b3b5 (prototype MT5)",
+   "markets": [
+    "metaux",
+    "crypto"
+   ],
+   "periods": "DEV seulement : XAUUSD 2020-2024, BTCUSDT et ETHUSDT 2017-2022 ; aucune période scellée ouverte",
+   "costs": "nominal, stressé (décision) et sévère du laboratoire Frontier ; spread crypto modélisé",
+   "metrics": "critères D1 à D8 d'origine, D9 (stop, aucun renfort perdant), D10 (auditeur de risques extrêmes) ; témoin placebo pour les annonces",
+   "concepts": [
+    "C-OPENING-RANGE-BREAKOUT",
+    "C-SESSION-EFFECTS"
+   ],
+   "resources": [
+    "RL-0006"
+   ],
+   "result": "rejetée : 204 essais, aucun candidat ; meilleur t 0,95 (seuil 2,5) ; au coût stressé 29 positifs sur 204 ; taux de réussite à 2 pour 1 toujours sous 50 % (réglages d'au moins 150 trades) ; filtre d'annonces sans effet sur 12 comparaisons ; prototype MT5 : 504 entrées sur 504 identiques à Python"
   }
  ]
 }

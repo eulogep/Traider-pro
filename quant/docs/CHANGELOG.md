@@ -1,5 +1,12 @@
 # Changelog
 
+## Non publié — Évaluateur V2 et labo ORB (2026-12-16)
+Branche `lab/evaluator-v2-orb`. Aucun ordre, aucun push, Frontier et Pilot non modifiés.
+- **Correction 2a refusée** par la règle écrite avant le contre-audit ; protocole d'origine conservé ; variante robuste (EXP-0019) en échec ; 0 ancien essai sur 1 532 ne passerait avec 2a.
+- **Évaluateur V2, prospectif :** D1 à D8 inchangés, plus D9 (stop, aucun renfort perdant) et D10 (auditeur de risques extrêmes, EXP-0018 : ≤ 1,3 % de dangereuses acceptées, critère de faux positifs non atteint sur deux familles). État : `quant/frontier/evaluator_v2/README.md`.
+- **Labo ORB (EXP-0017) :** 204 essais, aucun candidat ; filtre d'annonces sans effet ; prototype MT5 réservé au testeur, 504 entrées sur 504 identiques. Rapport : `docs/orb/RAPPORT_ORB_2026-12-16.md`.
+- **Agents et architecture :** audit, sans installation (`docs/architecture/AGENTS_ET_ARCHITECTURE_2026-12-16.md`).
+
 ## Non publié — Consolidation et capitalisation (2026-11-25)
 Branche `consolidation/2026-11-25`, issue d'`armand/v5.2`. Aucune fusion, aucune modification des versions protégées de Pilot et de Frontier, aucun nouveau backtest.
 - **Plateforme (`quant/src/ai_trader_optimizer/platform/`) :**

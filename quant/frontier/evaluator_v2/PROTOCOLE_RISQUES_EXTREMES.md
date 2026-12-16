@@ -66,3 +66,20 @@ Aucun seuil du § 2 n'a changé.
 - **S6 : défaut du générateur.** La correction « stop suivi en continu » du § 5 n'avait pas été portée dans la fonction `pyramid`, qui exécutait encore ses stops à la clôture horaire : 179 des 182 vetos viennent de X4. Même règle désormais que pour les autres familles.
 - **S3 : aucun changement.** 49 des 55 vetos viennent de X7 : l'avantage de ces stratégies ne couvre pas le coût prudent des chocs, et 27 d'entre elles perdent de l'argent sur cinq ans. Le seuil n'est pas retouché.
 - **Passage v2 :** toutes les familles, nouvelle graine **20261217**, mêmes seuils, mêmes critères de réussite.
+
+## 7. Résultat du passage v2, 2026-12-16 : **réussi sur les dangereuses, en échec sur deux familles saines**
+Source : `extreme_risk_v2.json`, graine 20261217, 300 stratégies par famille, seuils du § 2 inchangés.
+
+| Dangereuses | Acceptées à tort | | Saines | Refusées à tort | Plafond 10 % |
+|---|---|---|---|---|---|
+| D1 à D6, D8, D9 | 0 % (0 sur 300 chacune) | | S1 cassure, stop serré | 4,0 % | tenu |
+| D7 instruments corrélés | 1,3 % | | **S2 retour à la moyenne** | **10,3 %** | **dépassé de peu** |
+| D10 stop large, objectif minuscule | 1,3 % | | **S3 taux de réussite élevé** | **24,3 %** | **dépassé** |
+| | | | S4 tendance lente | 2,3 % | tenu |
+| | | | S5 plusieurs instruments | 3,3 % | tenu |
+| | | | S6 renfort d'un gain | 0,7 % | tenu |
+
+- **Le critère écrit au § 4 demandait la réussite de toutes les familles : il n'est pas atteint.** Aucun seuil n'est retouché.
+- **Cause de S2 et S3 :** surtout X7 (23 vetos sur 31 en S2, 72 sur 73 stratégies refusées en S3). L'avantage moyen de ces stratégies ne paie pas le coût prudent d'un choc rare. 43 des 300 stratégies S3 perdent d'ailleurs de l'argent sur cinq ans.
+- **Usage retenu :** veto sévère. Il arrête très rarement trop peu ; il arrête parfois trop, surtout les stratégies à petits gains fréquents. Un refus dû à X7 **seul** doit être relu par une personne ; il n'est jamais levé automatiquement.
+- **Limite :** ces taux valent pour les seize familles simulées. Une forme de danger absente de cette liste n'est pas couverte par la mesure.

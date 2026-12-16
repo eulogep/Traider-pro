@@ -21,3 +21,18 @@ Le krach rare (5,7 à 100 % de faux gagnants avec 2a) **ne peut pas** être corr
 
 ## Attente écrite d'avance
 Avec 5 ans et 378 essais, l'arbitrage sera dur : plus de robustesse coûte de la détection. Un échec sur la détection est probable pour R20.
+
+---
+
+# Résultat de l'étape 1, 2026-12-16 : **échec, l'expérience s'arrête ici**
+Source : `robust_select.json`.
+
+| Candidat | Pire taux de faux gagnants (case) | ≤ 5 % partout | Détection d'un Sharpe de 2 isolé |
+|---|---|---|---|
+| R20 | 1,9 % (régimes par essai) | oui | **21,4 %** |
+| R60 | 5,6 % (régimes par essai) | non | 45,9 % |
+| R120 | 9,9 % (régimes par essai) | non | 51,7 % |
+
+- R20 est le seul candidat recevable, mais il manquerait environ quatre bonnes stratégies sur cinq. Il ne peut pas atteindre les 50 % exigés à l'étape 2. **Celle-ci n'a donc pas été lancée**, ce qui s'écarte de la lettre du protocole : l'étape 2 aurait dû suivre le choix de R20. La raison est que son critère de détection porte sur la même case que l'étape 1, et que 21,4 % sur 1 000 mondes en est trop loin pour être un hasard.
+- **Le protocole d'origine reste en vigueur.**
+- **Ce que cela apprend :** avec cinq ans de données et 378 essais, aucun des trois réglages ne protège des régimes tout en gardant une bonne détection. Le remède est dans les données (historique plus long) ou dans la discipline (moins d'essais, mieux choisis), pas dans un seuil plus souple.

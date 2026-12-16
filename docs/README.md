@@ -72,3 +72,8 @@
   test, à un journal ou à un fichier de résultats.
 - **Mise à jour** : un document périmé est soit mis à jour, soit marqué « historique » avec un renvoi vers le
   document courant.
+
+## Labo ORB et évaluateur V2 (2026-12-16)
+- [Rapport ORB](orb/RAPPORT_ORB_2026-12-16.md) et [fiche pour Thybor](orb/FICHE_THYBOR_ORB.pdf)
+- [État de l'évaluateur V2](../quant/frontier/evaluator_v2/README.md)
+- [Agents et architecture](architecture/AGENTS_ET_ARCHITECTURE_2026-12-16.md)
