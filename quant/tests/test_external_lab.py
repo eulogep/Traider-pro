@@ -276,7 +276,9 @@ def test_stored_simulation_and_source_are_read_only_and_tampering_is_detected(tm
     sid = imp(tmp_path, "r.html", mt5_html())["simulation"]["sim_id"]
     sim = tmp_path / "external" / "simulations" / f"{sid}.json"
     src = next((tmp_path / "external" / "sources").glob("*.html"))
-    assert not os.access(sim, os.W_OK) and not os.access(src, os.W_OK)
+    # Mode bits, not os.access: root bypasses the permission check and reads 0o444 as writable.
+    assert not sim.stat().st_mode & (stat.S_IWUSR | stat.S_IWGRP | stat.S_IWOTH)
+    assert not src.stat().st_mode & (stat.S_IWUSR | stat.S_IWGRP | stat.S_IWOTH)
     os.chmod(sim, 0o644)
     doc = json.loads(sim.read_bytes())
     doc["simulation"]["recomputed"]["net_profit"] = 99999.0  # falsified figure, then re-hashed to look consistent

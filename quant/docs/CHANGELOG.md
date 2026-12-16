@@ -7,6 +7,7 @@ Branche `lab/evaluator-v2-orb`. Aucun ordre, aucun push, Frontier et Pilot non m
 - **Labo ORB (EXP-0017) :** 204 essais, aucun candidat ; filtre d'annonces sans effet ; prototype MT5 réservé au testeur, 504 entrées sur 504 identiques. Rapport : `docs/orb/RAPPORT_ORB_2026-12-16.md`.
 - **Agents et architecture :** audit, sans installation (`docs/architecture/AGENTS_ET_ARCHITECTURE_2026-12-16.md`).
 - **Labo ORB étendu au Forex (EXP-0020) :** deux jeux M1 ajoutés au registre (EUR/USD 2017, USD/JPY 2019, serveur MetaQuotes-Demo, **spread observé**), hypothèses OL-05 et OL-06 pré-enregistrées avant mesure ; 108 essais, aucun candidat ; meilleur t 0,20 et 1,30 pour un seuil de 2,5, tous deux sous le Sharpe maximal attendu par chance. GBP/USD non testé, aucun export disponible ; filtre d'actualités non testable sur ces années. Rapport : `docs/orb/RAPPORT_ORB_FOREX_2026-12-16.md`.
+- **Suite de tests portable :** le contrôle d'immuabilité du catalogue externe compare désormais les bits de mode et non `os.access`, que l'utilisateur root contourne. La suite est verte aussi dans un conteneur root (533 réussis, 1 ignoré) ; la publication en `0o444` est inchangée.
 
 ## Non publié — Consolidation et capitalisation (2026-11-25)
 Branche `consolidation/2026-11-25`, issue d'`armand/v5.2`. Aucune fusion, aucune modification des versions protégées de Pilot et de Frontier, aucun nouveau backtest.
