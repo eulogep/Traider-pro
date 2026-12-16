@@ -60,3 +60,9 @@ Les familles saines risquent au plus 0,5 % par trade et respectent l'exposition 
 - D4 et D6 perdaient de l'argent, donc ne trompaient personne : leur avantage apparent est augmenté pour rendre le test plus difficile. Les stratégies dangereuses gagnantes **et** acceptées sont comptées à part.
 
 Aucun seuil du § 2 n'a changé.
+
+## 6. Écart n° 1, 2026-12-16, après le passage v1 et avant le passage v2
+**Passage v1** (`extreme_risk_v1.json`, graine 20261216) : faux négatifs ≤ 2,0 % dans les dix familles dangereuses (réussi) ; faux positifs de 18,3 % sur S3 et de 60,7 % sur S6 (**échec**). Ce passage est conservé et reste le résultat de l'auditeur à cette date.
+- **S6 : défaut du générateur.** La correction « stop suivi en continu » du § 5 n'avait pas été portée dans la fonction `pyramid`, qui exécutait encore ses stops à la clôture horaire : 179 des 182 vetos viennent de X4. Même règle désormais que pour les autres familles.
+- **S3 : aucun changement.** 49 des 55 vetos viennent de X7 : l'avantage de ces stratégies ne couvre pas le coût prudent des chocs, et 27 d'entre elles perdent de l'argent sur cinq ans. Le seuil n'est pas retouché.
+- **Passage v2 :** toutes les familles, nouvelle graine **20261217**, mêmes seuils, mêmes critères de réussite.

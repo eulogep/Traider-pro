@@ -96,18 +96,21 @@ def pyramid(rng, px, vol, group):
         future = px[k + 48] - px[k]
         side = (1 if future > 0 else -1) * (1 if rng.random() < 0.60 else -1)
         size = min(0.0025 / stop, 1.0)
-        legs, line, j = [(k, px[k], px[k] * (1 - side * stop))], px[k] * (1 - side * stop), k
+        legs, line, j, out = [(k, px[k], px[k] * (1 - side * stop))], px[k] * (1 - side * stop), k, None
         while j < k + 48:
             j += 1
             if side * (px[j] - line) <= 0:
+                if rng.random() >= JUMPED:                        # same stop as `single`: watched continuously
+                    fill = line * (1 - side * stop * float(rng.exponential(SLIP)))
+                    out = fill if side * (px[j] - fill) < 0 else px[j]
                 break
             if len(legs) == 1 and side * (px[j] / px[k] - 1.0) >= stop:
                 line = px[j] * (1 - side * stop)
                 legs.append((j, px[j], line))
         for i, p, s in legs:
-            path = side * (px[i:j + 1] / p - 1.0)
+            path = side * (np.r_[px[i:j], px[j] if out is None else out] / p - 1.0)
             if j > i:
-                rows.append(("A", group, side, TIMES[i], TIMES[j], p, px[j], size, s, size * path[-1] - size * COST, max(0.0, -float(path.min())) * size))
+                rows.append(("A", group, side, TIMES[i], TIMES[j], p, px[j] if out is None else out, size, s, size * path[-1] - size * COST, max(0.0, -float(path.min())) * size))
         k = j + 1 + int(rng.exponential(15))
     return rows
 
