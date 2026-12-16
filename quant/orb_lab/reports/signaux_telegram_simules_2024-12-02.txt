@@ -1,0 +1,92 @@
+🧪 SIMULATION — pas un conseil, aucun ordre envoyé
+XAUUSD — cassure de la séance de New York
+02/12/2024 15:46 (Paris)
+Sens : VENTE à 2643.00
+Stop : 2649.01
+Objectif : 2630.98
+Risque simulé : 0.5 % du capital
+Cette méthode a été REJETÉE par nos tests : elle perd de l'argent après frais.
+
+———
+
+🧪 SIMULATION — pas un conseil, aucun ordre envoyé
+XAUUSD — position simulée fermée le 02/12/2024 16:06 (Paris)
+Cause : stop touché à 2649.06
+Résultat net de frais : -1.01 R, soit -0.50 % du capital simulé
+
+———
+
+🧪 SIMULATION — pas un conseil, aucun ordre envoyé
+XAUUSD — cassure de la séance de New York
+03/12/2024 15:51 (Paris)
+Sens : VENTE à 2648.97
+Stop : 2655.67
+Objectif : 2635.57
+Risque simulé : 0.5 % du capital
+Cette méthode a été REJETÉE par nos tests : elle perd de l'argent après frais.
+
+———
+
+🧪 SIMULATION — pas un conseil, aucun ordre envoyé
+XAUUSD — position simulée fermée le 03/12/2024 16:20 (Paris)
+Cause : objectif touché à 2635.57
+Résultat net de frais : +2.00 R, soit +1.00 % du capital simulé
+
+———
+
+🧪 SIMULATION — pas un conseil, aucun ordre envoyé
+XAUUSD — cassure de la séance de New York
+04/12/2024 15:51 (Paris)
+Sens : VENTE à 2650.60
+Stop : 2653.41
+Objectif : 2644.98
+Risque simulé : 0.5 % du capital
+Cette méthode a été REJETÉE par nos tests : elle perd de l'argent après frais.
+
+———
+
+🧪 SIMULATION — pas un conseil, aucun ordre envoyé
+XAUUSD — position simulée fermée le 04/12/2024 16:25 (Paris)
+Cause : stop touché à 2653.46
+Résultat net de frais : -1.02 R, soit -0.51 % du capital simulé
+
+———
+
+🧪 SIMULATION — pas un conseil, aucun ordre envoyé
+XAUUSD — cassure de la séance de New York
+05/12/2024 15:49 (Paris)
+Sens : VENTE à 2644.59
+Stop : 2647.78
+Objectif : 2638.21
+Risque simulé : 0.5 % du capital
+Cette méthode a été REJETÉE par nos tests : elle perd de l'argent après frais.
+
+———
+
+🧪 SIMULATION — pas un conseil, aucun ordre envoyé
+XAUUSD — position simulée fermée le 05/12/2024 16:09 (Paris)
+Cause : objectif touché à 2638.21
+Résultat net de frais : +2.00 R, soit +1.00 % du capital simulé
+
+———
+
+🧪 SIMULATION — pas un conseil, aucun ordre envoyé
+XAUUSD — cassure de la séance de New York
+06/12/2024 15:48 (Paris)
+Sens : ACHAT à 2632.16
+Stop : 2626.27
+Objectif : 2643.93
+Risque simulé : 0.5 % du capital
+Cette méthode a été REJETÉE par nos tests : elle perd de l'argent après frais.
+
+———
+
+🧪 SIMULATION — pas un conseil, aucun ordre envoyé
+XAUUSD — position simulée fermée le 06/12/2024 22:00 (Paris)
+Cause : sortie de fin de séance à 2631.83
+Résultat net de frais : -0.06 R, soit -0.03 % du capital simulé
+
+———
+
+🧪 SIMULATION — pas un conseil, aucun ordre envoyé
+Bilan simulé : 5 trades, 40% gagnants, total +1.9 R

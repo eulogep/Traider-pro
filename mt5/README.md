@@ -22,6 +22,7 @@ l'historique du serveur, et les comparer au moteur Python. Simulation uniquement
 | `DEMO_PROCEDURE.md`, `demo/` | préparation du lancement sur compte démo |
 | `DEMO_ACCOUNT_SETUP.md` | création et vérification du nouveau compte démo sur macOS, calendrier de la session de 5 jours |
 | `DEMO_PREFLIGHT.md`, `preflight_demo.py` | contrôle préalable de la session et déroulement dans MT5 ; l'outil lit des fichiers et ne peut rien autoriser |
+| `experts/ATO_ORB_Classic.mq5`, `run_orb.py` | prototype ORB (EXP-0017), **testeur uniquement**, famille rejetée : sert à contrôler le moteur Python trade par trade, sur 2020-2024 |
 | `secret_scan.py` | recherche des identifiants dans le dépôt, l'historique et les résultats, sans jamais les afficher |
 | `V03_CLOSURE.md` | clôture de H1 et H3, périodes encore disponibles |
 | `results/` | sorties brutes, régénérables, hors Git |

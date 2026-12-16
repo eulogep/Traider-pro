@@ -21,7 +21,8 @@ CORE = (MT5 / "experts" / "AtoGoldCore.mqh").read_text()
 def test_every_expert_refuses_to_start_outside_the_tester():
     # a new expert is added consciously
     assert {p.stem for p in EXPERTS} == {"ATO_Baseline", "ATO_ExportBars", "ATO_Gold_EA", "ATO_GoldCore_Tests", "ATO_Gold_Pilot", "ATO_PilotCore_Tests", "ATO_Gold_Pilot_Demo",
-                                           "ATO_Frontier_EA"}  # Frontier mission, 2026-11-12: tester only, see test_frontier_mq5.py
+                                           "ATO_Frontier_EA",  # Frontier mission, 2026-11-12: tester only, see test_frontier_mq5.py
+                                           "ATO_ORB_Classic"}  # EXP-0017, 2026-12-16: tester-only prototype, see test_orb_mt5.py
     for p in EXPERTS:
         if p.stem == "ATO_Gold_Pilot_Demo":
             continue  # the only exception, authorised in writing by the owner on 2026-11-09: see test_the_authorised_demo_expert_is_exactly_the_frozen_source_plus_the_patch
