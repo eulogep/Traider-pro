@@ -49,3 +49,6 @@ __pycache__/
 
 # Frontier : verrou du registre chaîné (fichier technique)
 /quant/frontier/registry/*.lock
+
+# ORB Lab : verrou du registre chaîné
+/quant/orb_lab/registry/*.lock

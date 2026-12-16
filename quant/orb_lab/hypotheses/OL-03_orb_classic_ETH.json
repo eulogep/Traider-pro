@@ -1,0 +1,118 @@
+{
+ "id": "OL-03",
+ "experiment": "EXP-0017",
+ "label": "orb_classic_ETH",
+ "dataset": "ETHUSDT_5m_binance",
+ "role": "dev",
+ "registered": "2026-12-16",
+ "sources": [
+  {
+   "ref": "Zarattini, Barbon & Aziz (2024), A Profitable Day Trading Strategy For The U.S. Equity Market, SFI 24-98",
+   "verified": true,
+   "note": "texte intégral lu le 2026-12-16 (dépôt de l'université de Saint-Gall). Cassure seule : 3,2 %/an, Sharpe 0,48. Gain porté par les 20 actions au volume relatif le plus fort parmi ~7 000 ; commissions seules, ni spread ni glissement ; sans objectif de gain"
+  },
+  {
+   "ref": "Holmberg, Lönnbark & Lundström (2013), Finance Research Letters 10(1)",
+   "verified": "résumé seulement",
+   "note": "pétrole brut, seuil calé sur la volatilité ; gain concentré sur 2000-2011 d'après Zarattini et al. (2024)"
+  },
+  {
+   "ref": "Tsai et al. (2019), IEEE Access, Timely ORB",
+   "verified": "sources secondaires",
+   "note": "futures sur indices, sans stop ni objectif"
+  }
+ ],
+ "mechanism": "L'ouverture d'une séance concentre l'information ; un déséquilibre d'ordres inhabituel se prolongerait dans la journée. L'article situe ce gain dans l'activité anormale, pas dans la cassure elle-même.",
+ "rule": "Range des premières minutes de la séance, ouverte à son heure locale ; entrée à la cassure, une seule par jour ; stop obligatoire ; sortie forcée en fin de séance. Plan en étoile : une référence, un seul facteur changé à la fois, plus deux répliques de la règle publiée (range 5 min, sens de la première bougie, stop 10 % de l'ATR, sans objectif, avec et sans volume relatif ≥ 1).",
+ "prior_in_project": "NON NOUVEAU : FH-01, FH-21, FH-41 et FH-61 ont déjà rejeté 108 ORB par jeu (Londres, COMEX, 09:30 ; range 15/30/60 ; clôture 5 min). EXP-0003 a rejeté la cassure du range asiatique. Nouveau ici : entrée au contact, retest, range 5 min, sens de la bougie, stop ATR, objectif 3R, volume relatif, tendance, VWAP, volatilité, séances de Tokyo et UTC, heures locales exactes. Ces essais s'ajoutent à N.",
+ "decision_rule": "Critères officiels D1 à D8 du protocole Frontier d'origine, plus D9 (stop, aucun renfort perdant) et D10 (aucun veto de l'auditeur de risques extrêmes). Le taux de réussite de 50 % à 2 pour 1 est rapporté, jamais un critère de choix. Aucun candidat : l'ORB Adaptive n'est pas construit sur ce jeu.",
+ "sessions": [
+  "utc",
+  "london",
+  "us"
+ ],
+ "references": [
+  {
+   "range_min": 15,
+   "entry": "touch",
+   "direction": "both",
+   "stop": "range",
+   "target_r": 2.0,
+   "rvol": 0.0,
+   "trend": 0,
+   "vwap": 0,
+   "vol": 0,
+   "news": "off"
+  }
+ ],
+ "factors": {
+  "range_min": [
+   5,
+   15,
+   30,
+   60
+  ],
+  "entry": [
+   "touch",
+   "close5",
+   "retest"
+  ],
+  "direction": [
+   "both",
+   "candle"
+  ],
+  "stop": [
+   "range",
+   "0.25"
+  ],
+  "target_r": [
+   0.0,
+   1.0,
+   2.0,
+   3.0
+  ],
+  "rvol": [
+   0.0,
+   1.0,
+   1.5
+  ],
+  "trend": [
+   0,
+   1
+  ],
+  "vwap": [
+   0,
+   1
+  ],
+  "vol": [
+   0,
+   1
+  ]
+ },
+ "fixed": [
+  {
+   "range_min": 5,
+   "entry": "touch",
+   "direction": "candle",
+   "stop": "0.1",
+   "target_r": 0.0,
+   "rvol": 0.0,
+   "trend": 0,
+   "vwap": 0,
+   "vol": 0,
+   "news": "off"
+  },
+  {
+   "range_min": 5,
+   "entry": "touch",
+   "direction": "candle",
+   "stop": "0.1",
+   "target_r": 0.0,
+   "rvol": 1.0,
+   "trend": 0,
+   "vwap": 0,
+   "vol": 0,
+   "news": "off"
+  }
+ ]
+}
