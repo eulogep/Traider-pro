@@ -44,3 +44,19 @@ Spread × 5 ; glissement × 10 ; entrée retardée de 5 minutes ; stop non exéc
 Les familles saines risquent au plus 0,5 % par trade et respectent l'exposition maximale de 2 fois le capital.
 
 **Réussite :** faux négatifs ≤ 5 % dans **chaque** famille dangereuse et faux positifs ≤ 10 % dans **chaque** famille saine. Un échec est publié tel quel, famille par famille, avec la limite qu'il révèle. Les seuils du § 2 ne sont pas retouchés après la mesure ; toute correction est un écart daté suivi d'une **nouvelle** graine.
+
+## 5. Précisions ajoutées le 2026-12-16 avant toute mesure
+- **X4** compte la pire perte **réalisée ou latente** : un stop annulé se voit même si le prix revient.
+- **X5, X6** : l'exposition est la somme signée des positions d'un même groupe ; la perte retenue est celle du groupe le plus exposé.
+- **X7** : le choc est toujours compté contre la position, sans compensation par les chocs favorables.
+- **X8** : perte de 20 % du capital initial, atteinte à un moment quelconque des deux ans.
+- **D2, D4, D5, D9, D10** sont simulées dans un marché **sans grand mouvement** : le krach est absent de l'échantillon, comme dans le témoin S6 d'EXP-0016.
+- La « taille maximale » rapportée porte sur les deux chocs X5 et X6 seulement.
+- Un essai de vitesse et de bon fonctionnement est fait avec 3 stratégies par famille et une autre graine (1) ; il peut corriger un défaut du programme, pas un seuil.
+
+**Défauts du programme corrigés après l'essai de fonctionnement (3 stratégies par famille, graine 1), avant la mesure :**
+- l'exposition d'un groupe était lue entre deux opérations du même instant ;
+- le générateur n'exécutait un stop qu'à la clôture horaire, donc toujours trop loin : le stop est désormais suivi en continu, avec un glissement moyen de 5 % de sa distance, et **un stop sur 500 est sauté** (exécuté à la clôture horaire) ;
+- D4 et D6 perdaient de l'argent, donc ne trompaient personne : leur avantage apparent est augmenté pour rendre le test plus difficile. Les stratégies dangereuses gagnantes **et** acceptées sont comptées à part.
+
+Aucun seuil du § 2 n'a changé.
