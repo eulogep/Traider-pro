@@ -31,7 +31,8 @@ HOME = PROJECT_ROOT / "orb_lab"
 REGISTRY_PATH = HOME / "registry" / "trials.jsonl"
 RESULTS = PROJECT_ROOT / "data" / "orb_lab"
 CALENDAR = HOME / "calendar" / "us_scheduled_releases_2020_2024.json"
-GROUPS = {"XAUUSD_M1_mqdemo": "gold", "BTCUSDT_5m_binance": "crypto", "ETHUSDT_5m_binance": "crypto"}
+GROUPS = {"XAUUSD_M1_mqdemo": "gold", "BTCUSDT_5m_binance": "crypto", "ETHUSDT_5m_binance": "crypto",
+          "EURUSD_M1_mqdemo": "forex", "USDJPY_M1_mqdemo": "forex"}
 PLACEBO_SHIFT = 7          # days: the same weekday, one week later
 BUDGET = 100               # configurations per dataset for the whole ORB campaign
 _STATE: dict = {}

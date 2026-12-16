@@ -216,5 +216,83 @@
    }
   },
   "costs_note": "coûts MODÉLISÉS d'un compte de détail : demi-spread et glissement de 1 point de base par unité de position échangée, financement de 1 % par an sur l'exposition brute ; × 1,5 pour décider, × 3 en sévère. Ordres de grandeur cités de mémoire, à remplacer par les conditions du courtier (mt5/BROKER_CHECKLIST.md)."
+ },
+ "EURUSD_M1_mqdemo": {
+  "symbol": "EURUSD",
+  "source": "export M1 du Strategy Tester, serveur MetaQuotes-Demo (mt5/results/export_EURUSD_M1_20170101_20171231.csv de la copie principale, lu sans le modifier)",
+  "terms": "données du serveur de démonstration, usage local de recherche ; non redistribuées (hors git)",
+  "format": "mt5_export",
+  "timezone": "Europe/Athens",
+  "base_minutes": 1,
+  "point": 1e-05,
+  "splits": {
+   "dev": [
+    "2017-01-01",
+    "2017-12-31"
+   ]
+  },
+  "splits_note": "UNE SEULE ANNÉE est disponible sur cette machine : aucune période scellée, aucune validation hors échantillon n'est définissable. Conséquence écrite avant toute mesure : ce jeu ne peut produire qu'un REJET ou un résultat NON CONCLUANT, jamais un candidat.",
+  "sealed": [],
+  "costs": {
+   "nominal": {
+    "spread_mult": 1.0,
+    "slippage": 0.0,
+    "commission": 0.0,
+    "swap_mult": 1.0
+   },
+   "stressed": {
+    "spread_mult": 2.5,
+    "slippage": 3e-05,
+    "commission": 0.0,
+    "swap_mult": 1.5
+   },
+   "severe": {
+    "spread_mult": 4.0,
+    "slippage": 0.00018,
+    "commission": 0.0,
+    "swap_mult": 1.5
+   }
+  },
+  "costs_note": "Le spread vient des barres (colonne <SPREAD>, en points de 1e-05) : il est OBSERVÉ, pas modélisé. Le glissement reprend les scénarios de l'or en valeur RELATIVE (stressé 2,78e-5 du prix, sévère 1,67e-4), converti ici sur un prix de référence de 1.1 : 3e-05 et 0.00018 en unités de prix, soit 0,3 et 1,8 pip. Aucune commission : inconnue pour ce serveur, donc non inventée (le verdict en est d'autant plus indulgent).",
+  "swap_note": "sans objet pour l'ORB : chaque position est fermée à la fin de sa séance, aucune nuit n'est franchie."
+ },
+ "USDJPY_M1_mqdemo": {
+  "symbol": "USDJPY",
+  "source": "export M1 du Strategy Tester, serveur MetaQuotes-Demo (mt5/results/export_USDJPY_M1_20190101_20191231.csv de la copie principale, lu sans le modifier)",
+  "terms": "données du serveur de démonstration, usage local de recherche ; non redistribuées (hors git)",
+  "format": "mt5_export",
+  "timezone": "Europe/Athens",
+  "base_minutes": 1,
+  "point": 0.001,
+  "splits": {
+   "dev": [
+    "2019-01-01",
+    "2019-12-31"
+   ]
+  },
+  "splits_note": "UNE SEULE ANNÉE est disponible sur cette machine : aucune période scellée, aucune validation hors échantillon n'est définissable. Conséquence écrite avant toute mesure : ce jeu ne peut produire qu'un REJET ou un résultat NON CONCLUANT, jamais un candidat.",
+  "sealed": [],
+  "costs": {
+   "nominal": {
+    "spread_mult": 1.0,
+    "slippage": 0.0,
+    "commission": 0.0,
+    "swap_mult": 1.0
+   },
+   "stressed": {
+    "spread_mult": 2.5,
+    "slippage": 0.003,
+    "commission": 0.0,
+    "swap_mult": 1.5
+   },
+   "severe": {
+    "spread_mult": 4.0,
+    "slippage": 0.018000000000000002,
+    "commission": 0.0,
+    "swap_mult": 1.5
+   }
+  },
+  "costs_note": "Le spread vient des barres (colonne <SPREAD>, en points de 0.001) : il est OBSERVÉ, pas modélisé. Le glissement reprend les scénarios de l'or en valeur RELATIVE (stressé 2,78e-5 du prix, sévère 1,67e-4), converti ici sur un prix de référence de 110.0 : 0.003 et 0.018 en unités de prix, soit 0,3 et 1,8 pip. Aucune commission : inconnue pour ce serveur, donc non inventée (le verdict en est d'autant plus indulgent).",
+  "swap_note": "sans objet pour l'ORB : chaque position est fermée à la fin de sa séance, aucune nuit n'est franchie."
  }
 }
